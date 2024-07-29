@@ -10,10 +10,7 @@
 // 여기에 미리 컴파일하려는 헤더 추가
 #include "framework.h"
 
-#include <Windows.h>
-#include <stdlib.h>
-
-
+// 배포용 헤더 모음집
 #include "global.h" 
 
 #endif //PCH_H

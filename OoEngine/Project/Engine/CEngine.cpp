@@ -1,30 +1,51 @@
 #include "pch.h"
 #include "CEngine.h"
 
+#include "CDevice.h"
+
+#include "CPathMgr.h"
+
+#include "Test.h"
+
 CEngine::CEngine()
 	: m_hMainWnd(nullptr)
-	, m_vResolution()
+	, m_Resolution()
 {
 
 }
 
 CEngine::~CEngine()
 {
-
+	TestRelease();
 }
 
-void CEngine::Init(HWND _hWnd, Vec2 _vResolution)
+int CEngine::init(HWND _hWnd, Vec2 _Resolution)
 {
 	m_hMainWnd = _hWnd;
-	m_vResolution = _vResolution;
+	m_Resolution = _Resolution;
 
-	RECT rt = { 0, 0, (int)m_vResolution.x, (int)m_vResolution.y };
+	RECT rt = { 0, 0, (int)m_Resolution.x, (int)m_Resolution.y };
 	AdjustWindowRect(&rt, WS_OVERLAPPEDWINDOW, false);
 	SetWindowPos(m_hMainWnd, nullptr,0.f, 0.f, rt.right - rt.left, rt.bottom - rt.top, 0); // 두번째 인자 : 윈도우 창 시작 위치
+	
+	if (FAILED(CDevice::GetInst()->init(m_hMainWnd, m_Resolution)))
+	{
+		MessageBox(nullptr, L"Device 초기화 실패", L"초기화 실패", MB_OK);
+		return E_FAIL;
+	}
+
+	//! Manager 초기화
+	CPathMgr::init();
+
+	if (FAILED(TestInit()))
+	{
+		return E_FAIL;
+	}
+
+	return S_OK;
 }
 
 void CEngine::tick()
 {
-	int test = 0;
-	// Commit Test !!
+	TestTick();
 }

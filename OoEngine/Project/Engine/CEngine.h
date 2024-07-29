@@ -7,10 +7,10 @@ class CEngine
 
 private:
 	HWND		m_hMainWnd;	// 메인 윈도우 핸들
-	Vec2		m_vResolution;	// 가로 세로 해상도
+	Vec2		m_Resolution;	// 가로 세로 해상도
 
 public:
-	void Init(HWND _hWnd, Vec2 _vResolution);
+	int	init(HWND _hWnd, Vec2 _Resolution);
 	void tick();
 };
 

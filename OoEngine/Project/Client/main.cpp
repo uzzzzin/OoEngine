@@ -41,7 +41,12 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 
     MSG msg;
 
-    CEngine::GetInst()->Init(hWnd, Vec2(1920, 1080)); // 윈도우 해상도 설정
+    // CEngine -> CDevice -> ... 초기화 실패 시, 프로그램 종료
+    if (FAILED(CEngine::GetInst()->init(hWnd, Vec2(1920, 1080))))
+    {
+        MessageBox(nullptr, L"Engine 초기화 실패....", L"Engine 초기화 실패", MB_OK);
+        return 0;
+    }
 
     // 기본 메시지 루프입니다:
     while (true)

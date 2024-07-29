@@ -1,24 +1,9 @@
 #pragma once
 
-struct Vec2
+// 정점
+struct Vtx
 {
-public:
-	float x;
-	float y;
-
-public:
-	Vec2()
-		: x(0.f)
-		, y(0.f)
-	{}
-
-	Vec2(int _x, int _y)
-		: x((float)_x)
-		, y((float)_y)
-	{}
-
-	Vec2(POINT _pt)
-		: x((float)_pt.x)
-		, y((float)_pt.y)
-	{}
+	Vec3 vPos;		 // 정점의 좌표
+	Vec4 vColor;	 // 정점의 색상 정보
+	Vec2 vUV;		 // UV 좌표계 or Texture Coodinate
 };
