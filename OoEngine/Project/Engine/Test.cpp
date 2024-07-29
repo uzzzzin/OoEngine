@@ -4,20 +4,26 @@
 #include "CDevice.h"
 
 #include "CPathMgr.h"
+#include "CTimeMgr.h"
+#include "CKeyMgr.h"
 
-// 삼각형 그리기
-Vtx g_vtx[3] = {};
+// 사각형 그리기
+Vtx		g_vtx[4] = {};
+UINT	g_Idx[6] = {};
 
 // 정점을 저장하는 정점버퍼
 ComPtr<ID3D11Buffer>	g_VB = nullptr;
 
-// InputLayout 정점하나의 구조를 알리는 객체
+// 정점의 인덱스 정보를 저장하는 버퍼
+ComPtr<ID3D11Buffer>	g_IB = nullptr;
+
+// InputLayout 정점하나의 구조를 GPU에게 알리는 객체
 ComPtr<ID3D11InputLayout> g_Layout = nullptr;
 
+// 블롭
 ComPtr<ID3DBlob> g_VSBlob = nullptr;
 ComPtr<ID3DBlob> g_PSBlob = nullptr;
 ComPtr<ID3DBlob> g_ErrBlob = nullptr;
-
 
 // 쉐이더
 ComPtr<ID3D11VertexShader> g_VS = nullptr;
@@ -26,26 +32,60 @@ ComPtr<ID3D11PixelShader> g_PS = nullptr;
 //! 정점, 버텍스 버퍼, 정점 구조 정보(InputLayout), 버텍스 쉐이더-HLSL, 픽셀 쉐이더-HLSL 생성
 int TestInit()
 {
-	// 전역변수에 삼각형 위치 설정
-	//     0 
-	//   /   \
- 	//  2 --- 1
-	g_vtx[0].vPos = Vec3(0.f, 1.f, 0.f);
-	g_vtx[0].vColor = Vec4(1.f, 0.f, 0.f, 1.f); // RED
+	////   0(Red)		     
+	////   |   \		     
+	////  2(G) -- 1(Blue)  
+	//g_vtx[0].vPos = Vec3(-0.5f, 0.5f, 0.f);
+	//g_vtx[0].vColor = Vec4(1.f, 0.f, 0.f, 1.f);
+	//g_vtx[0].vUV = Vec2(0.f, 0.f);
+
+	//g_vtx[1].vPos = Vec3(0.5f, -0.5f, 0.f);
+	//g_vtx[1].vColor = Vec4(0.f, 0.f, 1.f, 1.f);
+	//g_vtx[1].vUV = Vec2(0.f, 0.f);
+
+	//g_vtx[2].vPos = Vec3(-0.5f, -0.5f, 0.f);
+	//g_vtx[2].vColor = Vec4(0.f, 1.f, 0.f, 1.f);
+	//g_vtx[2].vUV = Vec2(0.f, 0.f);
+
+	//// 3(Red)--4(Green)
+	////	 \     |
+	////	    5(Blue)
+	//g_vtx[3].vPos = Vec3(-0.5f, 0.5f, 0.f);
+	//g_vtx[3].vColor = Vec4(1.f, 0.f, 0.f, 1.f);
+	//g_vtx[3].vUV = Vec2(0.f, 0.f);
+
+	//g_vtx[4].vPos = Vec3(0.5f, 0.5f, 0.f);
+	//g_vtx[4].vColor = Vec4(0.f, 1.f, 0.f, 1.f);
+	//g_vtx[4].vUV = Vec2(0.f, 0.f);
+
+	//g_vtx[5].vPos = Vec3(0.5f, -0.5f, 0.f);
+	//g_vtx[5].vColor = Vec4(0.f, 0.f, 1.f, 1.f);
+	//g_vtx[5].vUV = Vec2(0.f, 0.f);
+
+	//   0(Red)-- 1(Blue)	     
+	//    |   \   |	     
+	//   3(G)---- 2(Magenta)  
+	g_vtx[0].vPos = Vec3(-0.5f, 0.5f, 0.f);
+	g_vtx[0].vColor = Vec4(1.f, 0.f, 0.f, 1.f);
 	g_vtx[0].vUV = Vec2(0.f, 0.f);
 
-	g_vtx[1].vPos = Vec3(1.f, -1.f, 0.f);
-	g_vtx[1].vColor = Vec4(0.f, 1.f, 0.f, 1.f); // GREEN
+	g_vtx[1].vPos = Vec3(0.5f, 0.5f, 0.f);
+	g_vtx[1].vColor = Vec4(0.f, 0.f, 1.f, 1.f);
 	g_vtx[1].vUV = Vec2(0.f, 0.f);
 
-	g_vtx[2].vPos = Vec3(-1.f, -1.f, 0.f);
-	g_vtx[2].vColor = Vec4(0.f, 0.f, 1.f, 1.f); // BLUE
+	g_vtx[2].vPos = Vec3(0.5f, -0.5f, 0.f);
+	g_vtx[2].vColor = Vec4(1.f, 0.f, 1.f, 1.f);
 	g_vtx[2].vUV = Vec2(0.f, 0.f);
+
+	g_vtx[3].vPos = Vec3(-0.5f, -0.5f, 0.f);
+	g_vtx[3].vColor = Vec4(0.f, 1.f, 0.f, 1.f);
+	g_vtx[3].vUV = Vec2(0.f, 0.f);
+
 
 	// 버텍스 버퍼 생성
 	D3D11_BUFFER_DESC BufferDesc = {};
 
-	BufferDesc.ByteWidth = sizeof(Vtx) * 3; // 정점 개수만큼 만들기.
+	BufferDesc.ByteWidth = sizeof(Vtx) * 4; //! 정점 개수만큼 만들기.
 	BufferDesc.StructureByteStride = sizeof(Vtx);
 	BufferDesc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
 
@@ -56,16 +96,40 @@ int TestInit()
 	// 초기 데이터 미설정시 다시 데이터 업로드 해야 한다.
 	D3D11_SUBRESOURCE_DATA tSubData = {};
 	tSubData.pSysMem = g_vtx;
-	// 이런 방식으로..
-	//D3D11_MAPPED_SUBRESOURCE mappedResource;
-	//context->Map(vertexBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedResource);
-	//memcpy(mappedResource.pData, vertices, sizeof(vertices));
-	//context->Unmap(vertexBuffer, 0);
 
 	// 버텍스 버퍼 생성
 	if (FAILED(DEVICE->CreateBuffer(&BufferDesc, &tSubData, g_VB.GetAddressOf())))
 	{
 		MessageBox(nullptr, L"버텍스 버퍼 생성 실패", L"TestInit 오류", MB_OK);
+		return E_FAIL;
+	}
+
+	// 인덱스 버퍼 생성
+	BufferDesc = {};
+	BufferDesc.ByteWidth = sizeof(UINT) * 6;
+	BufferDesc.StructureByteStride = sizeof(UINT);
+	BufferDesc.BindFlags = D3D11_BIND_INDEX_BUFFER;
+
+	g_Idx[0] = 0;
+	g_Idx[1] = 1;
+	g_Idx[2] = 2;
+
+	g_Idx[3] = 0;
+	g_Idx[4] = 2;
+	g_Idx[5] = 3;
+
+	// 버퍼에 데이터 쓰기 불가능
+	BufferDesc.CPUAccessFlags = 0;
+	BufferDesc.Usage = D3D11_USAGE_DEFAULT;
+
+	// g_Idx 배열의 데이터를 초기 데이터로 설정
+	tSubData = {};
+	tSubData.pSysMem = g_Idx;
+
+	// 인덱스 버퍼 생성
+	if (FAILED(DEVICE->CreateBuffer(&BufferDesc, &tSubData, g_IB.GetAddressOf())))
+	{
+		MessageBox(nullptr, L"인덱스 버퍼 생성 실패", L"TestInit 오류", MB_OK);
 		return E_FAIL;
 	}
 
@@ -144,16 +208,61 @@ int TestInit()
 	return S_OK;
 }
 
-void TestTick()
+void Tick()
+{
+	if (KEY_PRESSED(KEY::LEFT))
+	{
+		for (int i = 0; i < 4; ++i)
+		{
+			g_vtx[i].vPos.x -= DT;
+		}
+	}
+
+	if (KEY_PRESSED(KEY::RIGHT))
+	{
+		for (int i = 0; i < 4; ++i)
+		{
+			g_vtx[i].vPos.x += DT;
+		}
+	}
+
+	if (KEY_PRESSED(KEY::UP))
+	{
+		for (int i = 0; i < 4; ++i)
+		{
+			g_vtx[i].vPos.y += DT;
+		}
+	}
+
+	if (KEY_PRESSED(KEY::DOWN))
+	{
+		for (int i = 0; i < 4; ++i)
+		{
+			g_vtx[i].vPos.y -= DT;
+		}
+	}
+
+
+	// SystemMem -> GPUMem
+	// CPU -> GPU 로 데이터를 보내는 과정
+	D3D11_MAPPED_SUBRESOURCE tSub = {};
+
+	CONTEXT->Map(g_VB.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &tSub);
+	memcpy(tSub.pData, g_vtx, sizeof(Vtx) * 6);
+	CONTEXT->Unmap(g_VB.Get(), 0);
+}
+
+void Render()
 {
 	float ClearColor[4] = { 0.3f, 0.3f, 0.3f, 1.f };
 	CDevice::GetInst()->ClearRenderTarget(ClearColor);
 
-	// 삼각형 그리기
+	// 사각형 그리기
 	UINT iStride = sizeof(Vtx);
 	UINT iOffset = 0;
+
 	CONTEXT->IASetVertexBuffers(0, 1, g_VB.GetAddressOf(), &iStride, &iOffset);
-	
+	CONTEXT->IASetIndexBuffer(g_IB.Get(), DXGI_FORMAT_R32_UINT, 0);
 	CONTEXT->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY::D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 	CONTEXT->IASetInputLayout(g_Layout.Get());
 
@@ -161,9 +270,18 @@ void TestTick()
 	CONTEXT->VSSetShader(g_VS.Get(), 0, 0);
 	CONTEXT->PSSetShader(g_PS.Get(), 0, 0);
 
-	CONTEXT->Draw(3, 0);
+	//! 정점 개수 확인하고 값 넣기
+	//CONTEXT->Draw(6, 0);
+	CONTEXT->DrawIndexed(6, 0, 0);
 
 	CDevice::GetInst()->Present();
+}
+
+
+void TestTick()
+{
+	Tick();
+	Render();
 }
 
 void TestRelease()

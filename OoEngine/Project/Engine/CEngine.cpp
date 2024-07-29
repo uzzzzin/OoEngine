@@ -3,6 +3,8 @@
 
 #include "CDevice.h"
 
+#include "CTimeMgr.h"
+#include "CKeyMgr.h"
 #include "CPathMgr.h"
 
 #include "Test.h"
@@ -36,6 +38,8 @@ int CEngine::init(HWND _hWnd, Vec2 _Resolution)
 
 	//! Manager ÃÊ±âÈ­
 	CPathMgr::init();
+	CTimeMgr::GetInst()->init();
+	CKeyMgr::GetInst()->init();
 
 	if (FAILED(TestInit()))
 	{
@@ -47,5 +51,9 @@ int CEngine::init(HWND _hWnd, Vec2 _Resolution)
 
 void CEngine::tick()
 {
+	//! Manager Tick (Update)
+	CTimeMgr::GetInst()->tick();
+	CKeyMgr::GetInst()->tick();
+
 	TestTick();
 }

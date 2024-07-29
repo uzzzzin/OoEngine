@@ -1,16 +1,19 @@
 ﻿  .\Project\Engine\CDevice.h
   .\Project\Engine\CEngine.h
   .\Project\Engine\CEntity.h
+  .\Project\Engine\CKeyMgr.h
   .\Project\Engine\CLevel.h
   .\Project\Engine\CPathMgr.h
+  .\Project\Engine\CTimeMgr.h
   .\Project\Engine\define.h
   .\Project\Engine\global.h
   .\Project\Engine\singleton.h
   .\Project\Engine\struct.h
   .\Project\Engine\Test.h
-  10개 파일이 복사되었습니다.
+  12개 파일이 복사되었습니다.
   파일을 찾을 수 없습니다-*.fx
   0개 파일이 복사되었습니다.
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\std2d.cso
+  CKeyMgr.cpp
   Test.cpp
+  코드를 생성하고 있습니다...
   Engine.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\Engine_debug.lib

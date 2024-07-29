@@ -10,6 +10,8 @@ private:
 	Vec2		m_Resolution;	// 가로 세로 해상도
 
 public:
+	HWND GetMainWind() { return m_hMainWnd; }
+public:
 	int	init(HWND _hWnd, Vec2 _Resolution);
 	void tick();
 };

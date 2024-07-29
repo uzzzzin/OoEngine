@@ -19,14 +19,23 @@
     <Filter Include="Module">
       <UniqueIdentifier>{1f149ebb-204f-4e51-a17b-c8182b81da89}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ShaderCode">
-      <UniqueIdentifier>{08420f22-1ca2-4dc8-82a0-6d33ca003572}</UniqueIdentifier>
-    </Filter>
     <Filter Include="05. Level">
       <UniqueIdentifier>{a5abd174-071c-4b96-9bad-c38e0e9ecf7a}</UniqueIdentifier>
     </Filter>
     <Filter Include="04. Manager">
       <UniqueIdentifier>{1e47be4e-3184-4ab3-a9ed-f6e770f4ac44}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04. Manager\Path Manager">
+      <UniqueIdentifier>{0c1d21fa-a52b-4d6f-b069-6ae670913e30}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04. Manager\Key Manager">
+      <UniqueIdentifier>{775153c6-4a7a-4bb8-87f9-525fdae8dc48}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04. Manager\Time Manager">
+      <UniqueIdentifier>{5d5d1945-8855-450f-a90a-74d5b523bab0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shader Code">
+      <UniqueIdentifier>{08420f22-1ca2-4dc8-82a0-6d33ca003572}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -62,7 +71,13 @@
       <Filter>05. Level</Filter>
     </ClInclude>
     <ClInclude Include="CPathMgr.h">
-      <Filter>04. Manager</Filter>
+      <Filter>04. Manager\Path Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="CKeyMgr.h">
+      <Filter>04. Manager\Key Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="CTimeMgr.h">
+      <Filter>04. Manager\Time Manager</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -86,12 +101,18 @@
       <Filter>05. Level</Filter>
     </ClCompile>
     <ClCompile Include="CPathMgr.cpp">
-      <Filter>04. Manager</Filter>
+      <Filter>04. Manager\Path Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="CKeyMgr.cpp">
+      <Filter>04. Manager\Key Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="CTimeMgr.cpp">
+      <Filter>04. Manager\Time Manager</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="std2d.hlsl">
-      <Filter>ShaderCode</Filter>
+      <Filter>Shader Code</Filter>
     </FxCompile>
   </ItemGroup>
 </Project>
