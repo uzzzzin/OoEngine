@@ -7,3 +7,12 @@ struct Vtx
 	Vec4 vColor;	 // 정점의 색상 정보
 	Vec2 vUV;		 // UV 좌표계 or Texture Coodinate
 };
+
+// ==================
+// 상수버퍼 Constant Buffer 대응 구조체
+// ==================
+struct tTransformConstBuffer
+{
+	Vec4	vWorldPos;
+	Vec4    vWorldScale;
+};

@@ -11,11 +11,17 @@
 Vtx		g_vtx[4] = {};
 UINT	g_Idx[6] = {};
 
+// 월드 트랜스폼
+tTransformConstBuffer g_Transform = { Vec4(0.f, 0.f, 0.f, 0.f), Vec4(1.f, 1.f, 1.f, 1.f) };
+
 // 정점을 저장하는 정점버퍼
 ComPtr<ID3D11Buffer>	g_VB = nullptr;
 
 // 정점의 인덱스 정보를 저장하는 버퍼
 ComPtr<ID3D11Buffer>	g_IB = nullptr;
+
+// 상수 데이터를 전달하는 버퍼
+ComPtr<ID3D11Buffer>	g_CB = nullptr;
 
 // InputLayout 정점하나의 구조를 GPU에게 알리는 객체
 ComPtr<ID3D11InputLayout> g_Layout = nullptr;
@@ -89,8 +95,10 @@ int TestInit()
 	BufferDesc.StructureByteStride = sizeof(Vtx);
 	BufferDesc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
 
-	BufferDesc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
-	BufferDesc.Usage = D3D11_USAGE_DYNAMIC;
+	//BufferDesc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+	//BufferDesc.Usage = D3D11_USAGE_DYNAMIC;
+	BufferDesc.CPUAccessFlags = 0;
+	BufferDesc.Usage = D3D11_USAGE_DEFAULT;
 
 	// g_Vtx 배열의 데이터를 초기 데이터로 설정
 	// 초기 데이터 미설정시 다시 데이터 업로드 해야 한다.
@@ -133,6 +141,34 @@ int TestInit()
 		return E_FAIL;
 	}
 
+	// 상수 버퍼(Constant Buffer) 생성
+	BufferDesc = {};
+
+	BufferDesc.ByteWidth = sizeof(tTransformConstBuffer);
+	BufferDesc.StructureByteStride = sizeof(tTransformConstBuffer);
+	BufferDesc.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
+
+	// 버퍼에 데이터 쓰기 가능
+	BufferDesc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+	BufferDesc.Usage = D3D11_USAGE_DYNAMIC;
+
+	//D3D11_BUFFER_DESC BufferDesc;
+	//BufferDesc = {};
+	//BufferDesc.ByteWidth = sizeof(tTransformConstBuffer); // 상수 버퍼 구조체의 크기
+	//BufferDesc.Usage = D3D11_USAGE_DEFAULT;
+	//BufferDesc.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
+	//BufferDesc.CPUAccessFlags = 0;
+
+	//BufferDesc.StructureByteStride = sizeof(tTransformConstBuffer);
+
+
+	// 상수 버퍼 생성
+	if (FAILED(DEVICE->CreateBuffer(&BufferDesc, nullptr, g_CB.GetAddressOf())))
+	{
+		MessageBox(nullptr, L"상수 버퍼 생성 실패", L"TestInit 오류", MB_OK);
+		return E_FAIL;
+	}
+
 	// 정점 구조정보(Layout) 생성
 	D3D11_INPUT_ELEMENT_DESC arrElement[3] = {};
 
@@ -163,9 +199,9 @@ int TestInit()
 	// 버텍스 쉐이더 + HLSL 버텍스 쉐이더 함수 컴파일
 	wstring strFilePath = CPathMgr::GetContentPath();
 
-	if (FAILED(D3DCompileFromFile(wstring(strFilePath + L"shader\\std2d.hlsl").c_str()
+	if (FAILED(D3DCompileFromFile(wstring(strFilePath + L"shader\\std2d_VS.hlsl").c_str()
 		, nullptr, D3D_COMPILE_STANDARD_FILE_INCLUDE
-		, "VS_Std2D", "vs_5_0", D3DCOMPILE_DEBUG, 0
+		, "main", "vs_5_0", D3DCOMPILE_DEBUG, 0
 		, g_VSBlob.GetAddressOf(), g_ErrBlob.GetAddressOf())))
 	{
 		if (nullptr != g_ErrBlob)
@@ -173,6 +209,8 @@ int TestInit()
 			char* pErrMsg = (char*)g_ErrBlob->GetBufferPointer();
 			MessageBoxA(nullptr, pErrMsg, "Shader Compile Failed!!", MB_OK);
 		}
+
+		int a = 0;
 		return E_FAIL;
 	}
 	
@@ -188,9 +226,9 @@ int TestInit()
 	
 	
 	// 픽셀 쉐이더 생성 + 픽셀 쉐이더 컴파일
-	if (FAILED(D3DCompileFromFile(wstring(strFilePath + L"shader\\std2d.hlsl").c_str()
+	if (FAILED(D3DCompileFromFile(wstring(strFilePath + L"shader\\std2d_PS.hlsl").c_str()
 		, nullptr, D3D_COMPILE_STANDARD_FILE_INCLUDE
-		, "PS_Std2D", "ps_5_0", D3DCOMPILE_DEBUG, 0
+		, "main", "ps_5_0", D3DCOMPILE_DEBUG, 0
 		, g_PSBlob.GetAddressOf(), g_ErrBlob.GetAddressOf())))
 	{
 		if (nullptr != g_ErrBlob)
@@ -212,44 +250,42 @@ void Tick()
 {
 	if (KEY_PRESSED(KEY::LEFT))
 	{
-		for (int i = 0; i < 4; ++i)
-		{
-			g_vtx[i].vPos.x -= DT;
-		}
+		g_Transform.vWorldPos.x -= DT;
 	}
 
 	if (KEY_PRESSED(KEY::RIGHT))
 	{
-		for (int i = 0; i < 4; ++i)
-		{
-			g_vtx[i].vPos.x += DT;
-		}
+
+		g_Transform.vWorldPos.x += DT;
 	}
 
 	if (KEY_PRESSED(KEY::UP))
 	{
-		for (int i = 0; i < 4; ++i)
-		{
-			g_vtx[i].vPos.y += DT;
-		}
+		g_Transform.vWorldPos.y += DT;
 	}
 
 	if (KEY_PRESSED(KEY::DOWN))
 	{
-		for (int i = 0; i < 4; ++i)
-		{
-			g_vtx[i].vPos.y -= DT;
-		}
+		g_Transform.vWorldPos.y -= DT;
 	}
 
+	if (KEY_PRESSED(KEY::NUM1))
+	{
+		g_Transform.vWorldScale += DT * Vec4(1.f, 1.f, 1.f, 1.f);
+	}
+
+	if (KEY_PRESSED(KEY::NUM2))
+	{
+		g_Transform.vWorldScale -= DT * Vec4(1.f, 1.f, 1.f, 1.f);
+	}
 
 	// SystemMem -> GPUMem
 	// CPU -> GPU 로 데이터를 보내는 과정
 	D3D11_MAPPED_SUBRESOURCE tSub = {};
 
-	CONTEXT->Map(g_VB.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &tSub);
-	memcpy(tSub.pData, g_vtx, sizeof(Vtx) * 6);
-	CONTEXT->Unmap(g_VB.Get(), 0);
+	CONTEXT->Map(g_CB.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &tSub);
+	memcpy(tSub.pData, &g_Transform, sizeof(tTransformConstBuffer));
+	CONTEXT->Unmap(g_CB.Get(), 0);
 }
 
 void Render()
@@ -266,6 +302,8 @@ void Render()
 	CONTEXT->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY::D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 	CONTEXT->IASetInputLayout(g_Layout.Get());
 
+	// 상수버퍼 전달 (바인딩)
+	CONTEXT->VSSetConstantBuffers(0, 1, g_CB.GetAddressOf());
 
 	CONTEXT->VSSetShader(g_VS.Get(), 0, 0);
 	CONTEXT->PSSetShader(g_PS.Get(), 0, 0);

@@ -85,13 +85,14 @@ int CDevice::CreateSwapChain()
 	Desc.BufferCount = 1; // Double Buffering
 	Desc.BufferDesc.Width = (UINT)m_RenderResolution.x;
 	Desc.BufferDesc.Height = (UINT)m_RenderResolution.y;
-	Desc.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;
+	Desc.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT | DXGI_USAGE_SHADER_INPUT;
 	Desc.BufferDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
 	Desc.BufferDesc.RefreshRate.Denominator = 1;
 	Desc.BufferDesc.RefreshRate.Numerator = 60;
 	Desc.BufferDesc.Scaling = DXGI_MODE_SCALING_UNSPECIFIED;
 	Desc.BufferDesc.ScanlineOrdering = DXGI_MODE_SCANLINE_ORDER_UNSPECIFIED;
-	Desc.Flags = 0;
+	Desc.SwapEffect = DXGI_SWAP_EFFECT_DISCARD;
+	Desc.Flags = DXGI_SWAP_CHAIN_FLAG_ALLOW_MODE_SWITCH;
 	Desc.SampleDesc.Count = 1;
 	Desc.SampleDesc.Quality = 0;
 	Desc.Windowed = true; // Ã¢¸ðµå

@@ -1,5 +1,9 @@
-#ifndef _STD2D
-#define _STD2D
+
+cbuffer TRANSFORM : register(b0)
+{
+    float4 g_vWorldPos;
+    float4 g_vWorldScale;
+}
 
 struct VS_IN
 {
@@ -15,22 +19,16 @@ struct VS_OUT
     float2 vUV : TEXCOORD;
 };
 
-VS_OUT VS_Std2D(VS_IN _input)
+VS_OUT main(VS_IN _input)
 {
     VS_OUT output = (VS_OUT) 0.f;
     
-    output.vPosition = float4(_input.vPos.xy, 0.f, 1.f);
+    float2 vFinalPos = _input.vPos.xy * g_vWorldScale.xy + g_vWorldPos.xy;
+    
+    output.vPosition = float4(vFinalPos, 0.f, 1.f);
     output.vColor = _input.vColor;
     output.vUV = _input.vUV;
     
+    
     return output;
 }
-
-float4 PS_Std2D(VS_OUT _input) : SV_Target
-{
-    //return float4(1.f, 0.f, 0.f, 1.f);
-    
-    return _input.vColor;
-}
-
-#endif

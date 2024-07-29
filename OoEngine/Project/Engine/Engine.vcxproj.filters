@@ -111,7 +111,10 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <FxCompile Include="std2d.hlsl">
+    <FxCompile Include="std2d_PS.hlsl">
+      <Filter>Shader Code</Filter>
+    </FxCompile>
+    <FxCompile Include="std2d_VS.hlsl">
       <Filter>Shader Code</Filter>
     </FxCompile>
   </ItemGroup>
