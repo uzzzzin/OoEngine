@@ -37,6 +37,42 @@
     <Filter Include="Shader Code">
       <UniqueIdentifier>{08420f22-1ca2-4dc8-82a0-6d33ca003572}</UniqueIdentifier>
     </Filter>
+    <Filter Include="06. Asset">
+      <UniqueIdentifier>{ae6a2312-3e54-4ed7-bfcd-88e4f031b376}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="06. Asset\Mesh">
+      <UniqueIdentifier>{01bfb4dc-df21-4f5d-ab47-327744ab9e0f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="06. Asset\Shader">
+      <UniqueIdentifier>{26ea278c-ae6d-4f68-a40e-ae913624eb3e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="06. Asset\Shader\ComputeShader">
+      <UniqueIdentifier>{6d1c49d6-4519-4165-9c50-74a600030c23}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="06. Asset\Shader\GraphicsShader">
+      <UniqueIdentifier>{b8e10d21-6abd-4fe2-bcf7-831f2f13abc0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="07. Game Object">
+      <UniqueIdentifier>{dc0fffb7-4c9b-4ac6-9438-a5fd42a92881}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="08. Component">
+      <UniqueIdentifier>{2e079048-f7a2-458f-b9e5-c054715d197b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="08. Component\01. Transform">
+      <UniqueIdentifier>{d6552719-77fe-46c4-b9af-7952f4f1a78d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="08. Component\02. Collider2D">
+      <UniqueIdentifier>{dd8c8071-7abc-4572-b770-10fc9654fd0f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="08. Component\04. Animator2D">
+      <UniqueIdentifier>{efdcf0f6-3568-4854-9195-44aea41a9791}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="08. Component\06. Light2D">
+      <UniqueIdentifier>{d0ba1c79-52a4-47eb-8975-5f2690ec8ef8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="08. Component\08. Camera">
+      <UniqueIdentifier>{ac8b078f-1b4c-471e-be03-53b8067f3c7f}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -79,6 +115,24 @@
     <ClInclude Include="CTimeMgr.h">
       <Filter>04. Manager\Time Manager</Filter>
     </ClInclude>
+    <ClInclude Include="CAsset.h">
+      <Filter>06. Asset</Filter>
+    </ClInclude>
+    <ClInclude Include="CShader.h">
+      <Filter>06. Asset\Shader</Filter>
+    </ClInclude>
+    <ClInclude Include="CGraphicsShader.h">
+      <Filter>06. Asset\Shader\GraphicsShader</Filter>
+    </ClInclude>
+    <ClInclude Include="CMesh.h">
+      <Filter>06. Asset\Mesh</Filter>
+    </ClInclude>
+    <ClInclude Include="CComponent.h">
+      <Filter>08. Component</Filter>
+    </ClInclude>
+    <ClInclude Include="CGameObject.h">
+      <Filter>07. Game Object</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Engine.cpp">
@@ -108,6 +162,24 @@
     </ClCompile>
     <ClCompile Include="CTimeMgr.cpp">
       <Filter>04. Manager\Time Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="CShader.cpp">
+      <Filter>06. Asset\Shader</Filter>
+    </ClCompile>
+    <ClCompile Include="CAsset.cpp">
+      <Filter>06. Asset</Filter>
+    </ClCompile>
+    <ClCompile Include="CGraphicsShader.cpp">
+      <Filter>06. Asset\Shader\GraphicsShader</Filter>
+    </ClCompile>
+    <ClCompile Include="CMesh.cpp">
+      <Filter>06. Asset\Mesh</Filter>
+    </ClCompile>
+    <ClCompile Include="CComponent.cpp">
+      <Filter>08. Component</Filter>
+    </ClCompile>
+    <ClCompile Include="CGameObject.cpp">
+      <Filter>07. Game Object</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

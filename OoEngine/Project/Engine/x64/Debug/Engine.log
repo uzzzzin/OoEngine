@@ -1,30 +1,40 @@
-﻿  .\Project\Engine\CDevice.h
+﻿  .\Project\Engine\CAsset.h
+  .\Project\Engine\CComponent.h
+  .\Project\Engine\CDevice.h
   .\Project\Engine\CEngine.h
   .\Project\Engine\CEntity.h
+  .\Project\Engine\CGameObject.h
+  .\Project\Engine\CGraphicsShader.h
   .\Project\Engine\CKeyMgr.h
   .\Project\Engine\CLevel.h
+  .\Project\Engine\CMesh.h
   .\Project\Engine\CPathMgr.h
+  .\Project\Engine\CShader.h
   .\Project\Engine\CTimeMgr.h
   .\Project\Engine\define.h
   .\Project\Engine\global.h
   .\Project\Engine\singleton.h
   .\Project\Engine\struct.h
   .\Project\Engine\Test.h
-  12개 파일이 복사되었습니다.
+  18개 파일이 복사되었습니다.
   .\Project\Engine\std2d_PS.hlsl
   .\Project\Engine\std2d_VS.hlsl
   2개 파일이 복사되었습니다.
   compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\std2d_PS.cso
   compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\std2d_VS.cso
   pch.cpp
+  CAsset.cpp
+  CComponent.cpp
   CDevice.cpp
   CEngine.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CEngine.cpp(31,40): warning C4244: '인수': 'float'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CEngine.cpp(31,35): warning C4244: '인수': 'float'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   CEntity.cpp
+  CGameObject.cpp
+  CGraphicsShader.cpp
   CKeyMgr.cpp
   CLevel.cpp
+  CMesh.cpp
   CPathMgr.cpp
+  CShader.cpp
   CTimeMgr.cpp
   Engine.cpp
   Test.cpp

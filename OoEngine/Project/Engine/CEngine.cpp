@@ -28,7 +28,7 @@ int CEngine::init(HWND _hWnd, Vec2 _Resolution)
 
 	RECT rt = { 0, 0, (int)m_Resolution.x, (int)m_Resolution.y };
 	AdjustWindowRect(&rt, WS_OVERLAPPEDWINDOW, false);
-	SetWindowPos(m_hMainWnd, nullptr,0.f, 0.f, rt.right - rt.left, rt.bottom - rt.top, 0); // 두번째 인자 : 윈도우 창 시작 위치
+	SetWindowPos(m_hMainWnd, nullptr,0, 0, rt.right - rt.left, rt.bottom - rt.top, 0); // 두번째 인자 : 윈도우 창 시작 위치
 	
 	if (FAILED(CDevice::GetInst()->init(m_hMainWnd, m_Resolution)))
 	{
