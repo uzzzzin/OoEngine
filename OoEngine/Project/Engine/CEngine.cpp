@@ -6,6 +6,7 @@
 #include "CTimeMgr.h"
 #include "CKeyMgr.h"
 #include "CPathMgr.h"
+#include "CAssetMgr.h"
 
 #include "Test.h"
 
@@ -36,10 +37,12 @@ int CEngine::init(HWND _hWnd, Vec2 _Resolution)
 		return E_FAIL;
 	}
 
-	//! Manager ÃÊ±âÈ­
+	//! Manager Initialize
 	CPathMgr::init();
 	CTimeMgr::GetInst()->init();
 	CKeyMgr::GetInst()->init();
+	CAssetMgr::GetInst()->init();
+	
 
 	if (FAILED(TestInit()))
 	{

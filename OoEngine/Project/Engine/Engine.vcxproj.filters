@@ -94,6 +94,15 @@
     <Filter Include="08. Component\Render Component\00. Render Component">
       <UniqueIdentifier>{4d927245-beed-497d-984f-d1d878ad4ad2}</UniqueIdentifier>
     </Filter>
+    <Filter Include="08. Component\Script">
+      <UniqueIdentifier>{6b181904-3bf3-46ab-b61c-847b722712dc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Scripts">
+      <UniqueIdentifier>{4abff54b-3199-4928-a0c1-0f869896d156}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04. Manager\Asset Manager">
+      <UniqueIdentifier>{20f33285-976d-4b03-ada8-898e97795eb6}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -136,9 +145,6 @@
     <ClInclude Include="CTimeMgr.h">
       <Filter>04. Manager\Time Manager</Filter>
     </ClInclude>
-    <ClInclude Include="CAsset.h">
-      <Filter>06. Asset</Filter>
-    </ClInclude>
     <ClInclude Include="CShader.h">
       <Filter>06. Asset\Shader</Filter>
     </ClInclude>
@@ -168,6 +174,21 @@
     </ClInclude>
     <ClInclude Include="CMeshRender.h">
       <Filter>08. Component\Render Component\01. Mesh Renderer</Filter>
+    </ClInclude>
+    <ClInclude Include="components.h">
+      <Filter>01. Header</Filter>
+    </ClInclude>
+    <ClInclude Include="CScript.h">
+      <Filter>08. Component\Script</Filter>
+    </ClInclude>
+    <ClInclude Include="CAssetMgr.h">
+      <Filter>04. Manager\Asset Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="CPlayerScript.h">
+      <Filter>Scripts</Filter>
+    </ClInclude>
+    <ClInclude Include="CAsset.h">
+      <Filter>06. Asset\00. Asset</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -202,9 +223,6 @@
     <ClCompile Include="CShader.cpp">
       <Filter>06. Asset\Shader</Filter>
     </ClCompile>
-    <ClCompile Include="CAsset.cpp">
-      <Filter>06. Asset</Filter>
-    </ClCompile>
     <ClCompile Include="CGraphicsShader.cpp">
       <Filter>06. Asset\Shader\GraphicsShader</Filter>
     </ClCompile>
@@ -228,6 +246,18 @@
     </ClCompile>
     <ClCompile Include="CMeshRender.cpp">
       <Filter>08. Component\Render Component\01. Mesh Renderer</Filter>
+    </ClCompile>
+    <ClCompile Include="CScript.cpp">
+      <Filter>08. Component\Script</Filter>
+    </ClCompile>
+    <ClCompile Include="CAssetMgr.cpp">
+      <Filter>04. Manager\Asset Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="CPlayerScript.cpp">
+      <Filter>Scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="CAsset.cpp">
+      <Filter>06. Asset\00. Asset</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

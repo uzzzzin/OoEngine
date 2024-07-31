@@ -30,7 +30,18 @@ void CMeshRender::UpdateData()
 void CMeshRender::render()
 {
 	if (nullptr == GetMesh() || nullptr == GetShader())
-		return;
+	{	
+		if (nullptr == GetMesh())
+		{
+			return;
+		}
+		else if(nullptr == GetShader())
+		{
+
+			return;
+		}
+	}
+		//return;
 
 	UpdateData();
 	GetMesh()->render();

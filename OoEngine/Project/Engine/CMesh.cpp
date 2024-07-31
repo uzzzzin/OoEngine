@@ -28,7 +28,7 @@ int CMesh::Create(void* _Vtx, UINT _VtxCount, void* _Idx, UINT _IdxCount)
     m_VtxCount = _VtxCount;
     m_IdxCount = _IdxCount;
 
-    // VertexBuffer Desc
+    // Vertex Buffer Desc
     m_VBDesc = {};
     m_VBDesc.ByteWidth = sizeof(Vtx) * _VtxCount;
     m_VBDesc.StructureByteStride = sizeof(Vtx);
@@ -47,7 +47,7 @@ int CMesh::Create(void* _Vtx, UINT _VtxCount, void* _Idx, UINT _IdxCount)
         return E_FAIL;
     }
 
-    // IndexBuffer Desc
+    // Index Buffer Desc
     m_IBDesc = {};
     m_IBDesc.ByteWidth = sizeof(UINT) * _IdxCount;
     m_IBDesc.StructureByteStride = sizeof(UINT);
