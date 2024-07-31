@@ -1,5 +1,6 @@
 ﻿  .\Project\Engine\CAsset.h
   .\Project\Engine\CComponent.h
+  .\Project\Engine\CConstBuffer.h
   .\Project\Engine\CDevice.h
   .\Project\Engine\CEngine.h
   .\Project\Engine\CEntity.h
@@ -8,23 +9,26 @@
   .\Project\Engine\CKeyMgr.h
   .\Project\Engine\CLevel.h
   .\Project\Engine\CMesh.h
+  .\Project\Engine\CMeshRender.h
   .\Project\Engine\CPathMgr.h
+  .\Project\Engine\CRenderComponent.h
   .\Project\Engine\CShader.h
   .\Project\Engine\CTimeMgr.h
+  .\Project\Engine\CTransform.h
   .\Project\Engine\define.h
+  .\Project\Engine\func.h
   .\Project\Engine\global.h
   .\Project\Engine\singleton.h
   .\Project\Engine\struct.h
   .\Project\Engine\Test.h
-  18개 파일이 복사되었습니다.
+  23개 파일이 복사되었습니다.
   .\Project\Engine\std2d_PS.hlsl
   .\Project\Engine\std2d_VS.hlsl
   2개 파일이 복사되었습니다.
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\std2d_PS.cso
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\std2d_VS.cso
   pch.cpp
   CAsset.cpp
   CComponent.cpp
+  CConstBuffer.cpp
   CDevice.cpp
   CEngine.cpp
   CEntity.cpp
@@ -33,9 +37,12 @@
   CKeyMgr.cpp
   CLevel.cpp
   CMesh.cpp
+  CMeshRender.cpp
   CPathMgr.cpp
+  CRenderComponent.cpp
   CShader.cpp
   CTimeMgr.cpp
+  CTransform.cpp
   Engine.cpp
   Test.cpp
   코드를 생성하고 있습니다...

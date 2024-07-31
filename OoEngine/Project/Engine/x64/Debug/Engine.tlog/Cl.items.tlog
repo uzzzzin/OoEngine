@@ -1,5 +1,6 @@
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAsset.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\CAsset.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CComponent.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\CComponent.obj
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CConstBuffer.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\CConstBuffer.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\CDevice.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CEngine.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\CEngine.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CEntity.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\CEntity.obj
@@ -8,9 +9,12 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CGraphicsShader.cpp;C:\Users\w
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CKeyMgr.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\CKeyMgr.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CLevel.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\CLevel.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CMesh.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\CMesh.obj
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CMeshRender.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\CMeshRender.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CPathMgr.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\CPathMgr.obj
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderComponent.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\CRenderComponent.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CShader.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\CShader.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTimeMgr.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\CTimeMgr.obj
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTransform.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\CTransform.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\Engine.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\Engine.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\pch.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\pch.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\Test.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\Test.obj

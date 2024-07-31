@@ -16,9 +16,6 @@
     <Filter Include="Entity">
       <UniqueIdentifier>{8656a7a3-7590-48f3-b238-e2e0f30819cf}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Module">
-      <UniqueIdentifier>{1f149ebb-204f-4e51-a17b-c8182b81da89}</UniqueIdentifier>
-    </Filter>
     <Filter Include="05. Level">
       <UniqueIdentifier>{a5abd174-071c-4b96-9bad-c38e0e9ecf7a}</UniqueIdentifier>
     </Filter>
@@ -72,6 +69,30 @@
     </Filter>
     <Filter Include="08. Component\08. Camera">
       <UniqueIdentifier>{ac8b078f-1b4c-471e-be03-53b8067f3c7f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="03. Device\Const Buffer">
+      <UniqueIdentifier>{ab36eeaf-deeb-44bc-af2e-dea2916c4415}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="08. Component\Render Component">
+      <UniqueIdentifier>{1817048c-2576-4fee-9564-b94199117582}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="08. Component\Render Component\02. Tile Map">
+      <UniqueIdentifier>{de8f20ca-8a58-4a6d-9f03-515dc3ac0105}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="08. Component\Render Component\01. Mesh Renderer">
+      <UniqueIdentifier>{d82ed875-79a4-4fca-9416-6033cbfbdd1a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="08. Component\Render Component\03. Particle System">
+      <UniqueIdentifier>{084bad44-4db3-4506-9d41-8bded911f9ed}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="08. Component\00. Component">
+      <UniqueIdentifier>{2edb288c-3bca-4497-abca-78fdcef5f48d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="06. Asset\00. Asset">
+      <UniqueIdentifier>{8b542dcd-75ed-4708-b42f-5e03e2fbdcac}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="08. Component\Render Component\00. Render Component">
+      <UniqueIdentifier>{4d927245-beed-497d-984f-d1d878ad4ad2}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -127,11 +148,26 @@
     <ClInclude Include="CMesh.h">
       <Filter>06. Asset\Mesh</Filter>
     </ClInclude>
-    <ClInclude Include="CComponent.h">
-      <Filter>08. Component</Filter>
-    </ClInclude>
     <ClInclude Include="CGameObject.h">
       <Filter>07. Game Object</Filter>
+    </ClInclude>
+    <ClInclude Include="CConstBuffer.h">
+      <Filter>03. Device\Const Buffer</Filter>
+    </ClInclude>
+    <ClInclude Include="func.h">
+      <Filter>01. Header</Filter>
+    </ClInclude>
+    <ClInclude Include="CComponent.h">
+      <Filter>08. Component\00. Component</Filter>
+    </ClInclude>
+    <ClInclude Include="CRenderComponent.h">
+      <Filter>08. Component\Render Component\00. Render Component</Filter>
+    </ClInclude>
+    <ClInclude Include="CTransform.h">
+      <Filter>08. Component\01. Transform</Filter>
+    </ClInclude>
+    <ClInclude Include="CMeshRender.h">
+      <Filter>08. Component\Render Component\01. Mesh Renderer</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -175,11 +211,23 @@
     <ClCompile Include="CMesh.cpp">
       <Filter>06. Asset\Mesh</Filter>
     </ClCompile>
-    <ClCompile Include="CComponent.cpp">
-      <Filter>08. Component</Filter>
-    </ClCompile>
     <ClCompile Include="CGameObject.cpp">
       <Filter>07. Game Object</Filter>
+    </ClCompile>
+    <ClCompile Include="CConstBuffer.cpp">
+      <Filter>03. Device\Const Buffer</Filter>
+    </ClCompile>
+    <ClCompile Include="CComponent.cpp">
+      <Filter>08. Component\00. Component</Filter>
+    </ClCompile>
+    <ClCompile Include="CRenderComponent.cpp">
+      <Filter>08. Component\Render Component\00. Render Component</Filter>
+    </ClCompile>
+    <ClCompile Include="CTransform.cpp">
+      <Filter>08. Component\01. Transform</Filter>
+    </ClCompile>
+    <ClCompile Include="CMeshRender.cpp">
+      <Filter>08. Component\Render Component\01. Mesh Renderer</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

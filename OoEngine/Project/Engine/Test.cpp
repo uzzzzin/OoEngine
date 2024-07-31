@@ -7,19 +7,20 @@
 #include "CTimeMgr.h"
 #include "CKeyMgr.h"
 
+#include "CGameObject.h"
+
 #include "CMesh.h"
 #include "CGraphicsShader.h"
 
-// 월드 트랜스폼
-tTransformConstBuffer g_Transform = { Vec4(0.f, 0.f, 0.f, 0.f), Vec4(1.f, 1.f, 1.f, 1.f) };
+#include "CTransform.h"
+#include "CMeshRender.h"
+
+vector<CGameObject*>	g_vecObj;
 
 CMesh* g_RectMesh = nullptr;
 CMesh* g_CircleMesh = nullptr;
 
 CGraphicsShader* g_Shader = nullptr;
-
-// 상수 데이터를 전달하는 버퍼
-ComPtr<ID3D11Buffer>	g_CB = nullptr;
 
 int TestInit()
 {
@@ -58,72 +59,52 @@ int TestInit()
 	g_RectMesh = new CMesh;
 	g_RectMesh->Create(arrVtx, 4, arrIdx, 6);
 
-	// 상수 버퍼(Constant Buffer) 생성
-	D3D11_BUFFER_DESC BufferDesc = {};
-
-	BufferDesc.ByteWidth = sizeof(tTransformConstBuffer);
-	BufferDesc.StructureByteStride = sizeof(tTransformConstBuffer);
-	BufferDesc.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
-
-	// 버퍼에 데이터 쓰기 가능
-	BufferDesc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
-	BufferDesc.Usage = D3D11_USAGE_DYNAMIC;
-
-	// 상수 버퍼 생성
-	if (FAILED(DEVICE->CreateBuffer(&BufferDesc, nullptr, g_CB.GetAddressOf())))
-	{
-		MessageBox(nullptr, L"상수 버퍼 생성 실패", L"TestInit 오류", MB_OK);
-		return E_FAIL;
-	}
-
 	// Shader 생성
 	g_Shader = new CGraphicsShader;
 	g_Shader->CreateVertexShader(L"std2d_VS.hlsl", "main");
 	g_Shader->CreatePixelShader(L"std2d_PS.hlsl", "main");
+
+	// GameObject 생성
+	CGameObject* pObj = nullptr;
+
+	pObj = new CGameObject;
+
+	pObj->AddComponent(new CTransform);
+	pObj->AddComponent(new CMeshRender);
+
+	pObj->Transform()->SetRelativePos(Vec3(-0.5f, 0.f, 0.f));
+	pObj->Transform()->SetRelativeScale(Vec3(1.5f, 1.5f, 1.5f));
+
+	pObj->MeshRender()->SetMesh(g_RectMesh);
+	pObj->MeshRender()->SetShader(g_Shader);
+
+	g_vecObj.push_back(pObj);
+
+
+	pObj = new CGameObject;
+
+	pObj->AddComponent(new CTransform);
+	pObj->AddComponent(new CMeshRender);
+
+	pObj->Transform()->SetRelativePos(Vec3(0.5f, 0.25f, 0.f));
+	pObj->Transform()->SetRelativeScale(Vec3(0.5f, 0.5f, 0.5f));
+
+	pObj->MeshRender()->SetMesh(g_RectMesh);
+	pObj->MeshRender()->SetShader(g_Shader);
+
+	g_vecObj.push_back(pObj);
+
 
 	return S_OK;
 }
 
 void Tick()
 {
-	if (KEY_PRESSED(KEY::LEFT))
+	for (size_t i = 0; i < g_vecObj.size(); ++i)
 	{
-		g_Transform.vWorldPos.x -= DT;
+		g_vecObj[i]->tick();
+		g_vecObj[i]->finaltick();
 	}
-
-	if (KEY_PRESSED(KEY::RIGHT))
-	{
-
-		g_Transform.vWorldPos.x += DT;
-	}
-
-	if (KEY_PRESSED(KEY::UP))
-	{
-		g_Transform.vWorldPos.y += DT;
-	}
-
-	if (KEY_PRESSED(KEY::DOWN))
-	{
-		g_Transform.vWorldPos.y -= DT;
-	}
-
-	if (KEY_PRESSED(KEY::NUM1))
-	{
-		g_Transform.vWorldScale += DT * Vec4(1.f, 1.f, 1.f, 1.f);
-	}
-
-	if (KEY_PRESSED(KEY::NUM2))
-	{
-		g_Transform.vWorldScale -= DT * Vec4(1.f, 1.f, 1.f, 1.f);
-	}
-
-	// SystemMem -> GPUMem
-	// CPU -> GPU 로 데이터를 보내는 과정
-	D3D11_MAPPED_SUBRESOURCE tSub = {};
-
-	CONTEXT->Map(g_CB.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &tSub);
-	memcpy(tSub.pData, &g_Transform, sizeof(tTransformConstBuffer));
-	CONTEXT->Unmap(g_CB.Get(), 0);
 }
 
 void Render()
@@ -131,14 +112,10 @@ void Render()
 	float ClearColor[4] = { 0.3f, 0.3f, 0.3f, 1.f };
 	CDevice::GetInst()->ClearRenderTarget(ClearColor);
 
-	// Constant 데이터 전달
-	CONTEXT->VSSetConstantBuffers(0, 1, g_CB.GetAddressOf());
-
-	// 틱마다 쉐이더 세팅
-	g_Shader->UpdateData();
-
-	// 틱마다 메시 선택 및 렌더
-	g_RectMesh->render();
+	for (size_t i = 0; i < g_vecObj.size(); ++i)
+	{
+		g_vecObj[i]->render();
+	}
 
 	CDevice::GetInst()->Present();
 }
@@ -159,4 +136,6 @@ void TestRelease()
 		delete g_CircleMesh;
 
 	delete g_Shader;
+
+	Delete_Vec(g_vecObj);
 }

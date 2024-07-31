@@ -1,5 +1,6 @@
 #pragma once
 
+class CConstBuffer;
 
 class CDevice
 	: public CSingleton<CDevice>
@@ -19,8 +20,10 @@ private:
 	ComPtr<ID3D11Texture2D>			m_RTTex;     // ∑ª¥ı≈∏∞Ÿ ≈ÿΩ∫√ƒ
 	ComPtr<ID3D11RenderTargetView>	m_RTView;    // ∑ª¥ı≈∏∞Ÿ ∫‰
 
-	ComPtr<ID3D11Texture2D>			m_DSTex;	 // âXΩ∫ Ω∫≈ŸΩ« ≈ÿΩ∫√ƒ	
-	ComPtr<ID3D11DepthStencilView>	m_DSView;	 // âXΩ∫ Ω∫≈ŸΩ« ∫‰
+	ComPtr<ID3D11Texture2D>			m_DSTex;	 // âXΩ∫Ω∫≈ŸΩ« ≈ÿΩ∫√ƒ	
+	ComPtr<ID3D11DepthStencilView>	m_DSView;	 // âXΩ∫Ω∫≈ŸΩ« ∫‰
+
+	CConstBuffer*					m_arrCB[(UINT)CB_TYPE::END];
 
 public:
 	int init(HWND _hWnd, Vec2 _Resolution);
@@ -30,9 +33,12 @@ public:
 
 	ID3D11Device*			GetDevice() const { return m_Device.Get(); }
 	ID3D11DeviceContext*	GetContext() { return m_Context.Get(); }
+	CConstBuffer*			GetConstBuffer(CB_TYPE _type) { return m_arrCB[(UINT)_type]; }
+
 
 public:
 	int CreateSwapChain();
-	int CreateTargetView();;
+	int CreateTargetView();
+	int CreateConstBuffer();
 };
 

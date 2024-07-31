@@ -7,6 +7,7 @@
 
 #define DEVICE CDevice::GetInst()->GetDevice()
 #define CONTEXT CDevice::GetInst()->GetContext()
+#define GET_CONSTBUFFER(cb_type)	CDevice::GetInst()->GetConstBuffer(cb_type)
 
 #define DT	CTimeMgr::GetInst()->GetDeltaTime()
 
@@ -16,6 +17,13 @@
 #define KEY_PRESSED(Key) KEY_CHECK(Key, PRESSED)
 #define KEY_RELEASED(Key) KEY_CHECK(Key, RELEASED)
 #define KEY_NONE(Key) KEY_CHECK(Key, NONE)
+
+enum class DIR_TYPE
+{
+	RIGHT,
+	UP,
+	FRONT,
+};
 
 enum class ASSET_TYPE
 {
@@ -50,6 +58,17 @@ enum class COMPONENT_TYPE
 	SKYBOX,
 	DECAL,
 	LANDSCAPE,
+
+	END,
+};
+
+// Constant Buffer Type
+enum class CB_TYPE
+{
+	TRANSFORM,
+	MATERIAL_CONST,
+	GLOBAL_DATA,
+	ANIMATION,
 
 	END,
 };
