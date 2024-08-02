@@ -26,6 +26,7 @@ CAssetMgr::~CAssetMgr()
 
 void CAssetMgr::init()
 {
+	//! Test Part
 	CMesh* pMesh = nullptr;
 
 	// =================

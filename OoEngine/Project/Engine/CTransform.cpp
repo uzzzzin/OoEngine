@@ -22,9 +22,9 @@ void CTransform::finaltick()
 	Matrix matScale = XMMatrixScaling(m_vRelativeScale.x, m_vRelativeScale.y, m_vRelativeScale.z);
 	
 	// Rotation
-	Matrix matRotX = XMMatrixRotationX(m_vRealtiveRotation.x);
-	Matrix matRotY = XMMatrixRotationY(m_vRealtiveRotation.y);
-	Matrix matRotZ = XMMatrixRotationZ(m_vRealtiveRotation.z);
+	Matrix matRotX = XMMatrixRotationX(m_vRelativeRotation.x);
+	Matrix matRotY = XMMatrixRotationY(m_vRelativeRotation.y);
+	Matrix matRotZ = XMMatrixRotationZ(m_vRelativeRotation.z);
 
 	// Traslation
 	Matrix matTranslation = XMMatrixTranslation(m_vRelativePos.x, m_vRelativePos.y, m_vRelativePos.z);
@@ -51,5 +51,5 @@ void CTransform::UpdateData()
 
 	CConstBuffer* pCB = GET_CONSTBUFFER(CB_TYPE::TRANSFORM);
 	pCB->SetData(&g_Transform);
-	pCB->UpdateData(0); //! B0 레지스터 바인딩.
+	pCB->UpdateData(0); // B0 레지스터 바인딩.
 }

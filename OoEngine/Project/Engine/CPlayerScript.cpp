@@ -1,8 +1,10 @@
 #include "pch.h"
 #include "CPlayerScript.h"
 
+//! Test Script
+
 CPlayerScript::CPlayerScript()
-	: m_Speed(1.f)
+	: m_Speed(1000.f)
 {
 }
 
@@ -16,37 +18,37 @@ void CPlayerScript::tick()
 	Vec3 vScale = Transform()->GetRelativeScale();
 	Vec3 vRot = Transform()->GetRelativeRotation();
 
-	if (KEY_PRESSED(KEY::W))
+	if (KEY_PRESSED(KEY::UP))
 	{
-		vPos.y += DT * m_Speed;
+		vPos.z += DT * m_Speed;
 	}
 
-	if (KEY_PRESSED(KEY::S))
+	if (KEY_PRESSED(KEY::DOWN))
 	{
-		vPos.y -= DT * m_Speed;
+		vPos.z -= DT * m_Speed;
 	}
 
-	if (KEY_PRESSED(KEY::A))
+	if (KEY_PRESSED(KEY::LEFT))
 	{
 		vPos.x -= DT * m_Speed;
 	}
 
-	if (KEY_PRESSED(KEY::D))
+	if (KEY_PRESSED(KEY::RIGHT))
 	{
 		vPos.x += DT * m_Speed;
 	}
 
-	if (KEY_PRESSED(KEY::NUM1))
-	{
-		vScale.x += DT * m_Speed;
-		vScale.y += DT * m_Speed;
-	}
+	//if (KEY_PRESSED(KEY::NUM1))
+	//{
+	//	vScale.x += DT * m_Speed;
+	//	vScale.y += DT * m_Speed;
+	//}
 
-	if (KEY_PRESSED(KEY::NUM2))
-	{
-		vScale.x -= DT * m_Speed;
-		vScale.y -= DT * m_Speed;
-	}
+	//if (KEY_PRESSED(KEY::NUM2))
+	//{
+	//	vScale.x -= DT * m_Speed;
+	//	vScale.y -= DT * m_Speed;
+	//}
 
 	if (KEY_PRESSED(KEY::X))
 	{

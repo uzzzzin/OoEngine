@@ -7,7 +7,7 @@ VS_OUT main(VS_IN _input)
     // ·ÎÄÃ(¸ðµ¨) ÁÂÇ¥¸¦ -> ¿ùµå -> ºä -> Åõ¿µ
     float4 vWorldPos = mul(float4(_input.vPos, 1.f), g_matWorld);
     float4 vViewPos = mul(vWorldPos, g_matView);
-    float4 vProjPos = mul(vWorldPos, g_matProj);
+    float4 vProjPos = mul(vViewPos, g_matProj);
             
     output.vPosition = vProjPos;
     output.vColor = _input.vColor;
