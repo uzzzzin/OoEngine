@@ -3,7 +3,7 @@
 class CTimeMgr
 	: public CSingleton<CTimeMgr>
 {
-	SINGLETON(CTimeMgr);
+	SINGLETON(CTimeMgr)
 private:
 	// Larget Integer => 8바이트 long long 타입 정수로 취급
 	LARGE_INTEGER	m_Frequency;

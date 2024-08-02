@@ -42,7 +42,7 @@ struct tKeyData
 class CKeyMgr
 	: public CSingleton<CKeyMgr>
 {
-	SINGLETON(CKeyMgr);
+	SINGLETON(CKeyMgr)
 
 private:
 	vector<tKeyData>	m_vecKeyData;

@@ -8,7 +8,9 @@
   .\Project\Engine\CGameObject.h
   .\Project\Engine\CGraphicsShader.h
   .\Project\Engine\CKeyMgr.h
+  .\Project\Engine\CLayer.h
   .\Project\Engine\CLevel.h
+  .\Project\Engine\CLevelMgr.h
   .\Project\Engine\CMesh.h
   .\Project\Engine\CMeshRender.h
   .\Project\Engine\components.h
@@ -24,15 +26,8 @@
   .\Project\Engine\global.h
   .\Project\Engine\singleton.h
   .\Project\Engine\struct.h
-  .\Project\Engine\Test.h
-  27개 파일이 복사되었습니다.
+  28개 파일이 복사되었습니다.
   .\Project\Engine\std2d_PS.hlsl
   .\Project\Engine\std2d_VS.hlsl
   2개 파일이 복사되었습니다.
-  CAssetMgr.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.cpp(84,20): warning C4018: '<=': signed 또는 unsigned가 일치하지 않습니다.
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.cpp(95,20): warning C4018: '<': signed 또는 unsigned가 일치하지 않습니다.
-  CEngine.cpp
-  CMeshRender.cpp
-  Test.cpp
   Engine.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\Engine.lib

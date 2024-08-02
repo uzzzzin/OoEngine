@@ -7,8 +7,7 @@
 #include "CKeyMgr.h"
 #include "CPathMgr.h"
 #include "CAssetMgr.h"
-
-#include "Test.h"
+#include "CLevelMgr.h"
 
 CEngine::CEngine()
 	: m_hMainWnd(nullptr)
@@ -19,7 +18,6 @@ CEngine::CEngine()
 
 CEngine::~CEngine()
 {
-	TestRelease();
 }
 
 int CEngine::init(HWND _hWnd, Vec2 _Resolution)
@@ -42,13 +40,8 @@ int CEngine::init(HWND _hWnd, Vec2 _Resolution)
 	CTimeMgr::GetInst()->init();
 	CKeyMgr::GetInst()->init();
 	CAssetMgr::GetInst()->init();
+	CLevelMgr::GetInst()->init();
 	
-
-	if (FAILED(TestInit()))
-	{
-		return E_FAIL;
-	}
-
 	return S_OK;
 }
 
@@ -58,5 +51,7 @@ void CEngine::tick()
 	CTimeMgr::GetInst()->tick();
 	CKeyMgr::GetInst()->tick();
 
-	TestTick();
+	// Level Update
+	CLevelMgr::GetInst()->tick();
+	CLevelMgr::GetInst()->render();
 }

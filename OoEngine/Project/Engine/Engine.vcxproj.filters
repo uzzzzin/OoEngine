@@ -43,12 +43,6 @@
     <Filter Include="06. Asset\Shader">
       <UniqueIdentifier>{26ea278c-ae6d-4f68-a40e-ae913624eb3e}</UniqueIdentifier>
     </Filter>
-    <Filter Include="06. Asset\Shader\ComputeShader">
-      <UniqueIdentifier>{6d1c49d6-4519-4165-9c50-74a600030c23}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="06. Asset\Shader\GraphicsShader">
-      <UniqueIdentifier>{b8e10d21-6abd-4fe2-bcf7-831f2f13abc0}</UniqueIdentifier>
-    </Filter>
     <Filter Include="07. Game Object">
       <UniqueIdentifier>{dc0fffb7-4c9b-4ac6-9438-a5fd42a92881}</UniqueIdentifier>
     </Filter>
@@ -103,6 +97,15 @@
     <Filter Include="04. Manager\Asset Manager">
       <UniqueIdentifier>{20f33285-976d-4b03-ada8-898e97795eb6}</UniqueIdentifier>
     </Filter>
+    <Filter Include="06. Asset\Shader\Compute Shader">
+      <UniqueIdentifier>{6d1c49d6-4519-4165-9c50-74a600030c23}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="06. Asset\Shader\Graphics Shader">
+      <UniqueIdentifier>{b8e10d21-6abd-4fe2-bcf7-831f2f13abc0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04. Manager\Level Manager">
+      <UniqueIdentifier>{3cfed793-2faf-4efa-8b5f-411756489fc7}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -129,7 +132,6 @@
     <ClInclude Include="CDevice.h">
       <Filter>03. Device</Filter>
     </ClInclude>
-    <ClInclude Include="Test.h" />
     <ClInclude Include="CEntity.h">
       <Filter>Entity</Filter>
     </ClInclude>
@@ -149,7 +151,7 @@
       <Filter>06. Asset\Shader</Filter>
     </ClInclude>
     <ClInclude Include="CGraphicsShader.h">
-      <Filter>06. Asset\Shader\GraphicsShader</Filter>
+      <Filter>06. Asset\Shader\Graphics Shader</Filter>
     </ClInclude>
     <ClInclude Include="CMesh.h">
       <Filter>06. Asset\Mesh</Filter>
@@ -190,6 +192,12 @@
     <ClInclude Include="CAsset.h">
       <Filter>06. Asset\00. Asset</Filter>
     </ClInclude>
+    <ClInclude Include="CLayer.h">
+      <Filter>05. Level</Filter>
+    </ClInclude>
+    <ClInclude Include="CLevelMgr.h">
+      <Filter>04. Manager\Level Manager</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Engine.cpp">
@@ -204,7 +212,6 @@
     <ClCompile Include="CDevice.cpp">
       <Filter>03. Device</Filter>
     </ClCompile>
-    <ClCompile Include="Test.cpp" />
     <ClCompile Include="CEntity.cpp">
       <Filter>Entity</Filter>
     </ClCompile>
@@ -224,7 +231,7 @@
       <Filter>06. Asset\Shader</Filter>
     </ClCompile>
     <ClCompile Include="CGraphicsShader.cpp">
-      <Filter>06. Asset\Shader\GraphicsShader</Filter>
+      <Filter>06. Asset\Shader\Graphics Shader</Filter>
     </ClCompile>
     <ClCompile Include="CMesh.cpp">
       <Filter>06. Asset\Mesh</Filter>
@@ -258,6 +265,12 @@
     </ClCompile>
     <ClCompile Include="CAsset.cpp">
       <Filter>06. Asset\00. Asset</Filter>
+    </ClCompile>
+    <ClCompile Include="CLayer.cpp">
+      <Filter>05. Level</Filter>
+    </ClCompile>
+    <ClCompile Include="CLevelMgr.cpp">
+      <Filter>04. Manager\Level Manager</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
