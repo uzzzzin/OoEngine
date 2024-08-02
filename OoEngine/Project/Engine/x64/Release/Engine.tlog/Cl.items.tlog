@@ -1,6 +1,7 @@
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAsset.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CAsset.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CAssetMgr.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CCamera.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CCamera.obj
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CCameraMoveScript.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CCameraMoveScript.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CComponent.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CComponent.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CConstBuffer.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CConstBuffer.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CDevice.obj
@@ -22,4 +23,5 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CShader.cpp;C:\Users\woo06\Des
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTimeMgr.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CTimeMgr.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTransform.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CTransform.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\Engine.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\Engine.obj
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\extern.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\extern.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\pch.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\pch.obj

@@ -22,6 +22,16 @@ private:
     ComPtr<ID3D11InputLayout>       m_Layout;
     D3D11_PRIMITIVE_TOPOLOGY        m_Topology;
 
+    // Rasterizer State
+    RS_TYPE                         m_RSType;
+
+    // OutputMerge
+    // DepthStencilState
+    DS_TYPE                         m_DSType;
+
+    // BlendState
+    BS_TYPE                         m_BSType;
+
 public:
     int CreateVertexShader(const wstring& _strFileName, const string& _strFuncName);
     int CreateHullShader();
@@ -30,6 +40,9 @@ public:
     int CreatePixelShader(const wstring& _strFileName, const string& _strFuncName);
 
     void SetTopology(D3D11_PRIMITIVE_TOPOLOGY _Topology) { m_Topology = _Topology; }
+    void SetRSType(RS_TYPE _Type) { m_RSType = _Type; }
+    void SetDSType(DS_TYPE _Type) { m_DSType = _Type; }
+    void SetBSType(BS_TYPE _Type) { m_BSType = _Type; }
 
 public:
     virtual void UpdateData();
