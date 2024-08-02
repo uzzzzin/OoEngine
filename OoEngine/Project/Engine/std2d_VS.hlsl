@@ -1,28 +1,15 @@
-
-cbuffer TRANSFORM : register(b0)
-{
-    row_major float4x4 g_matWorld;
-}
-
-struct VS_IN
-{
-    float3 vPos : POSITION; // Sementic
-    float4 vColor : COLOR;
-    float2 vUV : TEXCOORD;
-};
-
-struct VS_OUT
-{
-    float4 vPosition : SV_Position;
-    float4 vColor : COLOR;
-    float2 vUV : TEXCOORD;
-};
+#include "struct.hlsli"
 
 VS_OUT main(VS_IN _input)
 {
     VS_OUT output = (VS_OUT) 0.f;
     
-    output.vPosition = mul(float4(_input.vPos, 1.f), g_matWorld);
+    // ·ÎÄÃ(¸ðµ¨) ÁÂÇ¥¸¦ -> ¿ùµå -> ºä -> Åõ¿µ
+    float4 vWorldPos = mul(float4(_input.vPos, 1.f), g_matWorld);
+    float4 vViewPos = mul(vWorldPos, g_matView);
+    float4 vProjPos = mul(vWorldPos, g_matProj);
+            
+    output.vPosition = vProjPos;
     output.vColor = _input.vColor;
     output.vUV = _input.vUV;
     

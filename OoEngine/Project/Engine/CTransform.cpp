@@ -14,27 +14,42 @@ CTransform::~CTransform()
 {
 }
 
-void CTransform::UpdateData()
-{
-	tTransformConstBuffer transform = {};
-	transform.matWorld = m_matWorld;
-
-	CConstBuffer* pCB = GET_CONSTBUFFER(CB_TYPE::TRANSFORM);
-	pCB->SetData(&transform); // transform 정보 CB로 보냄.
-	pCB->UpdateData(0); // B0 레지스터 바인딩.
-}
-
 void CTransform::finaltick()
 {
 	m_matWorld = XMMatrixIdentity();
 
-	m_matWorld._11 = m_vRelativeScale.x;
-	m_matWorld._22 = m_vRelativeScale.y;
-	m_matWorld._33 = m_vRelativeScale.z;
+	// Scale
+	Matrix matScale = XMMatrixScaling(m_vRelativeScale.x, m_vRelativeScale.y, m_vRelativeScale.z);
+	
+	// Rotation
+	Matrix matRotX = XMMatrixRotationX(m_vRealtiveRotation.x);
+	Matrix matRotY = XMMatrixRotationY(m_vRealtiveRotation.y);
+	Matrix matRotZ = XMMatrixRotationZ(m_vRealtiveRotation.z);
 
-	m_matWorld._41 = m_vRelativePos.x;
-	m_matWorld._42 = m_vRelativePos.y;
-	m_matWorld._43 = m_vRelativePos.z;
+	// Traslation
+	Matrix matTranslation = XMMatrixTranslation(m_vRelativePos.x, m_vRelativePos.y, m_vRelativePos.z);
+	
+	// T -> R -> S
+	m_matWorld = matScale * matRotX * matRotY * matRotZ * matTranslation;
 
+	// 물체의 방향값 다시 계산하기 위해 초기화.
+	m_arrDir[(UINT)DIR_TYPE::RIGHT] = Vec3(1.f, 0.f, 0.f);
+	m_arrDir[(UINT)DIR_TYPE::UP] = Vec3(0.f, 1.f, 0.f);
+	m_arrDir[(UINT)DIR_TYPE::FRONT] = Vec3(0.f, 0.f, 1.f);
+
+	for (int i = 0; i < 3; ++i)
+	{
+		// 물체의 방향 벡터니까, (위 코드에서 저장한)matWorld에 저장된 회전만 벡터에 적용시켜줌.
+		m_arrDir[i] = XMVector3TransformNormal(m_arrDir[i], m_matWorld);
+		m_arrDir[i].Normalize();
+	}
 }
 
+void CTransform::UpdateData()
+{
+	g_Transform.matWorld = m_matWorld;
+
+	CConstBuffer* pCB = GET_CONSTBUFFER(CB_TYPE::TRANSFORM);
+	pCB->SetData(&g_Transform);
+	pCB->UpdateData(0); //! B0 레지스터 바인딩.
+}

@@ -1,5 +1,6 @@
 ﻿  .\Project\Engine\CAsset.h
   .\Project\Engine\CAssetMgr.h
+  .\Project\Engine\CCamera.h
   .\Project\Engine\CComponent.h
   .\Project\Engine\CConstBuffer.h
   .\Project\Engine\CDevice.h
@@ -26,9 +27,9 @@
   .\Project\Engine\global.h
   .\Project\Engine\singleton.h
   .\Project\Engine\struct.h
-  28개 파일이 복사되었습니다.
+  29개 파일이 복사되었습니다.
   .\Project\Engine\std2d_PS.hlsl
   .\Project\Engine\std2d_VS.hlsl
   2개 파일이 복사되었습니다.
-  CPlayerScript.cpp
+  CCamera.cpp
   Engine.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\Engine.lib
