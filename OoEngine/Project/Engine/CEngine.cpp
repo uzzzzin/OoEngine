@@ -51,7 +51,7 @@ void CEngine::tick()
 	CTimeMgr::GetInst()->tick();
 	CKeyMgr::GetInst()->tick();
 
-	// Level Update
+	//! Level Update
 	CLevelMgr::GetInst()->tick();
 	CLevelMgr::GetInst()->render();
 }

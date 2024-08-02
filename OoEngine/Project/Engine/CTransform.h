@@ -11,7 +11,6 @@ private:
 
     Matrix  m_matWorld;
 
-
 public:
     virtual void UpdateData() override;
     virtual void finaltick() override;

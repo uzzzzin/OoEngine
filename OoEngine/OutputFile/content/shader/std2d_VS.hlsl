@@ -1,8 +1,7 @@
 
 cbuffer TRANSFORM : register(b0)
 {
-    float4 g_vWorldPos;
-    float4 g_vWorldScale;
+    row_major float4x4 g_matWorld;
 }
 
 struct VS_IN
@@ -23,9 +22,7 @@ VS_OUT main(VS_IN _input)
 {
     VS_OUT output = (VS_OUT) 0.f;
     
-    float2 vFinalPos = _input.vPos.xy * g_vWorldScale.xy + g_vWorldPos.xy;
-    
-    output.vPosition = float4(vFinalPos, 0.f, 1.f);
+    output.vPosition = mul(float4(_input.vPos, 1.f), g_matWorld);
     output.vColor = _input.vColor;
     output.vUV = _input.vUV;
     

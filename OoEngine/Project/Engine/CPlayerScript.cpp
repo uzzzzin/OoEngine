@@ -13,6 +13,7 @@ CPlayerScript::~CPlayerScript()
 void CPlayerScript::tick()
 {
 	Vec3 vPos = Transform()->GetRelativePos();
+	Vec3 vScale = Transform()->GetRelativeScale();
 
 	if (KEY_PRESSED(KEY::W))
 	{
@@ -34,6 +35,19 @@ void CPlayerScript::tick()
 		vPos.x += DT * m_Speed;
 	}
 
+	if (KEY_PRESSED(KEY::NUM1))
+	{
+		vScale.x += DT * m_Speed;
+		vScale.y += DT * m_Speed;
+	}
+
+	if (KEY_PRESSED(KEY::NUM2))
+	{
+		vScale.x -= DT * m_Speed;
+		vScale.y -= DT * m_Speed;
+	}
+
 	Transform()->SetRelativePos(vPos);
+	Transform()->SetRelativeScale(vScale);
 }
 

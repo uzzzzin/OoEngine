@@ -1,7 +1,7 @@
+
 cbuffer TRANSFORM : register(b0)
 {
-    float4 g_vWorldPos;
-    float4 g_vWorldScale;
+    row_major float4x4 g_matWorld;
 }
 
 struct VS_IN
