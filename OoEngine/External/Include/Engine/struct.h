@@ -16,8 +16,16 @@ struct Vtx
 struct tTransformConstBuffer
 {
 	Matrix	matWorld;
+	Matrix	matWorldInv;
+
 	Matrix	matView;
+	Matrix	matViewInv;
+
 	Matrix	matProj;
+	Matrix	matProjInv;
+
+	Matrix	matWV;
+	Matrix	matWVP;
 };
 
 extern tTransformConstBuffer g_Transform;

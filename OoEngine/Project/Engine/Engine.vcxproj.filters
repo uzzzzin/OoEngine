@@ -106,6 +106,9 @@
     <Filter Include="04. Manager\Level Manager">
       <UniqueIdentifier>{3cfed793-2faf-4efa-8b5f-411756489fc7}</UniqueIdentifier>
     </Filter>
+    <Filter Include="06. Asset\Texture">
+      <UniqueIdentifier>{9d6b4f55-4e39-40d2-8092-0ae67f48f695}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -204,6 +207,9 @@
     <ClInclude Include="CCameraMoveScript.h">
       <Filter>Scripts</Filter>
     </ClInclude>
+    <ClInclude Include="CTexture.h">
+      <Filter>06. Asset\Texture</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Engine.cpp">
@@ -286,6 +292,9 @@
     </ClCompile>
     <ClCompile Include="CCameraMoveScript.cpp">
       <Filter>Scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="CTexture.cpp">
+      <Filter>06. Asset\Texture</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -10,6 +10,9 @@ private:
     const ASSET_TYPE    m_Type;
 
 public:
+
+    virtual int Load(const wstring& _strFilePath) { return E_FAIL; }
+
     const wstring& GetKey() { return m_Key; }
     const wstring& GetRelativePath() { return m_RelativePath; }
 
@@ -26,5 +29,7 @@ private:
 public:
     CAsset(ASSET_TYPE _Type);
     ~CAsset();
+
+    friend class CAssetMgr;
 };
 

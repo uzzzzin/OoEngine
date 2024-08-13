@@ -31,6 +31,8 @@ using namespace DirectX;
 #pragma comment(lib, "d3d11")
 #pragma comment(lib, "d3dcompiler")
 
+// DirectXTex
+#include <DirectXTex.h>
 
 // SimpleMath
 #include <SimpleMath.h>

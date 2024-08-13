@@ -48,6 +48,9 @@ void CTransform::finaltick()
 void CTransform::UpdateData()
 {
 	g_Transform.matWorld = m_matWorld;
+	g_Transform.matWorld = m_matWorld;
+	g_Transform.matWV = g_Transform.matWorld * g_Transform.matView;
+	g_Transform.matWVP = g_Transform.matWV * g_Transform.matProj;
 
 	CConstBuffer* pCB = GET_CONSTBUFFER(CB_TYPE::TRANSFORM);
 	pCB->SetData(&g_Transform);

@@ -11,6 +11,10 @@
 #include "CPlayerScript.h"
 #include "CCameraMoveScript.h"
 
+#include "CMesh.h"
+#include "CGraphicsShader.h"
+#include "CTexture.h"
+
 CLevelMgr::CLevelMgr()
 	: m_CurLevel(nullptr)
 {
@@ -27,6 +31,13 @@ void CLevelMgr::init()
 	//! Test Part
 	// Test Level
 	m_CurLevel = new CLevel;
+
+	CTexture* pTex = CAssetMgr::GetInst()->Load<CTexture>(L"PlayerTexture", L"texture\\Character.png");
+	if (nullptr != pTex)
+	{
+		pTex->UpdateData(0);
+	}
+
 
 	// Camera Object »ý¼º
 	CGameObject* pCamObj = new CGameObject;
