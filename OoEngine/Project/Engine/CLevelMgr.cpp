@@ -32,12 +32,11 @@ void CLevelMgr::init()
 	// Test Level
 	m_CurLevel = new CLevel;
 
-	CTexture* pTex = CAssetMgr::GetInst()->Load<CTexture>(L"PlayerTexture", L"texture\\Character.png");
+	CTexture* pTex = CAssetMgr::GetInst()->Load<CTexture>(L"PlayerTexture", L"texture\\Effect.png");
 	if (nullptr != pTex)
 	{
 		pTex->UpdateData(0);
 	}
-
 
 	// Camera Object 持失
 	CGameObject* pCamObj = new CGameObject;
@@ -50,6 +49,7 @@ void CLevelMgr::init()
 
 	m_CurLevel->AddObject(pCamObj, 0);
 
+	// Test Game Object 持失
 	CGameObject* pObj = nullptr;
 	pObj = new CGameObject;
 	pObj->SetName(L"Player");
@@ -62,9 +62,11 @@ void CLevelMgr::init()
 	pObj->Transform()->SetRelativeScale(Vec3(100.f, 100.f, 1.f));
 
 	pObj->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
-	pObj->MeshRender()->SetShader(CAssetMgr::GetInst()->FindAsset<CGraphicsShader>(L"Std2DShader"));
+	pObj->MeshRender()->SetShader(CAssetMgr::GetInst()->FindAsset<CGraphicsShader>(L"EffectShader"));
 
 	m_CurLevel->AddObject(pObj, 0);
+
+	//! Test Part End !
 }
 
 void CLevelMgr::tick()

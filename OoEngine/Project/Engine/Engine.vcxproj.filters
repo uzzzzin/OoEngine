@@ -85,9 +85,6 @@
     <Filter Include="06. Asset\00. Asset">
       <UniqueIdentifier>{8b542dcd-75ed-4708-b42f-5e03e2fbdcac}</UniqueIdentifier>
     </Filter>
-    <Filter Include="08. Component\Render Component\00. Render Component">
-      <UniqueIdentifier>{4d927245-beed-497d-984f-d1d878ad4ad2}</UniqueIdentifier>
-    </Filter>
     <Filter Include="08. Component\Script">
       <UniqueIdentifier>{6b181904-3bf3-46ab-b61c-847b722712dc}</UniqueIdentifier>
     </Filter>
@@ -108,6 +105,9 @@
     </Filter>
     <Filter Include="06. Asset\Texture">
       <UniqueIdentifier>{9d6b4f55-4e39-40d2-8092-0ae67f48f695}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="08. Component\Render Component\00. Render Component">
+      <UniqueIdentifier>{4d927245-beed-497d-984f-d1d878ad4ad2}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>

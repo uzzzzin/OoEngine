@@ -108,13 +108,13 @@ enum class DS_TYPE
 };
 
 // Blend State
+// 렌더링 시 픽셀 셰이더의 출력 색상과 현재 렌더 타겟의 색상을 어떻게 결합할지 결정하는 설정.
+// SrcBlend (픽셀 셰이더의 출력 값)와 DestBlend(렌더 타겟에 이미 존재하는 값)의 비율을 설정.
 enum class BS_TYPE
 {
-	DEFAULT,
-
-	ALPHA_BLEND,
-
-	ONE_ONE,
-
+	DEFAULT,		// SrcBlend = One, DestBlend = Zero
+	ALPHA_BLEND,	// SrcBlend = SrcAlpha, DestBlend = InvSrcAlpha
+	ONE_ZERO,		// SrcBlend = One, DestBlend = Zero
+	ONE_ONE,		// SrcBlend = One, DestBlend = One
 	END,
 };
