@@ -7,7 +7,10 @@ class CLayer :
     public CEntity
 {
 private:
-    vector<CGameObject*>    m_vecParentGO;
+    int                     m_iLayerNum;
+
+    vector<CGameObject*>    m_vecParentGO; // 레이어 소속의 부모 GO들
+    vector<CGameObject*>    m_vecLayerGO; // 레이어 소속의 모든 GO들
 
 private:
     void begin();
@@ -15,8 +18,12 @@ private:
     void finaltick();
     void render();
 
+public:
+    void RemoveGOInLayer(CGameObject* _Object); // 특정 오브젝트를 레이어에서 제거하고 무소속으로
+    void RegisterGameObject(CGameObject* _Object) { m_vecLayerGO.push_back(_Object); }
+
 private:
-    void AddObject(CGameObject* _Object) { m_vecParentGO.push_back(_Object); }
+    void AddObject(CGameObject* _Object, bool _bChildLayerMove);
 
 public:
     CLayer();

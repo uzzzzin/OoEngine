@@ -7,9 +7,11 @@ private:
     Vec3    m_vRelativePos;
     Vec3    m_vRelativeScale;
     Vec3    m_vRelativeRotation;
-    Vec3    m_arrDir[3]; // 오브젝트가 향하는 방향 [ Right, Up, Front ] 
+    Vec3    m_arrLocalDir[3]; // 오브젝트가 향하는 방향 [ Right, Up, Front ] 
+    Vec3    m_arrWorldDir[3];
 
     Matrix  m_matWorld;
+    bool    m_bAbsolute; // 절대적인 scale 인지 (this GO가 부모 GO의 스케일(transform scale) 영향을 받으면 false)
 
 public:
     virtual void UpdateData() override;
@@ -20,12 +22,13 @@ public:
     Vec3 GetRelativeScale() { return m_vRelativeScale; }
     Vec3 GetRelativeRotation() { return m_vRelativeRotation; }
     const Matrix& GetWorldMat() { return m_matWorld; }
-
-    Vec3 GetDir(DIR_TYPE _type) { return m_arrDir[(UINT)_type]; }
+    Vec3 GetLocalDir(DIR_TYPE _type) { return m_arrLocalDir[(UINT)_type]; }
+    Vec3 GetWorldDir(DIR_TYPE _type) { return m_arrWorldDir[(UINT)_type]; }
 
     void SetRelativePos(Vec3 _Pos) { m_vRelativePos = _Pos; }
     void SetRelativeScale(Vec3 _Scale) { m_vRelativeScale = _Scale; }
     void SetRelativeRotation(Vec3 _Rotation) { m_vRelativeRotation = _Rotation; }
+    void SetAbsolute(bool _bAbsolute) { m_bAbsolute = _bAbsolute; }
 
 public:
     CTransform();

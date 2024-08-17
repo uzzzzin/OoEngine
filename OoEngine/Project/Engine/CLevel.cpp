@@ -9,6 +9,7 @@ CLevel::CLevel()
 	for (UINT i = 0; i < LAYER_MAX; ++i)
 	{
 		m_arrLayers[i] = new CLayer;
+		m_arrLayers[i]->m_iLayerNum = i;
 	}
 }
 
@@ -17,6 +18,14 @@ CLevel::~CLevel()
 	Delete_Array(m_arrLayers);
 }
 
+
+void CLevel::clear()
+{
+	for (UINT i = 0; i < LAYER_MAX; ++i)
+	{
+		m_arrLayers[i]->m_vecLayerGO.clear();
+	}
+}
 
 void CLevel::begin()
 {
@@ -50,7 +59,7 @@ void CLevel::render()
 	}
 }
 
-void CLevel::AddObject(CGameObject* _Object, int _LayerIdx)
+void CLevel::AddObject(CGameObject* _Object, int _LayerIdx, bool _bChildLayerMove)
 {
-	m_arrLayers[_LayerIdx]->AddObject(_Object);
+	m_arrLayers[_LayerIdx]->AddObject(_Object, _bChildLayerMove);
 }

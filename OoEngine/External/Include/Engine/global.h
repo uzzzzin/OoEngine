@@ -34,12 +34,6 @@ using namespace DirectX;
 // DirectXTex
 #include <DirectXTex.h>
 
-//#ifdef _DEBUG
-//#pragma comment(lib, "DirectXTex_debug")
-//#else
-//#pragma comment(lib, "DirectXTex")
-//#endif
-
 // SimpleMath
 #include <SimpleMath.h>
 using namespace DirectX::SimpleMath;

@@ -30,9 +30,9 @@ void CCamera::finaltick()
 	Vec3 vCamPos = Transform()->GetRelativePos();
 	Matrix matTrans = XMMatrixTranslation(-vCamPos.x, -vCamPos.y, -vCamPos.z);
 
-	Vec3 vRight = Transform()->GetDir(DIR_TYPE::RIGHT);
-	Vec3 vUp = Transform()->GetDir(DIR_TYPE::UP);
-	Vec3 vFront = Transform()->GetDir(DIR_TYPE::FRONT);
+	Vec3 vRight = Transform()->GetWorldDir(DIR_TYPE::RIGHT);
+	Vec3 vUp = Transform()->GetWorldDir(DIR_TYPE::UP);
+	Vec3 vFront = Transform()->GetWorldDir(DIR_TYPE::FRONT);
 
 	// 카메라가 향하는 방향을 카메라의 기저축과 일치할 수 있도록
 	// 회전하는 회전 행렬

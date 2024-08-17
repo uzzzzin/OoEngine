@@ -12,8 +12,10 @@ private:
     CLevel* m_CurLevel;
 
 public:
-    void init();
+    CLevel* GetCurLevel() { return m_CurLevel; }
 
+public:
+    void init();
     void tick();
     void render();
 };

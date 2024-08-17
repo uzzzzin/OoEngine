@@ -5,16 +5,24 @@
 #include "CRenderComponent.h"
 #include "CScript.h"
 
+#include "CLevelMgr.h"
+#include "CLevel.h"
+#include "CLayer.h"
+
 
 CGameObject::CGameObject()
 	: m_arrComs{}
 	, m_RenderCom(nullptr)
+	, m_Parent(nullptr)
+	, m_iLayerNum(-1) // 무소속
 {
 }
 
 CGameObject::~CGameObject()
 {
 	Delete_Array(m_arrComs);
+	Delete_Vec(m_vecScripts);
+	Delete_Vec(m_vecChild);
 }
 
 void CGameObject::begin()
@@ -25,6 +33,11 @@ void CGameObject::begin()
 		{
 			m_arrComs[i]->begin();
 		}
+	}
+
+	for (size_t i = 0; i < m_vecChild.size(); ++i)
+	{
+		m_vecChild[i]->begin();
 	}
 }
 
@@ -42,6 +55,11 @@ void CGameObject::tick()
 	{
 		m_vecScripts[i]->tick();
 	}
+
+	for (size_t i = 0; i < m_vecChild.size(); ++i)
+	{
+		m_vecChild[i]->tick();
+	}
 }
 
 void CGameObject::finaltick()
@@ -53,6 +71,14 @@ void CGameObject::finaltick()
 			m_arrComs[i]->finaltick();
 		}
 	}
+
+	CLayer* pThisLayer = CLevelMgr::GetInst()->GetCurLevel()->GetLayer(m_iLayerNum);
+	pThisLayer->RegisterGameObject(this);
+
+	for (size_t i = 0; i < m_vecChild.size(); ++i)
+	{
+		m_vecChild[i]->finaltick();
+	}
 }
 
 void CGameObject::render()
@@ -60,6 +86,11 @@ void CGameObject::render()
 	if (nullptr != m_RenderCom)
 	{
 		m_RenderCom->render();
+	}
+
+	for (size_t i = 0; i < m_vecChild.size(); ++i)
+	{
+		m_vecChild[i]->render();
 	}
 }
 
@@ -92,4 +123,40 @@ void CGameObject::AddComponent(CComponent* _Component)
 			m_RenderCom = pRenderCom;
 		}
 	}
+}
+
+void CGameObject::AddChild(CGameObject* _Child)
+{
+	if (_Child->m_Parent) // 원래 부모가 있었다면, 관계 끊어버림
+	{
+		_Child->DisconnectWithParent();
+	}
+
+	_Child->m_Parent = this; // 부모 자식 연결
+	m_vecChild.push_back(_Child);
+}
+
+void CGameObject::DisconnectWithParent() // 내 윗층에 있는 GO와 관계를 끊겠어요
+{
+	vector<CGameObject*>::iterator iter = m_Parent->m_vecChild.begin();
+
+	for (; iter != m_Parent->m_vecChild.end(); ++iter)
+	{
+		if (*iter == this)
+		{
+			m_Parent->m_vecChild.erase(iter);
+			m_Parent = nullptr;
+			return;
+		}
+	}
+}
+
+void CGameObject::DisconnectWithLayer()
+{
+	if (-1 == m_iLayerNum)
+		return;
+
+	CLevel* pCurLevel = CLevelMgr::GetInst()->GetCurLevel();
+	CLayer* pThisLayer = pCurLevel->GetLayer(m_iLayerNum);
+	pThisLayer->RemoveGOInLayer(this);
 }
