@@ -29,6 +29,8 @@ private:
 	ComPtr<ID3D11DepthStencilState>	m_arrDS[(UINT)DS_TYPE::END]; // DepthStencil State
 	ComPtr<ID3D11BlendState>		m_arrBS[(UINT)BS_TYPE::END]; // Blend State
 
+	ComPtr<ID3D11SamplerState>		m_arrSampler[2];
+
 public:
 	int init(HWND _hWnd, Vec2 _Resolution);
 
@@ -50,6 +52,7 @@ public:
 	int CreateRasterizerState();
 	int CreateDepthStencilState();
 	int CreateBlendState();
+	int CreateSamplerState();
 
 	int CreateConstBuffer();
 };

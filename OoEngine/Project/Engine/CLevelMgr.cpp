@@ -33,7 +33,7 @@ void CLevelMgr::init()
 	// Test Level
 	m_CurLevel = new CLevel;
 
-	CTexture* pTex = CAssetMgr::GetInst()->Load<CTexture>(L"PlayerTexture", L"texture\\Effect.png");
+	CTexture* pTex = CAssetMgr::GetInst()->Load<CTexture>(L"PlayerTexture", L"texture\\Character.png");
 	if (nullptr != pTex)
 	{
 		pTex->UpdateData(0);
