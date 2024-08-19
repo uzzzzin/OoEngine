@@ -10,7 +10,7 @@ private:
     int                     m_iLayerNum;
 
     vector<CGameObject*>    m_vecParentGO; // 레이어 소속의 부모 GO들
-    vector<CGameObject*>    m_vecLayerGO; // 레이어 소속의 모든 GO들
+    vector<CGameObject*>    m_vecLayerGO;  // 레이어 소속의 모든 GO들
 
 private:
     void begin();

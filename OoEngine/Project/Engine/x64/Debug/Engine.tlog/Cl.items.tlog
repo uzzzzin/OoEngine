@@ -15,14 +15,17 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CLevel.cpp;C:\Users\woo06\Desk
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CLevelMgr.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\CLevelMgr.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CMesh.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\CMesh.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CMeshRender.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\CMeshRender.obj
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CMissileScript.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\CMissileScript.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CPathMgr.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\CPathMgr.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CPlayerScript.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\CPlayerScript.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderComponent.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\CRenderComponent.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CScript.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\CScript.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CShader.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\CShader.obj
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTaskMgr.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\CTaskMgr.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTexture.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\CTexture.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTimeMgr.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\CTimeMgr.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTransform.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\CTransform.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\Engine.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\Engine.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\extern.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\extern.obj
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\func.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\func.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\pch.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Debug\pch.obj

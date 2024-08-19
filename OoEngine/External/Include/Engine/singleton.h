@@ -1,7 +1,7 @@
 #pragma once
 
 template<typename T>
-class CSingleton
+class CSingleton //! Singleton 객체는 생성자, 소멸자 직접 선언 필수.
 {
 private:
 	static T* m_This;

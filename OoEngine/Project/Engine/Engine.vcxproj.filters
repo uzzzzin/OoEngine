@@ -109,6 +109,9 @@
     <Filter Include="08. Component\Render Component\00. Render Component">
       <UniqueIdentifier>{4d927245-beed-497d-984f-d1d878ad4ad2}</UniqueIdentifier>
     </Filter>
+    <Filter Include="04. Manager\Task Manager">
+      <UniqueIdentifier>{64efdc00-67b8-4cc4-ad0f-a4af6850eadc}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -210,6 +213,10 @@
     <ClInclude Include="CTexture.h">
       <Filter>06. Asset\Texture</Filter>
     </ClInclude>
+    <ClInclude Include="CTaskMgr.h">
+      <Filter>04. Manager\Task Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="CMissileScript.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Engine.cpp">
@@ -295,6 +302,13 @@
     </ClCompile>
     <ClCompile Include="CTexture.cpp">
       <Filter>06. Asset\Texture</Filter>
+    </ClCompile>
+    <ClCompile Include="CTaskMgr.cpp">
+      <Filter>04. Manager\Task Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="CMissileScript.cpp" />
+    <ClCompile Include="func.cpp">
+      <Filter>01. Header</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

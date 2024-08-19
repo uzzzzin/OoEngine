@@ -33,7 +33,7 @@ void CLevelMgr::init()
 	// Test Level
 	m_CurLevel = new CLevel;
 
-	CTexture* pTex = CAssetMgr::GetInst()->Load<CTexture>(L"PlayerTexture", L"texture\\Character.png");
+	CTexture* pTex = CAssetMgr::GetInst()->Load<CTexture>(L"PlayerTexture", L"texture\\Effect.png");
 	if (nullptr != pTex)
 	{
 		pTex->UpdateData(0);
@@ -50,7 +50,7 @@ void CLevelMgr::init()
 
 	m_CurLevel->AddObject(pCamObj, 0);
 
-	// Test Game Object 持失
+	// Test GO 持失
 	CGameObject* pObj = nullptr;
 	pObj = new CGameObject;
 	pObj->SetName(L"Player");

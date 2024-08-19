@@ -1,10 +1,14 @@
 #include "pch.h"
 #include "CPlayerScript.h"
 
+#include "CAssetMgr.h"
+
+#include "CMissileScript.h"
+
 //! Test Script
 
 CPlayerScript::CPlayerScript()
-	: m_Speed(1000.f)
+	: m_Speed(500.f)
 {
 }
 
@@ -15,7 +19,6 @@ CPlayerScript::~CPlayerScript()
 void CPlayerScript::tick()
 {
 	Vec3 vPos = Transform()->GetRelativePos();
-	Vec3 vScale = Transform()->GetRelativeScale();
 	Vec3 vRot = Transform()->GetRelativeRotation();
 
 	if (KEY_PRESSED(KEY::UP))
@@ -38,18 +41,6 @@ void CPlayerScript::tick()
 		vPos.x += DT * m_Speed;
 	}
 
-	//if (KEY_PRESSED(KEY::NUM1))
-	//{
-	//	vScale.x += DT * m_Speed;
-	//	vScale.y += DT * m_Speed;
-	//}
-
-	//if (KEY_PRESSED(KEY::NUM2))
-	//{
-	//	vScale.x -= DT * m_Speed;
-	//	vScale.y -= DT * m_Speed;
-	//}
-
 	if (KEY_PRESSED(KEY::X))
 	{
 		vRot.x += DT * XM_PI;
@@ -66,7 +57,26 @@ void CPlayerScript::tick()
 	}
 
 	Transform()->SetRelativePos(vPos);
-	Transform()->SetRelativeScale(vScale);
 	Transform()->SetRelativeRotation(vRot);
+
+	if (KEY_TAP(KEY::SPACE))
+	{
+		// GameObject »ý¼º
+		CGameObject* pObj = nullptr;
+
+		pObj = new CGameObject;
+		pObj->SetName(L"Missile");
+		pObj->AddComponent(new CTransform);
+		pObj->AddComponent(new CMeshRender);
+		pObj->AddComponent(new CMissileScript);
+
+		pObj->Transform()->SetRelativePos(Transform()->GetRelativePos());
+		pObj->Transform()->SetRelativeScale(Vec3(50.f, 50.f, 1.f));
+
+		pObj->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
+		pObj->MeshRender()->SetShader(CAssetMgr::GetInst()->FindAsset<CGraphicsShader>(L"Std2DShader"));
+
+		GamePlayStatic::SpawnGameObject(pObj, 0);
+	}
 }
 
