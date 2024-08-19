@@ -9,6 +9,7 @@
 #include "CAssetMgr.h"
 #include "CLevelMgr.h"
 #include "CTaskMgr.h"
+#include "CGC.h"
 
 CEngine::CEngine()
 	: m_hMainWnd(nullptr)
@@ -55,6 +56,10 @@ void CEngine::tick()
 	//! Level Update
 	CLevelMgr::GetInst()->tick();
 	CLevelMgr::GetInst()->render();
+
+	// GC
+	CGC::GetInst()->tick();
+
 
 	CTaskMgr::GetInst()->tick();
 }

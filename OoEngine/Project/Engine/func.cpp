@@ -14,4 +14,9 @@ void GamePlayStatic::SpawnGameObject(CGameObject* _Target, int _LayerNum)
 
 void GamePlayStatic::DestroyGameObject(CGameObject* _Target)
 {
+	FTask task = {};
+	task.Type = TASK_TYPE::DELETE_OBJECT;
+	task.Param_1 = (DWORD_PTR)_Target;
+
+	CTaskMgr::GetInst()->AddTask(task);
 }

@@ -23,6 +23,8 @@ private:
     
     int                     m_iLayerNum;    // GO가 소속되어있는 Layer의 Index, 무소속 : -1
 
+    bool                    m_bDead;
+
 public:
     void AddComponent(CComponent* _Component);
     CComponent* GetComponent(COMPONENT_TYPE _Type) { return m_arrComs[(UINT)_Type]; }
@@ -36,6 +38,8 @@ public:
     void DisconnectWithParent(); // 내 윗층에 있는 GO와 관계를 끊겠어요
     void DisconnectWithLayer(); // 내가 소속된 Layer를 탈퇴하겠어요
 
+    bool IsDead() { return m_bDead; }
+
 public:
     void begin();
     void tick();
@@ -47,5 +51,6 @@ public:
     ~CGameObject();
 
     friend class CLayer;
+    friend class CTaskMgr;
 };
 

@@ -2,6 +2,7 @@
 #include "CLayer.h"
 
 #include "CGameObject.h"
+#include "CGC.h"
 
 CLayer::CLayer()
 	: m_iLayerNum(-1)
@@ -30,9 +31,21 @@ void CLayer::tick()
 
 void CLayer::finaltick()
 {
-	for (size_t i = 0; i < m_vecParentGO.size(); ++i)
+	vector<CGameObject*>::iterator iter = m_vecParentGO.begin();
+
+	for (; iter != m_vecParentGO.end(); )
 	{
-		m_vecParentGO[i]->finaltick();
+		(*iter)->finaltick();
+
+		if ((*iter)->IsDead())
+		{
+			CGC::GetInst()->Add(*iter);
+			iter = m_vecParentGO.erase(iter);
+		}
+		else
+		{
+			++iter;
+		}
 	}
 }
 

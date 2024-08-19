@@ -16,6 +16,8 @@ private:
 public:
     virtual void finaltick() final {} // 자식 스크립트들은 finaltick을 안 쓸거예요
 
+    void Destroy();
+
 public:
     CScript();
     ~CScript();

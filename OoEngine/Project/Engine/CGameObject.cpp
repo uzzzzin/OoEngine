@@ -9,12 +9,15 @@
 #include "CLevel.h"
 #include "CLayer.h"
 
+#include "CGC.h"
+
 
 CGameObject::CGameObject()
 	: m_arrComs{}
 	, m_RenderCom(nullptr)
 	, m_Parent(nullptr)
 	, m_iLayerNum(-1) // ¹«¼Ò¼Ó
+	, m_bDead(false)
 {
 }
 
@@ -74,10 +77,21 @@ void CGameObject::finaltick()
 
 	CLayer* pThisLayer = CLevelMgr::GetInst()->GetCurLevel()->GetLayer(m_iLayerNum);
 	pThisLayer->RegisterGameObject(this);
-
-	for (size_t i = 0; i < m_vecChild.size(); ++i)
+	
+	vector<CGameObject*>::iterator iter = m_vecChild.begin();
+	for (; iter != m_vecChild.end();)
 	{
-		m_vecChild[i]->finaltick();
+		(*iter)->finaltick();
+
+		if ((*iter)->m_bDead)
+		{
+			CGC::GetInst()->Add(*iter);
+			iter = m_vecChild.erase(iter);
+		}
+		else
+		{
+			++iter;
+		}
 	}
 }
 
