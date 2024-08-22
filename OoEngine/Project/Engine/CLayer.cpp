@@ -11,6 +11,7 @@ CLayer::CLayer()
 
 CLayer::~CLayer()
 {
+	Delete_Vec(m_vecParentGO);
 }
 
 void CLayer::begin()
