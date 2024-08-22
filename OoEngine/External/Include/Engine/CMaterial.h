@@ -1,0 +1,74 @@
+#pragma once
+#include "CAsset.h"
+
+class CGraphicsShader;
+class CTexture;
+
+// Material은 텍스처, 색상, 반사율, 투명도, 셰이더 설정 등과 같은 시각적인 특성을 포함.
+// 오브젝트가 화면에 어떻게 나타날지를 결정하는 요소.
+class CMaterial :
+    public CAsset
+{
+public:
+    tMaterialConstBuffer    m_MtrlConst;
+    CTexture*               m_arrTex[(UINT)TEX_PARAM::END];
+    CGraphicsShader*        m_Shader;
+
+public:
+    void SetShader(CGraphicsShader* _Shader) { m_Shader = _Shader; }
+    void SetTexParam(TEX_PARAM _Param, CTexture* _pTex) { m_arrTex[_Param] = _pTex; }
+
+    template<typename T>
+    void SetScalarParam(SCALAR_PARAM _ParamType, const T& _Value);
+
+
+    CGraphicsShader* GetShader() { return m_Shader; }
+
+    void UpdateData();
+
+public:
+    CMaterial();
+    ~CMaterial();
+};
+
+template<typename T>
+void CMaterial::SetScalarParam(SCALAR_PARAM _ParamType, const T& _Value)
+{
+	const T* pValue = &_Value;
+
+	switch (_ParamType)
+	{
+	case INT_0:
+	case INT_1:
+	case INT_2:
+	case INT_3:
+		m_MtrlConst.iArr[_ParamType] = *((int*)pValue);
+		break;
+
+	case FLOAT_0:
+	case FLOAT_1:
+	case FLOAT_2:
+	case FLOAT_3:
+		m_MtrlConst.fArr[_ParamType - FLOAT_0] = *((float*)pValue);
+		break;
+
+	case VEC2_0:
+	case VEC2_1:
+	case VEC2_2:
+	case VEC2_3:
+		m_MtrlConst.v2Arr[_ParamType - VEC2_0] = *((Vec2*)pValue);
+		break;
+	case VEC4_0:
+	case VEC4_1:
+	case VEC4_2:
+	case VEC4_3:
+		m_MtrlConst.v4Arr[_ParamType - VEC4_0] = *((Vec4*)pValue);
+		break;
+	case MAT_0:
+	case MAT_1:
+	case MAT_2:
+	case MAT_3:
+		m_MtrlConst.matArr[_ParamType - MAT_0] = *((Matrix*)pValue);
+		break;
+	}
+}

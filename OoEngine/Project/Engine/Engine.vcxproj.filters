@@ -115,6 +115,9 @@
     <Filter Include="04. Manager\G C">
       <UniqueIdentifier>{990d24c2-96c8-4361-aa82-558a320e3133}</UniqueIdentifier>
     </Filter>
+    <Filter Include="06. Asset\Material">
+      <UniqueIdentifier>{e532bb4a-96b7-482b-893f-be5906ec6d2e}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -225,6 +228,9 @@
     <ClInclude Include="CGC.h">
       <Filter>04. Manager\G C</Filter>
     </ClInclude>
+    <ClInclude Include="CMaterial.h">
+      <Filter>06. Asset\Material</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Engine.cpp">
@@ -322,6 +328,9 @@
     </ClCompile>
     <ClCompile Include="CGC.cpp">
       <Filter>04. Manager\G C</Filter>
+    </ClCompile>
+    <ClCompile Include="CMaterial.cpp">
+      <Filter>06. Asset\Material</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

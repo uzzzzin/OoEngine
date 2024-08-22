@@ -3,6 +3,7 @@
 
 #include "CMesh.h"
 #include "CGraphicsShader.h"
+#include "CMaterial.h"
 
 #include "CGameObject.h"
 #include "CTransform.h"
@@ -19,9 +20,9 @@ CMeshRender::~CMeshRender()
 
 void CMeshRender::UpdateData()
 {
-	if (nullptr != GetShader())
+	if (nullptr != GetMaterial())
 	{
-		GetShader()->UpdateData();
+		GetMaterial()->UpdateData();
 	}
 
 	GetOwner()->Transform()->UpdateData();
@@ -29,20 +30,19 @@ void CMeshRender::UpdateData()
 
 void CMeshRender::render()
 {
-	if (nullptr == GetMesh() || nullptr == GetShader())
+	if (nullptr == GetMesh() || nullptr == GetMaterial())
 	{	
 		if (nullptr == GetMesh())
 		{
 			return;
 		}
-		else if(nullptr == GetShader())
+		else if(nullptr == GetMaterial())
 		{
 
 			return;
 		}
 	}
 		//return;
-
 	UpdateData();
 	GetMesh()->render();
 }

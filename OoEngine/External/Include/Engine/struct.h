@@ -29,3 +29,16 @@ struct tTransformConstBuffer
 };
 
 extern tTransformConstBuffer g_Transform;
+
+struct tMaterialConstBuffer
+{
+	int iArr[4];
+	float fArr[4];
+	Vec2 v2Arr[4];
+	Vec4 v4Arr[4];
+	Matrix matArr[4];
+
+	int	bTex[TEX_PARAM::END]; // bool
+
+	int iPadding[2];
+};

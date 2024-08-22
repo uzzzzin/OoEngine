@@ -33,12 +33,6 @@ void CLevelMgr::init()
 	// Test Level
 	m_CurLevel = new CLevel;
 
-	CTexture* pTex = CAssetMgr::GetInst()->Load<CTexture>(L"PlayerTexture", L"texture\\Character.png");
-	if (nullptr != pTex)
-	{
-		pTex->UpdateData(0);
-	}
-
 	// Camera Object »ý¼º
 	CGameObject* pCamObj = new CGameObject;
 	pCamObj->AddComponent(new CTransform);
@@ -63,23 +57,12 @@ void CLevelMgr::init()
 	pObj->Transform()->SetRelativeScale(Vec3(100.f, 100.f, 1.f));
 
 	pObj->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
-	pObj->MeshRender()->SetShader(CAssetMgr::GetInst()->FindAsset<CGraphicsShader>(L"Std2DShader"));
+	pObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DMtrl"));
+	
+	//pObj->MeshRender()->GetMaterial()->SetScalarParam(FLOAT_0, 0.f);
 
-	// Test GO -> Child
-	CGameObject* pChildObj = new CGameObject;
-	pChildObj->SetName(L"Child");
-
-	pChildObj->AddComponent(new CTransform);
-	pChildObj->AddComponent(new CMeshRender);
-
-	pChildObj->Transform()->SetAbsolute(true);
-	pChildObj->Transform()->SetRelativePos(Vec3(0.f, 200.f, 0.f));
-	pChildObj->Transform()->SetRelativeScale(Vec3(200.f, 200.f, 1.f));
-
-	pChildObj->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
-	pChildObj->MeshRender()->SetShader(CAssetMgr::GetInst()->FindAsset<CGraphicsShader>(L"Std2DShader"));
-
-	pObj->AddChild(pChildObj);
+	CTexture* pTex = CAssetMgr::GetInst()->Load<CTexture>(L"PlayerTexture", L"texture\\Character.png");
+	pObj->MeshRender()->GetMaterial()->SetTexParam(TEX_0, pTex);
 
 	m_CurLevel->AddObject(pObj, 0, false);
 

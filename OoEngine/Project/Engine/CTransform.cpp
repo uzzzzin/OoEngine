@@ -81,5 +81,5 @@ void CTransform::UpdateData()
 
 	CConstBuffer* pCB = GET_CONSTBUFFER(CB_TYPE::TRANSFORM);
 	pCB->SetData(&g_Transform);
-	pCB->UpdateData(0); // B0 레지스터 바인딩.
+	pCB->UpdateData(); // B0 레지스터 바인딩.
 }

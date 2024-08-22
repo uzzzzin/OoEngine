@@ -1,9 +1,5 @@
 #include "struct.hlsli"
 
-Texture2D g_tex_0 : register(t0);
-SamplerState g_sam_0 : register(s0);
-SamplerState g_sam_1 : register(s1);
-
 VS_OUT main(VS_IN _input)
 {
     VS_OUT output = (VS_OUT) 0.f;

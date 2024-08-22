@@ -39,7 +39,7 @@ public:
 
 	ID3D11Device*			GetDevice() const { return m_Device.Get(); }
 	ID3D11DeviceContext*	GetContext() { return m_Context.Get(); }
-	CConstBuffer*			GetConstBuffer(CB_TYPE _type) { return m_arrCB[(UINT)_type]; }
+	CConstBuffer*			GetConstBuffer(CB_TYPE _type) { return m_arrCB[(UINT)_type]; } // 공용으로 쓰임
 	Vec2 GetRenderResolution() { return m_RenderResolution; }
 
 	ComPtr<ID3D11RasterizerState> GetRSState(RS_TYPE _Type) { return m_arrRS[(UINT)_Type]; }
