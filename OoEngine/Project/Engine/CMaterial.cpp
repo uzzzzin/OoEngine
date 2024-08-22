@@ -19,17 +19,6 @@ CMaterial::~CMaterial()
 
 void CMaterial::UpdateData()
 {
-	//static CConstBuffer* pCB = GET_CONSTBUFFER(CB_TYPE::MATERIAL_CONST);
-	//pCB->SetData(&m_MtrlConst);
-	//pCB->UpdateData();
-
-	//if (nullptr != m_Shader)
-	//{
-	//	m_Shader->UpdateData();
-	//}
-	
-	// ------------------------------------
-
 	if (nullptr == m_Shader)
 		return;
 

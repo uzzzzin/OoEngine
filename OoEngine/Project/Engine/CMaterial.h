@@ -1,8 +1,8 @@
 #pragma once
 #include "CAsset.h"
 
-class CGraphicsShader;
-class CTexture;
+#include "CGraphicsShader.h"
+#include "CTexture.h"
 
 // Material은 텍스처, 색상, 반사율, 투명도, 셰이더 설정 등과 같은 시각적인 특성을 포함.
 // 오브젝트가 화면에 어떻게 나타날지를 결정하는 요소.
@@ -11,18 +11,18 @@ class CMaterial :
 {
 public:
     tMaterialConstBuffer    m_MtrlConst;
-    CTexture*               m_arrTex[(UINT)TEX_PARAM::END];
-    CGraphicsShader*        m_Shader;
+	Ptr<CTexture>           m_arrTex[(UINT)TEX_PARAM::END];
+	Ptr<CGraphicsShader>    m_Shader;
 
 public:
-    void SetShader(CGraphicsShader* _Shader) { m_Shader = _Shader; }
-    void SetTexParam(TEX_PARAM _Param, CTexture* _pTex) { m_arrTex[_Param] = _pTex; }
+    void SetShader(Ptr<CGraphicsShader> _Shader) { m_Shader = _Shader; }
+    void SetTexParam(TEX_PARAM _Param, Ptr<CTexture> _pTex) { m_arrTex[_Param] = _pTex; }
 
     template<typename T>
     void SetScalarParam(SCALAR_PARAM _ParamType, const T& _Value);
 
 
-    CGraphicsShader* GetShader() { return m_Shader; }
+	Ptr<CGraphicsShader> GetShader() { return m_Shader; }
 
     void UpdateData();
 

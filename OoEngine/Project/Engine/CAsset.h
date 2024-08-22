@@ -1,5 +1,7 @@
 #pragma once
 #include "CEntity.h"
+#include "Ptr.h"
+
 class CAsset :
     public CEntity
 {
@@ -24,12 +26,23 @@ private:
     ASSET_TYPE GetType() { return m_Type; }
 
     void AddRef() { ++m_RefCount; }
-    void SubRef() { --m_RefCount; }
+    //void SubRef() { --m_RefCount; }
+    void Release()
+    {
+        --m_RefCount;
+        if (0 >= m_RefCount)
+        {
+            delete this;
+        }
+    }
 
 public:
     CAsset(ASSET_TYPE _Type);
     ~CAsset();
 
     friend class CAssetMgr;
+
+    template<typename T>
+    friend class Ptr;
 };
 

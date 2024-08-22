@@ -12,17 +12,17 @@ CAssetMgr::CAssetMgr()
 
 CAssetMgr::~CAssetMgr()
 {
-	for (UINT i = 0; i < (UINT)ASSET_TYPE::END; ++i)
-	{
-		for (auto pair : m_mapAssets[i])
-		{
-			if (nullptr != pair.second)
-			{
-				delete pair.second;
-			}
-		}
-		m_mapAssets[i].clear();
-	}
+	//for (UINT i = 0; i < (UINT)ASSET_TYPE::END; ++i)
+	//{
+	//	for (auto pair : m_mapAssets[i])
+	//	{
+	//		if (nullptr != pair.second)
+	//		{
+	//			delete pair.second;
+	//		}
+	//	}
+	//	m_mapAssets[i].clear();
+	//}
 }
 
 void CAssetMgr::init()

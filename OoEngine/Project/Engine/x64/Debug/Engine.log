@@ -31,15 +31,14 @@
   .\Project\Engine\define.h
   .\Project\Engine\func.h
   .\Project\Engine\global.h
+  .\Project\Engine\Ptr.h
   .\Project\Engine\singleton.h
   .\Project\Engine\struct.h
-  35개 파일이 복사되었습니다.
+  36개 파일이 복사되었습니다.
   .\Project\Engine\std2d_PS.hlsl
   .\Project\Engine\std2d_VS.hlsl
   2개 파일이 복사되었습니다.
   .\Project\Engine\struct.hlsli
   1개 파일이 복사되었습니다.
-  CAssetMgr.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.cpp(91,20): warning C4018: '<=': signed 또는 unsigned가 일치하지 않습니다.
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.cpp(102,20): warning C4018: '<': signed 또는 unsigned가 일치하지 않습니다.
+  CLayer.cpp
   Engine.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\Engine_debug.lib
