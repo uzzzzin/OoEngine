@@ -355,6 +355,12 @@
     <FxCompile Include="std2d_VS.hlsl">
       <Filter>Shader Code</Filter>
     </FxCompile>
+    <FxCompile Include="debug_VS.hlsl">
+      <Filter>Shader Code</Filter>
+    </FxCompile>
+    <FxCompile Include="debug_PS.hlsl">
+      <Filter>Shader Code</Filter>
+    </FxCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="struct.hlsli">

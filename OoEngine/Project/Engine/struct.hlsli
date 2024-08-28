@@ -55,20 +55,6 @@ cbuffer MATERIAL_CONST : register(b1)
     int g_btexarr_1;
 }
 
-struct VS_IN
-{
-    float3 vPos : POSITION; // Sementic
-    float4 vColor : COLOR;
-    float2 vUV : TEXCOORD;
-};
-
-struct VS_OUT
-{
-    float4 vPosition : SV_Position;
-    float4 vColor : COLOR;
-    float2 vUV : TEXCOORD;
-};
-
 Texture2D g_tex_0 : register(t0);
 Texture2D g_tex_1 : register(t1);
 Texture2D g_tex_2 : register(t2);

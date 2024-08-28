@@ -12,24 +12,17 @@ CAssetMgr::CAssetMgr()
 
 CAssetMgr::~CAssetMgr()
 {
-	//for (UINT i = 0; i < (UINT)ASSET_TYPE::END; ++i)
-	//{
-	//	for (auto pair : m_mapAssets[i])
-	//	{
-	//		if (nullptr != pair.second)
-	//		{
-	//			delete pair.second;
-	//		}
-	//	}
-	//	m_mapAssets[i].clear();
-	//}
 }
 
 void CAssetMgr::init()
 {
-	//! Test Part
-	// Test Assets
+	CreateDefaultMesh();
+	CreateDefaultGraphicsShader();
+	CreateDefaultMaterial();
+}
 
+void CAssetMgr::CreateDefaultMesh()
+{
 	CMesh* pMesh = nullptr;
 
 	// =================
@@ -68,7 +61,7 @@ void CAssetMgr::init()
 
 	pMesh = new CMesh;
 	pMesh->Create(arrVtx, 4, arrIdx, 6);
-	
+
 	AddAsset(L"RectMesh", pMesh);
 
 	// =================
@@ -108,9 +101,12 @@ void CAssetMgr::init()
 
 	pMesh = new CMesh;
 	pMesh->Create(vecVtx.data(), (UINT)vecVtx.size(), vecIdx.data(), (UINT)vecIdx.size());
-	
-	AddAsset(L"CircleMesh", pMesh);
 
+	AddAsset(L"CircleMesh", pMesh);
+}
+
+void CAssetMgr::CreateDefaultGraphicsShader()
+{
 	// ==============
 	// Std 2D Shader
 	// ==============
@@ -139,14 +135,35 @@ void CAssetMgr::init()
 
 	AddAsset(L"EffectShader", pShader);
 
+	// ==================
+	// Debug Shape Shader
+	// ==================
+	pShader = new CGraphicsShader;
+	pShader->CreateVertexShader(L"debug_VS.hlsl", "main");
+	pShader->CreatePixelShader(L"debug_PS.hlsl", "main");
+
+	pShader->SetRSType(RS_TYPE::CULL_NONE);
+	pShader->SetBSType(BS_TYPE::DEFAULT);
+
+	AddAsset(L"DebugShader", pShader);
+}
+
+void CAssetMgr::CreateDefaultMaterial()
+{
 	// ================
 	// Std 2D Material
 	// ================
 	CMaterial* pMtrl = nullptr;
 	pMtrl = new CMaterial;
 	pMtrl->SetShader(FindAsset<CGraphicsShader>(L"Std2DShader"));
-	
+
 	AddAsset<CMaterial>(L"Std2DMtrl", pMtrl);
 
-	//! Test Part End !
+	// ===============
+	// Debug Material
+	// ===============
+	pMtrl = new CMaterial;
+	pMtrl->SetShader(FindAsset<CGraphicsShader>(L"DebugShader"));
+
+	AddAsset<CMaterial>(L"DebugMtrl", pMtrl);
 }

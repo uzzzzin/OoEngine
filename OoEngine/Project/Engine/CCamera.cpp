@@ -2,7 +2,6 @@
 #include "CCamera.h"
 
 #include "CDevice.h"
-#include "CTransform.h"
 
 #include "CRenderMgr.h"
 #include "CLevelMgr.h"
@@ -10,6 +9,7 @@
 #include "CLayer.h"
 
 #include "CGameObject.h"
+#include "CTransform.h"
 
 CCamera::CCamera()
 	: CComponent(COMPONENT_TYPE::CAMERA)

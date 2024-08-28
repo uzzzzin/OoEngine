@@ -2,16 +2,23 @@
 #include "CRenderMgr.h"
 
 #include "CDevice.h"
+
 #include "CCamera.h"
+#include "CTransform.h"
+
+#include "CAssetMgr.h"
+#include "CMeshRender.h"
 
 CRenderMgr::CRenderMgr()
+	: m_debugGO(nullptr)
 {
 
 }
 
 CRenderMgr::~CRenderMgr()
 {
-
+	if (m_debugGO != nullptr)
+		delete m_debugGO;
 }
 
 void CRenderMgr::RegisterCamera(CCamera* _Cam, int _Idx)
@@ -33,6 +40,7 @@ void CRenderMgr::tick()
 	CDevice::GetInst()->ClearRenderTarget(ClearColor);
 
 	render();
+	render_debug();
 
 	CDevice::GetInst()->Present();
 }
@@ -42,5 +50,39 @@ void CRenderMgr::render()
 	for (size_t i = 0; i < m_vecCam.size(); ++i)
 	{
 		m_vecCam[i]->render();
+	}
+}
+
+void CRenderMgr::render_debug()
+{
+	g_Transform.matView = m_vecCam[0]->GetViewMat(); // 0번째 Cam 임시
+	g_Transform.matProj = m_vecCam[0]->GetProjMat();
+
+	list<tDebugShapeInfo>::iterator iter = m_DbgShapeInfo.begin();
+	for (; iter != m_DbgShapeInfo.end(); ++iter)
+	{
+		switch ((*iter).eShape)
+		{
+		case DEBUG_SHAPE::RECT:
+			m_debugGO->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
+			break;
+		case DEBUG_SHAPE::CIRCLE:
+			m_debugGO->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"CircleMesh"));
+			break;
+		case DEBUG_SHAPE::CUBE:
+			m_debugGO->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"CubeMesh"));
+			break;
+		case DEBUG_SHAPE::SPHERE:
+			m_debugGO->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"SphereMesh"));
+			break;
+		default:
+			break;
+		}
+
+		m_debugGO->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"DebugMtrl"));
+		m_debugGO->Transform()->SetWorldMat((*iter).matWorld);
+		m_debugGO->Transform()->UpdateData();
+
+		m_debugGO->render();
 	}
 }

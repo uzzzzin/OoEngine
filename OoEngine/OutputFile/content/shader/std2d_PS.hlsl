@@ -1,5 +1,19 @@
 #include "struct.hlsli"
 
+struct VS_IN
+{
+    float3 vPos : POSITION; // Sementic
+    float4 vColor : COLOR;
+    float2 vUV : TEXCOORD;
+};
+
+struct VS_OUT
+{
+    float4 vPosition : SV_Position;
+    float4 vColor : COLOR;
+    float2 vUV : TEXCOORD;
+};
+
 float4 main(VS_OUT _input) : SV_Target
 { 
     //float4 vColor = g_tex_0.Sample(g_sam_0, _input.vUV);

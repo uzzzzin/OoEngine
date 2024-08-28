@@ -1,5 +1,19 @@
 #include "struct.hlsli"
 
+struct VS_IN
+{
+    float3 vPos : POSITION; // Sementic
+    float4 vColor : COLOR;
+    float2 vUV : TEXCOORD;
+};
+
+struct VS_OUT
+{
+    float4 vPosition : SV_Position;
+    float4 vColor : COLOR;
+    float2 vUV : TEXCOORD;
+};
+
 VS_OUT main(VS_IN _input)
 {
     VS_OUT output = (VS_OUT) 0.f;
