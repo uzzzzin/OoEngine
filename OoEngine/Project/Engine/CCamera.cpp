@@ -2,8 +2,15 @@
 #include "CCamera.h"
 
 #include "CDevice.h"
-
 #include "CTransform.h"
+
+#include "CRenderMgr.h"
+#include "CLevelMgr.h"
+#include "CLevel.h"
+#include "CLayer.h"
+
+#include "CGameObject.h"
+
 CCamera::CCamera()
 	: CComponent(COMPONENT_TYPE::CAMERA)
 	, m_ProjType(PROJ_TYPE::PERSPECTIVE)
@@ -13,6 +20,7 @@ CCamera::CCamera()
 	, m_AspectRatio(1.f)
 	, m_Far(10000.f)
 	, m_Near(1.f)
+	, m_bLayerRenderActive(0)
 {
 	Vec2 vResol = CDevice::GetInst()->GetRenderResolution();
 	m_AspectRatio = vResol.x / vResol.y;
@@ -21,7 +29,6 @@ CCamera::CCamera()
 CCamera::~CCamera()
 {
 }
-
 
 void CCamera::finaltick()
 {
@@ -56,8 +63,58 @@ void CCamera::finaltick()
 	{
 		m_matProj = XMMatrixPerspectiveFovLH(m_FOV, m_AspectRatio, m_Near, m_Far);
 	}
+}
 
+void CCamera::render()
+{
 	// 계산한 view 행렬과 proj 행렬을 전역변수에 담아둔다.
 	g_Transform.matView = m_matView;
 	g_Transform.matProj = m_matProj;
+
+	CLevel* pCurLevel = CUR_LEVEL;
+
+	for (int i = 0; i < LAYER_MAX; ++i)
+	{
+		// 카메라가 찍도록 설정된 Layer 가 아니면 무시
+		if (false == (m_bLayerRenderActive & (1 << i)))
+			continue;
+
+		CLayer* pLayer = pCurLevel->GetLayer(i);
+		const vector<CGameObject*>& vecObjects = pLayer->GetLayerObjects();
+		for (size_t i = 0; i < vecObjects.size(); ++i)
+		{
+			vecObjects[i]->render();
+		}
+	}
+}
+
+
+void CCamera::SetCameraPriority(int _Priority)
+{
+	CRenderMgr::GetInst()->RegisterCamera(this, _Priority);
+}
+
+void CCamera::LayerRenderActive(UINT _LayerNum, bool _bCheck)
+{
+	if (_bCheck)
+	{
+		m_bLayerRenderActive |= (1 << _LayerNum);
+	}
+	else
+	{
+		m_bLayerRenderActive &= ~(1 << _LayerNum);
+	}
+}
+
+void CCamera::LayerRenderActive(const wstring& _strLayerName, bool _bCheck)
+{
+	CLevel* pCurLevel = CUR_LEVEL;
+	CLayer* pLayer = pCurLevel->GetLayer(_strLayerName);
+
+	if (nullptr == pLayer)
+		return;
+
+	int LayerNum = pLayer->GetLayerNum();
+	LayerRenderActive(LayerNum, _bCheck);
+
 }

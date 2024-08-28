@@ -16,7 +16,6 @@ private:
     void begin();
     void tick();
     void finaltick();
-    void render();
 
 public:
     void RemoveGOInLayer(CGameObject* _Object); // 특정 오브젝트를 레이어에서 제거하고 무소속으로
@@ -24,6 +23,11 @@ public:
 
 private:
     void AddObject(CGameObject* _Object, bool _bChildLayerMove);
+
+public:
+    int GetLayerNum() { return m_iLayerNum; }
+    const vector<CGameObject*>& GetParentObjects() { return  m_vecParentGO; }
+    const vector<CGameObject*>& GetLayerObjects() { return m_vecLayerGO; }
 
 public:
     CLayer();

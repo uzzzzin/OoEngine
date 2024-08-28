@@ -22,6 +22,7 @@
   .\Project\Engine\CPathMgr.h
   .\Project\Engine\CPlayerScript.h
   .\Project\Engine\CRenderComponent.h
+  .\Project\Engine\CRenderMgr.h
   .\Project\Engine\CScript.h
   .\Project\Engine\CShader.h
   .\Project\Engine\CTaskMgr.h
@@ -34,11 +35,11 @@
   .\Project\Engine\Ptr.h
   .\Project\Engine\singleton.h
   .\Project\Engine\struct.h
-  36개 파일이 복사되었습니다.
+  37개 파일이 복사되었습니다.
   .\Project\Engine\std2d_PS.hlsl
   .\Project\Engine\std2d_VS.hlsl
   2개 파일이 복사되었습니다.
   .\Project\Engine\struct.hlsli
   1개 파일이 복사되었습니다.
-  CLayer.cpp
+  CLevelMgr.cpp
   Engine.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\Engine_debug.lib

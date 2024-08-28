@@ -28,7 +28,9 @@ public:
     void SetRelativePos(Vec3 _Pos) { m_vRelativePos = _Pos; }
     void SetRelativeScale(Vec3 _Scale) { m_vRelativeScale = _Scale; }
     void SetRelativeRotation(Vec3 _Rotation) { m_vRelativeRotation = _Rotation; }
+    void SetWorldMat(const Matrix _matWorld) { m_matWorld = _matWorld; }
     void SetAbsolute(bool _bAbsolute) { m_bAbsolute = _bAbsolute; }
+
 
 public:
     CTransform();

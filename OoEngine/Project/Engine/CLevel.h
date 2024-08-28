@@ -17,10 +17,12 @@ public:
 	void begin();
 	void tick();
 	void finaltick();
-	void render();
 
 	void AddObject(CGameObject* _Object, int _LayerNum, bool _bChildLayerMove = true);
+	void AddObject(CGameObject* _Object, wstring _strLayerName, bool _bChildLayerMove = true);
+
 	CLayer* GetLayer(int _LayerNum) { return m_arrLayers[_LayerNum]; }
+	CLayer* GetLayer(const wstring& _strLayerName);
 
 public:
 	CLevel();

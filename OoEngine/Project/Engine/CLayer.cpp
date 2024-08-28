@@ -50,14 +50,6 @@ void CLayer::finaltick()
 	}
 }
 
-void CLayer::render()
-{
-	for (size_t i = 0; i < m_vecLayerGO.size(); ++i)
-	{
-		m_vecLayerGO[i]->render();
-	}
-}
-
 void CLayer::AddObject(CGameObject* _Object, bool _bChildLayerMove)
 {
 	// 최상위 부모GO인 경우 (부모GO가 없어요)

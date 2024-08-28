@@ -51,15 +51,28 @@ void CLevel::finaltick()
 	}
 }
 
-void CLevel::render()
-{
-	for (int i = 0; i < LAYER_MAX; ++i)
-	{
-		m_arrLayers[i]->render();
-	}
-}
-
 void CLevel::AddObject(CGameObject* _Object, int _LayerIdx, bool _bChildLayerMove)
 {
 	m_arrLayers[_LayerIdx]->AddObject(_Object, _bChildLayerMove);
+}
+
+void CLevel::AddObject(CGameObject* _Object, wstring _strLayerName, bool _bChildLayerMove)
+{
+	CLayer* pLayer = GetLayer(_strLayerName);
+	if (nullptr == pLayer)
+		return;
+
+	pLayer->AddObject(_Object, _bChildLayerMove);
+}
+
+CLayer* CLevel::GetLayer(const wstring& _strLayerName)
+{
+	for (int i = 0; i < LAYER_MAX; ++i)
+	{
+		if (_strLayerName == m_arrLayers[i]->GetName())
+		{
+			return m_arrLayers[i];
+		}
+	}
+	return nullptr;
 }

@@ -118,6 +118,9 @@
     <Filter Include="06. Asset\Material">
       <UniqueIdentifier>{e532bb4a-96b7-482b-893f-be5906ec6d2e}</UniqueIdentifier>
     </Filter>
+    <Filter Include="04. Manager\Render Manager">
+      <UniqueIdentifier>{2d27b633-5da4-45f6-9273-4b6ca6dd978e}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -234,6 +237,9 @@
     <ClInclude Include="Ptr.h">
       <Filter>06. Asset</Filter>
     </ClInclude>
+    <ClInclude Include="CRenderMgr.h">
+      <Filter>04. Manager\Render Manager</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Engine.cpp">
@@ -334,6 +340,12 @@
     </ClCompile>
     <ClCompile Include="CMaterial.cpp">
       <Filter>06. Asset\Material</Filter>
+    </ClCompile>
+    <ClCompile Include="CRenderMgr.cpp">
+      <Filter>04. Manager\Render Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="CRenderMgr_Init.cpp">
+      <Filter>04. Manager\Render Manager</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

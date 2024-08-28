@@ -10,6 +10,7 @@
 #include "CLevelMgr.h"
 #include "CTaskMgr.h"
 #include "CGC.h"
+#include "CRenderMgr.h"
 
 CEngine::CEngine()
 	: m_hMainWnd(nullptr)
@@ -42,6 +43,7 @@ int CEngine::init(HWND _hWnd, Vec2 _Resolution)
 	CTimeMgr::GetInst()->init();
 	CKeyMgr::GetInst()->init();
 	CAssetMgr::GetInst()->init();
+	CRenderMgr::GetInst()->init();
 	CLevelMgr::GetInst()->init();
 	
 	return S_OK;
@@ -55,7 +57,7 @@ void CEngine::tick()
 
 	//! Level Update
 	CLevelMgr::GetInst()->tick();
-	CLevelMgr::GetInst()->render();
+	CRenderMgr::GetInst()->tick();
 
 	// GC
 	CGC::GetInst()->tick();
