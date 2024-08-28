@@ -44,5 +44,7 @@
   4개 파일이 복사되었습니다.
   .\Project\Engine\struct.hlsli
   1개 파일이 복사되었습니다.
-  CRenderMgr.cpp
+  CCollider2D.cpp
+  CPlayerScript.cpp
+  코드를 생성하고 있습니다...
   Engine.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\Engine_debug.lib
