@@ -3,6 +3,7 @@
 
 #include "CDevice.h"
 #include "CAssetMgr.h"
+#include "CCollisionMgr.h"
 
 #include "CLevel.h"
 #include "CLayer.h"
@@ -40,6 +41,10 @@ void CLevelMgr::init()
 	m_CurLevel->GetLayer(4)->SetName(L"Monster");
 	m_CurLevel->GetLayer(31)->SetName(L"UI");
 
+	// 中宜 竺舛
+	CCollisionMgr::GetInst()->LayerCollisionActive(L"Player", L"Monster");
+	CCollisionMgr::GetInst()->LayerCollisionActive(L"Monster", L"Monster");
+
 	// Main Camera Object 持失
 	CGameObject* pCamObj = new CGameObject;
 	pCamObj->SetName(L"MainCamera");
@@ -70,7 +75,7 @@ void CLevelMgr::init()
 
 	m_CurLevel->AddObject(pCamObj, 0);
 
-	// Test GO 持失
+	// Test Player GO 持失
 	CGameObject* pObj = nullptr;
 	pObj = new CGameObject;
 	pObj->SetName(L"Player");
@@ -93,7 +98,27 @@ void CLevelMgr::init()
 	Ptr<CTexture> pTex = CAssetMgr::GetInst()->Load<CTexture>(L"PlayerTexture", L"texture\\Character.png");
 	pObj->MeshRender()->GetMaterial()->SetTexParam(TEX_0, pTex);
 
-	m_CurLevel->AddObject(pObj, L"Default", false);
+	m_CurLevel->AddObject(pObj, L"Player", false);
+
+	// Test Monster GO 持失
+	pObj = new CGameObject;
+	pObj->SetName(L"Monster");
+
+	pObj->AddComponent(new CTransform);
+	pObj->AddComponent(new CMeshRender);
+	pObj->AddComponent(new CCollider2D);
+
+	pObj->Transform()->SetRelativePos(Vec3(500.f, 0.f, 500.f));
+	pObj->Transform()->SetRelativeScale(Vec3(100.f, 100.f, 1.f));
+
+	pObj->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"CircleMesh"));
+	pObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DMtrl"));
+
+	pObj->Collider2D()->SetAbsolute(false);
+	pObj->Collider2D()->SetOffsetScale(Vec2(1.f, 1.f));
+	pObj->Collider2D()->SetOffsetPos(Vec2(0.f, 0.f));
+
+	m_CurLevel->AddObject(pObj, L"Monster", false);
 
 	// Test UI GO 持失
 	pObj = new CGameObject;

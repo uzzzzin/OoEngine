@@ -14,6 +14,20 @@ CCollider2D::~CCollider2D()
 {
 }
 
+void CCollider2D::BeginOverlap(CCollider2D* _OtherCollider)
+{
+	++m_CollisionCount;
+}
+
+void CCollider2D::Overlap(CCollider2D* _OtherCollider)
+{
+}
+
+void CCollider2D::EndOverlap(CCollider2D* _OtherCollider)
+{
+	--m_CollisionCount;
+}
+
 void CCollider2D::finaltick()
 {
 	// 충돌체의 로컬 행렬 계산
@@ -37,6 +51,13 @@ void CCollider2D::finaltick()
 		m_matColWorld *= matObjWorld;
 	}
 
-	// 임시 강제 생성
-	GamePlayStatic::DrawDebugRect(m_matColWorld, Vec3(0.f, 1.f, 0.f), false);
+	// 충돌중이면 Red, 충돌하고 있지 않으면 Green
+	if (0 == m_CollisionCount)
+	{
+		GamePlayStatic::DrawDebugRect(m_matColWorld, Vec3(0.f, 1.f, 0.f), false);
+	}
+	else
+	{
+		GamePlayStatic::DrawDebugRect(m_matColWorld, Vec3(1.f, 0.f, 0.f), false);
+	}
 }

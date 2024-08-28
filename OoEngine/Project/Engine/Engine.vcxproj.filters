@@ -121,6 +121,9 @@
     <Filter Include="04. Manager\Garbage Collector">
       <UniqueIdentifier>{990d24c2-96c8-4361-aa82-558a320e3133}</UniqueIdentifier>
     </Filter>
+    <Filter Include="04. Manager\Collision Manager">
+      <UniqueIdentifier>{a3024d1e-0959-4066-801e-c8a6668347a4}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -243,6 +246,9 @@
     <ClInclude Include="CCollider2D.h">
       <Filter>08. Component\02. Collider2D</Filter>
     </ClInclude>
+    <ClInclude Include="CCollisionMgr.h">
+      <Filter>04. Manager\Collision Manager</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Engine.cpp">
@@ -352,6 +358,9 @@
     </ClCompile>
     <ClCompile Include="CCollider2D.cpp">
       <Filter>08. Component\02. Collider2D</Filter>
+    </ClCompile>
+    <ClCompile Include="CCollisionMgr.cpp">
+      <Filter>04. Manager\Collision Manager</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

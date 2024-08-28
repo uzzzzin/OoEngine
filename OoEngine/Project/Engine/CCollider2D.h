@@ -31,6 +31,12 @@ public:
     bool IsAbsolute() { return m_bAbsolute; }
     Vec2 GetOffsetPos() { return Vec2(m_vOffsetPos.x, m_vOffsetPos.y); }
     Vec2 GetOffsetScale() { return Vec2(m_vOffsetScale.x, m_vOffsetScale.y); }
+    const Matrix& GetColliderWorldMat() { return m_matColWorld; }
+
+public:
+    void BeginOverlap(CCollider2D* _OtherCollider);
+    void Overlap(CCollider2D* _OtherCollider);
+    void EndOverlap(CCollider2D* _OtherCollider);
 
 public:
     virtual void finaltick() override;

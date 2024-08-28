@@ -2,6 +2,7 @@
   .\Project\Engine\CAssetMgr.h
   .\Project\Engine\CCamera.h
   .\Project\Engine\CCameraMoveScript.h
+  .\Project\Engine\CCollider2D.h
   .\Project\Engine\CComponent.h
   .\Project\Engine\CConstBuffer.h
   .\Project\Engine\CDevice.h
@@ -22,6 +23,7 @@
   .\Project\Engine\CPathMgr.h
   .\Project\Engine\CPlayerScript.h
   .\Project\Engine\CRenderComponent.h
+  .\Project\Engine\CRenderMgr.h
   .\Project\Engine\CScript.h
   .\Project\Engine\CShader.h
   .\Project\Engine\CTaskMgr.h
@@ -31,23 +33,56 @@
   .\Project\Engine\define.h
   .\Project\Engine\func.h
   .\Project\Engine\global.h
+  .\Project\Engine\Ptr.h
   .\Project\Engine\singleton.h
   .\Project\Engine\struct.h
-  35개 파일이 복사되었습니다.
+  38개 파일이 복사되었습니다.
+  .\Project\Engine\debug_PS.hlsl
+  .\Project\Engine\debug_VS.hlsl
   .\Project\Engine\std2d_PS.hlsl
   .\Project\Engine\std2d_VS.hlsl
-  2개 파일이 복사되었습니다.
+  4개 파일이 복사되었습니다.
   .\Project\Engine\struct.hlsli
   1개 파일이 복사되었습니다.
+  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\debug_PS.cso
+  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\debug_VS.cso
+  pch.cpp
+  CAsset.cpp
+  CAssetMgr.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.cpp(103,20): warning C4018: '<=': signed 또는 unsigned가 일치하지 않습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.cpp(114,20): warning C4018: '<': signed 또는 unsigned가 일치하지 않습니다.
   CCamera.cpp
+  CCameraMoveScript.cpp
+  CCollider2D.cpp
+  CComponent.cpp
   CConstBuffer.cpp
   CDevice.cpp
   CEngine.cpp
+  CEntity.cpp
+  CGameObject.cpp
+  CGC.cpp
   CGraphicsShader.cpp
+  CKeyMgr.cpp
+  CLayer.cpp
+  CLevel.cpp
   CLevelMgr.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.cpp(370,38): error C2512: 'CConstBuffer': 사용할 수 있는 적절한 기본 생성자가 없습니다.
   CMaterial.cpp
   CMesh.cpp
+  CMeshRender.cpp
+  컴파일하고 있습니다...
+  CMissileScript.cpp
+  CPathMgr.cpp
+  CPlayerScript.cpp
+  CRenderComponent.cpp
+  CRenderMgr.cpp
+  CRenderMgr_Init.cpp
+  CScript.cpp
+  CShader.cpp
+  CTaskMgr.cpp
   CTexture.cpp
+  CTimeMgr.cpp
   CTransform.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTransform.cpp(84,7): error C2660: 'CConstBuffer::UpdateData': 함수는 1개의 인수를 사용하지 않습니다.
+  Engine.cpp
+  extern.cpp
+  func.cpp
+  Engine.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\Engine.lib
