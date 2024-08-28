@@ -22,19 +22,20 @@ void GamePlayStatic::DestroyGameObject(CGameObject* _Target)
 	CTaskMgr::GetInst()->AddTask(task);
 }
 
-void GamePlayStatic::DrawDebugRect(const Matrix& _WorldMat, Vec3 _Color, bool _bDepthTest, float _Duration)
+void GamePlayStatic::DrawDebugRect(const Matrix& _WorldMat, Vec3 _Color, bool _bDepthTest, float _LifeTime)
 {
 	tDebugShapeInfo info = {};
 	info.eShape = DEBUG_SHAPE::RECT;
 	info.matWorld = _WorldMat;
 	info.vColor = _Color;
 	info.bDepthTest = _bDepthTest;
-	info.fDuration = _Duration;
+	info.fLifeTime = _LifeTime;
+	//info.fDuration = _Duration;
 
 	CRenderMgr::GetInst()->AddDebugShapeInfo(info);
 }
 
-void GamePlayStatic::DrawDebugRect(Vec3 _vWorldPos, Vec3 _vWorldScale, Vec3 _vWorldRot, Vec3 _Color, bool _bDepthTest, float _Duration)
+void GamePlayStatic::DrawDebugRect(Vec3 _vWorldPos, Vec3 _vWorldScale, Vec3 _vWorldRot, Vec3 _Color, bool _bDepthTest, float _LifeTime)
 {
 	tDebugShapeInfo info = {};
 	info.eShape = DEBUG_SHAPE::RECT;
@@ -49,7 +50,8 @@ void GamePlayStatic::DrawDebugRect(Vec3 _vWorldPos, Vec3 _vWorldScale, Vec3 _vWo
 
 	info.vColor = _Color;
 	info.bDepthTest = _bDepthTest;
-	info.fDuration = _Duration;
+	info.fLifeTime = _LifeTime;
+	//info.fDuration = _Duration;
 
 	CRenderMgr::GetInst()->AddDebugShapeInfo(info);
 }

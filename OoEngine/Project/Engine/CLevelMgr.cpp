@@ -107,7 +107,7 @@ void CLevelMgr::init()
 
 	m_CurLevel->AddObject(pObj, L"UI", false);
 	
-	//GamePlayStatic::DrawDebugRect(Vec3(0.f, 0.f, 500.f), Vec3(100.f, 100.f, 1.f), Vec3(0.f, 0.f, 0.f),Vec3(50.f, 50.f, 200.f),false, 100.f);
+	GamePlayStatic::DrawDebugRect(Vec3(0.f, 0.f, 500.f), Vec3(100.f, 100.f, 1.f), Vec3(0.f, 0.f, 0.f),Vec3(50.f, 50.f, 200.f),false, 2.f);
 
 	//! Test Part End !
 }

@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "CRenderMgr.h"
 
+#include "CTimeMgr.h"
 #include "CDevice.h"
 
 #include "CCamera.h"
@@ -59,7 +60,7 @@ void CRenderMgr::render_debug()
 	g_Transform.matProj = m_vecCam[0]->GetProjMat();
 
 	list<tDebugShapeInfo>::iterator iter = m_DbgShapeInfo.begin();
-	for (; iter != m_DbgShapeInfo.end(); ++iter)
+	for (; iter != m_DbgShapeInfo.end();)
 	{
 		switch ((*iter).eShape)
 		{
@@ -84,5 +85,15 @@ void CRenderMgr::render_debug()
 		m_debugGO->Transform()->UpdateData();
 
 		m_debugGO->render();
+
+		(*iter).fDuration += DT;
+		if ((*iter).fLifeTime <= (*iter).fDuration)
+		{
+			iter = m_DbgShapeInfo.erase(iter);
+		}
+		else
+		{
+			++iter;
+		}
 	}
 }
