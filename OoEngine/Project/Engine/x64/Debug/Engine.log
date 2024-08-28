@@ -2,6 +2,7 @@
   .\Project\Engine\CAssetMgr.h
   .\Project\Engine\CCamera.h
   .\Project\Engine\CCameraMoveScript.h
+  .\Project\Engine\CCollider2D.h
   .\Project\Engine\CComponent.h
   .\Project\Engine\CConstBuffer.h
   .\Project\Engine\CDevice.h
@@ -35,7 +36,7 @@
   .\Project\Engine\Ptr.h
   .\Project\Engine\singleton.h
   .\Project\Engine\struct.h
-  37개 파일이 복사되었습니다.
+  38개 파일이 복사되었습니다.
   .\Project\Engine\debug_PS.hlsl
   .\Project\Engine\debug_VS.hlsl
   .\Project\Engine\std2d_PS.hlsl
@@ -43,44 +44,5 @@
   4개 파일이 복사되었습니다.
   .\Project\Engine\struct.hlsli
   1개 파일이 복사되었습니다.
-  pch.cpp
-  CAsset.cpp
-  CAssetMgr.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.cpp(84,20): warning C4018: '<=': signed 또는 unsigned가 일치하지 않습니다.
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.cpp(95,20): warning C4018: '<': signed 또는 unsigned가 일치하지 않습니다.
-  CCamera.cpp
-  CCameraMoveScript.cpp
-  CComponent.cpp
-  CConstBuffer.cpp
-  CDevice.cpp
-  CEngine.cpp
-  CEntity.cpp
-  CGC.cpp
-  CGameObject.cpp
-  CGraphicsShader.cpp
-  CKeyMgr.cpp
-  CLayer.cpp
-  CLevel.cpp
-  CLevelMgr.cpp
-  CMaterial.cpp
-  CMesh.cpp
-  CMeshRender.cpp
-  CMissileScript.cpp
-  코드를 생성하고 있습니다...
-  컴파일하고 있습니다...
-  CPathMgr.cpp
-  CPlayerScript.cpp
-  CRenderComponent.cpp
   CRenderMgr.cpp
-  CRenderMgr_Init.cpp
-  CScript.cpp
-  CShader.cpp
-  CTaskMgr.cpp
-  CTexture.cpp
-  CTimeMgr.cpp
-  CTransform.cpp
-  Engine.cpp
-  extern.cpp
-  func.cpp
-  코드를 생성하고 있습니다...
   Engine.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\Engine_debug.lib

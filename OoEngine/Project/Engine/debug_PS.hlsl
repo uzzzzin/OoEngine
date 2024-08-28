@@ -24,6 +24,8 @@ float4 main(VS_OUT _input) : SV_Target
         discard;
     }
     
-    vDebugColor = float4(1.f, 1.f, 0.f, 1.f);
+    vDebugColor = g_vec4_0;
+    vDebugColor.a = 1.f;
+    
     return vDebugColor;
 }

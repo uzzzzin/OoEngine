@@ -73,6 +73,27 @@ void CTransform::finaltick()
 	}
 }
 
+Vec3 CTransform::GetWorldScale()
+{
+	CGameObject* pParent = GetOwner()->GetParent();
+	Vec3 vScale = m_vRelativeScale;
+
+	while (pParent)
+	{
+		if (!m_bAbsolute) // 부모의 Scale에 영향을 받을 때
+		{
+			vScale *= pParent->Transform()->GetRelativeScale();
+			pParent = pParent->GetParent();
+		}
+		else // 부모의 Scale 영향을 받지 않을 때
+		{
+			break;
+		}
+	}
+
+	return vScale;
+}
+
 void CTransform::UpdateData()
 {
 	g_Transform.matWorld = m_matWorld;

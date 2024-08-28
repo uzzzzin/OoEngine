@@ -112,14 +112,14 @@
     <Filter Include="04. Manager\Task Manager">
       <UniqueIdentifier>{64efdc00-67b8-4cc4-ad0f-a4af6850eadc}</UniqueIdentifier>
     </Filter>
-    <Filter Include="04. Manager\G C">
-      <UniqueIdentifier>{990d24c2-96c8-4361-aa82-558a320e3133}</UniqueIdentifier>
-    </Filter>
     <Filter Include="06. Asset\Material">
       <UniqueIdentifier>{e532bb4a-96b7-482b-893f-be5906ec6d2e}</UniqueIdentifier>
     </Filter>
     <Filter Include="04. Manager\Render Manager">
       <UniqueIdentifier>{2d27b633-5da4-45f6-9273-4b6ca6dd978e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="04. Manager\Garbage Collector">
+      <UniqueIdentifier>{990d24c2-96c8-4361-aa82-558a320e3133}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -229,7 +229,7 @@
       <Filter>Scripts</Filter>
     </ClInclude>
     <ClInclude Include="CGC.h">
-      <Filter>04. Manager\G C</Filter>
+      <Filter>04. Manager\Garbage Collector</Filter>
     </ClInclude>
     <ClInclude Include="CMaterial.h">
       <Filter>06. Asset\Material</Filter>
@@ -239,6 +239,9 @@
     </ClInclude>
     <ClInclude Include="CRenderMgr.h">
       <Filter>04. Manager\Render Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="CCollider2D.h">
+      <Filter>08. Component\02. Collider2D</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -336,7 +339,7 @@
       <Filter>Scripts</Filter>
     </ClCompile>
     <ClCompile Include="CGC.cpp">
-      <Filter>04. Manager\G C</Filter>
+      <Filter>04. Manager\Garbage Collector</Filter>
     </ClCompile>
     <ClCompile Include="CMaterial.cpp">
       <Filter>06. Asset\Material</Filter>
@@ -346,6 +349,9 @@
     </ClCompile>
     <ClCompile Include="CRenderMgr_Init.cpp">
       <Filter>04. Manager\Render Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="CCollider2D.cpp">
+      <Filter>08. Component\02. Collider2D</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

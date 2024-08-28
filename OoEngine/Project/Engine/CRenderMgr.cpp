@@ -81,6 +81,7 @@ void CRenderMgr::render_debug()
 		}
 
 		m_debugGO->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"DebugMtrl"));
+		m_debugGO->MeshRender()->GetMaterial()->SetScalarParam(VEC4_0, (*iter).vColor);
 		m_debugGO->Transform()->SetWorldMat((*iter).matWorld);
 		m_debugGO->Transform()->UpdateData();
 

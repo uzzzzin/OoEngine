@@ -11,7 +11,7 @@ private:
     Vec3    m_arrWorldDir[3];
 
     Matrix  m_matWorld;
-    bool    m_bAbsolute; // 절대적인 scale 인지 (this GO가 부모 GO의 스케일(transform scale) 영향을 받으면 false)
+    bool    m_bAbsolute; // 절대적인 scale 인지 (this GO가 부모 GO의 스케일(scale) 영향을 받으면 false)
 
 public:
     virtual void UpdateData() override;
@@ -24,6 +24,9 @@ public:
     const Matrix& GetWorldMat() { return m_matWorld; }
     Vec3 GetLocalDir(DIR_TYPE _type) { return m_arrLocalDir[(UINT)_type]; }
     Vec3 GetWorldDir(DIR_TYPE _type) { return m_arrWorldDir[(UINT)_type]; }
+    Vec3 GetWorldPos() { return m_matWorld.Translation(); }
+    Vec3 GetWorldScale();
+    //Vec3 GetWorldRot();
 
     void SetRelativePos(Vec3 _Pos) { m_vRelativePos = _Pos; }
     void SetRelativeScale(Vec3 _Scale) { m_vRelativeScale = _Scale; }

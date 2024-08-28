@@ -77,6 +77,7 @@ void CLevelMgr::init()
 
 	pObj->AddComponent(new CTransform);
 	pObj->AddComponent(new CMeshRender);
+	pObj->AddComponent(new CCollider2D);
 	pObj->AddComponent(new CPlayerScript);
 
 	pObj->Transform()->SetRelativePos(Vec3(0.f, 0.f, 500.f));
@@ -84,8 +85,10 @@ void CLevelMgr::init()
 
 	pObj->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
 	pObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DMtrl"));
-	
-	//pObj->MeshRender()->GetMaterial()->SetScalarParam(FLOAT_0, 0.f);
+
+	pObj->Collider2D()->SetAbsolute(false);
+	pObj->Collider2D()->SetOffsetScale(Vec2(1.f, 1.f));
+	pObj->Collider2D()->SetOffsetPos(Vec2(0.f, 0.f));
 
 	Ptr<CTexture> pTex = CAssetMgr::GetInst()->Load<CTexture>(L"PlayerTexture", L"texture\\Character.png");
 	pObj->MeshRender()->GetMaterial()->SetTexParam(TEX_0, pTex);
@@ -107,8 +110,6 @@ void CLevelMgr::init()
 
 	m_CurLevel->AddObject(pObj, L"UI", false);
 	
-	GamePlayStatic::DrawDebugRect(Vec3(0.f, 0.f, 500.f), Vec3(100.f, 100.f, 1.f), Vec3(0.f, 0.f, 0.f),Vec3(50.f, 50.f, 200.f),false, 2.f);
-
 	//! Test Part End !
 }
 
