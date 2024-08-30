@@ -83,6 +83,7 @@ void CLevelMgr::init()
 	pObj->AddComponent(new CTransform);
 	pObj->AddComponent(new CMeshRender);
 	pObj->AddComponent(new CCollider2D);
+	pObj->AddComponent(new CAnimator2D);
 	pObj->AddComponent(new CPlayerScript);
 
 	pObj->Transform()->SetRelativePos(Vec3(0.f, 0.f, 500.f));
@@ -97,6 +98,16 @@ void CLevelMgr::init()
 
 	Ptr<CTexture> pTex = CAssetMgr::GetInst()->Load<CTexture>(L"PlayerTexture", L"texture\\Character.png");
 	pObj->MeshRender()->GetMaterial()->SetTexParam(TEX_0, pTex);
+
+	//Ptr<CTexture> pAltasTex = CAssetMgr::GetInst()->Load<CTexture>(L"AnimAtlasTex", L"texture\\Ex.png");
+	//pObj->Animator2D()->Create(L"Explosion", pAltasTex,
+	//	 Vec2(320.f, 240.f), Vec2(0.f, 0.f), Vec2(0.f, 0.f), 90, 24.f);
+
+	Ptr<CTexture> pAltasTex = CAssetMgr::GetInst()->Load<CTexture>(L"AnimAtlasTex", L"texture\\link.png");
+	pObj->Animator2D()->Create(L"Explosion", pAltasTex, Vec2(120.f, 130.f), Vec2(0.f, 0.f)
+		, Vec2(0.f, 0.f), 3, 10);
+
+	pObj->Animator2D()->Play(L"Explosion");
 
 	m_CurLevel->AddObject(pObj, L"Player", false);
 

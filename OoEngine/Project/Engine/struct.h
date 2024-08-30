@@ -45,6 +45,7 @@ struct tTransformConstBuffer
 
 extern tTransformConstBuffer g_Transform;
 
+// CB_TYPE::MATERIAL_CONST
 struct tMaterialConstBuffer
 {
 	int iArr[4];
@@ -56,4 +57,14 @@ struct tMaterialConstBuffer
 	int	bTex[TEX_PARAM::END]; // bool
 
 	int iPadding[2];
+};
+
+// CB_TYPE::ANIM2D_DATA
+struct tAnimData2D
+{
+	Vec2 vSlizeSize;
+	Vec2 vLeftTop;
+	Vec2 vOffset;
+	int  UseAnim2D;
+	int	 iPadding;
 };

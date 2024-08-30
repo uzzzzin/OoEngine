@@ -7,6 +7,7 @@
 
 #include "CGameObject.h"
 #include "CTransform.h"
+#include "CAnimator2D.h"
 
 CMeshRender::CMeshRender()
 	: CRenderComponent(COMPONENT_TYPE::MESHRENDER)
@@ -31,18 +32,17 @@ void CMeshRender::UpdateData()
 void CMeshRender::render()
 {
 	if (nullptr == GetMesh() || nullptr == GetMaterial())
-	{	
-		if (nullptr == GetMesh())
-		{
-			return;
-		}
-		else if(nullptr == GetMaterial())
-		{
+		return;
 
-			return;
-		}
+	if (Animator2D())
+	{
+		Animator2D()->UpdateData();
 	}
-		//return;
+	else
+	{
+		Animator2D()->Clear();
+	}
+
 	UpdateData();
 	GetMesh()->render();
 }

@@ -124,6 +124,9 @@
     <Filter Include="04. Manager\Collision Manager">
       <UniqueIdentifier>{a3024d1e-0959-4066-801e-c8a6668347a4}</UniqueIdentifier>
     </Filter>
+    <Filter Include="08. Component\04. Animator2D\Anim">
+      <UniqueIdentifier>{6a3dd715-925e-48c7-994a-d64789721617}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -249,6 +252,12 @@
     <ClInclude Include="CCollisionMgr.h">
       <Filter>04. Manager\Collision Manager</Filter>
     </ClInclude>
+    <ClInclude Include="CAnim.h">
+      <Filter>08. Component\04. Animator2D\Anim</Filter>
+    </ClInclude>
+    <ClInclude Include="CAnimator2D.h">
+      <Filter>08. Component\04. Animator2D</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Engine.cpp">
@@ -361,6 +370,12 @@
     </ClCompile>
     <ClCompile Include="CCollisionMgr.cpp">
       <Filter>04. Manager\Collision Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="CAnim.cpp">
+      <Filter>08. Component\04. Animator2D\Anim</Filter>
+    </ClCompile>
+    <ClCompile Include="CAnimator2D.cpp">
+      <Filter>08. Component\04. Animator2D</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

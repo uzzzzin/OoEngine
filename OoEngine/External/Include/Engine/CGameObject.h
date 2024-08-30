@@ -34,6 +34,7 @@ public:
     GET_COMPONENT(MeshRender, MESHRENDER);
     GET_COMPONENT(Camera, CAMERA);
     GET_COMPONENT(Collider2D, COLLIDER2D);
+    GET_COMPONENT(Animator2D, ANIMATOR2D);
 
     CGameObject* GetParent() { return m_Parent; }
     void AddChild(CGameObject* _Child);
