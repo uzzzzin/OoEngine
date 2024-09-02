@@ -11,7 +11,6 @@
 
 #include "CGC.h"
 
-
 CGameObject::CGameObject()
 	: m_arrComs{}
 	, m_RenderCom(nullptr)
@@ -106,6 +105,12 @@ void CGameObject::render()
 	{
 		m_vecChild[i]->render();
 	}
+}
+
+
+void CGameObject::Destory()
+{
+	GamePlayStatic::DestroyGameObject(this);
 }
 
 void CGameObject::AddComponent(CComponent* _Component)

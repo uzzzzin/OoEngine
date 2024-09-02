@@ -27,8 +27,22 @@ private:
     bool                    m_bDead;
 
 public:
-    void AddComponent(CComponent* _Component);
+    void AddComponent(CComponent* _Component); // Add Script 포함
+
     CComponent* GetComponent(COMPONENT_TYPE _Type) { return m_arrComs[(UINT)_Type]; }
+    const vector<CScript*>& GetScripts() { return m_vecScripts; }
+
+    template<typename T>
+    T* GetScript()
+    {
+        for (size_t i = 0; i < m_vecScripts.size(); ++i)
+        {
+            if (dynamic_cast<T*>(m_vecScripts[i]))
+                return (T*)m_vecScripts[i];
+        }
+        return nullptr;
+    }
+
 
     GET_COMPONENT(Transform, TRANSFORM);
     GET_COMPONENT(MeshRender, MESHRENDER);
@@ -41,6 +55,7 @@ public:
     void DisconnectWithParent(); // 내 윗층에 있는 GO와 관계를 끊겠어요
     void DisconnectWithLayer(); // 내가 소속된 Layer를 탈퇴하겠어요
 
+    void Destory();
     bool IsDead() { return m_bDead; }
 
 public:

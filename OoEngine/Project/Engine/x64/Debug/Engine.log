@@ -47,7 +47,23 @@
   4개 파일이 복사되었습니다.
   .\Project\Engine\struct.hlsli
   1개 파일이 복사되었습니다.
+  CAnimator2D.cpp
+  CCamera.cpp
+  CCameraMoveScript.cpp
   CCollider2D.cpp
+  CCollisionMgr.cpp
+  CComponent.cpp
+  CGameObject.cpp
+  CLayer.cpp
+  CLevelMgr.cpp
   CMeshRender.cpp
+  CMissileScript.cpp
+  CPlayerScript.cpp
+  CRenderComponent.cpp
+  CRenderMgr.cpp
+  CRenderMgr_Init.cpp
+  CScript.cpp
+  CTaskMgr.cpp
+  CTransform.cpp
   코드를 생성하고 있습니다...
   Engine.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\Engine_debug.lib
