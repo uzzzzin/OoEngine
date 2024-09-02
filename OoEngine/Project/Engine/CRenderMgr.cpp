@@ -59,8 +59,8 @@ void CRenderMgr::render_debug()
 	g_Transform.matView = m_vecCam[0]->GetViewMat(); // 0번째 Cam 임시
 	g_Transform.matProj = m_vecCam[0]->GetProjMat();
 
-	list<tDebugShapeInfo>::iterator iter = m_DbgShapeInfo.begin();
-	for (; iter != m_DbgShapeInfo.end();)
+	list<tDebugShapeInfo>::iterator iter = m_debugShapeInfoList.begin();
+	for (; iter != m_debugShapeInfoList.end();)
 	{
 		switch ((*iter).eShape)
 		{
@@ -69,6 +69,9 @@ void CRenderMgr::render_debug()
 			break;
 		case DEBUG_SHAPE::CIRCLE:
 			m_debugGO->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"CircleMesh_Debug"));
+			break;
+		case DEBUG_SHAPE::CROSS:
+			m_debugGO->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"CrossMesh"));
 			break;
 		case DEBUG_SHAPE::CUBE:
 			m_debugGO->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"CubeMesh"));
@@ -82,15 +85,24 @@ void CRenderMgr::render_debug()
 
 		m_debugGO->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"DebugMtrl"));
 		m_debugGO->MeshRender()->GetMaterial()->SetScalarParam(VEC4_0, (*iter).vColor);
+
+		D3D11_PRIMITIVE_TOPOLOGY PrevTopology = m_debugGO->MeshRender()->GetMaterial()->GetShader()->GetTopology();
+		if (DEBUG_SHAPE::CROSS == (*iter).eShape)
+		{
+			// 정점 두개씩 끊어서 성분을 만듦.
+			m_debugGO->MeshRender()->GetMaterial()->GetShader()->SetTopology(D3D11_PRIMITIVE_TOPOLOGY::D3D10_PRIMITIVE_TOPOLOGY_LINELIST);
+		}
+
 		m_debugGO->Transform()->SetWorldMat((*iter).matWorld);
 		m_debugGO->Transform()->UpdateData();
-
 		m_debugGO->render();
+
+		m_debugGO->MeshRender()->GetMaterial()->GetShader()->SetTopology(PrevTopology);
 
 		(*iter).fDuration += DT;
 		if ((*iter).fLifeTime <= (*iter).fDuration)
 		{
-			iter = m_DbgShapeInfo.erase(iter);
+			iter = m_debugShapeInfoList.erase(iter);
 		}
 		else
 		{

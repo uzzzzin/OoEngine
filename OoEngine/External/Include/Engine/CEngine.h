@@ -11,6 +11,8 @@ private:
 
 public:
 	HWND GetMainWind() { return m_hMainWnd; }
+
+	void DebugFunctionCheck();
 public:
 	int	init(HWND _hWnd, Vec2 _Resolution);
 	void tick();

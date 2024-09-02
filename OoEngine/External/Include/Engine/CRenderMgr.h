@@ -11,13 +11,17 @@ class CRenderMgr :
 private:
 	vector<CCamera*>        m_vecCam;
 
-	list<tDebugShapeInfo>   m_DbgShapeInfo;
+	list<tDebugShapeInfo>   m_debugShapeInfoList;
 	CGameObject*			m_debugGO;
+	bool                    m_debugOption;
 
 
 public:
 	void RegisterCamera(CCamera* _Cam, int _Idx);
-	void AddDebugShapeInfo(const tDebugShapeInfo& _info) { m_DbgShapeInfo.push_back(_info);}
+	void AddDebugShapeInfo(const tDebugShapeInfo& _info) { m_debugShapeInfoList.push_back(_info);}
+	void SetDebugOption(bool _OnOff) { m_debugOption = _OnOff; }
+
+	bool IsDebugOption() { return m_debugOption; }
 
 public:
 	void init();

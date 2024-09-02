@@ -44,6 +44,8 @@ public:
     void SetDSType(DS_TYPE _Type) { m_DSType = _Type; }
     void SetBSType(BS_TYPE _Type) { m_BSType = _Type; }
 
+    D3D11_PRIMITIVE_TOPOLOGY GetTopology() { return m_Topology; }
+
 public:
     virtual void UpdateData();
 

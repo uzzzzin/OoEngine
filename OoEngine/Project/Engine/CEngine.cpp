@@ -66,4 +66,14 @@ void CEngine::tick()
 
 
 	CTaskMgr::GetInst()->tick();
+
+	DebugFunctionCheck();
+}
+
+void CEngine::DebugFunctionCheck()
+{
+	if (KEY_TAP(KEY::O))
+	{
+		CRenderMgr::GetInst()->IsDebugOption() ? CRenderMgr::GetInst()->SetDebugOption(false) : CRenderMgr::GetInst()->SetDebugOption(true);
+	}
 }

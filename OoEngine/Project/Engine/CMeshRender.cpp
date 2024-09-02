@@ -5,9 +5,12 @@
 #include "CGraphicsShader.h"
 #include "CMaterial.h"
 
+#include "CRenderMgr.h"
+
 #include "CGameObject.h"
 #include "CTransform.h"
 #include "CAnimator2D.h"
+
 
 CMeshRender::CMeshRender()
 	: CRenderComponent(COMPONENT_TYPE::MESHRENDER)
@@ -27,6 +30,14 @@ void CMeshRender::UpdateData()
 	}
 
 	Transform()->UpdateData();
+}
+
+void CMeshRender::finaltick()
+{
+	if (CRenderMgr::GetInst()->IsDebugOption()) // 디버그 모드 활성화 상태
+	{
+		GamePlayStatic::DrawDebugCross(Transform()->GetWorldPos(), 20.f, Vec3(1.f, 0.f, 1.f), true);
+	}
 }
 
 void CMeshRender::render()
