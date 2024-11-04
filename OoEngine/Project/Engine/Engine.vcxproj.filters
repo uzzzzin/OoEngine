@@ -127,6 +127,9 @@
     <Filter Include="08. Component\04. Animator2D\Anim">
       <UniqueIdentifier>{6a3dd715-925e-48c7-994a-d64789721617}</UniqueIdentifier>
     </Filter>
+    <Filter Include="03. Device\Structured Buffer">
+      <UniqueIdentifier>{039f1ca6-f43d-40fd-9b82-44cfaf0a3c9a}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -258,6 +261,9 @@
     <ClInclude Include="CAnimator2D.h">
       <Filter>08. Component\04. Animator2D</Filter>
     </ClInclude>
+    <ClInclude Include="CStructuredBuffer.h">
+      <Filter>03. Device\Structured Buffer</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Engine.cpp">
@@ -376,6 +382,9 @@
     </ClCompile>
     <ClCompile Include="CAnimator2D.cpp">
       <Filter>08. Component\04. Animator2D</Filter>
+    </ClCompile>
+    <ClCompile Include="CStructuredBuffer.cpp">
+      <Filter>03. Device\Structured Buffer</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
