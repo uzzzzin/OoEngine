@@ -29,6 +29,7 @@
   .\Project\Engine\CRenderMgr.h
   .\Project\Engine\CScript.h
   .\Project\Engine\CShader.h
+  .\Project\Engine\CStructuredBuffer.h
   .\Project\Engine\CTaskMgr.h
   .\Project\Engine\CTexture.h
   .\Project\Engine\CTimeMgr.h
@@ -39,7 +40,7 @@
   .\Project\Engine\Ptr.h
   .\Project\Engine\singleton.h
   .\Project\Engine\struct.h
-  41개 파일이 복사되었습니다.
+  42개 파일이 복사되었습니다.
   .\Project\Engine\debug_PS.hlsl
   .\Project\Engine\debug_VS.hlsl
   .\Project\Engine\std2d_PS.hlsl
@@ -47,12 +48,5 @@
   4개 파일이 복사되었습니다.
   .\Project\Engine\struct.hlsli
   1개 파일이 복사되었습니다.
-  CCameraMoveScript.cpp
-  CCollider2D.cpp
-  CGameObject.cpp
-  CLevelMgr.cpp
-  CMissileScript.cpp
-  CPlayerScript.cpp
-  CScript.cpp
-  코드를 생성하고 있습니다...
+  CRenderMgr_Init.cpp
   Engine.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\Engine_debug.lib

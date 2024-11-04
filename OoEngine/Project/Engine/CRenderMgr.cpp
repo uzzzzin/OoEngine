@@ -12,6 +12,8 @@
 
 CRenderMgr::CRenderMgr()
 	: m_debugGO(nullptr)
+	, m_Light2DBuffer(nullptr)
+	, m_debugOption(true)
 {
 
 }
@@ -20,6 +22,9 @@ CRenderMgr::~CRenderMgr()
 {
 	if (m_debugGO != nullptr)
 		delete m_debugGO;
+
+	if (nullptr != m_Light2DBuffer)
+		delete m_Light2DBuffer;
 }
 
 void CRenderMgr::RegisterCamera(CCamera* _Cam, int _Idx)

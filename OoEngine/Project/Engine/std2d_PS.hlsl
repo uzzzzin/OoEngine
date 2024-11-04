@@ -27,7 +27,11 @@ float4 main(VS_OUT _input) : SV_Target
     {
         if (g_btex_0)
         {
-            vColor = g_tex_0.Sample(g_sam_1, _input.vUV);
+            //vColor = g_tex_0.Sample(g_sam_1, _input.vUV);
+            
+            //! Light2D SB Test
+            vColor = g_Data[0]; // RenderMgr_Init에서 설정한 값.
+            vColor.a = 1.f;
         
             //saturate 0 ~ 1 을 넘지 않게 보정
             float fAlpha = 1.f - saturate(dot(vColor.rb, vColor.rb) / 2.f);
