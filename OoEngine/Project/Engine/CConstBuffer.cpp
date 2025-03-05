@@ -6,8 +6,7 @@
 CConstBuffer::CConstBuffer(CB_TYPE _Type)
     : m_Desc{}
 	, m_Type(_Type)
-   // , m_ElementCount()
-   // , m_ElementSize()
+	, m_BufferSize()
 {
 }
 
@@ -15,14 +14,20 @@ CConstBuffer::~CConstBuffer()
 {
 }
 
-int CConstBuffer::Create(UINT _ElementSize, UINT _ElementCount)
+int CConstBuffer::Create(UINT _bufferSize)
 {
-	m_ElementSize = _ElementSize;
-	m_ElementCount = _ElementCount;
+	m_BufferSize = _bufferSize;
+
+	// 상수 버퍼 구조체 크기가 16바이트의 배수인지 체크하기
+	if (m_BufferSize % 16 != 0)
+	{
+		MessageBox(nullptr, L"상수 버퍼 크기는 반드시 16 Byte의 배수여야 합니다!", L"Init 오류", MB_OK);
+		return E_FAIL;
+	}
 
 	m_Desc.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
-	m_Desc.StructureByteStride = m_ElementSize;
-	m_Desc.ByteWidth = m_ElementSize * m_ElementCount;
+	m_Desc.ByteWidth = m_BufferSize;
+	m_Desc.MiscFlags = 0;
 
 	m_Desc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE; // CPU도 버퍼 접근, 수정 가능
 	m_Desc.Usage = D3D11_USAGE_DYNAMIC;
@@ -37,17 +42,12 @@ int CConstBuffer::Create(UINT _ElementSize, UINT _ElementCount)
 	return S_OK;
 }
 
-void CConstBuffer::SetData(void* _Src, UINT _ElementCount)
+void CConstBuffer::SetData(void* _Src)
 {
-	if (0 == _ElementCount)
-	{
-		_ElementCount = m_ElementCount;
-	}
-
 	// CPU -> GPU
 	D3D11_MAPPED_SUBRESOURCE tSub = {};
 	CONTEXT->Map(m_CB.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &tSub);
-	memcpy(tSub.pData, _Src, m_ElementSize * _ElementCount);
+	memcpy(tSub.pData, _Src, m_Desc.ByteWidth);
 	CONTEXT->Unmap(m_CB.Get(), 0);
 }
 
