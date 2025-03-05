@@ -32,6 +32,7 @@ public:
 		typedef void (*FUNC_TYPE)(void);
 		atexit((FUNC_TYPE)(&CSingleton::Destroy));
 	}
+	CSingleton(const CSingleton& _other) = delete; // 복사 생성 막음
 	~CSingleton()
 	{
 

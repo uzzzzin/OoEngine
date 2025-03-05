@@ -33,6 +33,10 @@ int CGraphicsShader::CreateVertexShader(const wstring& _strFileName, const strin
 			char* pErrMsg = (char*)m_ErrBlob->GetBufferPointer();
 			MessageBoxA(nullptr, pErrMsg, "Vertex Shader Compile Failed!!", MB_OK);
 		}
+		else
+		{
+			MessageBox(nullptr, L"파일을 찾을 수 없습니다.", L"Vertex Shader Compile Failed!!", MB_OK);
+		}
 
 		return E_FAIL;
 	}
@@ -50,7 +54,7 @@ int CGraphicsShader::CreateVertexShader(const wstring& _strFileName, const strin
 	arrElement[0].SemanticName = "POSITION";
 	arrElement[0].SemanticIndex = 0;
 	arrElement[0].InstanceDataStepRate = 0;
-	arrElement[0].AlignedByteOffset = 0;
+	arrElement[0].AlignedByteOffset = 0; // GPU랑 공유할 정점 정보들의 현재 위치를 알게 하기 위한 offset
 	arrElement[0].Format = DXGI_FORMAT_R32G32B32_FLOAT; // float3
 
 	arrElement[1].InputSlot = 0;
@@ -108,6 +112,10 @@ int CGraphicsShader::CreatePixelShader(const wstring& _strFileName, const string
 		{
 			char* pErrMsg = (char*)m_ErrBlob->GetBufferPointer();
 			MessageBoxA(nullptr, pErrMsg, "Pixel Shader Compile Failed!!", MB_OK);
+		}
+		else
+		{
+			MessageBox(nullptr, L"파일을 찾을 수 없습니다.", L"Pixel Shader Compile Failed!!", MB_OK);
 		}
 
 		return E_FAIL;

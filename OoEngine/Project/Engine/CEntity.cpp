@@ -8,6 +8,11 @@ CEntity::CEntity()
 {
 }
 
+CEntity::CEntity(const CEntity& _Origin)
+	: m_ID(g_NextID++)
+{
+}
+
 CEntity::~CEntity()
 {
 }

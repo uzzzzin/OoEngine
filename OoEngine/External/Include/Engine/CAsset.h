@@ -37,6 +37,7 @@ private:
     }
 
 public:
+    // 기본생성자 제거
     CAsset(ASSET_TYPE _Type);
     ~CAsset();
 

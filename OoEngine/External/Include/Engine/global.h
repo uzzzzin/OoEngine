@@ -44,6 +44,7 @@ typedef Vector4 Vec4;
 
 // Engine Çì´õ
 #include "singleton.h"
+#include "enum.h"
 #include "define.h"
 #include "struct.h"
 #include "func.h"

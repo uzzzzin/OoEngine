@@ -10,12 +10,12 @@ private:
     UINT                    m_ElementSize;
     UINT                    m_ElementCount;
 
-    CB_TYPE                 m_Type;
+    CB_TYPE                 m_Type; // = Register Number
 
 public:
     int Create(UINT _ElementSize, UINT _ElementCount);
 
-    void SetData(void* _Src, UINT _ElementCount = 0);
+    void SetData(void* _Src, UINT _ElementCount = 0); // CPU -> GPU
 
     void UpdateData();
 

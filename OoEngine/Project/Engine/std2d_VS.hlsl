@@ -2,14 +2,14 @@
 
 struct VS_IN
 {
-    float3 vPos : POSITION; // Sementic
+    float3 vPos : POSITION; // (POSITION0) Sementic Idx : 0
     float4 vColor : COLOR;
     float2 vUV : TEXCOORD;
 };
 
 struct VS_OUT
 {
-    float4 vPosition : SV_Position;
+    float4 vPosition : SV_Position; // SystemValue Semamtic
     float4 vColor : COLOR;
     float2 vUV : TEXCOORD;
 };

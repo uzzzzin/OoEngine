@@ -23,7 +23,7 @@ CMesh::~CMesh()
         delete m_IdxSysMem;
 }
 
-int CMesh::Create(void* _Vtx, UINT _VtxCount, void* _Idx, UINT _IdxCount)
+int CMesh::Create(Vtx* _VtxSysMem, UINT _VtxCount, UINT* _IdxSysMem, UINT _IdxCount)
 {
     m_VtxCount = _VtxCount;
     m_IdxCount = _IdxCount;
@@ -38,7 +38,7 @@ int CMesh::Create(void* _Vtx, UINT _VtxCount, void* _Idx, UINT _IdxCount)
     m_VBDesc.Usage = D3D11_USAGE_DEFAULT;
 
     D3D11_SUBRESOURCE_DATA tSubData = {};
-    tSubData.pSysMem = _Vtx;
+    tSubData.pSysMem = _VtxSysMem;
 
     // Vertex Buffer Create
     if (FAILED(DEVICE->CreateBuffer(&m_VBDesc, &tSubData, m_VB.GetAddressOf())))
@@ -57,7 +57,7 @@ int CMesh::Create(void* _Vtx, UINT _VtxCount, void* _Idx, UINT _IdxCount)
     m_IBDesc.Usage = D3D11_USAGE_DEFAULT;
 
     tSubData = {};
-    tSubData.pSysMem = _Idx;
+    tSubData.pSysMem = _IdxSysMem;
 
     // Index Buffer Create
     if (FAILED(DEVICE->CreateBuffer(&m_IBDesc, &tSubData, m_IB.GetAddressOf())))
@@ -66,22 +66,22 @@ int CMesh::Create(void* _Vtx, UINT _VtxCount, void* _Idx, UINT _IdxCount)
         return E_FAIL;
     }
 
-    // 원본 정점정보, 인덱스 정보 저장
+    // SysMem(원본 정점정보, 인덱스 정보) 를 계속 안정적으로 들고 있기 위해 저장.
     m_VtxSysMem = new Vtx[m_VtxCount];
-    m_IdxSysMem = new UINT[m_IdxCount];
+    memcpy(m_VtxSysMem, _VtxSysMem, sizeof(Vtx) * m_VtxCount);
 
-    memcpy(m_VtxSysMem, _Vtx, sizeof(Vtx) * m_VtxCount);
-    memcpy(m_IdxSysMem, _Idx, sizeof(UINT) * m_IdxCount);
+    m_IdxSysMem = new UINT[m_IdxCount];
+    memcpy(m_IdxSysMem, _IdxSysMem, sizeof(UINT) * m_IdxCount);
 
     return 0;
 }
 
 void CMesh::UpdateData()
 {
-    UINT iStride = sizeof(Vtx);
-    UINT iOffset = 0;
+    UINT Stride = sizeof(Vtx);
+    UINT Offset = 0;
 
-    CONTEXT->IASetVertexBuffers(0, 1, m_VB.GetAddressOf(), &iStride, &iOffset);
+    CONTEXT->IASetVertexBuffers(0, 1, m_VB.GetAddressOf(), &Stride, &Offset);
     CONTEXT->IASetIndexBuffer(m_IB.Get(), DXGI_FORMAT_R32_UINT, 0);
 }
 

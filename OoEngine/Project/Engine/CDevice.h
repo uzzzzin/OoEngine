@@ -8,12 +8,13 @@ class CDevice
 	SINGLETON(CDevice)
 
 private:
-	ComPtr<ID3D11Device>			m_Device;
-	ComPtr<ID3D11DeviceContext>		m_Context;
+	//	Device, DeviceContext 차이
+	ComPtr<ID3D11Device>			m_Device;	// dx 리소스 만드는 역할
+	ComPtr<ID3D11DeviceContext>		m_Context;  // gpu에 명령 보내서 실제 렌더링 진행.
 	
-	ComPtr<IDXGISwapChain>			m_SwapChain; // 스왚체인
+	ComPtr<IDXGISwapChain>			m_SwapChain; // 스왚체인, 렌더타겟 버퍼 들고 았음.
 
-	HWND							m_RenderWnd;
+	HWND							m_RenderWnd; // 메인으로 송출되는 윈도우
 	Vec2							m_RenderResolution;
 
 	// OM(OutputMergeState)

@@ -7,7 +7,9 @@ CTimeMgr::CTimeMgr()
 	: m_Frequency{}
 	, m_PrevCount{}
 	, m_CurCount{}
-	, m_fTime(0.f)
+	, m_Time(0.f)
+	, m_AccTime(0.f)
+	, m_DTClamping(false)
 {
 
 }
@@ -18,7 +20,7 @@ CTimeMgr::~CTimeMgr()
 
 void CTimeMgr::init()
 {
-	// 초당 빈도
+	// 초당 카운트 수
 	QueryPerformanceFrequency(&m_Frequency);
 
 	QueryPerformanceCounter(&m_PrevCount);
@@ -28,27 +30,40 @@ void CTimeMgr::tick()
 {
 	QueryPerformanceCounter(&m_CurCount);
 
+	// DT = (현재 카운트 - 이전 카운트) / 초당 카운트
+	// 이전 프레임과 현재 프레임 사이의 경과된 시간을 초 단위로 변환한 값
 	m_DeltaTime = float(m_CurCount.QuadPart - m_PrevCount.QuadPart) / float(m_Frequency.QuadPart);
 
 	m_PrevCount = m_CurCount;
 
+	m_Time += m_DeltaTime;
+	m_AccTime += m_DeltaTime;
+	++m_iCall;
+
 	// DT 보정
 	if ((1.f / 60.f) < m_DeltaTime)
+	{
 		m_DeltaTime = (1.f / 60.f);
+		m_DTClamping = true;
+	}
 
 
 	// 시간 누적 ==> 1초마다 if 구문 실행
 	//TODO: window title이 아니라 imgui에서 볼 수 있게 바꾸기
-	m_fTime += m_DeltaTime;
-	if (1.f <= m_fTime)
+	if (1.f <= m_AccTime)
 	{
 		wchar_t szText[50] = {};
-		swprintf_s(szText, 50, L"DeltaTime : %f, FPS : %d", m_DeltaTime, m_iCall);
+
+		if(m_DTClamping)
+			swprintf_s(szText, 50, L"DeltaTime : %f, FPS : %d, 60으로 고정중", m_DeltaTime, m_iCall);
+		else
+			swprintf_s(szText, 50, L"DeltaTime : %f, FPS : %d", m_DeltaTime, m_iCall);
+
 		SetWindowText(CEngine::GetInst()->GetMainWind(), szText);
 
 		m_iCall = 0;
-		m_fTime = 0.f;
+		m_AccTime -= 1.f;
 	}
 
-	++m_iCall;
+	m_DTClamping = false;
 }

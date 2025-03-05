@@ -35,12 +35,13 @@
   .\Project\Engine\CTimeMgr.h
   .\Project\Engine\CTransform.h
   .\Project\Engine\define.h
+  .\Project\Engine\enum.h
   .\Project\Engine\func.h
   .\Project\Engine\global.h
   .\Project\Engine\Ptr.h
   .\Project\Engine\singleton.h
   .\Project\Engine\struct.h
-  42개 파일이 복사되었습니다.
+  43개 파일이 복사되었습니다.
   .\Project\Engine\debug_PS.hlsl
   .\Project\Engine\debug_VS.hlsl
   .\Project\Engine\std2d_PS.hlsl
@@ -48,5 +49,17 @@
   4개 파일이 복사되었습니다.
   .\Project\Engine\struct.hlsli
   1개 파일이 복사되었습니다.
-  CRenderMgr_Init.cpp
+  CAnim.cpp
+  CConstBuffer.cpp
+  CDevice.cpp
+  CMaterial.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAnim.cpp(70,18): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+  (compiling source file '/CAnim.cpp')
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAnim.cpp(71,18): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+  (compiling source file '/CAnim.cpp')
+  
+  CMesh.cpp
+  CTransform.cpp
+  Generating Code...
   Engine.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\Engine_debug.lib

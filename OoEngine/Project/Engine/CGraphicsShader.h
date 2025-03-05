@@ -4,6 +4,9 @@ class CGraphicsShader :
     public CShader
 {
 private:
+    // ID3DBlob
+    // GPU가 이해할 수 있도록 HLSL 코드(바이너리)를 컴파일하고,
+    // 그 컴파일한 결과물인 쉐이더 코드를 보관하는 역할? 위치?
     ComPtr<ID3D11VertexShader>      m_VS;
     ComPtr<ID3DBlob>                m_VSBlob;
 

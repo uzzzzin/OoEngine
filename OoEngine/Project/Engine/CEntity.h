@@ -16,5 +16,6 @@ public:
 
 public:
 	CEntity();
+	CEntity(const CEntity& _Origin);
 	virtual ~CEntity();
 };

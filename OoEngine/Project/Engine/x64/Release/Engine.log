@@ -1,8 +1,11 @@
-﻿  .\Project\Engine\CAsset.h
+﻿  .\Project\Engine\CAnim.h
+  .\Project\Engine\CAnimator2D.h
+  .\Project\Engine\CAsset.h
   .\Project\Engine\CAssetMgr.h
   .\Project\Engine\CCamera.h
   .\Project\Engine\CCameraMoveScript.h
   .\Project\Engine\CCollider2D.h
+  .\Project\Engine\CCollisionMgr.h
   .\Project\Engine\CComponent.h
   .\Project\Engine\CConstBuffer.h
   .\Project\Engine\CDevice.h
@@ -26,17 +29,19 @@
   .\Project\Engine\CRenderMgr.h
   .\Project\Engine\CScript.h
   .\Project\Engine\CShader.h
+  .\Project\Engine\CStructuredBuffer.h
   .\Project\Engine\CTaskMgr.h
   .\Project\Engine\CTexture.h
   .\Project\Engine\CTimeMgr.h
   .\Project\Engine\CTransform.h
   .\Project\Engine\define.h
+  .\Project\Engine\enum.h
   .\Project\Engine\func.h
   .\Project\Engine\global.h
   .\Project\Engine\Ptr.h
   .\Project\Engine\singleton.h
   .\Project\Engine\struct.h
-  38개 파일이 복사되었습니다.
+  43개 파일이 복사되었습니다.
   .\Project\Engine\debug_PS.hlsl
   .\Project\Engine\debug_VS.hlsl
   .\Project\Engine\std2d_PS.hlsl
@@ -46,14 +51,29 @@
   1개 파일이 복사되었습니다.
   compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\debug_PS.cso
   compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\debug_VS.cso
+  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\std2d_PS.cso
+  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\std2d_VS.cso
   pch.cpp
+  CAnim.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAnim.cpp(70,18): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+  (compiling source file '/CAnim.cpp')
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAnim.cpp(71,18): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
+  (compiling source file '/CAnim.cpp')
+  
+  CAnimator2D.cpp
   CAsset.cpp
   CAssetMgr.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.cpp(103,20): warning C4018: '<=': signed 또는 unsigned가 일치하지 않습니다.
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.cpp(114,20): warning C4018: '<': signed 또는 unsigned가 일치하지 않습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.cpp(103,20): warning C4018: '<=': signed/unsigned mismatch
+  (compiling source file '/CAssetMgr.cpp')
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.cpp(114,20): warning C4018: '<': signed/unsigned mismatch
+  (compiling source file '/CAssetMgr.cpp')
+  
   CCamera.cpp
   CCameraMoveScript.cpp
   CCollider2D.cpp
+  CCollisionMgr.cpp
   CComponent.cpp
   CConstBuffer.cpp
   CDevice.cpp
@@ -66,18 +86,24 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.cpp(114,20): warning
   CLayer.cpp
   CLevel.cpp
   CLevelMgr.cpp
+  Compiling...
   CMaterial.cpp
   CMesh.cpp
   CMeshRender.cpp
-  컴파일하고 있습니다...
   CMissileScript.cpp
   CPathMgr.cpp
   CPlayerScript.cpp
   CRenderComponent.cpp
   CRenderMgr.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.cpp(27,3): warning C4150: deletion of pointer to incomplete type 'CStructuredBuffer'; no destructor called
+  (compiling source file '/CRenderMgr.cpp')
+      C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(5,7):
+      see declaration of 'CStructuredBuffer'
+  
   CRenderMgr_Init.cpp
   CScript.cpp
   CShader.cpp
+  CStructuredBuffer.cpp
   CTaskMgr.cpp
   CTexture.cpp
   CTimeMgr.cpp

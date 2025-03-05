@@ -29,11 +29,17 @@ int CDevice::init(HWND _hWnd, Vec2 _Resolution)
 	// Device, DeviceContext 생성, 초기화
 	D3D_FEATURE_LEVEL eLevel = D3D_FEATURE_LEVEL_11_0;
 
+	UINT iFlag = 0;
+
+#ifdef _DEBUG
+	iFlag = D3D11_CREATE_DEVICE_DEBUG; // 디버깅 중일 때만 메모리 누수 추적 
+#endif
+
 	if (FAILED(D3D11CreateDevice(
 		nullptr, 
 		D3D_DRIVER_TYPE_HARDWARE, 
 		nullptr, 
-		D3D11_CREATE_DEVICE_DEBUG, 
+		iFlag,
 		nullptr,
 		0, 
 		D3D11_SDK_VERSION, 
@@ -86,8 +92,11 @@ int CDevice::init(HWND _hWnd, Vec2 _Resolution)
 	// ViewPort 설정
 	D3D11_VIEWPORT ViewportDesc = {};
 
+	// 깊이 텍스쳐의 저장 깊이
 	ViewportDesc.MinDepth = 0;
 	ViewportDesc.MaxDepth = 1.f;
+
+	// 윈도우 화면에 보여지는 영역
 	ViewportDesc.TopLeftX = 0;
 	ViewportDesc.TopLeftY = 0;
 	ViewportDesc.Width = m_RenderResolution.x;
@@ -121,7 +130,16 @@ int CDevice::CreateSwapChain()
 	DXGI_SWAP_CHAIN_DESC Desc = {};
 
 	// SwapChain 이 관리하는 BackBuffer(RenderTarget) 의 구성 정보
-	Desc.BufferCount = 1; // Double Buffering
+	//! 1. 비트 블록 전송 방식
+	// BackBuffer 개수를 하나로 유지시킨 채, 윈도우에 출력할 때 BackBuffer의 데이터를 복사해오는 방식.
+	// 윈도우와 스왚체인이 별개로 동작하는 것이기에 프레임을 고정시키지 않아도 됨.
+	
+	//! 2. 대칭 이동 프레젠테이션 방식
+	// BackBuffer 개수는 두개(그 이상도 가능?) 윈도우에 출력할 때는 BackBuffer의 데이터를 참조하도록 하고 (BackBuffer의 포인터를 윈도우에게 전달),
+	// 동시에 다른 여분의 BackBuffer에 렌더할 내용을 담는다. (Fliping)
+	// 무조건 현재 프로그램의 프레임(FPS)이 모니터의 갱신 비율로 고정되어야 함. (V-Sync)
+
+	Desc.BufferCount = 1; // BackBuffer 개수 (FrontBuffer 포함XXXXXX)
 	Desc.BufferDesc.Width = (UINT)m_RenderResolution.x;
 	Desc.BufferDesc.Height = (UINT)m_RenderResolution.y;
 	Desc.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT | DXGI_USAGE_SHADER_INPUT;
@@ -130,10 +148,12 @@ int CDevice::CreateSwapChain()
 	Desc.BufferDesc.RefreshRate.Numerator = 60;
 	Desc.BufferDesc.Scaling = DXGI_MODE_SCALING_UNSPECIFIED;
 	Desc.BufferDesc.ScanlineOrdering = DXGI_MODE_SCANLINE_ORDER_UNSPECIFIED;
-	Desc.SwapEffect = DXGI_SWAP_EFFECT_DISCARD;
+	Desc.SwapEffect = DXGI_SWAP_EFFECT_DISCARD; // 비트 블록 전송 방식
 	Desc.Flags = DXGI_SWAP_CHAIN_FLAG_ALLOW_MODE_SWITCH;
 	Desc.SampleDesc.Count = 1;
 	Desc.SampleDesc.Quality = 0;
+
+	// SwapChain 이 화면을 띄울 때 출력할 window 정보
 	Desc.Windowed = true; // 창모드
 	Desc.OutputWindow = m_RenderWnd; // SwapChain 의 출력 윈도우 지정
 
@@ -161,7 +181,7 @@ int CDevice::CreateTargetView()
 	// 렌더타겟 텍스쳐를 스왚체인으로부터 얻어온다.
 	m_SwapChain->GetBuffer(0, __uuidof(ID3D11Texture2D), (void**)m_RTTex.GetAddressOf());
 
-	// RenderTargetView
+	// 얻어온 RenderTarget Texture를 이용해 RenderTargetView 만들거예요.
 	m_Device->CreateRenderTargetView(m_RTTex.Get(), nullptr, m_RTView.GetAddressOf());
 
 	// DepthStencilTexture Desc
@@ -179,16 +199,16 @@ int CDevice::CreateTargetView()
 	Desc.MiscFlags = 0;
 	Desc.ArraySize = 1;
 
-	// DepthStencilTexture 생성
+	// DepthStencilTexture를 만들어요.
 	if (FAILED(m_Device->CreateTexture2D(&Desc, nullptr, m_DSTex.GetAddressOf())))
 	{
 		return E_FAIL;
 	}
 
-	// DepthStencilView
+	// 만든 DepthStencilTexture를 이용해 DepthStencilView 만들어요.
 	m_Device->CreateDepthStencilView(m_DSTex.Get(), nullptr, m_DSView.GetAddressOf());
 
-	// OM(Output Merge State) 에 RenderTargetTexture, DepthStencilTexture 전달한다.
+	// OM(Output Merge State) 에 RenderTarget, DepthStencil을 전달한다.
 	m_Context->OMSetRenderTargets(1, m_RTView.GetAddressOf(), m_DSView.Get());
 
 	return S_OK;

@@ -45,7 +45,7 @@ CKeyMgr::~CKeyMgr()
 
 void CKeyMgr::init()
 {
-	// Vector Capaticy 를 미리 확보
+	// Vector Capaticy(용량)를 미리 확보 Size(데이터 개수)를 늘리는 건 아님.
 	m_vecKeyData.reserve(KEY::KEY_END);
 
 	// 데이터 개수를 늘림

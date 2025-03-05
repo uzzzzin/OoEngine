@@ -264,6 +264,9 @@
     <ClInclude Include="CStructuredBuffer.h">
       <Filter>03. Device\Structured Buffer</Filter>
     </ClInclude>
+    <ClInclude Include="enum.h">
+      <Filter>01. Header</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Engine.cpp">
