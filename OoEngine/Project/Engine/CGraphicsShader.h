@@ -36,7 +36,7 @@ private:
     BS_TYPE                         m_BSType;
 
 public:
-    int CreateVertexShader(const wstring& _strFileName, const string& _strFuncName);
+    int CreateVertexShader(const wstring& _strFileName, const string& _strFuncName); // +Vertex Layout 생성도 여기서 진행
     int CreateHullShader();
     int CreateDomainShader();
     int CreateGeometryShader();

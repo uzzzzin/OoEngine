@@ -156,6 +156,7 @@ call EngineCopy.bat</Command>
     </PreBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="assets.h" />
     <ClInclude Include="CAnim.h" />
     <ClInclude Include="CAnimator2D.h" />
     <ClInclude Include="CAsset.h" />

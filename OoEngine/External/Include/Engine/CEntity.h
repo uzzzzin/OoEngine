@@ -14,6 +14,8 @@ public:
 	const wstring& GetName() { return m_strName; }
 	UINT GetID() { return m_ID; }
 
+	//TODO: 추상클래스로서 사용할 Entity에게 줄 순수가상함수 만들기
+	//TODO: ex) Clone()
 public:
 	CEntity();
 	CEntity(const CEntity& _Origin);

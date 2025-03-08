@@ -23,7 +23,7 @@ void CAssetMgr::init()
 
 void CAssetMgr::CreateDefaultMesh()
 {
-	CMesh* pMesh = nullptr;
+	Ptr<CMesh> pMesh = nullptr;
 
 	// ==========
 	// Rect Mesh
@@ -63,7 +63,7 @@ void CAssetMgr::CreateDefaultMesh()
 	pMesh = new CMesh;
 	pMesh->Create(arrVtx, 4, arrIdx, 6);
 
-	AddAsset(L"RectMesh", pMesh);
+	AddAsset<CMesh>(L"RectMesh", pMesh.Get());
 
 	// ==================
 	// Debug Rect Mesh (Topology LineStrip ¿ëµµ)
@@ -81,7 +81,7 @@ void CAssetMgr::CreateDefaultMesh()
 
 	pMesh = new CMesh;
 	pMesh->Create(arrVtx, 4, arrIdx, 5);
-	AddAsset(L"RectMesh_Debug", pMesh);
+	AddAsset<CMesh>(L"RectMesh_Debug", pMesh);
 
 	// ============
 	// Circle Mesh
@@ -120,7 +120,7 @@ void CAssetMgr::CreateDefaultMesh()
 
 	pMesh = new CMesh;
 	pMesh->Create(vecVtx.data(), (UINT)vecVtx.size(), vecIdx.data(), (UINT)vecIdx.size());
-	AddAsset(L"CircleMesh", pMesh);
+	AddAsset<CMesh>(L"CircleMesh", pMesh);
 
 	// ===================
 	// Debug¿ë Circle Mesh
@@ -133,7 +133,7 @@ void CAssetMgr::CreateDefaultMesh()
 
 	pMesh = new CMesh;
 	pMesh->Create(vecVtx.data(), (UINT)vecVtx.size(), vecIdx.data(), (UINT)vecIdx.size());
-	AddAsset(L"CircleMesh_Debug", pMesh);
+	AddAsset<CMesh>(L"CircleMesh_Debug", pMesh);
 	vecVtx.clear();
 	vecIdx.clear();
 
@@ -159,7 +159,7 @@ void CAssetMgr::CreateDefaultMesh()
 
 	pMesh = new CMesh;
 	pMesh->Create(vecVtx.data(), (UINT)vecVtx.size(), vecIdx.data(), (UINT)vecIdx.size());
-	AddAsset(L"CrossMesh", pMesh);
+	AddAsset<CMesh>(L"CrossMesh", pMesh);
 	vecVtx.clear();
 	vecIdx.clear();
 }
@@ -169,7 +169,7 @@ void CAssetMgr::CreateDefaultGraphicsShader()
 	// ==============
 	// Std 2D Shader
 	// ==============
-	CGraphicsShader* pShader = nullptr;
+	Ptr<CGraphicsShader> pShader = nullptr;
 
 	pShader = new CGraphicsShader;
 	pShader->CreateVertexShader(L"std2d_VS.hlsl", "main");
@@ -179,7 +179,7 @@ void CAssetMgr::CreateDefaultGraphicsShader()
 	pShader->SetDSType(DS_TYPE::LESS);
 	pShader->SetBSType(BS_TYPE::ALPHA_BLEND);
 
-	AddAsset(L"Std2DShader", pShader);
+	AddAsset<CGraphicsShader>(L"Std2DShader", pShader);
 
 	// ==============
 	// Effect Shader
@@ -192,7 +192,7 @@ void CAssetMgr::CreateDefaultGraphicsShader()
 	pShader->SetDSType(DS_TYPE::LESS);
 	pShader->SetBSType(BS_TYPE::ONE_ONE);
 
-	AddAsset(L"EffectShader", pShader);
+	AddAsset<CGraphicsShader>(L"EffectShader", pShader);
 
 	// ==================
 	// Debug Shape Shader
@@ -206,7 +206,7 @@ void CAssetMgr::CreateDefaultGraphicsShader()
 	pShader->SetBSType(BS_TYPE::DEFAULT);
 	pShader->SetDSType(DS_TYPE::NO_TEST_NO_WRITE);
 
-	AddAsset(L"DebugShader", pShader);
+	AddAsset<CGraphicsShader>(L"DebugShader", pShader);
 }
 
 void CAssetMgr::CreateDefaultMaterial()
@@ -214,7 +214,7 @@ void CAssetMgr::CreateDefaultMaterial()
 	// ================
 	// Std 2D Material
 	// ================
-	CMaterial* pMtrl = nullptr;
+	Ptr<CMaterial> pMtrl = nullptr;
 	pMtrl = new CMaterial;
 	pMtrl->SetShader(FindAsset<CGraphicsShader>(L"Std2DShader"));
 

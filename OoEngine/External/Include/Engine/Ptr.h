@@ -15,12 +15,12 @@ public:
 public:
 	void operator = (const Ptr& _ptr)
 	{
-		if (nullptr != Asset)
-			Asset->Release();
+		if (nullptr != Asset) // 다른 걸 가리키고 있었다면
+			Asset->Release(); // 해제
 
-		Asset = _ptr.Asset;
+		Asset = _ptr.Asset;	  // 올바른 애셋 가리킴
 
-		if (nullptr != Asset)
+		if (nullptr != Asset) // 확인 후, 레퍼 카운터 올림
 			Asset->AddRef();
 	}
 

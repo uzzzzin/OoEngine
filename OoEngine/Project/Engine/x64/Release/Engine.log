@@ -1,4 +1,5 @@
-﻿  .\Project\Engine\CAnim.h
+﻿  .\Project\Engine\assets.h
+  .\Project\Engine\CAnim.h
   .\Project\Engine\CAnimator2D.h
   .\Project\Engine\CAsset.h
   .\Project\Engine\CAssetMgr.h
@@ -41,7 +42,7 @@
   .\Project\Engine\Ptr.h
   .\Project\Engine\singleton.h
   .\Project\Engine\struct.h
-  43개 파일이 복사되었습니다.
+  44개 파일이 복사되었습니다.
   .\Project\Engine\debug_PS.hlsl
   .\Project\Engine\debug_VS.hlsl
   .\Project\Engine\std2d_PS.hlsl
@@ -56,8 +57,108 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAnim.cpp(70,18): warning C424
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAnim.cpp(71,18): warning C4244: 'initializing': conversion from 'float' to 'int', possible loss of data
   (compiling source file '/CAnim.cpp')
   
+  CAnimator2D.cpp
+  CAsset.cpp
+  CAssetMgr.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(48,5): warning C4984: 'if constexpr' is a C++17 language extension
+  (compiling source file '/CAssetMgr.cpp')
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(50,10): warning C4984: 'if constexpr' is a C++17 language extension
+  (compiling source file '/CAssetMgr.cpp')
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(52,10): warning C4984: 'if constexpr' is a C++17 language extension
+  (compiling source file '/CAssetMgr.cpp')
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(54,10): warning C4984: 'if constexpr' is a C++17 language extension
+  (compiling source file '/CAssetMgr.cpp')
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.cpp(103,20): warning C4018: '<=': signed/unsigned mismatch
+  (compiling source file '/CAssetMgr.cpp')
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.cpp(114,20): warning C4018: '<': signed/unsigned mismatch
+  (compiling source file '/CAssetMgr.cpp')
+  
+  CCamera.cpp
+  CCameraMoveScript.cpp
+  CCollider2D.cpp
+  CCollisionMgr.cpp
+  CComponent.cpp
   CConstBuffer.cpp
   CDevice.cpp
+  CEngine.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(48,5): warning C4984: 'if constexpr' is a C++17 language extension
+  (compiling source file '/CEngine.cpp')
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(50,10): warning C4984: 'if constexpr' is a C++17 language extension
+  (compiling source file '/CEngine.cpp')
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(52,10): warning C4984: 'if constexpr' is a C++17 language extension
+  (compiling source file '/CEngine.cpp')
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(54,10): warning C4984: 'if constexpr' is a C++17 language extension
+  (compiling source file '/CEngine.cpp')
+  
+  CEntity.cpp
+  CGC.cpp
+  CGameObject.cpp
+  CGraphicsShader.cpp
+  CLayer.cpp
+  CLevel.cpp
+  CLevelMgr.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(48,5): warning C4984: 'if constexpr' is a C++17 language extension
+  (compiling source file '/CLevelMgr.cpp')
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(50,10): warning C4984: 'if constexpr' is a C++17 language extension
+  (compiling source file '/CLevelMgr.cpp')
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(52,10): warning C4984: 'if constexpr' is a C++17 language extension
+  (compiling source file '/CLevelMgr.cpp')
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(54,10): warning C4984: 'if constexpr' is a C++17 language extension
+  (compiling source file '/CLevelMgr.cpp')
+  
   CMaterial.cpp
+  Compiling...
+  CMesh.cpp
+  CMeshRender.cpp
+  CMissileScript.cpp
+  CPlayerScript.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(48,5): warning C4984: 'if constexpr' is a C++17 language extension
+  (compiling source file '/CPlayerScript.cpp')
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(50,10): warning C4984: 'if constexpr' is a C++17 language extension
+  (compiling source file '/CPlayerScript.cpp')
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(52,10): warning C4984: 'if constexpr' is a C++17 language extension
+  (compiling source file '/CPlayerScript.cpp')
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(54,10): warning C4984: 'if constexpr' is a C++17 language extension
+  (compiling source file '/CPlayerScript.cpp')
+  
+  CRenderComponent.cpp
+  CRenderMgr.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(48,5): warning C4984: 'if constexpr' is a C++17 language extension
+  (compiling source file '/CRenderMgr.cpp')
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(50,10): warning C4984: 'if constexpr' is a C++17 language extension
+  (compiling source file '/CRenderMgr.cpp')
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(52,10): warning C4984: 'if constexpr' is a C++17 language extension
+  (compiling source file '/CRenderMgr.cpp')
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(54,10): warning C4984: 'if constexpr' is a C++17 language extension
+  (compiling source file '/CRenderMgr.cpp')
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.cpp(27,3): warning C4150: deletion of pointer to incomplete type 'CStructuredBuffer'; no destructor called
+  (compiling source file '/CRenderMgr.cpp')
+      C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(5,7):
+      see declaration of 'CStructuredBuffer'
+  
+  CRenderMgr_Init.cpp
+  CScript.cpp
+  CShader.cpp
+  CStructuredBuffer.cpp
+  CTaskMgr.cpp
+  CTexture.cpp
   CTransform.cpp
   Engine.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\Engine.lib
