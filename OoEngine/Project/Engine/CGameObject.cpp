@@ -76,7 +76,7 @@ void CGameObject::finaltick()
 
 	CLayer* pThisLayer = CLevelMgr::GetInst()->GetCurLevel()->GetLayer(m_iLayerNum);
 	pThisLayer->RegisterGameObject(this);
-	
+
 	vector<CGameObject*>::iterator iter = m_vecChild.begin();
 	for (; iter != m_vecChild.end();)
 	{
@@ -115,6 +115,8 @@ void CGameObject::Destory()
 
 void CGameObject::AddComponent(CComponent* _Component)
 {
+	assert(_Component);
+
 	COMPONENT_TYPE type = _Component->GetType();
 
 	if (type == COMPONENT_TYPE::SCRIPT)
@@ -123,25 +125,24 @@ void CGameObject::AddComponent(CComponent* _Component)
 		assert(dynamic_cast<CScript*>(_Component));
 
 		m_vecScripts.push_back((CScript*)_Component);
-		_Component->m_Owner = this;
 	}
 	else
 	{
 		// 이미 같은 타입의 컴포넌트를 가졌을 때
 		assert(!m_arrComs[(UINT)type]);
 
-		m_arrComs[(UINT)type] = _Component;
-		_Component->m_Owner = this;
-
+		// 추가할 컴포넌트가 렌더 컴포넌트인지 확인
 		CRenderComponent* pRenderCom = dynamic_cast<CRenderComponent*>(_Component);
-		if (nullptr != pRenderCom)
+		if (nullptr != pRenderCom) // 렌더 컴포넌트의 한 종류인 상황
 		{
-			// 이미 RenderComponent 를 보유하고 있는 경우
+			// 이미 RenderComponent를 보유하고 있는 경우에 assert 걸림
 			assert(!m_RenderCom);
 
-			m_RenderCom = pRenderCom;
+			m_RenderCom = pRenderCom; // assert에 안 걸렸으니 RenderComponent가 없는 상황
 		}
+		m_arrComs[(UINT)type] = _Component;
 	}
+	_Component->m_Owner = this;
 }
 
 void CGameObject::AddChild(CGameObject* _Child)
