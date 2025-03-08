@@ -26,10 +26,15 @@ using std::shared_ptr;
 #include <d3d11.h>
 #include <d3dcompiler.h>
 #include <DirectXMath.h>
+#include <dxgidebug.h>   // DXGI 디버그 인터페이스
+#include <dxgi1_3.h>	// DXGI 1.3 헤더 추가
 
 using namespace DirectX;
 #pragma comment(lib, "d3d11")
 #pragma comment(lib, "d3dcompiler")
+
+#pragma comment(lib, "dxguid.lib")  // DXGI 디버그 인터페이스
+#pragma comment(lib, "dxgi.lib")    // DXGI 라이브러리
 
 // DirectXTex
 #include <DirectXTex.h>

@@ -59,10 +59,13 @@ public:
     bool IsDead() { return m_bDead; }
 
 public:
-    void begin();
-    void tick();
-    void finaltick();
-    void render();
+    void begin();       // 레벨이 시작될 때, 레벨에 합류할 때
+    void tick();        // 매 프레임 마다 호출
+
+    void finaltick();   // tick()이 끝나고 tick()에서 일어난 일들에 대한 마무리 작업을 수행, 
+                        // 렌더링 전에 리소스를 바인딩하거나 관련 데이터 연산을 진행
+
+    void render();      // 화면에 그려짐
 
 public:
     CGameObject();

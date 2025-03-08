@@ -24,6 +24,23 @@ BOOL                InitInstance(HINSTANCE, int);
 LRESULT CALLBACK    WndProc(HWND, UINT, WPARAM, LPARAM);
 INT_PTR CALLBACK    About(HWND, UINT, WPARAM, LPARAM);
 
+void ReportLiveObjects()
+{
+    ComPtr<IDXGIDebug> dxgiDebug;
+
+    HRESULT hr = DXGIGetDebugInterface1(0, IID_PPV_ARGS(&dxgiDebug));
+
+    if (FAILED(hr))
+    {
+        OutputDebugString(L"DXGIGetDebugInterface1 호출 실패\n");
+        return;
+    }
+
+    // Live Object 보고 (누수된 객체 출력)
+    dxgiDebug->ReportLiveObjects(DXGI_DEBUG_ALL, DXGI_DEBUG_RLO_DETAIL);
+}
+
+
 int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
                      _In_opt_ HINSTANCE hPrevInstance,
                      _In_ LPWSTR    lpCmdLine,
@@ -167,6 +184,9 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         }
         break;
     case WM_DESTROY:
+        OutputDebugString(L"냠냠\n");
+        ReportLiveObjects();
+        OutputDebugString(L"냠냠\n");
         PostQuitMessage(0);
         break;
     default:
