@@ -63,7 +63,7 @@ void CAssetMgr::CreateDefaultMesh()
 	pMesh = new CMesh;
 	pMesh->Create(arrVtx, 4, arrIdx, 6);
 
-	AddAsset<CMesh>(L"RectMesh", pMesh.Get());
+	AddAsset<CMesh>(L"RectMesh", pMesh);
 
 	// ==================
 	// Debug Rect Mesh (Topology LineStrip ¿ëµµ)

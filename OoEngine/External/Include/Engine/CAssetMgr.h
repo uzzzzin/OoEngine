@@ -61,15 +61,6 @@ ASSET_TYPE GetAssetType() // T 타입과 두번째 인자의 타입이 같다면 true 예요.
 template<typename T>
 inline void CAssetMgr::AddAsset(const wstring& _strKey, Ptr<T> _Asset)
 {
-    //ASSET_TYPE Type = GetAssetType<T>();
-
-    //// Key가 중복이면 터짐.
-    //map<wstring, Ptr<CAsset>>::iterator iter = m_mapAssets[(UINT)Type].find(_strKey);
-    //assert(iter == m_mapAssets[(UINT)Type].end());
-
-    //m_mapAssets[(UINT)Type].insert(make_pair(_strKey, _Asset));
-
-
     Ptr<T> FoundAsset = FindAsset<T>(_strKey);
 
     assert(FoundAsset.Get() == nullptr); // 찾지 못했거나 잘못된 타입의 애셋이라면 assert
@@ -82,7 +73,7 @@ inline void CAssetMgr::AddAsset(const wstring& _strKey, Ptr<T> _Asset)
 
 // =======================================================================
 template<typename T>
-Ptr<T> CAssetMgr::FindAsset(const wstring& _strKey)
+inline Ptr<T> CAssetMgr::FindAsset(const wstring& _strKey)
 {
     ASSET_TYPE Type = GetAssetType<T>();
 
@@ -93,11 +84,14 @@ Ptr<T> CAssetMgr::FindAsset(const wstring& _strKey)
         return nullptr;
     }
 
+    //return Ptr<T>((T*)iter->second.Get());
+
 #ifdef _DEBUG
-    return dynamic_cast<T*>(iter->second.Get());
+    T* tempAsset = dynamic_cast<T*>(iter->second.Get()); // 안전한 변환
 #else
-    return (T*)iter->second.Get();
+    T* tempAsset = static_cast<T*>(iter->second.Get());  // 성능 최적화
 #endif
+    return Ptr<T>(tempAsset); // Ptr<T>로 래핑하여 반환
 }
 
 template<typename T>
