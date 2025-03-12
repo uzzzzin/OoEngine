@@ -5,7 +5,7 @@ class CTransform :
 {
 private:
     Vec3    m_vRelativePos;
-    Vec3    m_vRelativeScale;
+    Vec3    m_vRelativeScale;   // 크기의 배율
     Vec3    m_vRelativeRotation;
     Vec3    m_arrLocalDir[3]; // 오브젝트가 향하는 방향 [ Right, Up, Front ] 
     Vec3    m_arrWorldDir[3];
