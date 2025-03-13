@@ -147,6 +147,9 @@ void CLevelMgr::init()
 	m_CurLevel->AddObject(pObj, L"UI", false);
 	
 	//! Test Part End !
+
+	//! Test - Asset Load (Mesh)
+	//CAssetMgr::GetInst()->Load<CMesh>(L"Test", L"Test");
 }
 
 void CLevelMgr::tick()

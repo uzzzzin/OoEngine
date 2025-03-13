@@ -97,10 +97,10 @@ inline Ptr<T> CAssetMgr::FindAsset(const wstring& _strKey)
 template<typename T>
 Ptr<T> CAssetMgr::Load(const wstring& _strKey, const wstring& _strRelativePath)
 {
-    Ptr<T> pAsset = FindAsset<T>(_strKey);
+    Ptr<CAsset> pAsset = FindAsset<T>(_strKey).Get(); // 부모 클래스와 호환시키기 위해 .Get()으로 받음.
 
     // 로딩할 때 사용할 키로 이미 다른 에셋이 있다면
-    if (nullptr != pAsset)
+    if (nullptr != pAsset.Get())
     {
         return (T*)pAsset.Get();
     }
@@ -109,9 +109,10 @@ Ptr<T> CAssetMgr::Load(const wstring& _strKey, const wstring& _strRelativePath)
     strFilePath += _strRelativePath;
 
     pAsset = new T;
-    if (FAILED(pAsset->Load(strFilePath)))
+
+    if (FAILED(pAsset->Load(strFilePath))) // 각 Asset들의 Load함수는 private 선언되어있음.
     {
-        MessageBox(nullptr, L"Failed to load the Asset !! ", L"Failed to load the Asset !!", MB_OK);
+        MessageBox(nullptr, strFilePath.c_str(), L"Failed to load the Asset !!", MB_OK);
         pAsset = nullptr;
         return nullptr;
     }

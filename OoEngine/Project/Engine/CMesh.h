@@ -21,6 +21,9 @@ private:
 public:
     int Create(Vtx* _VtxSysMem, UINT _VtxCount, UINT* _IdxSysMem, UINT _IdxCount);
     void render();
+private:
+    virtual int Load(const wstring& _strFilePath) { return E_FAIL; }
+    virtual int Save(const wstring& _strFilePath) { return E_FAIL; }
 
 private:
     void UpdateData();

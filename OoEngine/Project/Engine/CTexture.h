@@ -10,7 +10,7 @@ private:
 
     ComPtr<ID3D11RenderTargetView>      m_RTV;      // 렌더타겟 용도
     ComPtr<ID3D11DepthStencilView>      m_DSV;      // 뎊스 스텐실 용도
-    ComPtr<ID3D11ShaderResourceView>    m_SRV;      // 쉐이더에서 사용하는 용도(텍스쳐 레지스터(t) 바인딩)
+    ComPtr<ID3D11ShaderResourceView>    m_SRV;      // 텍스처로서 리소스 용도로 사용할 것이다 하는 뷰, 쉐이더에서 사용하는 용도(텍스쳐 레지스터(t) 바인딩)
     ComPtr<ID3D11UnorderedAccessView>   m_UAV;      // GPGPU(General Purpose GPU) - ComputeShader, 읽기 쓰기 동시가능, (Unordered Register(u) 에 바인딩 가능)
 
 public:
@@ -19,6 +19,7 @@ public:
 
 private:
     virtual int Load(const wstring& _strFilePath) override;
+    virtual int Save(const wstring& _strFilePath) { return E_FAIL; }
 
 public:
     void UpdateData(int _RegisterNum);

@@ -26,6 +26,10 @@ public:
 
     void UpdateData();
 
+private:
+	virtual int Load(const wstring& _strFilePath) { return E_FAIL; }
+	virtual int Save(const wstring& _strFilePath) { return E_FAIL; }
+
 public:
     CMaterial();
     ~CMaterial();

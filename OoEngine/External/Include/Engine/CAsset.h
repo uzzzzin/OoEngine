@@ -11,10 +11,13 @@ private:
     int                 m_RefCount;     // 참조 카운트
     const ASSET_TYPE    m_Type;
 
+private:
+    //! Asset은 AssetMgr를 통해서만 Load,Save 될 수 있도록 함. (private)
+    //! Asset 클래스는 객체를 생성할 수 없도록 해야 함.
+    //! 그래서 Save/Load 순수가상함수를 만듦.
+    virtual int Load(const wstring& _strFilePath) = 0;
+    virtual int Save(const wstring& _strFilePath) = 0;
 public:
-
-    virtual int Load(const wstring& _strFilePath) { return E_FAIL; }
-
     const wstring& GetKey() { return m_Key; }
     const wstring& GetRelativePath() { return m_RelativePath; }
 
