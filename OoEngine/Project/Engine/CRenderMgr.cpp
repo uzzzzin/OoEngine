@@ -27,16 +27,33 @@ CRenderMgr::~CRenderMgr()
 		delete m_Light2DBuffer;
 }
 
-void CRenderMgr::RegisterCamera(CCamera* _Cam, int _Idx)
+void CRenderMgr::RegisterCamera(CCamera* _Cam, int _Idx) // Idx로 들어온 것은 카메라 고유의 Priority
 {
-	if (m_vecCam.size() <= _Idx + 1)
+	if (m_vecCam.size() <= _Idx + 1) // Vector에 자리가 마련되지도 않았는데 인덱스 위치에 꽂을 수 없잖아요.
 	{
 		m_vecCam.resize(_Idx + 1);
+	}
+	
+	// 만약 재Register Camera를 하는 경우 
+	// (이미 벡터에 등록된 카메라를 재등록하는 경우)
+	// 카메라 벡터를 순회해서 카메라 포인터를 찾고 벡터에서 지워주고 재등록 진행한다.
+	for (int i = 0; i < m_vecCam.size(); ++i)
+	{
+		if (_Cam == m_vecCam[i]) // 카메라가 원래 벡터에 있던 거 --> 재등록 할거예요.
+		{
+			if (_Idx == i) // 기존에 등록한 Priority를 등록하는거면 재등록을 할 필요가 없음.
+				return;
+			else // _Idx != i 새로 지정할 Priority와 원래 카메라의 Priority가 같지 않을 때만
+			{
+				m_vecCam[i] = nullptr; // 재등록 할거니까 기존 자리는 비워준다.
+			}
+		}
 	}
 
 	// 동일한 우선순위의 카메라가 이미 존재하면 assert
 	assert(nullptr == m_vecCam[_Idx]);
 
+	// 카메라의 Priority와 Camera 벡터의 인덱스를 맞춰준다.(등록 !!)
 	m_vecCam[_Idx] = _Cam;
 }
 

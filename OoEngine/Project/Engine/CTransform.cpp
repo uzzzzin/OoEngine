@@ -30,11 +30,14 @@ void CTransform::finaltick()
 	// Traslation
 	Matrix matTranslation = XMMatrixTranslation(m_vRelativePos.x, m_vRelativePos.y, m_vRelativePos.z);
 	
-	// T -> R -> S
+	// S -> R -> T
 	m_matWorld = matScale * matRotX * matRotY * matRotZ * matTranslation;
 
+	//! 물체의 방향정보 계산하기
+	// 물체 고유의 회전 방향 정보(Local)가 있는데 카메라의 기저축 기준으로 변환시킨다. 
+
 	// 물체의 방향값 다시 계산하기 위해 초기화.
-	m_arrLocalDir[(UINT)DIR_TYPE::RIGHT] = Vec3(1.f, 0.f, 0.f);
+	m_arrLocalDir[(UINT)DIR_TYPE::RIGHT] = Vec3(1.f, 0.f, 0.f); // 기본 축 값
 	m_arrLocalDir[(UINT)DIR_TYPE::UP] = Vec3(0.f, 1.f, 0.f);
 	m_arrLocalDir[(UINT)DIR_TYPE::FRONT] = Vec3(0.f, 0.f, 1.f);
 

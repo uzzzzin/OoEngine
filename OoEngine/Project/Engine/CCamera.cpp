@@ -13,6 +13,7 @@
 
 CCamera::CCamera()
 	: CComponent(COMPONENT_TYPE::CAMERA)
+	, m_CameraPriority(-1) // -1이면 RenderManager에 등록되어 있지 않았다는 것.
 	, m_ProjType(PROJ_TYPE::PERSPECTIVE)
 	, m_FOV(XM_PI / 2.f)
 	, m_Width(0.f)
@@ -37,18 +38,18 @@ void CCamera::finaltick()
 	Vec3 vCamPos = Transform()->GetRelativePos();
 	Matrix matTrans = XMMatrixTranslation(-vCamPos.x, -vCamPos.y, -vCamPos.z);
 
+	// 카메라가 보는 방향과 카메라가 향할 방향(기저축)을 일치시켜주기 위함.
 	Vec3 vRight = Transform()->GetWorldDir(DIR_TYPE::RIGHT);
 	Vec3 vUp = Transform()->GetWorldDir(DIR_TYPE::UP);
 	Vec3 vFront = Transform()->GetWorldDir(DIR_TYPE::FRONT);
 
-	// 카메라가 향하는 방향을 카메라의 기저축과 일치할 수 있도록
-	// 회전하는 회전 행렬
+	// 카메라 본인의 방향 정보를 축 기준으로 변환시킨 값
 	Matrix matRotate = XMMatrixIdentity();
 	matRotate._11 = vRight.x; matRotate._12 = vUp.x; matRotate._13 = vFront.x;
 	matRotate._21 = vRight.y; matRotate._22 = vUp.y; matRotate._23 = vFront.y;
 	matRotate._31 = vRight.z; matRotate._32 = vUp.z; matRotate._33 = vFront.z;
 
-	// 이동 행렬, 회전 행렬 곱하면 카메라의 view 행렬이 나온다
+	// 카메라의 이동 행렬, 회전 행렬 곱하면 view 행렬이 나온다
 	m_matView = matTrans * matRotate;
 
 	//! 카메라 Projection 행렬 계산
@@ -91,7 +92,11 @@ void CCamera::render()
 
 void CCamera::SetCameraPriority(int _Priority)
 {
-	CRenderMgr::GetInst()->RegisterCamera(this, _Priority);
+	m_CameraPriority = _Priority;
+	if (0 <= m_CameraPriority) // 0보다 크면 RenderMgr에 등록해서 렌더에 관여하는 카메라가 될 수 있어요.
+	{
+		CRenderMgr::GetInst()->RegisterCamera(this, _Priority);
+	}
 }
 
 void CCamera::LayerRenderActive(UINT _LayerNum, bool _bCheck)

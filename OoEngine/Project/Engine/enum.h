@@ -63,8 +63,8 @@ enum class CB_TYPE
 // Rasterizer State Type
 enum class RS_TYPE
 {
-	CULL_BACK,
-	CULL_FRONT,
+	CULL_BACK, // CCW 반시계방향
+	CULL_FRONT, // CW 시계방향
 	CULL_NONE,
 	WIRE_FRAME,
 

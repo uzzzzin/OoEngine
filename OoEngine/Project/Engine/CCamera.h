@@ -12,6 +12,9 @@ class CCamera :
 {
 private:
 
+    // Camera 우선순위
+    int m_CameraPriority; // RenderMgr를 통해 Render하는 Camera의 우선순위 ( Main Camera(0) )
+
     // 공통
     PROJ_TYPE   m_ProjType;     // 투영 방식
     float   m_AspectRatio;  // 종횡비, 투영 가로세로 비율

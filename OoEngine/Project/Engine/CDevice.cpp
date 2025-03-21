@@ -216,6 +216,8 @@ int CDevice::CreateTargetView()
 
 int CDevice::CreateRasterizerState()
 {
+	// 기본값이 CULL_BACK이기 때문에,
+	// RasterizerState가 지정되어 있지 않으면, 자동으로 CULL_BACK으로 처리됨.
 	m_arrRS[(UINT)RS_TYPE::CULL_BACK] = nullptr;
 
 	HRESULT result = S_OK;
