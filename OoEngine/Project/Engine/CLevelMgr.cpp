@@ -96,9 +96,6 @@ void CLevelMgr::init()
 	pObj->Collider2D()->SetOffsetScale(Vec2(1.f, 1.f));
 	pObj->Collider2D()->SetOffsetPos(Vec2(0.f, 0.f));
 
-	Ptr<CTexture> pTex = CAssetMgr::GetInst()->Load<CTexture>(L"PlayerTexture", L"texture\\Character.png");
-	pObj->MeshRender()->GetMaterial()->SetTexParam(TEX_0, pTex);
-
 	//Ptr<CTexture> pAltasTex = CAssetMgr::GetInst()->Load<CTexture>(L"AnimAtlasTex", L"texture\\Ex.png");
 	//pObj->Animator2D()->Create(L"Explosion", pAltasTex,
 	//	 Vec2(320.f, 240.f), Vec2(0.f, 0.f), Vec2(0.f, 0.f), 90, 24.f);
@@ -106,7 +103,6 @@ void CLevelMgr::init()
 	Ptr<CTexture> pAltasTex = CAssetMgr::GetInst()->Load<CTexture>(L"AnimAtlasTex", L"texture\\link.png");
 	pObj->Animator2D()->Create(L"Explosion", pAltasTex, Vec2(120.f, 130.f), Vec2(0.f, 0.f)
 		, Vec2(0.f, 0.f), 3, 10);
-
 	pObj->Animator2D()->Play(L"Explosion");
 
 	m_CurLevel->AddObject(pObj, L"Player", false);
@@ -124,6 +120,9 @@ void CLevelMgr::init()
 
 	pObj->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"CircleMesh"));
 	pObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DMtrl"));
+
+	Ptr<CTexture> pTex = CAssetMgr::GetInst()->Load<CTexture>(L"PlayerTexture", L"texture\\Character.png");
+	pObj->MeshRender()->GetMaterial()->SetTexParam(TEX_0, pTex);
 
 	pObj->Collider2D()->SetAbsolute(false);
 	pObj->Collider2D()->SetOffsetScale(Vec2(1.f, 1.f));
@@ -143,6 +142,7 @@ void CLevelMgr::init()
 
 	pObj->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
 	pObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DMtrl"));
+	//pObj->MeshRender()->GetMaterial()->SetScalarParam<int>(SCALAR_PARAM::INT_0, 5);
 
 	m_CurLevel->AddObject(pObj, L"UI", false);
 	

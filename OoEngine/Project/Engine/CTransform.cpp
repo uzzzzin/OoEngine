@@ -34,7 +34,8 @@ void CTransform::finaltick()
 	m_matWorld = matScale * matRotX * matRotY * matRotZ * matTranslation;
 
 	//! 물체의 방향정보 계산하기
-	// 물체 고유의 회전 방향 정보(Local)가 있는데 카메라의 기저축 기준으로 변환시킨다. 
+	// 물체 고유의 회전 방향 정보(Local)를 World 기준으로 변환하는 과정
+	//! == Local -> World
 
 	// 물체의 방향값 다시 계산하기 위해 초기화.
 	m_arrLocalDir[(UINT)DIR_TYPE::RIGHT] = Vec3(1.f, 0.f, 0.f); // 기본 축 값
@@ -43,7 +44,7 @@ void CTransform::finaltick()
 
 	for (int i = 0; i < 3; ++i)
 	{
-		// 물체의 방향 벡터니까, (위 코드에서 저장한)matWorld에 저장된 회전만 벡터에 적용시켜줌.
+		// 월드 행렬로 변환
 		m_arrLocalDir[i] = XMVector3TransformNormal(m_arrLocalDir[i], m_matWorld);
 		m_arrLocalDir[i].Normalize();
 		m_arrWorldDir[i] = m_arrLocalDir[i];
@@ -100,8 +101,8 @@ Vec3 CTransform::GetWorldScale()
 void CTransform::UpdateData()
 {
 	g_Transform.matWorld = m_matWorld;
-	g_Transform.matWV = g_Transform.matWorld * g_Transform.matView;
-	g_Transform.matWVP = g_Transform.matWV * g_Transform.matProj;
+	g_Transform.matWV = g_Transform.matWorld * g_Transform.matView; // 본인의 월드 * 카메라 기준의 뷰
+	g_Transform.matWVP = g_Transform.matWV * g_Transform.matProj; // 본인의 뷰 * 카메라 기준의 투영
 
 	CConstBuffer* pCB = GET_CONSTBUFFER(CB_TYPE::TRANSFORM);
 	pCB->SetData(&g_Transform);

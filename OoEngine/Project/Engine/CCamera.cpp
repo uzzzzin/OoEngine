@@ -33,26 +33,39 @@ CCamera::~CCamera()
 
 void CCamera::finaltick()
 {
-	//! // 카메라 view 행렬 계산
+	//!? 카메라의 View 행렬
+	// (카메라가 어떤 방향을 보고 있는지 알고 싶은 것, Z축만을 가리키고 있는 일이 드물기 때문.)
+	//!? View에서의 카메라 방향이 중요한 이유
+	// 로컬, 월드에서는 카메라의 방향이라는 게 정의되지만, 뷰에서는 카메라의 방향을 정의하기엔 모호해짐.
+	// 왜냐하면
+	// 월드를 통해 계산한 카메라의 방향과 위치를 근거로 View Space 부턴 카메라를 기준으로 다른 오브젝트들의 TRS를 바꾸기 때문이다.
+	//!? 카메라의 ViewMatrix는 카메라의 World를 반영해 다른 오브젝트들을 반대로 돌리는 도구라고 보는 게 좋을 것 같다.
+	
+	//! // 카메라 view 행렬 계산-----------------------------------------------------
 	// 카메라를 원점으로 이동시킴 -> 이동 행렬
 	Vec3 vCamPos = Transform()->GetRelativePos();
 	Matrix matTrans = XMMatrixTranslation(-vCamPos.x, -vCamPos.y, -vCamPos.z);
 
-	// 카메라가 보는 방향과 카메라가 향할 방향(기저축)을 일치시켜주기 위함.
+	// 카메라의 World 방향을 가져온다.
 	Vec3 vRight = Transform()->GetWorldDir(DIR_TYPE::RIGHT);
 	Vec3 vUp = Transform()->GetWorldDir(DIR_TYPE::UP);
 	Vec3 vFront = Transform()->GetWorldDir(DIR_TYPE::FRONT);
 
-	// 카메라 본인의 방향 정보를 축 기준으로 변환시킨 값
+	// World 방향 행렬 * View 방향 행렬 = Projection 방향 행렬
+	// 이 식에서 Camera의 World 방향 행렬과 Projection 방향 행렬은 알고 있음.
+	// World는 위에서 구한 R,U,F --> Local에서 카메라 기저축 기준으로 변환된 값이라 단위 직교 행렬임.
+	// Projection은 Z축을 향한 카메라의 기저축인 100,010,001 단위 행렬이다.
+
+	//! 즉, 카메라의 View 행렬 == World 방향정보를 담은 행렬의 전치행렬 !!!!
 	Matrix matRotate = XMMatrixIdentity();
 	matRotate._11 = vRight.x; matRotate._12 = vUp.x; matRotate._13 = vFront.x;
 	matRotate._21 = vRight.y; matRotate._22 = vUp.y; matRotate._23 = vFront.y;
 	matRotate._31 = vRight.z; matRotate._32 = vUp.z; matRotate._33 = vFront.z;
 
-	// 카메라의 이동 행렬, 회전 행렬 곱하면 view 행렬이 나온다
+	// 카메라의 이동 행렬, 회전 행렬 곱하면 view 행렬이 나온다. (카메라가 보고 있는 방향)
 	m_matView = matTrans * matRotate;
 
-	//! 카메라 Projection 행렬 계산
+	//! 카메라 Projection 행렬 계산-------------------------------------------------
 	m_matProj = XMMatrixIdentity();
 
 	if (PROJ_TYPE::ORTHOGRAPHIC == m_ProjType)

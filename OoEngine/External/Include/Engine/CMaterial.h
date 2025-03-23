@@ -11,7 +11,7 @@ class CMaterial :
 {
 public:
     tMaterialConstBuffer    m_MtrlConst;
-	Ptr<CTexture>           m_arrTex[(UINT)TEX_PARAM::END];
+	Ptr<CTexture>           m_arrTex[(UINT)TEX_PARAM::END]; // 배열 인덱스 == 텍스쳐 Register num
 	Ptr<CGraphicsShader>    m_Shader;
 
 public:
