@@ -17,16 +17,17 @@ private:
 
     // 공통
     PROJ_TYPE   m_ProjType;     // 투영 방식
-    float   m_AspectRatio;  // 종횡비, 투영 가로세로 비율
-    float   m_Near;
-    float   m_Far;          // 투영 최대 거리
+    float       m_AspectRatio;  // 종횡비, 투영 가로세로 비율
+    float       m_Near;
+    float       m_Far;          // 투영 최대 거리
 
     // 원근 투영(Perspective)
     float   m_FOV;          // 시야 각
 
     // 직교 투영(Orthographic)
+    // 카메라가 직교 투영할 때 유효한 범위
     float   m_Width;        // 직교투영 가로 길이
-    float   m_Scale;        // 직교투영 배율
+    float   m_Scale;        // 직교투영할 범위의 배율. 커질 수록 찍는 범위가 늘어남
 
 
     // 카메라 소유의 변환에 적용될 행렬
@@ -39,16 +40,17 @@ private:
     UINT    m_bLayerRenderActive;
 
 public:
+    const Matrix& GetViewMat() { return m_matView; }
+    const Matrix& GetProjMat() { return m_matProj; }
+
     PROJ_TYPE GetProjType() { return m_ProjType; }
     float GetFOV() { return m_FOV; }
     float GetScale() { return m_Scale; }
-    const Matrix& GetViewMat() { return m_matView; }
-    const Matrix& GetProjMat() { return m_matProj; }
+    int GetCameraPriority() { return m_CameraPriority; }
     
     void SetProjType(PROJ_TYPE _Type) { m_ProjType = _Type; }
     void SetFOV(float _FOV) { m_FOV = _FOV; }
     void SetScale(float _Scale) { m_Scale = _Scale; }
-
     void SetCameraPriority(int _Priority);
 
     // Layer Render Active

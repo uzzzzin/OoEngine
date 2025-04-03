@@ -37,6 +37,7 @@ void CMeshRender::finaltick()
 	if (CRenderMgr::GetInst()->IsDebugOption()) // 디버그 모드 활성화 상태
 	{
 		GamePlayStatic::DrawDebugCross(Transform()->GetWorldPos(), 20.f, Vec3(1.f, 0.f, 1.f), true);
+		//GamePlayStatic::DrawDebugCircle(Transform()->GetWorldPos(), 100, Vec3(1,0,1), true);
 	}
 }
 

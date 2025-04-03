@@ -6,8 +6,6 @@
 class CComponent;
 class CRenderComponent;
 class CScript;
-class CCamera;
-class CCollider2D;
 
 class CGameObject :
     public CEntity

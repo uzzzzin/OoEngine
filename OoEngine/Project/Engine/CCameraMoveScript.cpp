@@ -22,7 +22,10 @@ void CCameraMoveScript::tick()
 		else 
 		{
 			Camera()->SetProjType(PROJ_TYPE::ORTHOGRAPHIC);
-			Transform()->SetRelativeRotation(Vec3(0.f, 0.f, 0.f));
+			
+			Vec3 pos = Transform()->GetRelativePos();
+			Transform()->SetRelativePos(Vec3(pos.x,pos.y,0.f)); // Z축은 정면을 바라볼 수 있도록 함.
+			Transform()->SetRelativeRotation(Vec3(0.f, 0.f, 0.f)); // 회전 상태 초기화
 		}
 	}
 
@@ -35,20 +38,27 @@ void CCameraMoveScript::tick()
 		MovePerspective();
 	}
 
-	if (KEY_PRESSED(KEY::NUM1)) // 카메라 시야 배율 혹은 각 조정
+	//카메라 시야 배율 혹은 각 조정
+	if (KEY_PRESSED(KEY::NUM1)) // 줌 인
+	{
+		float scale = Camera()->GetScale();
+		if (Camera()->GetProjType() == PROJ_TYPE::ORTHOGRAPHIC)
+		{
+			scale = Camera()->GetScale() - DT * 0.2f;
+			if (scale <= 0.001)
+				scale = 0.001;
+			Camera()->SetScale(scale);
+		}
+		else
+			Camera()->SetFOV(Camera()->GetFOV() - DT * 2.f);
+	}
+
+	if (KEY_PRESSED(KEY::NUM2)) // 줌 아웃
 	{
 		if (Camera()->GetProjType() == PROJ_TYPE::ORTHOGRAPHIC)
 			Camera()->SetScale(Camera()->GetScale() + DT * 0.2f);
 		else
 			Camera()->SetFOV(Camera()->GetFOV() + DT * 2.f);
-	}
-
-	if (KEY_PRESSED(KEY::NUM2))
-	{
-		if (Camera()->GetProjType() == PROJ_TYPE::ORTHOGRAPHIC)
-			Camera()->SetScale(Camera()->GetScale() - DT * 0.2f);
-		else
-			Camera()->SetFOV(Camera()->GetFOV() - DT * 2.f);
 	}
 }
 

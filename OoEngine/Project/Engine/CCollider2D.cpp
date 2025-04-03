@@ -9,6 +9,7 @@ CCollider2D::CCollider2D()
 	, m_bAbsolute(false)
 	, m_CollisionCount(0)
 {
+	m_matColWorld = XMMatrixIdentity();
 }
 
 CCollider2D::~CCollider2D()
@@ -48,23 +49,32 @@ void CCollider2D::EndOverlap(CCollider2D* _OtherCollider)
 
 void CCollider2D::finaltick()
 {
-	// 충돌체의 로컬 행렬 계산
+	// 충돌체의 로컬 SRT 행렬 계산
+	// Owner에서 추가로 적용될 Offset 정보들을 담은 행렬
 	m_matColWorld = XMMatrixScaling(m_vOffsetScale.x, m_vOffsetScale.y, m_vOffsetScale.z);
+	m_matColWorld *= XMMatrixRotationZ(m_vOffsetRotate.z); // // 2D라 Z축만 Rotation 하도록 설정했어요.
 	m_matColWorld *= XMMatrixTranslation(m_vOffsetPos.x, m_vOffsetPos.y, m_vOffsetPos.z);
+	//TODO: 3D를 위한 Rotation 기능 추가 -> 아마 Collider3D Component로 만들어질 예정.
 
-	// 충돌체에 적용시킬 GameObject 의 월드행렬
+	// 충돌체에 적용시킬 GameObject(Owner)의 월드 행렬
 	const Matrix& matObjWorld = Transform()->GetWorldMat();
 
-	if (m_bAbsolute) // GameObject 의 Scale 에 영향을 받지 않으려는 경우
+	if (m_bAbsolute) // GameObject 의 Scale 에 영향을 받지 않으려는 경우 --> 배율로 SRT를 적용하지 않겠다는 것
 	{
+		// GameObject의 Scale이 그대로 적용이 되어버리면 --> SRT 순서에 의해 Rotate, Translate 값들도 바뀌어버린다.
+		// true == Absolute 라면 --> 절대적인 Scale을 갖고 그 Scale을 기준으로 Rotate, Translate 값들도 변경되어야 한다.
+
+		// 절대적인 크기를 갖기 위해 원래 GameObject(Owner)의 월드 행렬 중 Scale의 크기를 곱할 때,
+		// GameObject의 Scale 행렬의 역행렬을 곱해 단위행렬로 만들어(무효화) Scale을 단위 행렬로 만들어버린다.
 		Vec3 vWorldScale = Transform()->GetWorldScale();
 		Matrix matScaleInv = XMMatrixScaling(vWorldScale.x, vWorldScale.y, vWorldScale.z);
 		matScaleInv = XMMatrixInverse(nullptr, matScaleInv);
 
-		// Object 의 Scale 의 역행렬을 사이에 배치해서 무효화 시킴
+		// Collider World Mat * ( GameObject Scale * Scale Inverse * Rotation * Translation )
+		// = Collider S * R * T * ( GameObject Identity * Rotation * Translation )
 		m_matColWorld = m_matColWorld * matScaleInv * matObjWorld;
 	}
-	else
+	else // GameObject 의 Scale 에 영향을 받는 경우
 	{
 		m_matColWorld *= matObjWorld;
 	}

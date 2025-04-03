@@ -95,6 +95,7 @@ void CLevelMgr::init()
 	pObj->Collider2D()->SetAbsolute(false);
 	pObj->Collider2D()->SetOffsetScale(Vec2(1.f, 1.f));
 	pObj->Collider2D()->SetOffsetPos(Vec2(0.f, 0.f));
+	//pObj->Collider2D()->SetOffsetRotationZ(45.f);
 
 	//Ptr<CTexture> pAltasTex = CAssetMgr::GetInst()->Load<CTexture>(L"AnimAtlasTex", L"texture\\Ex.png");
 	//pObj->Animator2D()->Create(L"Explosion", pAltasTex,
