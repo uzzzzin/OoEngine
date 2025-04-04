@@ -42,8 +42,8 @@ void CLevelMgr::init()
 	m_CurLevel->GetLayer(31)->SetName(L"UI");
 
 	// 충돌 설정
-	CCollisionMgr::GetInst()->LayerCollisionActive(L"Player", L"Monster");
-	CCollisionMgr::GetInst()->LayerCollisionActive(L"Monster", L"Monster");
+	CCollisionMgr::GetInst()->LayerCollisionActiveToggle(L"Player", L"Monster");
+	CCollisionMgr::GetInst()->LayerCollisionActiveToggle(L"Monster", L"Monster");
 
 	// Main Camera Object 생성
 	CGameObject* pCamObj = new CGameObject;

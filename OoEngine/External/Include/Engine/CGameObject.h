@@ -48,6 +48,7 @@ public:
     GET_COMPONENT(Collider2D, COLLIDER2D);
     GET_COMPONENT(Animator2D, ANIMATOR2D);
 
+    const vector<CGameObject*>& GetChildren() { return m_vecChild; }
     CGameObject* GetParent() { return m_Parent; }
     void AddChild(CGameObject* _Child);
     void DisconnectWithParent(); // ³» À­Ãþ¿¡ ÀÖ´Â GO¿Í °ü°è¸¦ ²÷°Ú¾î¿ä

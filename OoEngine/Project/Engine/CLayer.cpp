@@ -32,6 +32,7 @@ void CLayer::tick()
 
 void CLayer::finaltick()
 {
+	// 최상위 부모의 Finaltick 먼저 시작
 	vector<CGameObject*>::iterator iter = m_vecParentGO.begin();
 
 	for (; iter != m_vecParentGO.end(); )

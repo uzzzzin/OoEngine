@@ -4,10 +4,11 @@ class CTransform :
     public CComponent
 {
 private:
+    // Relative --> 부모가 있다면 부모의 상대적인 정보
     Vec3    m_vRelativePos;
     Vec3    m_vRelativeScale;   // 크기의 배율
     Vec3    m_vRelativeRotation;
-    Vec3    m_arrLocalDir[3]; // 오브젝트가 향하는 방향 [ Right, Up, Front ] 
+    Vec3    m_arrRelativeDir[3]; // = Relative Dir, 오브젝트가 향하는 방향 [ Right, Up, Front ] 
     Vec3    m_arrWorldDir[3];
 
     Matrix  m_matWorld;
@@ -22,7 +23,7 @@ public:
     Vec3 GetRelativeScale() { return m_vRelativeScale; }
     Vec3 GetRelativeRotation() { return m_vRelativeRotation; }
     const Matrix& GetWorldMat() { return m_matWorld; }
-    Vec3 GetLocalDir(DIR_TYPE _type) { return m_arrLocalDir[(UINT)_type]; }
+    Vec3 GetRelativeDir(DIR_TYPE _type) { return m_arrRelativeDir[(UINT)_type]; }
     Vec3 GetWorldDir(DIR_TYPE _type) { return m_arrWorldDir[(UINT)_type]; }
     Vec3 GetWorldPos() { return m_matWorld.Translation(); }
     Vec3 GetWorldScale();

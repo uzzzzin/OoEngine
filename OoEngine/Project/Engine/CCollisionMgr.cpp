@@ -21,6 +21,16 @@ CCollisionMgr::~CCollisionMgr()
 
 void CCollisionMgr::tick()
 {
+	//		col
+	// 32 ㅡㅡㅡ 0
+	// ㅡㅡㅡㅡㅡㅡㅡ
+	// row		 /
+	//	0	   /
+	//	|    /
+	//	|  /
+	//	|/
+	//  32	
+
 	for (UINT iRow = 0; iRow < LAYER_MAX; ++iRow)
 	{
 		for (UINT iCol = iRow; iCol < LAYER_MAX; ++iCol)
@@ -184,22 +194,31 @@ bool CCollisionMgr::CollisionBtwCollider(CCollider2D* _pLeft, CCollider2D* _pRig
 	return true;
 }
 
-void CCollisionMgr::LayerCollisionActive(UINT _left, UINT _right)
+void CCollisionMgr::LayerCollisionActiveToggle(UINT _left, UINT _right)
 {
 	UINT iRow = (UINT)_left;
 	UINT iCol = (UINT)_right;
 
+	// 무조건 Row가 Col보다 작도록
 	if (iRow > iCol)
 	{
-		UINT iTemp = iCol;
-		iCol = iRow;
-		iRow = iTemp;
+		iRow = _right;
+		iCol = _left;
 	}
 
-	m_LayerMatrix[iRow] |= (1 << iCol);
+	UINT CheckBit = (1 << iCol);
+
+	if (m_LayerMatrix[iRow] & CheckBit) // 이미 켜져있으면
+	{
+		m_LayerMatrix[iRow] &= ~CheckBit; // 꺼요
+	}
+	else // 꺼져 있으면
+	{
+		m_LayerMatrix[iRow] |= CheckBit; // 켜요
+	}
 }
 
-void CCollisionMgr::LayerCollisionActive(const wstring& _LeftLayer, const wstring& _RightLayer)
+void CCollisionMgr::LayerCollisionActiveToggle(const wstring& _LeftLayer, const wstring& _RightLayer)
 {
 	CLevel* pCurLevel = CUR_LEVEL;
 	CLayer* pLeftLayer = pCurLevel->GetLayer(_LeftLayer);
@@ -208,5 +227,5 @@ void CCollisionMgr::LayerCollisionActive(const wstring& _LeftLayer, const wstrin
 	// 이름에 해당하는 Layer 가 존재하지 않으면
 	assert(pLeftLayer && pRightLayer);
 
-	LayerCollisionActive(pLeftLayer->GetLayerNum(), pRightLayer->GetLayerNum());
+	LayerCollisionActiveToggle(pLeftLayer->GetLayerNum(), pRightLayer->GetLayerNum());
 }

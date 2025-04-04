@@ -106,6 +106,7 @@ void CGameObject::render()
 		m_RenderCom->render();
 	}
 
+	//TODO: 자식 오브젝트의 Render는 추후에 수정
 	for (size_t i = 0; i < m_vecChild.size(); ++i)
 	{
 		m_vecChild[i]->render();
