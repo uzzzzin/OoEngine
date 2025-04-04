@@ -136,7 +136,8 @@ void CGraphicsShader::UpdateData()
 
 	CONTEXT->RSSetState(CDevice::GetInst()->GetRSState(m_RSType).Get());
 	CONTEXT->OMSetDepthStencilState(CDevice::GetInst()->GetDSState(m_DSType).Get(), 0);
-	CONTEXT->OMSetBlendState(CDevice::GetInst()->GetBSState(m_BSType).Get(), nullptr, 0xffffffff);
+	CONTEXT->OMSetBlendState(CDevice::GetInst()->GetBSState(m_BSType).Get(), nullptr, 0xffffffff); 
+	// 두번째 인자 (현재 nullptr)는 D3D11_BLEND::D3D11_BLEND_BLEND_FACTOR 로 값을 설정했을 때, 직접 소스(RGBA)에 곱해질 계수 값.
 
 	CONTEXT->VSSetShader(m_VS.Get(), nullptr, 0);
 	CONTEXT->HSSetShader(m_HS.Get(), nullptr, 0);

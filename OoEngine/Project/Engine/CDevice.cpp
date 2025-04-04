@@ -250,6 +250,7 @@ int CDevice::CreateDepthStencilState()
 	HRESULT hr = S_OK;
 
 	// Less
+	// 미설정시의 Default가 Less라 미설정함.
 	m_arrDS[(UINT)DS_TYPE::LESS] = nullptr; // 작은 게 통과, 깊이 기록 ㅇ
 
 	D3D11_DEPTH_STENCIL_DESC tDesc = {};
@@ -280,8 +281,8 @@ int CDevice::CreateDepthStencilState()
 	if (FAILED(hr)) return E_FAIL;
 
 	// No Test
-	tDesc.DepthEnable = false;
-	tDesc.DepthFunc = D3D11_COMPARISON_NEVER; // 깊이 테스트 x 
+	tDesc.DepthEnable = true;
+	tDesc.DepthFunc = D3D11_COMPARISON_ALWAYS; // 깊이 테스트 x 무조건 통과
 	tDesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ALL; // 깊이 기록 ㅇ
 	tDesc.StencilEnable = false;
 	hr = DEVICE->CreateDepthStencilState(&tDesc, m_arrDS[(UINT)DS_TYPE::NO_TEST].GetAddressOf());
@@ -294,9 +295,9 @@ int CDevice::CreateDepthStencilState()
 	hr = DEVICE->CreateDepthStencilState(&tDesc, m_arrDS[(UINT)DS_TYPE::NO_WRITE].GetAddressOf());
 	if (FAILED(hr)) return E_FAIL;
 
-	// NoTest NoWrite
-	tDesc.DepthEnable = false;
-	tDesc.DepthFunc = D3D11_COMPARISON_NEVER; // 깊이 테스트 x 
+	// No Test No Write
+	tDesc.DepthEnable = false; // 깊이 테스트, 기록을 아예 진행하지 않을거라 깊이 기능 자체를 꺼버림
+	tDesc.DepthFunc = D3D11_COMPARISON_ALWAYS; // 깊이 테스트 x  무조건 통과
 	tDesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ZERO; // 깊이 기록 x
 	tDesc.StencilEnable = false;
 	hr = DEVICE->CreateDepthStencilState(&tDesc, m_arrDS[(UINT)DS_TYPE::NO_TEST_NO_WRITE].GetAddressOf());
@@ -311,26 +312,33 @@ int CDevice::CreateBlendState()
 
 	D3D11_BLEND_DESC tDesc = {};
 
+	// TODO: 추후 RenderTarget별 BlendState Desc 수정.
+	//tDesc.IndependentBlendEnable = true; // 렌더타겟들이 각각 다른 블렌딩 설정을 할 때 true.
+
 	// AlphaBlend
 	tDesc.AlphaToCoverageEnable = true;
-	tDesc.IndependentBlendEnable = true;
+	tDesc.IndependentBlendEnable = false; // 2D 때는 단일 렌더타겟으로 할 것이라 해당 옵션 false.
 
 	tDesc.RenderTarget[0].BlendEnable = true;
+	// 블렌딩 방식
 	tDesc.RenderTarget[0].BlendOp = D3D11_BLEND_OP_ADD;
+	tDesc.RenderTarget[0].BlendOpAlpha = D3D11_BLEND_OP_ADD;
+	// 불랜딩 계수
 	tDesc.RenderTarget[0].SrcBlend = D3D11_BLEND_SRC_ALPHA;
 	tDesc.RenderTarget[0].DestBlend = D3D11_BLEND_INV_SRC_ALPHA;
-
-	tDesc.RenderTarget[0].BlendOpAlpha = D3D11_BLEND_OP_ADD;
+	tDesc.RenderTarget[0].RenderTargetWriteMask = D3D11_COLOR_WRITE_ENABLE_ALL;
+	// 알파끼리의 혼합식
 	tDesc.RenderTarget[0].SrcBlendAlpha = D3D11_BLEND_ONE;
 	tDesc.RenderTarget[0].DestBlendAlpha = D3D11_BLEND_ONE;
 
-	tDesc.RenderTarget[0].RenderTargetWriteMask = D3D11_COLOR_WRITE_ENABLE_ALL;
 
 	DEVICE->CreateBlendState(&tDesc, m_arrBS[(UINT)BS_TYPE::ALPHA_BLEND].GetAddressOf());
 
 	// One-One
 	tDesc.AlphaToCoverageEnable = true;
-	tDesc.IndependentBlendEnable = true;
+	tDesc.IndependentBlendEnable = false;
+	//tDesc.AlphaToCoverageEnable = true;
+	//tDesc.IndependentBlendEnable = true;
 
 	tDesc.RenderTarget[0].BlendEnable = true;
 	tDesc.RenderTarget[0].BlendOp = D3D11_BLEND_OP_ADD;

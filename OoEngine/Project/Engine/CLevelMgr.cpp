@@ -102,6 +102,7 @@ void CLevelMgr::init()
 	//	 Vec2(320.f, 240.f), Vec2(0.f, 0.f), Vec2(0.f, 0.f), 90, 24.f);
 
 	Ptr<CTexture> pAltasTex = CAssetMgr::GetInst()->Load<CTexture>(L"AnimAtlasTex", L"texture\\link.png");
+	//Ptr<CTexture> pAltasTex = CAssetMgr::GetInst()->Load<CTexture>(L"AnimAtlasTex", L"texture\\Fighter.bmp");
 	pObj->Animator2D()->Create(L"Explosion", pAltasTex, Vec2(120.f, 130.f), Vec2(0.f, 0.f)
 		, Vec2(0.f, 0.f), 3, 10);
 	pObj->Animator2D()->Play(L"Explosion");

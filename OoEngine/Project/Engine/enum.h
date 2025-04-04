@@ -74,27 +74,28 @@ enum class RS_TYPE
 // DepthStencil State Type
 enum class DS_TYPE
 {
-	LESS,				// 작은게 통과			깊이 기록 O
-	LESS_EQUAL,			// 작거나 같으면 통과		깊이 기록 O
+	LESS,				// 작은게 통과						깊이 기록 O
+	LESS_EQUAL,			// 작거나 같으면 통과					깊이 기록 O
 
-	GRATER,				// 더 멀면 통과			깊이 기록 O
-	GRATER_EQUAL,		// 더 멀거나 같으면 통과	깊이 기록 O
+	GRATER,				// 더 멀면 통과						깊이 기록 O
+	GRATER_EQUAL,		// 더 멀거나 같으면 통과				깊이 기록 O
 
-	NO_TEST,			// 깊이 테스트 X			깊이 기록 O
-	NO_WRITE,			// 깊이 테스트 O			깊이 기록 X
+	NO_TEST,			// 깊이 테스트 X 무조건 통과			깊이 기록 O
+	NO_WRITE,			// 깊이 테스트 O						깊이 기록 X
 
-	NO_TEST_NO_WRITE,	// 깊이 테스트 X			깊이 기록 X
+	NO_TEST_NO_WRITE,	// 깊이 테스트 X	무조건 통과			깊이 기록 X
 
 	END,
 };
 
 // Blend State
-// 렌더링 시 픽셀 셰이더의 출력 색상과 현재 렌더 타겟의 색상을 어떻게 결합할지 결정하는 설정.
-// SrcBlend (픽셀 셰이더의 출력 값)와 DestBlend(렌더 타겟에 이미 존재하는 값)의 비율을 설정.
+// 렌더링 될 때 픽셀 쉐이더의 출력 색상과 현재 렌더 타겟에 있는 색상을 어떻게 결합하여 색을 결정할건지 정하는 설정.
+// 픽셀 쉐이더의 출력 값 (Source Blend) 과 현재 렌더타겟에 이미 존재하는 값(Dest Blend)의 비율을 설정하는 것이다.
+// RGBA에 블렌드 값을 곱해서 계산됨.
 enum class BS_TYPE
 {
 	DEFAULT,		// SrcBlend = One, DestBlend = Zero
-	ALPHA_BLEND,	// SrcBlend = SrcAlpha, DestBlend = InvSrcAlpha
+	ALPHA_BLEND,	// SrcBlend = Src의 Alpha, DestBlend = (1-Src의Alpha) 
 	ONE_ZERO,		// SrcBlend = One, DestBlend = Zero
 	ONE_ONE,		// SrcBlend = One, DestBlend = One
 	END,
