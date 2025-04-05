@@ -50,17 +50,6 @@
   4개 파일이 복사되었습니다.
   .\Project\Engine\struct.hlsli
   1개 파일이 복사되었습니다.
-  CAnimator2D.cpp
-  CCamera.cpp
-  CCameraMoveScript.cpp
-  CCollider2D.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CCameraMoveScript.cpp(49,13): warning C4305: '=': 'double'에서 'float'(으)로 잘립니다.
-  (소스 파일 '/CCameraMoveScript.cpp'을(를) 컴파일하는 중)
-  
-  CCollisionMgr.cpp
-  CComponent.cpp
-  CGameObject.cpp
-  CLayer.cpp
   CLevelMgr.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(48,5): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
   (소스 파일 '/CLevelMgr.cpp'을(를) 컴파일하는 중)
@@ -74,43 +63,4 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(52,10): warning C4
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(54,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
   (소스 파일 '/CLevelMgr.cpp'을(를) 컴파일하는 중)
   
-  CMeshRender.cpp
-  CMissileScript.cpp
-  CPlayerScript.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(48,5): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CPlayerScript.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(50,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CPlayerScript.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(52,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CPlayerScript.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(54,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CPlayerScript.cpp'을(를) 컴파일하는 중)
-  
-  CRenderComponent.cpp
-  CRenderMgr.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(48,5): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CRenderMgr.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(50,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CRenderMgr.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(52,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CRenderMgr.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(54,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CRenderMgr.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.cpp(27,3): warning C4150: 불완전한 형식 'CStructuredBuffer'에 대한 포인터를 삭제했습니다. 소멸자가 호출되지 않습니다.
-  (소스 파일 '/CRenderMgr.cpp'을(를) 컴파일하는 중)
-      C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(5,7):
-      'CStructuredBuffer' 선언을 참조하십시오.
-  
-  CRenderMgr_Init.cpp
-  CScript.cpp
-  CTaskMgr.cpp
-  CTransform.cpp
-  코드를 생성하고 있습니다...
   Engine.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\Engine_debug.lib

@@ -58,6 +58,7 @@ void CLevelMgr::init()
 	pCamObj->Camera()->SetCameraPriority(0);
 	pCamObj->Camera()->LayerRenderAllActive();
 	pCamObj->Camera()->LayerRenderActive(L"UI", false);
+	//pCamObj->Camera()->LayerRenderActive(L"Monster", false);
 
 	m_CurLevel->AddObject(pCamObj, 0);
 
@@ -107,30 +108,39 @@ void CLevelMgr::init()
 		, Vec2(0.f, 0.f), 3, 10);
 	pObj->Animator2D()->Play(L"Explosion");
 
-	m_CurLevel->AddObject(pObj, L"Player", false);
-
 	// Test Monster GO 생성
-	pObj = new CGameObject;
-	pObj->SetName(L"Monster");
+	CGameObject* pMonsterObj = new CGameObject;
+	pMonsterObj->SetName(L"Monster");
 
-	pObj->AddComponent(new CTransform);
-	pObj->AddComponent(new CMeshRender);
-	pObj->AddComponent(new CCollider2D);
+	pMonsterObj->AddComponent(new CTransform);
+	pMonsterObj->AddComponent(new CMeshRender);
+	pMonsterObj->AddComponent(new CCollider2D);
 
-	pObj->Transform()->SetRelativePos(Vec3(500.f, 0.f, 500.f));
-	pObj->Transform()->SetRelativeScale(Vec3(100.f, 100.f, 1.f));
+	pMonsterObj->Transform()->SetAbsolute(true);
+	pMonsterObj->Transform()->SetRelativePos(Vec3(100.f, 0.f, 0.f));
+	pMonsterObj->Transform()->SetRelativeScale(Vec3(100.f, 100.f, 1.f));
 
-	pObj->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"CircleMesh"));
-	pObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DMtrl"));
+	pMonsterObj->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"CircleMesh"));
+	pMonsterObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DMtrl"));
 
 	Ptr<CTexture> pTex = CAssetMgr::GetInst()->Load<CTexture>(L"PlayerTexture", L"texture\\Character.png");
-	pObj->MeshRender()->GetMaterial()->SetTexParam(TEX_0, pTex);
+	pMonsterObj->MeshRender()->GetMaterial()->SetTexParam(TEX_0, pTex);
 
-	pObj->Collider2D()->SetAbsolute(false);
-	pObj->Collider2D()->SetOffsetScale(Vec2(1.f, 1.f));
-	pObj->Collider2D()->SetOffsetPos(Vec2(0.f, 0.f));
+	pMonsterObj->Collider2D()->SetAbsolute(false);
+	pMonsterObj->Collider2D()->SetOffsetScale(Vec2(1.f, 1.f));
+	pMonsterObj->Collider2D()->SetOffsetPos(Vec2(0.f, 0.f));
 
-	m_CurLevel->AddObject(pObj, L"Monster", false);
+
+	// Test -> Player <-> Monster 자식 관계 
+	pObj->AddChild(pMonsterObj);
+
+	//! AddObject는 자식 세팅이 끝난 후 진행하는 게 좋아보임.
+	// 안 그러고 자식을 AddObject() 해버리는 실수를 한다면 자식 무소속이라 터짐.
+	//! 자식은 일반적으로 레벨이 관리하는 오브젝트가 아니다! 헷갈리지마라.
+	//! 부모가 레벨에 등록되면, 자식도 암묵적으로 포함된 걸로 간주하자.
+	m_CurLevel->AddObject(pObj, L"Player", false);
+	//! 자식일 때는 Transform->Absolute도 잘 설정하기
+
 
 	// Test UI GO 생성
 	pObj = new CGameObject;
@@ -159,7 +169,7 @@ void CLevelMgr::tick()
 	if (nullptr == m_CurLevel)
 		return;
 
-	// 이전 프레임에 등록된 오브젝트들 clear
+	// 이전 프레임에 등록된 레이어 별 GO들 clear..
 	m_CurLevel->clear();
 
 	m_CurLevel->tick();

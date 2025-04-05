@@ -63,11 +63,12 @@ void CLayer::AddObject(CGameObject* _Object, bool _bChildLayerMove)
 		m_vecParentGO.push_back(_Object);
 	}
 
-
 	// _bMove : true  - 레이어에 입력되는 GO가 자식이 있는 경우, 자식까지 모두 같은 레이어로 넘어온다.
-	// _bMove : false - 레이어에 입력되는 GO가 자식은 해당 레이어로 같이 넘어오지 않는다. 
-	// 단 자식GO가 레이어 무소속일 땐(-1), 같은 레이어로 넘어온다.
+	// _bMove : false - 레이어에 입력되는 GO의 자식은 해당 레이어로 같이 넘어오지 않는다. 
+	//					단 자식GO가 레이어 무소속일 땐(-1), 같은 레이어로 넘어온다.
 	
+	// GO가 자식이 있다면
+
 	// GO의 소속을 현재 레이어로 변경	
 	list<CGameObject*> queue;
 	queue.push_back(_Object);
@@ -78,7 +79,7 @@ void CLayer::AddObject(CGameObject* _Object, bool _bChildLayerMove)
 		CGameObject* pObject = queue.front();
 		queue.pop_front();
 
-		for (size_t i = 0; i < pObject->m_vecChild.size(); ++i)
+		for (size_t i = 0; i < pObject->m_vecChild.size(); ++i) // GO의 자식들도 큐에 담음
 		{
 			queue.push_back(pObject->m_vecChild[i]);
 		}
@@ -96,6 +97,10 @@ void CLayer::AddObject(CGameObject* _Object, bool _bChildLayerMove)
 			else if (-1 == pObject->m_iLayerNum) // _bMove 가 false 경우에도, 무소속이면 부모의 Idx를 따라감.
 			{
 				pObject->m_iLayerNum = m_iLayerNum;
+			}
+			else
+			{
+				//TODO !? ????
 			}
 		}
 	}

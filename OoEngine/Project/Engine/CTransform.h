@@ -9,6 +9,7 @@ private:
     Vec3    m_vRelativeScale;   // 크기의 배율
     Vec3    m_vRelativeRotation;
     Vec3    m_arrRelativeDir[3]; // = Relative Dir, 오브젝트가 향하는 방향 [ Right, Up, Front ] 
+
     Vec3    m_arrWorldDir[3];
 
     Matrix  m_matWorld;
@@ -25,9 +26,10 @@ public:
     const Matrix& GetWorldMat() { return m_matWorld; }
     Vec3 GetRelativeDir(DIR_TYPE _type) { return m_arrRelativeDir[(UINT)_type]; }
     Vec3 GetWorldDir(DIR_TYPE _type) { return m_arrWorldDir[(UINT)_type]; }
-    Vec3 GetWorldPos() { return m_matWorld.Translation(); }
+    Vec3 GetWorldPos() { return m_matWorld.Translation(); } // _41,_42,_43
     Vec3 GetWorldScale();
-    //Vec3 GetWorldRot();
+    Vec3 GetWorldRot();
+    bool IsAbsolute() { return m_bAbsolute; }
 
     void SetRelativePos(Vec3 _Pos) { m_vRelativePos = _Pos; }
     void SetRelativeScale(Vec3 _Scale) { m_vRelativeScale = _Scale; }

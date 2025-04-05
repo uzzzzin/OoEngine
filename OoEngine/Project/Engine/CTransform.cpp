@@ -56,7 +56,8 @@ void CTransform::finaltick()
 
 		if (m_bAbsolute) // 부모 Scale 영향 X
 		{
-			Vec3 vParentScale = GetOwner()->GetParent()->Transform()->GetRelativeScale();
+			//Vec3 vParentScale = GetOwner()->GetParent()->Transform()->GetRelativeScale();
+			Vec3 vParentScale = GetOwner()->GetParent()->Transform()->GetWorldScale();
 			Matrix matParentScaleInv = XMMatrixScaling(1.f / vParentScale.x, 1.f / vParentScale.y, 1.f / vParentScale.z); // Scaling의 Inv는 이렇게 구한다..
 			
 			// 부모 world에 Scale만 제외하고(T,R) world에 적용함.
@@ -86,23 +87,42 @@ void CTransform::finaltick()
 
 Vec3 CTransform::GetWorldScale()
 {
-	CGameObject* pParent = GetOwner()->GetParent();
-	Vec3 vScale = m_vRelativeScale;
+	CGameObject* pObject = GetOwner();
+	Vec3 vWorldScale = Vec3(1.f, 1.f, 1.f);
 
-	while (pParent)
+	while (pObject)
 	{
-		if (!m_bAbsolute) // 부모의 Scale에 영향을 받을 때
-		{
-			vScale *= pParent->Transform()->GetRelativeScale();
-			pParent = pParent->GetParent();
-		}
-		else // 부모의 Scale 영향을 받지 않을 때
-		{
+		vWorldScale *= pObject->Transform()->GetRelativeScale(); // GO의 크기 -> Absolute T: 절대, F: 상대
+
+		if (true == pObject->Transform()->IsAbsolute()) 
 			break;
-		}
+
+		pObject = pObject->GetParent();
 	}
 
-	return vScale;
+	return vWorldScale;
+	//CGameObject* pParent = GetOwner()->GetParent();
+	//Vec3 vScale = m_vRelativeScale;
+
+	//while (pParent)
+	//{
+	//	if (!m_bAbsolute) // 부모의 Scale에 영향을 받을 때
+	//	{
+	//		vScale *= pParent->Transform()->GetRelativeScale();
+	//		pParent = pParent->GetParent();
+	//	}
+	//	else // 부모의 Scale 영향을 받지 않을 때
+	//	{
+	//		break;
+	//	}
+	//}
+
+	//return vScale;
+}
+
+Vec3 CTransform::GetWorldRot()
+{
+	return Vec3();
 }
 
 void CTransform::UpdateData()
