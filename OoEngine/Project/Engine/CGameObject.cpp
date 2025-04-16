@@ -183,7 +183,7 @@ void CGameObject::DisconnectWithLayer()
 	if (-1 == m_iLayerNum)
 		return;
 
-	CLevel* pCurLevel = CLevelMgr::GetInst()->GetCurLevel();
+	CLevel* pCurLevel = CUR_LEVEL
 	CLayer* pThisLayer = pCurLevel->GetLayer(m_iLayerNum);
 	pThisLayer->RemoveGOInLayer(this);
 }

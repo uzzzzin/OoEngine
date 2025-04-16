@@ -92,7 +92,7 @@ void CCollisionMgr::CollisionBtwLayer(UINT _left, UINT _right)
 			if (CollisionBtwCollider(vecLeft[i]->Collider2D(), vecRight[j]->Collider2D()))
 			{
 				// 이전에도 겹쳐있었다.
-				if (iter->second)
+				if (true == iter->second)
 				{
 					if (bDead)
 					{
@@ -148,7 +148,7 @@ bool CCollisionMgr::CollisionBtwCollider(CCollider2D* _pLeft, CCollider2D* _pRig
 							  , Vec3(0.5f, -0.5f, 0.f)
 							  , Vec3(-0.5f, -0.5f, 0.f) };
 
-	Vec3 arrProj[4] = {};
+	Vec3 arrProj[4] = {}; // 투영축이 되면서도, 다른 투영축에 투영이 되기도 할
 
 	arrProj[0] = XMVector3TransformCoord(arrRect[1], matLeft) - XMVector3TransformCoord(arrRect[0], matLeft);
 	arrProj[1] = XMVector3TransformCoord(arrRect[3], matLeft) - XMVector3TransformCoord(arrRect[0], matLeft);
@@ -162,35 +162,36 @@ bool CCollisionMgr::CollisionBtwCollider(CCollider2D* _pLeft, CCollider2D* _pRig
 	for (int i = 0; i < 4; ++i)
 	{
 		// i 번째 표면백터를 투영축으로 삼는다
-		Vec3 vProj = arrProj[i];
+		Vec3 vAxis = arrProj[i];
 
 		// 단위벡터로 만들어서 내적할 경우 투영된 길이를 구할 수 있게 한다.
-		vProj.Normalize();
+		vAxis.Normalize(); // 현재 투영 기준축은 Normalize
 
-		// 투영된 길이를 누적시킬 변수
+		// 축 방향으로 얼마나 퍼져있는지.. 
+		// 투영축에 도형들의 표면 벡터가 투영된 길이를 누적시킬 변수
 		float ProjAcc = 0.f;
 
 		// 반복문 돌면서 4개의 표면벡터를 지정된 투영축으로 투영시켜서 길이를 누적받는다.
 		for (int j = 0; j < 4; ++j)
 		{
-			ProjAcc += abs(vProj.Dot(arrProj[j]));
+			ProjAcc += abs(vAxis.Dot(arrProj[j]));
 		}
 
-		// 투영된 길이의 절반씩 합친 길이가 필요하기 때문에 전체 합친길이를 2 로 나눈다
+		// 도형의 중심과 중심은 절반을 기준으로 하기 떄문에 투영된 길이의 합도 절반으로 나눈다.
 		ProjAcc /= 2.f;
 
 		// 두 충돌체의 중심을 이은 벡터도 투영시킨다.
-		float fCenterDist = abs(vProj.Dot(vCenter));
+		float fCenterDist = abs(vAxis.Dot(vCenter));
 
 		// 중심을 이은 벡터를 투영시킨 길이가, 표면을 투영시킨 길이의 절반보다 크다면 
-		// 둘을 분리시킬 수 있다.
+		// 둘을 분리시킬 수 있다. --> 분리축이 있다. --> 충돌 X
 		if (ProjAcc < fCenterDist)
 		{
 			return false;
 		}
 	}
 
-	// 4번의 테스트동안 분리할 수 없었다.
+	// 4번의 테스트동안 분리할 수 없었다. (분리축이 없었다)
 	return true;
 }
 

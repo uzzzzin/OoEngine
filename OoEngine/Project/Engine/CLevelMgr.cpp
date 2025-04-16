@@ -44,6 +44,7 @@ void CLevelMgr::init()
 	// 충돌 설정
 	CCollisionMgr::GetInst()->LayerCollisionActiveToggle(L"Player", L"Monster");
 	CCollisionMgr::GetInst()->LayerCollisionActiveToggle(L"Monster", L"Monster");
+	//CCollisionMgr::GetInst()->LayerCollisionActiveToggle(L"Monster", L"Monster");
 
 	// Main Camera Object 생성
 	CGameObject* pCamObj = new CGameObject;
@@ -116,8 +117,8 @@ void CLevelMgr::init()
 	pMonsterObj->AddComponent(new CMeshRender);
 	pMonsterObj->AddComponent(new CCollider2D);
 
-	pMonsterObj->Transform()->SetAbsolute(true);
-	pMonsterObj->Transform()->SetRelativePos(Vec3(100.f, 0.f, 0.f));
+	pMonsterObj->Transform()->SetAbsolute(false);
+	pMonsterObj->Transform()->SetRelativePos(Vec3(200.f, 0.f, 500.f));
 	pMonsterObj->Transform()->SetRelativeScale(Vec3(100.f, 100.f, 1.f));
 
 	pMonsterObj->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"CircleMesh"));
@@ -132,14 +133,16 @@ void CLevelMgr::init()
 
 
 	// Test -> Player <-> Monster 자식 관계 
-	pObj->AddChild(pMonsterObj);
+	//pObj->AddChild(pMonsterObj);
 
 	//! AddObject는 자식 세팅이 끝난 후 진행하는 게 좋아보임.
 	// 안 그러고 자식을 AddObject() 해버리는 실수를 한다면 자식 무소속이라 터짐.
 	//! 자식은 일반적으로 레벨이 관리하는 오브젝트가 아니다! 헷갈리지마라.
 	//! 부모가 레벨에 등록되면, 자식도 암묵적으로 포함된 걸로 간주하자.
 	m_CurLevel->AddObject(pObj, L"Player", false);
+	m_CurLevel->AddObject(pMonsterObj, L"Monster", false);
 	//! 자식일 때는 Transform->Absolute도 잘 설정하기
+	//! 자식일 때는 Collider2D->Absolute도 잘 설정하기
 
 
 	// Test UI GO 생성

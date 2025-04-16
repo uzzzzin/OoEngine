@@ -26,7 +26,7 @@ void CTaskMgr::tick()
 				int LayerNum = (int)m_vecTask[i].Param_1;
 				CGameObject* Object = (CGameObject*)m_vecTask[i].Param_2;
 
-				CLevel* pCurLevel = CLevelMgr::GetInst()->GetCurLevel();
+				CLevel* pCurLevel = CUR_LEVEL
 				pCurLevel->AddObject(Object, LayerNum, true);
 			}
 			break;
