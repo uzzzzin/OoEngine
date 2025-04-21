@@ -105,9 +105,9 @@ void CLevelMgr::init()
 
 	Ptr<CTexture> pAltasTex = CAssetMgr::GetInst()->Load<CTexture>(L"AnimAtlasTex", L"texture\\link.png");
 	//Ptr<CTexture> pAltasTex = CAssetMgr::GetInst()->Load<CTexture>(L"AnimAtlasTex", L"texture\\Fighter.bmp");
-	pObj->Animator2D()->Create(L"Explosion", pAltasTex, Vec2(120.f, 130.f), Vec2(0.f, 0.f)
-		, Vec2(0.f, 0.f), 3, 10);
-	pObj->Animator2D()->Play(L"Explosion");
+	pObj->Animator2D()->Create(L"IDLE_FRONT", pAltasTex, Vec2(120.f, 130.f), Vec2(0.f, 0.f), Vec2(0.f, 0.f), 3, 10);
+	pObj->Animator2D()->Create(L"IDlE_RIGHT", pAltasTex, Vec2(120.f, 130.f), Vec2(0.f, 390.f), Vec2(0.f, 0.f), 3, 1);
+	pObj->Animator2D()->Play(L"IDlE_RIGHT", true);
 
 	// Test Monster GO »ý¼º
 	CGameObject* pMonsterObj = new CGameObject;

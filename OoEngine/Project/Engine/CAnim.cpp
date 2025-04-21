@@ -19,17 +19,23 @@ CAnim::~CAnim()
 
 void CAnim::finaltick()
 {
+	if (true == m_bFinish)
+		return;
+
 	m_AccTime += DT;
 
 	// 현재 프레임의 정해진 시간보다 더 진행되었다면
 	if (m_vecFrm[m_CurFrmIdx].Duration < m_AccTime)
 	{
+		m_AccTime = m_AccTime - m_vecFrm[m_CurFrmIdx].Duration;
+
 		++m_CurFrmIdx; // 다음 프레임으로 넘김
 
 		// 마지막 프레임이면 맨 처음 프레임으로
 		if (m_vecFrm.size() <= m_CurFrmIdx)
 		{
-			m_CurFrmIdx = 0;
+			m_CurFrmIdx = (int)m_vecFrm.size()-1;
+			m_bFinish = true; // 현Anim 끝났어요
 		}
 		m_AccTime = 0.f; // 누적 시간도 초기화
 	}
@@ -64,17 +70,19 @@ void CAnim::Clear()
 
 void CAnim::Create(CAnimator2D* _Animator, Ptr<CTexture> _Atlas,Vec2 _vSliceSize, Vec2 _vLeftTop, Vec2 _vOffset, int _FrmCount, float _FPS)
 {
+	assert(_Atlas.Get());
 	m_Animator = _Animator;
 	m_AtlasTex = _Atlas;
 
-	int frameXCount = _Atlas->GetWidth() / _vSliceSize.x;
-	int frameYCount = _Atlas->GetHeight() / _vSliceSize.y;
+	// Atlas texture에서 sliceSize에 의해 나올 수 있는 슬라이스 x,y 각각의 개수
+	int frameXCount = int(_Atlas->GetWidth() / _vSliceSize.x);
+	int frameYCount = int(_Atlas->GetHeight() / _vSliceSize.y);
 
 	for (int i = 0; i < _FrmCount; ++i)
 	{
 		tAnimFrm frm = {};
-		//! 추후 imgui 넣으면서 코드 변경
-		//? uv 기준으로 정규화까지 진행한 코드임. 자꾸 헷갈리더라
+		//TODO 추후 imgui 넣으면서 코드 변경 --> 특히 개별 프레임 offset 추가해야함
+		//? uv 기준!!! 으로 정규화까지 진행한 코드임. 자꾸 헷갈리더라
 		frm.vSliceSize = Vec2(_vSliceSize.x / _Atlas->GetWidth(),_vSliceSize.y / _Atlas->GetHeight());
 
 		float pX = _vLeftTop.x + (_vSliceSize.x * (i % frameXCount));

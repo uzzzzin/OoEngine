@@ -65,6 +65,6 @@ struct tAnimData2D
 	Vec2 vSlizeSize;
 	Vec2 vLeftTop;
 	Vec2 vOffset;
-	int  UseAnim2D;
+	int  UseAnim2D; // true 1, false 0
 	int	 iPadding;
 };

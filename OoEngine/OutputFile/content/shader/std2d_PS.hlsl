@@ -20,7 +20,7 @@ float4 main(VS_OUT _input) : SV_Target
       
     if (g_UseAnim2D)
     {
-        float2 vUV = g_vLeftTop + (g_vSlizeSize * _input.vUV);
+        float2 vUV = g_vLeftTop + (g_vSlizeSize * _input.vUV) - g_vOffset;
         vColor = g_anim2d_tex.Sample(g_sam_1, vUV);
     }
     else

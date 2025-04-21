@@ -5,6 +5,8 @@
 
 CAnimator2D::CAnimator2D()
 	: CComponent(COMPONENT_TYPE::ANIMATOR2D)
+	, m_bRepeat(true)
+	, m_CurAnim(nullptr)
 {
 }
 
@@ -16,6 +18,14 @@ CAnimator2D::~CAnimator2D()
 
 void CAnimator2D::finaltick()
 {
+	if (nullptr == m_CurAnim)
+		return;
+
+	if ((true == m_bRepeat) && true == m_CurAnim->IsFinish())
+	{
+		m_CurAnim->Reset();
+	}
+
 	m_CurAnim->finaltick();
 }
 
@@ -29,7 +39,7 @@ void CAnimator2D::Clear()
 	CAnim::Clear();
 }
 
-void CAnimator2D::Play(const wstring& _strAnimName)
+void CAnimator2D::Play(const wstring& _strAnimName, bool _repeat)
 {
 	CAnim* pAnim = FindAnim(_strAnimName);
 
@@ -37,6 +47,7 @@ void CAnimator2D::Play(const wstring& _strAnimName)
 		return;
 
 	m_CurAnim = pAnim;
+	m_bRepeat = _repeat;
 }
 
 void CAnimator2D::Create(const wstring& _strKey, Ptr<CTexture> _AtlasTex, Vec2 _vSliceSize, Vec2 _LeftTop, Vec2 _OffsetSize, int _FrmCount, float _FPS)

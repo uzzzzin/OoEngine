@@ -38,6 +38,8 @@ void ReportLiveObjects()
 
     // Live Object 보고 (누수된 객체 출력)
     dxgiDebug->ReportLiveObjects(DXGI_DEBUG_ALL, DXGI_DEBUG_RLO_DETAIL);
+
+    dxgiDebug->Release();
 }
 
 
