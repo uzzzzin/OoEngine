@@ -107,7 +107,7 @@ void CLevelMgr::init()
 	//Ptr<CTexture> pAltasTex = CAssetMgr::GetInst()->Load<CTexture>(L"AnimAtlasTex", L"texture\\Fighter.bmp");
 	pObj->Animator2D()->Create(L"IDLE_FRONT", pAltasTex, Vec2(120.f, 130.f), Vec2(0.f, 0.f), Vec2(0.f, 0.f), 3, 10);
 	pObj->Animator2D()->Create(L"IDlE_RIGHT", pAltasTex, Vec2(120.f, 130.f), Vec2(0.f, 390.f), Vec2(0.f, 0.f), 3, 1);
-	pObj->Animator2D()->Play(L"IDlE_RIGHT", true);
+	pObj->Animator2D()->Play(L"IDLE_FRONT", true);
 
 	// Test Monster GO 생성
 	CGameObject* pMonsterObj = new CGameObject;
@@ -144,6 +144,7 @@ void CLevelMgr::init()
 	//! 자식일 때는 Transform->Absolute도 잘 설정하기
 	//! 자식일 때는 Collider2D->Absolute도 잘 설정하기
 
+	pObj->GetScript<CPlayerScript>()->SetTarget(pMonsterObj);
 
 	// Test UI GO 생성
 	pObj = new CGameObject;

@@ -21,4 +21,4 @@
 
 #define LAYER_MAX 32
 
-#define CUR_LEVEL CLevelMgr::GetInst()->GetCurLevel();
+#define CUR_LEVEL CLevelMgr::GetInst()->GetCurLevel()

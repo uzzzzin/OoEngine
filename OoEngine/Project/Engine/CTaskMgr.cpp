@@ -21,33 +21,39 @@ void CTaskMgr::tick()
 	{
 		switch (m_vecTask[i].Type)
 		{
-			case TASK_TYPE::CREATE_OBJECT:
+			case TASK_TYPE::SPAWN_OBJECT:
 			{
 				int LayerNum = (int)m_vecTask[i].Param_1;
 				CGameObject* Object = (CGameObject*)m_vecTask[i].Param_2;
 
-				CLevel* pCurLevel = CUR_LEVEL
+				CLevel* pCurLevel = CUR_LEVEL;
 				pCurLevel->AddObject(Object, LayerNum, true);
 			}
 			break;
 			case TASK_TYPE::DELETE_OBJECT:
 			{
+				// 현재 -> Object Delete Task 추가  
+				// 다음 프레임 -> Dead된 Object로 변경
+				// 그 다음 프레임 -> 메모리에서 진짜 Delete
 				CGameObject* pDeadObj = (CGameObject*)m_vecTask[i].Param_1;
 
-				list<CGameObject*> queue;
-				queue.push_back(pDeadObj);
-
-				// 레이어에 입력되는 오브젝트 포함, 그 밑에 달린 자식들까지 모두 확인
-				while (!queue.empty())
+				if (false == pDeadObj->IsDead()) // 이미 Dead되었는데, 또 Dead가 들어오면 다다음 프레임에서 이미 지워진 걸 지우려고 할 것을 막음.
 				{
-					CGameObject* pObject = queue.front();
-					queue.pop_front();
+					list<CGameObject*> queue;
+					queue.push_back(pDeadObj);
 
-					pObject->m_bDead = true;
-
-					for (size_t i = 0; i < pObject->m_vecChild.size(); ++i)
+					// 레이어에 입력되는 오브젝트 포함, 그 밑에 달린 자식들까지 모두 확인
+					while (!queue.empty())
 					{
-						queue.push_back(pObject->m_vecChild[i]);
+						CGameObject* pObject = queue.front();
+						queue.pop_front();
+
+						pObject->m_bDead = true;
+
+						for (size_t i = 0; i < pObject->m_vecChild.size(); ++i)
+						{
+							queue.push_back(pObject->m_vecChild[i]);
+						}
 					}
 				}
 			}

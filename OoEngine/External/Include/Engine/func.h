@@ -4,6 +4,8 @@ class CGameObject;
 
 namespace GamePlayStatic
 {
+	bool IsValid(CGameObject*& _GO); // GO의 유효성 검사 func
+
 	void SpawnGameObject(CGameObject* _Target, int _LayerNum);
 	void DestroyGameObject(CGameObject* _Target);
 

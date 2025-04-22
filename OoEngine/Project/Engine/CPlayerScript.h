@@ -5,6 +5,13 @@ class CPlayerScript :
 {
 private:
     float       m_Speed;
+    CGameObject* target;
+
+public:
+    void SetTarget(CGameObject* _target)
+    {
+        target = _target;
+    }
 
 public:
     virtual void tick() override;

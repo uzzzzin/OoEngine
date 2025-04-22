@@ -8,7 +8,8 @@
 //! Test Script
 
 CPlayerScript::CPlayerScript()
-	: m_Speed(500.f)
+	: m_Speed(200.f)
+	, target(nullptr)
 {
 }
 
@@ -80,11 +81,21 @@ void CPlayerScript::tick()
 
 		GamePlayStatic::SpawnGameObject(pObj, 0);
 	}
+
+	if (GamePlayStatic::IsValid(target))
+	{
+		Vec3 vDir = target->Transform()->GetWorldPos() - Transform()->GetWorldPos();
+		vDir.Normalize();
+
+		vPos += vDir * m_Speed * DT;
+	}
+	Transform()->SetRelativePos(vPos);
+
 }
 
 void CPlayerScript::BeginOverlap(CCollider2D* _Collider, CGameObject* _OtherObj, CCollider2D* _OtherCollider)
 {
-	//_OtherObj->Destory();
+	_OtherObj->Destory();
 }
 
 void CPlayerScript::Overlap(CCollider2D* _Collider, CGameObject* _OtherObj, CCollider2D* _OtherCollider)

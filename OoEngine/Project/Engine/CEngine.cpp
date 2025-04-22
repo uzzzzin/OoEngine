@@ -65,7 +65,7 @@ void CEngine::tick()
 	CGC::GetInst()->tick();
 
 
-	CTaskMgr::GetInst()->tick();
+	CTaskMgr::GetInst()->tick(); // Tick 마지막에서 동기화 작업
 
 	DebugFunctionCheck();
 }

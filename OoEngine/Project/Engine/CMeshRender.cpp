@@ -43,6 +43,7 @@ void CMeshRender::finaltick()
 
 void CMeshRender::render()
 {
+	//? 물체 Render가 안 되면 일단 여기부터 확인
 	if (nullptr == GetMesh() || nullptr == GetMaterial())
 		return;
 

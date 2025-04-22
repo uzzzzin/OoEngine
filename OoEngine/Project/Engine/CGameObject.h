@@ -71,6 +71,6 @@ public:
     ~CGameObject();
 
     friend class CLayer;
-    friend class CTaskMgr;
+    friend class CTaskMgr; // Dead 세팅해야지
 };
 

@@ -3,10 +3,29 @@
 #include "CTaskMgr.h"
 #include "CRenderMgr.h"
 
+#include "CGameObject.h"
+
+bool GamePlayStatic::IsValid(CGameObject*& _GO)
+{
+	if (nullptr == _GO)
+	{
+		return false;
+	}
+	else if (true == _GO->IsDead())
+	{
+		_GO = nullptr;
+		return false;
+	}
+	else
+	{
+		return true;
+	}
+}
+
 void GamePlayStatic::SpawnGameObject(CGameObject* _Target, int _LayerNum)
 {
 	FTask task = {};
-	task.Type = TASK_TYPE::CREATE_OBJECT;
+	task.Type = TASK_TYPE::SPAWN_OBJECT;
 	task.Param_1 = (DWORD_PTR)_LayerNum;
 	task.Param_2 = (DWORD_PTR)_Target;
 
