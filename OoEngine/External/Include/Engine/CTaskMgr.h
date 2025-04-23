@@ -1,14 +1,5 @@
 #pragma once
 
-enum class TASK_TYPE
-{
-	SPAWN_OBJECT,		// Param1 : Layer Number, Param2 : Object Adress
-	DELETE_OBJECT,		// Param1 : Object Adress
-	LEVEL_CHANGE,		// Param1 : LEVEL_TYPE
-	ADD_CHILD,			// Param1 : Parent Object, Param2 : Child Object
-	DISCONNECT_PARENT,  // Param1 : Parent Object, Param2 : Child Object
-};
-
 struct FTask
 {
 	TASK_TYPE Type;

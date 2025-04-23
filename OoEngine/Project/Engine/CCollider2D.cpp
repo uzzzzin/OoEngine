@@ -3,17 +3,38 @@
 #include "CTransform.h"
 #include "CScript.h"
 
+#include "CTaskMgr.h"
+
 CCollider2D::CCollider2D()
 	: CComponent(COMPONENT_TYPE::COLLIDER2D)
 	, m_Type(COLLIDER2D_TYPE::RECT)
 	, m_bAbsolute(false)
 	, m_CollisionCount(0)
+	, m_bActive(true)
+	, m_bWillDeactive(false)
 {
 	m_matColWorld = XMMatrixIdentity();
 }
 
 CCollider2D::~CCollider2D()
 {
+}
+
+void CCollider2D::ActivateCollision()
+{
+	m_bActive = true; // ON
+	//m_bWillDeactive = false; // 비활성화 될 거 예요? -> 아니요
+}
+
+void CCollider2D::DeactivateCollision()
+{
+	//m_bWillDeactive = true; // 비활성화 될 거 예요? -> 네
+	// m_bActive = false; // 곧바로 Off 하지 않고 지연 처리
+
+	FTask task = {};
+	task.Type = TASK_TYPE::COLLIDER2D_WILL_DEACTIVE;
+	task.Param_1 = (DWORD_PTR)this;
+	CTaskMgr::GetInst()->AddTask(task);
 }
 
 void CCollider2D::BeginOverlap(CCollider2D* _OtherCollider)
@@ -49,6 +70,21 @@ void CCollider2D::EndOverlap(CCollider2D* _OtherCollider)
 
 void CCollider2D::finaltick()
 {
+	// 비활성화가 예정된 상태면
+	if (true == m_bWillDeactive) // Task를 통해 true로 변경됨.
+	{
+		// 이제 비활성화가 진짜 진행될 거예요 --> task 등록
+		FTask task = {};
+		task.Type = TASK_TYPE::COLLIDER2D_DEACTIVE;
+		task.Param_1 = (DWORD_PTR)this;
+		CTaskMgr::GetInst()->AddTask(task);
+	}
+
+	if (false == m_bActive) // 충돌체가 활성화 되지 않았다면
+		return;
+
+
+
 	// 충돌체의 로컬 SRT 행렬 계산
 	// Owner에서 추가로 적용될 Offset 정보들을 담은 행렬
 	m_matColWorld = XMMatrixScaling(m_vOffsetScale.x, m_vOffsetScale.y, m_vOffsetScale.z);

@@ -85,19 +85,27 @@ void CCollisionMgr::CollisionBtwLayer(UINT _left, UINT _right)
 				iter = m_mapPrevInfo.find(ID.id);
 			}
 
-
 			bool bDead = vecLeft[i]->IsDead() || vecRight[j]->IsDead();
+
+			bool bActive = vecLeft[i]->Collider2D()->IsActive() && vecRight[j]->Collider2D()->IsActive();
+			bool bWillDeactive = vecLeft[i]->Collider2D()->IsWillDeactive() || vecRight[j]->Collider2D()->IsWillDeactive();
+			// bWillDeactive --> 둘 중 하나라도 충돌체가 비활성화 될 예정이면 true, 둘 다 충돌체 비활성화 예정이 아니라면 false
+
+			if (false == bActive) // 둘 중 하나라도 비활성화 되어있으면 충돌 체크를 진행하지 않는다.
+				continue;
 
 			// 지금 겹쳐있다.
 			if (CollisionBtwCollider(vecLeft[i]->Collider2D(), vecRight[j]->Collider2D()))
 			{
 				// 이전에도 겹쳐있었다.
 				if (true == iter->second)
-				{
-					if (bDead)
+				{	
+					// 둘 중 하나라도 (죽을 예정 or 비활성화 될 예정)
+					if ((true == bDead) || (true == bWillDeactive))
 					{
 						vecLeft[i]->Collider2D()->EndOverlap(vecRight[j]->Collider2D());
 						vecRight[j]->Collider2D()->EndOverlap(vecLeft[i]->Collider2D());
+						iter->second = false;
 					}
 					else
 					{
@@ -105,17 +113,19 @@ void CCollisionMgr::CollisionBtwLayer(UINT _left, UINT _right)
 						vecRight[j]->Collider2D()->Overlap(vecLeft[i]->Collider2D());
 					}
 				}
-
-				// 이전에 충돌한 적이 없다.
+				// 이전에 충돌한 적이 없다.  이번 프레임에 충돌 시작
 				else
 				{
-					// 둘중 하나라도 Dead 상태면, 충돌을 없었던 것으로 한다.
-					if (!bDead)
+					// 둘 다 Dead상태가 아니고, 비활성화 될 예정도 아닌데 첫 충돌 --> BeginOverlap
+					if ((false == bDead) && (false == bWillDeactive))
 					{
 						vecLeft[i]->Collider2D()->BeginOverlap(vecRight[j]->Collider2D());
 						vecRight[j]->Collider2D()->BeginOverlap(vecLeft[i]->Collider2D());
 						iter->second = true;
 					}
+					// else
+					// 둘 중 하나라도 Dead 상태면, 충돌을 없었던 것으로 한다.
+					// 둘 중 하나라도 비활성화 될 예정이라면, 충돌을 없었던 것으로 한다.
 				}
 			}
 

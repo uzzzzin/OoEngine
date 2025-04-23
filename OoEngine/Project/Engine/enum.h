@@ -48,6 +48,23 @@ enum class COMPONENT_TYPE
 	SCRIPT,
 };
 
+enum class TASK_TYPE
+{
+	SPAWN_OBJECT,		// Param1 : Layer Number, Param2 : Object Adress
+	DELETE_OBJECT,		// Param1 : Object Address
+
+
+	// 현재 : Collider2D->Deactive() --> 충돌체 비활성화 요청 TASK->WILL_DEACTIVE
+	// WILL_DEACTIVE : bWillDeactive == true --> 비활성화 될 예정입니다 (아직 활성화긴 함)
+	// DEACTIVE : ㄹㅇ 비활성화가 됩니다
+	COLLIDER2D_WILL_DEACTIVE,	// Param1 : Collider2D Address 
+	COLLIDER2D_DEACTIVE,		// Param1 : Collider2D Address 
+
+	LEVEL_CHANGE,		// Param1 : LEVEL_TYPE
+	ADD_CHILD,			// Param1 : Parent Object, Param2 : Child Object
+	DISCONNECT_PARENT,	// Param1 : Parent Object, Param2 : Child Object
+};
+
 // Constant Buffer Type
 enum class CB_TYPE
 {

@@ -62,8 +62,6 @@ void CPlayerScript::tick()
 
 	if (KEY_TAP(KEY::SPACE))
 	{
-		//Destroy();
-		
 		// GameObject »ý¼º
 		CGameObject* pObj = nullptr;
 
@@ -82,20 +80,35 @@ void CPlayerScript::tick()
 		GamePlayStatic::SpawnGameObject(pObj, 0);
 	}
 
-	if (GamePlayStatic::IsValid(target))
+	//if (GamePlayStatic::IsValid(target))
+	//{
+	//	Vec3 vDir = target->Transform()->GetWorldPos() - Transform()->GetWorldPos();
+	//	vDir.Normalize();
+
+	//	vPos += vDir * m_Speed * DT;
+
+	//	Transform()->SetRelativePos(vPos);
+	//}
+
+	if (KEY_TAP(KEY::L))
 	{
-		Vec3 vDir = target->Transform()->GetWorldPos() - Transform()->GetWorldPos();
-		vDir.Normalize();
-
-		vPos += vDir * m_Speed * DT;
+		if (true == Collider2D()->IsActive())
+		{
+			Collider2D()->DeactivateCollision();
+		}
+		else
+		{
+			Collider2D()->ActivateCollision();
+		}
 	}
-	Transform()->SetRelativePos(vPos);
-
 }
 
 void CPlayerScript::BeginOverlap(CCollider2D* _Collider, CGameObject* _OtherObj, CCollider2D* _OtherCollider)
 {
-	_OtherObj->Destory();
+	//_OtherObj->Destory();
+
+	//Collider2D()->DeactivateCollision();
+	//m_Speed = 0.f;
 }
 
 void CPlayerScript::Overlap(CCollider2D* _Collider, CGameObject* _OtherObj, CCollider2D* _OtherCollider)

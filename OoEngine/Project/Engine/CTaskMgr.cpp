@@ -4,6 +4,7 @@
 #include "CLevelMgr.h"
 #include "CLevel.h"
 #include "CGameObject.h"
+#include "CCollider2D.h"
 
 CTaskMgr::CTaskMgr()
 {
@@ -58,15 +59,38 @@ void CTaskMgr::tick()
 				}
 			}
 			break;
+
+			case TASK_TYPE::COLLIDER2D_WILL_DEACTIVE:
+			{
+				CCollider2D* pCollider = (CCollider2D*)m_vecTask[i].Param_1;
+				pCollider->m_bWillDeactive = true; // 비활성화 될 예정이에요
+			}
+			break;
+
+			case TASK_TYPE::COLLIDER2D_DEACTIVE:
+			{
+				CCollider2D* pCollider = (CCollider2D*)m_vecTask[i].Param_1;
+				pCollider->m_bWillDeactive = false; // 비활성화 돨 예정은 아닌데요
+				pCollider->m_bActive = false; // 아예 비활성화
+			}
+			break;
+
 			case TASK_TYPE::LEVEL_CHANGE:
 			{
-				break;
 			}
+			break;
+
 			case TASK_TYPE::ADD_CHILD:
-				break;
+			{
+
+			}
+			break;
 
 			case TASK_TYPE::DISCONNECT_PARENT:
-				break;
+			{
+
+			}
+			break;
 		}
 	}
 	m_vecTask.clear();
