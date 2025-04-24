@@ -20,3 +20,8 @@ void CMissileScript::tick()
 
 	Transform()->SetRelativePos(vPos);
 }
+
+void CMissileScript::begin()
+{
+	int a = 0;
+}

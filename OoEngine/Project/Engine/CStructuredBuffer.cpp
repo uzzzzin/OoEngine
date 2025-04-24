@@ -32,9 +32,9 @@ int CStructuredBuffer::Create(UINT _ElementSize, UINT _ElementCount, SB_TYPE _Ty
 
 	D3D11_BUFFER_DESC tDesc = {};
 	tDesc.ByteWidth = m_ElementSize * m_ElementCount;
-	tDesc.BindFlags = D3D11_BIND_SHADER_RESOURCE; // 쉐이더가 읽을 수 있어요.
+	tDesc.BindFlags = D3D11_BIND_SHADER_RESOURCE; // 텍스처 레지스터에 전달해야 하니까 SR
 	tDesc.MiscFlags = D3D11_RESOURCE_MISC_BUFFER_STRUCTURED; // 구조화 버퍼로 사용할 거예요.
-	tDesc.StructureByteStride = m_ElementSize;
+	tDesc.StructureByteStride = m_ElementSize; // 어떤 간격으로 데이터를 읽어들일지 == 구조체 사이즈 하나 단위로
 
 	tDesc.CPUAccessFlags = 0; // CPU 접근 X 상태예요.
 	tDesc.Usage = D3D11_USAGE_DEFAULT;

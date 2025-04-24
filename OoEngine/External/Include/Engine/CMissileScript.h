@@ -8,6 +8,7 @@ private:
 
 public:
     virtual void tick() override;
+    virtual void begin() override;
 
 public:
     CMissileScript();

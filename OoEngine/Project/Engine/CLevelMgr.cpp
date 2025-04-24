@@ -41,7 +41,7 @@ void CLevelMgr::init()
 	m_CurLevel->GetLayer(4)->SetName(L"Monster");
 	m_CurLevel->GetLayer(31)->SetName(L"UI");
 
-	// 충돌 설정
+	// Collision 설정
 	CCollisionMgr::GetInst()->LayerCollisionActiveToggle(L"Player", L"Monster");
 	CCollisionMgr::GetInst()->LayerCollisionActiveToggle(L"Monster", L"Monster");
 	//CCollisionMgr::GetInst()->LayerCollisionActiveToggle(L"Monster", L"Monster");
@@ -166,6 +166,12 @@ void CLevelMgr::init()
 
 	//! Test - Asset Load (Mesh)
 	//CAssetMgr::GetInst()->Load<CMesh>(L"Test", L"Test");
+
+
+	// Mgr Init 끝내고 -> Level Begin
+	// 추후에 레벨에 추가되는?(레벨이 시작된 후에 생성되는) GO는 Begin()이 안 들어오기 때문에
+	// 스폰될 때 begin()이 실행됨.
+	m_CurLevel->begin();
 }
 
 void CLevelMgr::tick()

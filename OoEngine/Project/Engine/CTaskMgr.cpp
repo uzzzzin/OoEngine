@@ -29,6 +29,10 @@ void CTaskMgr::tick()
 
 				CLevel* pCurLevel = CUR_LEVEL;
 				pCurLevel->AddObject(Object, LayerNum, true);
+
+				// 레벨 시작할 떄 부터 들어있는 GO가 아니기 떄문에
+				// 스폰될 때 직접 begin()을 호출해주어야 한다.
+				Object->begin();
 			}
 			break;
 			case TASK_TYPE::DELETE_OBJECT:

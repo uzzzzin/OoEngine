@@ -12,7 +12,7 @@ class CStructuredBuffer :
 {
 private:
     ComPtr<ID3D11Buffer>                m_SB; // GPU가 쓰고 읽는 공간. CPU는 여기에 직접 접근하지 않아요.
-    ComPtr<ID3D11ShaderResourceView>    m_SRV; // 쉐이더에서 이 버퍼를 접근할 수 있도록.
+    ComPtr<ID3D11ShaderResourceView>    m_SRV; // 텍스처와 같은 종류의 레지스터 공간(t)을 사용 -> 접근 또한 텍스처와 동일한 SRV를 통해서 함
 
     bool                                m_bAllowCPUAccess; // true : CPU <-> GPU 가능. false : GPU 단독 사용.
     SB_TYPE                             m_Type;
@@ -20,8 +20,8 @@ private:
     ComPtr<ID3D11Buffer>                m_SB_Read;  // CPU가 GPU가 처리한 것을 읽기 위해 사용하는 버퍼. == GPU의 것을 CPU가 읽겠어요.
     ComPtr<ID3D11Buffer>                m_SB_Write; // CPU가 데이터를 GPU로 전송할 때 사용하는 버퍼. == GPU에 CPU의 것을 쓰겠어요(write).
 
-    UINT                                m_ElementCount; // 구조체 요소의 개수.
-    UINT                                m_ElementSize;  // 요소의 사이즈
+    UINT                                m_ElementSize;  // 프레임 마다 GPU가 읽는 구조체 하나의 사이즈
+    UINT                                m_ElementCount; // 위 사이즈(ElementSize)의 구조체의 개수
 
 public:
     int Create(UINT _ElementSize, UINT _ElementCount, SB_TYPE _Type, bool _bAllowCPUAccess = false, void* _pSysMem = nullptr);
@@ -38,3 +38,10 @@ public:
     ~CStructuredBuffer();
 };
 
+
+// [0] ─┬───────────┐
+// [1] ─┼───────────┤
+// [2] ─┼───────────┤ ← GPU는 Buffer의 총 길이를 모르기 때문에
+// [3] ─┼───────────┘    "구조체 개수" (Element Count)를 따로 알려줘야
+// ...                 어디까지 읽을 수 있는지 판단 가능 (Size 단위로 데이터를 읽음)
+// [1023]

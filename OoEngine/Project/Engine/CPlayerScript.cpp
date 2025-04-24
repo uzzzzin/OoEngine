@@ -5,16 +5,31 @@
 
 #include "CMissileScript.h"
 
+#include "CStructuredBuffer.h"
+
 //! Test Script
 
 CPlayerScript::CPlayerScript()
 	: m_Speed(200.f)
 	, target(nullptr)
+	//, testBuffer(nullptr)
 {
 }
 
 CPlayerScript::~CPlayerScript()
 {
+	//if (nullptr != testBuffer)
+	//	delete testBuffer;
+}
+
+void CPlayerScript::begin()
+{
+	/*Vec4 test = Vec4(1.f, 0.f, 0.f, 1.f);
+
+	testBuffer = new CStructuredBuffer;
+
+	testBuffer->Create(sizeof(Vec4), 1, SB_TYPE::READ_ONLY, true, &test);
+	testBuffer->UpdateData(14);*/
 }
 
 void CPlayerScript::tick()

@@ -2,7 +2,6 @@
 #include "singleton.h"
 
 class CCamera;
-class CStructuredBuffer;
 
 class CRenderMgr :
 	public CSingleton<CRenderMgr>
@@ -12,7 +11,7 @@ class CRenderMgr :
 private:
 	vector<CCamera*>        m_vecCam;
 
-	CStructuredBuffer*		m_Light2DBuffer; // 2D ±¤¿ø¿ë SB
+	class CStructuredBuffer*		m_Light2DBuffer; // 2D ±¤¿ø¿ë SB
 
 	// Debug Obj
 	list<tDebugShapeInfo>   m_debugShapeInfoList;
@@ -34,4 +33,3 @@ private:
 	void render();
 	void render_debug();
 };
-

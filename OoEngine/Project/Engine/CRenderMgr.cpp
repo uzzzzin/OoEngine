@@ -24,7 +24,9 @@ CRenderMgr::~CRenderMgr()
 		delete m_debugGO;
 
 	if (nullptr != m_Light2DBuffer)
+	{
 		delete m_Light2DBuffer;
+	}
 }
 
 void CRenderMgr::RegisterCamera(CCamera* _Cam, int _Idx) // Idx로 들어온 것은 카메라 고유의 Priority

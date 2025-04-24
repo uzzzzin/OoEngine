@@ -22,6 +22,7 @@ CEngine::CEngine()
 
 CEngine::~CEngine()
 {
+	int a = 0;
 }
 
 int CEngine::init(HWND _hWnd, Vec2 _Resolution)
