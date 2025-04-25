@@ -47,6 +47,7 @@ public:
     GET_COMPONENT(Camera, CAMERA);
     GET_COMPONENT(Collider2D, COLLIDER2D);
     GET_COMPONENT(Animator2D, ANIMATOR2D);
+    GET_COMPONENT(Light2D, LIGHT2D);
 
     const vector<CGameObject*>& GetChildren() { return m_vecChild; }
     CGameObject* GetParent() { return m_Parent; }
@@ -54,7 +55,7 @@ public:
     void DisconnectWithParent(); // 내 윗층에 있는 GO와 관계를 끊겠어요
     void DisconnectWithLayer(); // 내가 소속된 Layer를 탈퇴하겠어요
 
-    void Destory();
+    void Destroy();
     bool IsDead() { return m_bDead; }
 
 public:

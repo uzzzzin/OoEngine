@@ -2,6 +2,8 @@
 #include "singleton.h"
 
 class CCamera;
+class CStructuredBuffer;
+class CLight2D;
 
 class CRenderMgr :
 	public CSingleton<CRenderMgr>
@@ -11,7 +13,8 @@ class CRenderMgr :
 private:
 	vector<CCamera*>        m_vecCam;
 
-	class CStructuredBuffer*		m_Light2DBuffer; // 2D 광원용 SB
+	vector<CLight2D*>		m_vecLight2DGO; // Light2D GO를 담고 있어요
+	CStructuredBuffer*		m_Light2DBuffer; // Light2D용 SB
 
 	// Debug Obj
 	list<tDebugShapeInfo>   m_debugShapeInfoList;
@@ -20,6 +23,11 @@ private:
 
 public:
 	void RegisterCamera(CCamera* _Cam, int _Idx);
+	void RegisterLight2D(CLight2D* _Light2D)
+	{
+		m_vecLight2DGO.push_back(_Light2D);
+	}
+
 	void AddDebugShapeInfo(const tDebugShapeInfo& _info) { m_debugShapeInfoList.push_back(_info);}
 	void SetDebugOption(bool _OnOff) { m_debugOption = _OnOff; }
 
@@ -32,4 +40,8 @@ public:
 private:
 	void render();
 	void render_debug();
+
+	void UpdateData(); // Light2D SB Data Binding
+	void Clear() { m_vecLight2DGO.clear(); }
+	// 
 };

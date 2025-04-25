@@ -115,7 +115,7 @@ void CGameObject::render()
 }
 
 
-void CGameObject::Destory()
+void CGameObject::Destroy()
 {
 	GamePlayStatic::DestroyGameObject(this);
 }

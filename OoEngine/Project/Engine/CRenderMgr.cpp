@@ -3,9 +3,11 @@
 
 #include "CTimeMgr.h"
 #include "CDevice.h"
+#include "CStructuredBuffer.h"
 
 #include "CCamera.h"
 #include "CTransform.h"
+#include "CLight2D.h"
 
 #include "CAssetMgr.h"
 #include "CMeshRender.h"
@@ -21,7 +23,9 @@ CRenderMgr::CRenderMgr()
 CRenderMgr::~CRenderMgr()
 {
 	if (m_debugGO != nullptr)
+	{
 		delete m_debugGO;
+	}
 
 	if (nullptr != m_Light2DBuffer)
 	{
@@ -61,11 +65,13 @@ void CRenderMgr::RegisterCamera(CCamera* _Cam, int _Idx) // Idx로 들어온 것은 카
 
 void CRenderMgr::tick()
 {
-	float ClearColor[4] = { 0.3f, 0.3f, 0.3f, 1.f };
+	float ClearColor[4] = { 0.f, 0.f, 0.f, 1.f };
 	CDevice::GetInst()->ClearRenderTarget(ClearColor);
 
+	UpdateData();
 	render();
 	render_debug();
+	Clear();
 
 	CDevice::GetInst()->Present();
 }
@@ -133,4 +139,19 @@ void CRenderMgr::render_debug()
 			++iter;
 		}
 	}
+}
+
+void CRenderMgr::UpdateData()
+{
+	static vector<tLightInfo> info{};	
+
+	for (int i = 0; i < m_vecLight2DGO.size(); ++i)
+	{
+		const tLightInfo& pInfo = m_vecLight2DGO[i]->GetLightInfo();
+		info.push_back(pInfo);
+	}
+
+	m_Light2DBuffer->SetData(info.data(), m_vecLight2DGO.size());
+	m_Light2DBuffer->UpdateData(14);
+	info.clear();
 }

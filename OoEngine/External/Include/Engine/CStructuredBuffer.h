@@ -14,7 +14,7 @@ private:
     ComPtr<ID3D11Buffer>                m_SB; // GPU가 쓰고 읽는 공간. CPU는 여기에 직접 접근하지 않아요.
     ComPtr<ID3D11ShaderResourceView>    m_SRV; // 텍스처와 같은 종류의 레지스터 공간(t)을 사용 -> 접근 또한 텍스처와 동일한 SRV를 통해서 함
 
-    bool                                m_bAllowCPUAccess; // true : CPU <-> GPU 가능. false : GPU 단독 사용.
+    bool                                m_bAllowCPUAccess; // true : CPU <-> GPU 가능. false : CPU가 GPU에 데이터를 보내고 GPU가 읽는 읽기 전용 버퍼
     SB_TYPE                             m_Type;
 
     ComPtr<ID3D11Buffer>                m_SB_Read;  // CPU가 GPU가 처리한 것을 읽기 위해 사용하는 버퍼. == GPU의 것을 CPU가 읽겠어요.

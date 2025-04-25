@@ -270,6 +270,9 @@
     <ClInclude Include="assets.h">
       <Filter>01. Header</Filter>
     </ClInclude>
+    <ClInclude Include="CLight2D.h">
+      <Filter>08. Component\06. Light2D</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Engine.cpp">
@@ -392,6 +395,9 @@
     <ClCompile Include="CStructuredBuffer.cpp">
       <Filter>03. Device\Structured Buffer</Filter>
     </ClCompile>
+    <ClCompile Include="CLight2D.cpp">
+      <Filter>08. Component\06. Light2D</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="std2d_PS.hlsl">
@@ -409,6 +415,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="struct.hlsli">
+      <Filter>Shader Code</Filter>
+    </None>
+    <None Include="registerBinding.hlsli">
       <Filter>Shader Code</Filter>
     </None>
   </ItemGroup>

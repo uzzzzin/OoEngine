@@ -31,6 +31,9 @@ void CAnimator2D::finaltick()
 
 void CAnimator2D::UpdateData()
 {
+	if (nullptr == m_CurAnim)
+		return;
+
 	m_CurAnim->UpdateData();
 }
 
@@ -48,6 +51,7 @@ void CAnimator2D::Play(const wstring& _strAnimName, bool _repeat)
 
 	m_CurAnim = pAnim;
 	m_bRepeat = _repeat;
+	m_CurAnim->Reset();
 }
 
 void CAnimator2D::Create(const wstring& _strKey, Ptr<CTexture> _AtlasTex, Vec2 _vSliceSize, Vec2 _LeftTop, Vec2 _OffsetSize, int _FrmCount, float _FPS)

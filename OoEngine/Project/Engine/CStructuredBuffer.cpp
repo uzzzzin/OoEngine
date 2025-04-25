@@ -64,19 +64,24 @@ int CStructuredBuffer::Create(UINT _ElementSize, UINT _ElementCount, SB_TYPE _Ty
 	if (FAILED(hr)) 
 		return E_FAIL;
 
-	if (m_bAllowCPUAccess) // CPU에서 SB의 데이터를 이용할 생각이에요.
+	if (true == m_bAllowCPUAccess) // CPU에서 SB의 데이터를 이용할 생각이에요.
 	{
-		// CPU가 데이터를 동적으로 수정해야 하거나 GPU에서 처리한 결과를 CPU가 읽어야 할 필요성이 있기 때문에, 
-		// 읽기용 및 쓰기용 버퍼를 모두 생성하여 데이터의 전송과 처리를 효율적으로 관리합니다.
+		// (CPU가 데이터를 동적으로 수정해야 하거나?) GPU에서 처리한 결과를 CPU가 읽어야 할 필요성이 있기 때문에, 
+		// 읽기용 및 쓰기용 버퍼를 모두 생성하여 데이터의 전송과 처리를 효율적으로 관리합니닷.
+		
+		// 쓰기 전용 버퍼로 쓰고 메인 버퍼로 데이터를 옮김.
+		// 메인 버퍼에 든 데이터를 읽기 전용 버퍼로 옮기고 데이터를 읽어옴.
 		
 		// Write Buffer
+		// CPU의 데이터를 GPU에 쓴다
 		tDesc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
 		tDesc.Usage = D3D11_USAGE_DYNAMIC; // CPU 에서 쓰기가 가능.
 		hr = DEVICE->CreateBuffer(&tDesc, nullptr, m_SB_Write.GetAddressOf());
 
 		// Read Buffer
+		// GPU의 데이터를 CPU가 읽는다
 		tDesc.CPUAccessFlags = D3D11_CPU_ACCESS_READ;
-		tDesc.Usage = D3D11_USAGE_DEFAULT; // CPU 접근 X
+		tDesc.Usage = D3D11_USAGE_DEFAULT;
 		hr = DEVICE->CreateBuffer(&tDesc, nullptr, m_SB_Read.GetAddressOf());
 	}
 
@@ -105,6 +110,8 @@ void CStructuredBuffer::SetData(void* _SysMem, UINT _ElementCount)
 		Create(m_ElementSize, _ElementCount, m_Type, m_bAllowCPUAccess, nullptr);
 	}
 
+	// 쓰기 전용 버퍼로 쓰고 메인 버퍼로 데이터를 옮김.
+
 	D3D11_MAPPED_SUBRESOURCE tSub = {};
 	CONTEXT->Map(m_SB_Write.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &tSub);
 	memcpy(tSub.pData, _SysMem, m_ElementSize * _ElementCount);
@@ -121,6 +128,8 @@ void CStructuredBuffer::GetData(void* _Dest, UINT _ElementCount)
 	if (0 == _ElementCount)
 		_ElementCount = m_ElementCount;
 
+	// 메인 버퍼에 든 데이터를 읽기 전용 버퍼로 옮기고 데이터를 읽어옴.
+	
 	// Main Buffer -> Read Buffer
 	CONTEXT->CopyResource(m_SB_Read.Get(), m_SB.Get());
 

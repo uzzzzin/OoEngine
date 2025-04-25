@@ -1,4 +1,4 @@
-#include "struct.hlsli"
+#include "registerBinding.hlsli"
 
 struct VS_IN
 {

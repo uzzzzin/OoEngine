@@ -1,3 +1,4 @@
+#include "registerBinding.hlsli"
 #include "struct.hlsli"
 
 struct VS_IN
@@ -15,10 +16,8 @@ struct VS_OUT
 };
 
 float4 main(VS_OUT _input) : SV_Target
-{ 
-    return g_Data[0];
-    
-    float4 vColor = float4(1.f, 0.f, 1.f, 1.f);    
+{  
+    float4 vColor = float4(1.f, 1.f, 1.f, 1.f);    
       
     if (g_UseAnim2D)
     {
@@ -46,5 +45,7 @@ float4 main(VS_OUT _input) : SV_Target
         //    }
         }
     }
+    vColor.rgb *= g_Light2DBuffer[0].vAmbient.rgb;
+    
     return vColor;
 }

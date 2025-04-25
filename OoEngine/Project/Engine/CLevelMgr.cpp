@@ -39,6 +39,7 @@ void CLevelMgr::init()
 	m_CurLevel->GetLayer(2)->SetName(L"Tile");
 	m_CurLevel->GetLayer(3)->SetName(L"Player");
 	m_CurLevel->GetLayer(4)->SetName(L"Monster");
+	m_CurLevel->GetLayer(6)->SetName(L"Light");
 	m_CurLevel->GetLayer(31)->SetName(L"UI");
 
 	// Collision 설정
@@ -131,7 +132,6 @@ void CLevelMgr::init()
 	pMonsterObj->Collider2D()->SetOffsetScale(Vec2(1.f, 1.f));
 	pMonsterObj->Collider2D()->SetOffsetPos(Vec2(0.f, 0.f));
 
-
 	// Test -> Player <-> Monster 자식 관계 
 	//pObj->AddChild(pMonsterObj);
 
@@ -161,6 +161,21 @@ void CLevelMgr::init()
 	//pObj->MeshRender()->GetMaterial()->SetScalarParam<int>(SCALAR_PARAM::INT_0, 5);
 
 	m_CurLevel->AddObject(pObj, L"UI", false);
+
+
+	// Test Light2D GO 생성
+	CGameObject* pLight = new CGameObject;
+	pLight->AddComponent(new CTransform);
+	pLight->AddComponent(new CMeshRender);
+	pLight->AddComponent(new CLight2D);
+
+	pLight->Light2D()->SetLightType(LIGHT_TYPE::DIRECTIONAL);
+	pLight->Light2D()->SetLightColor(Vec3(1.f, 1.f, 1.f));
+	pLight->Light2D()->SetAmbient(Vec3(0.1f, 0.6f, 0.5f));
+
+	pLight->Transform()->SetRelativePos(Vec3(0.f, 0.f, 100.f));
+	m_CurLevel->AddObject(pLight, L"Light");
+
 	
 	//! Test Part End !
 
