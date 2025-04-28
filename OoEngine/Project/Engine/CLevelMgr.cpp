@@ -169,9 +169,13 @@ void CLevelMgr::init()
 	pLight->AddComponent(new CMeshRender);
 	pLight->AddComponent(new CLight2D);
 
-	pLight->Light2D()->SetLightType(LIGHT_TYPE::DIRECTIONAL);
-	pLight->Light2D()->SetLightColor(Vec3(1.f, 1.f, 1.f));
-	pLight->Light2D()->SetAmbient(Vec3(0.1f, 0.6f, 0.5f));
+	//pLight->Light2D()->SetLightType(LIGHT_TYPE::DIRECTIONAL);
+	//pLight->Light2D()->SetLightColor(Vec3(0,0,0));
+	//pLight->Light2D()->SetAmbient(Vec3(1.f, 1.f, 1.f));
+
+	pLight->Light2D()->SetLightType(LIGHT_TYPE::POINT);
+	pLight->Light2D()->SetRadius(100.f);
+	pLight->Light2D()->SetLightColor(Vec3(1.f, 1.0, 0.f));
 
 	pLight->Transform()->SetRelativePos(Vec3(0.f, 0.f, 100.f));
 	m_CurLevel->AddObject(pLight, L"Light");

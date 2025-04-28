@@ -13,6 +13,8 @@ struct VS_OUT
     float4 vPosition : SV_Position;
     float4 vColor : COLOR;
     float2 vUV : TEXCOORD;
+    
+    float3 vWorldPos : POSITION;
 };
 
 float4 main(VS_OUT _input) : SV_Target
@@ -45,7 +47,27 @@ float4 main(VS_OUT _input) : SV_Target
         //    }
         }
     }
-    vColor.rgb *= g_Light2DBuffer[0].vAmbient.rgb;
     
+    float3 vLightPow = float3(0.f, 0.f, 0.f);
+    
+    if (0 == g_Light2DBuffer[0].LightType) // Directional Light
+    {
+        vLightPow = g_Light2DBuffer[0].vAmbient.rgb + g_Light2DBuffer[0].vColor.rgb; // 최소한의 빛 세기 + 기본
+    }
+    else if (1 == g_Light2DBuffer[0].LightType) // Point Light
+    {
+        float dist = distance(g_Light2DBuffer[0].vWorldPos.xy, _input.vWorldPos.xy); // 현재 PS에 들어온 GO와 광원의 거리
+        
+        if (dist < g_Light2DBuffer[0].fRadius) // 위에서 구한 거리와 광원의 빛이 닿을 거리를 비교해요
+        {
+            vLightPow = g_Light2DBuffer[0].vColor.rgb;
+        }
+    }
+    else // Spot Light
+    {
+        
+    }
+   
+    vColor.rgb *= vLightPow;
     return vColor;
 }

@@ -10,7 +10,7 @@
 //! Test Script
 
 CPlayerScript::CPlayerScript()
-	: m_Speed(200.f)
+	: m_Speed(400.f)
 	, target(nullptr)
 	//, testBuffer(nullptr)
 {

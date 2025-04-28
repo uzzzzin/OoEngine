@@ -23,9 +23,10 @@ private:
 
 public:
 	void RegisterCamera(CCamera* _Cam, int _Idx);
-	void RegisterLight2D(CLight2D* _Light2D)
+	int RegisterLight2D(CLight2D* _Light2D) // 리턴은 현재 등록된 광원의 인덱스
 	{
 		m_vecLight2DGO.push_back(_Light2D);
+		return m_vecLight2DGO.size() - 1;
 	}
 
 	void AddDebugShapeInfo(const tDebugShapeInfo& _info) { m_debugShapeInfoList.push_back(_info);}
@@ -42,6 +43,5 @@ private:
 	void render_debug();
 
 	void UpdateData(); // Light2D SB Data Binding
-	void Clear() { m_vecLight2DGO.clear(); }
-	// 
+	void ClearData() { m_vecLight2DGO.clear(); } 
 };

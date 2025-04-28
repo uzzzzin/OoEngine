@@ -19,6 +19,8 @@ int CStructuredBuffer::Create(UINT _ElementSize, UINT _ElementCount, SB_TYPE _Ty
 {
 	assert(!(_ElementSize % 16)); // 버퍼 크기가 16의 배수인지 체크
 
+	// 기존에 가리키던 버퍼나 SRV를 가리키지 않는다.
+	// (알아서 레퍼런스 카운트를 줄이고 메모리 해제 될 수 있도록)
 	m_SB = nullptr;
 	m_SRV = nullptr;
 	m_SB_Read = nullptr;
@@ -74,6 +76,7 @@ int CStructuredBuffer::Create(UINT _ElementSize, UINT _ElementCount, SB_TYPE _Ty
 		
 		// Write Buffer
 		// CPU의 데이터를 GPU에 쓴다
+		// 아래 두 옵션은 런타임 중에 GPU로 메모리 복사가 가능한 옵션.
 		tDesc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
 		tDesc.Usage = D3D11_USAGE_DYNAMIC; // CPU 에서 쓰기가 가능.
 		hr = DEVICE->CreateBuffer(&tDesc, nullptr, m_SB_Write.GetAddressOf());
@@ -101,8 +104,8 @@ void CStructuredBuffer::SetData(void* _SysMem, UINT _ElementCount)
 {
 	assert(m_bAllowCPUAccess);
 
-	if (0 == _ElementCount)
-		_ElementCount = m_ElementCount;
+	if (0 == _ElementCount) // Count를 지정하지 않았다는 것
+		_ElementCount = m_ElementCount; // == 원래 갖고 있던 SB의 최대 Count만큼 데이터를 Set하겠다..
 
 	// 입력 데이터가 SB보다 더 큰 경우
 	if (m_ElementCount < _ElementCount)
@@ -111,7 +114,7 @@ void CStructuredBuffer::SetData(void* _SysMem, UINT _ElementCount)
 	}
 
 	// 쓰기 전용 버퍼로 쓰고 메인 버퍼로 데이터를 옮김.
-
+	// 그리고 ElementCount 에 해당하는 양만큼만 보내겠다는..
 	D3D11_MAPPED_SUBRESOURCE tSub = {};
 	CONTEXT->Map(m_SB_Write.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &tSub);
 	memcpy(tSub.pData, _SysMem, m_ElementSize * _ElementCount);

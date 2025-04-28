@@ -71,7 +71,7 @@ void CRenderMgr::tick()
 	UpdateData();
 	render();
 	render_debug();
-	Clear();
+	ClearData();
 
 	CDevice::GetInst()->Present();
 }

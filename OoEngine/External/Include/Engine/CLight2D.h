@@ -7,6 +7,7 @@ class CLight2D :
 {
 private:
     tLightInfo      m_Info;
+    int             m_LightIdx; // Render되는 광원 중 몇 번 인덱스인지
 
 public:
     virtual void finaltick() override;

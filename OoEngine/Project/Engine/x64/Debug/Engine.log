@@ -52,5 +52,60 @@
   .\Project\Engine\registerBinding.hlsli
   .\Project\Engine\struct.hlsli
   2개 파일이 복사되었습니다.
-  CAnimator2D.cpp
+  CCamera.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(29,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CCamera.cpp'을(를) 컴파일하는 중)
+  
+  CEngine.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(48,5): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+  (소스 파일 '/CEngine.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(50,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+  (소스 파일 '/CEngine.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(52,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+  (소스 파일 '/CEngine.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(54,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+  (소스 파일 '/CEngine.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(29,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CEngine.cpp'을(를) 컴파일하는 중)
+  
+  CLight2D.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(29,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CLight2D.cpp'을(를) 컴파일하는 중)
+  
+  CMeshRender.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(29,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CMeshRender.cpp'을(를) 컴파일하는 중)
+  
+  CRenderMgr.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(29,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CRenderMgr.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(48,5): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+  (소스 파일 '/CRenderMgr.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(50,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+  (소스 파일 '/CRenderMgr.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(52,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+  (소스 파일 '/CRenderMgr.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(54,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+  (소스 파일 '/CRenderMgr.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.cpp(154,59): warning C4267: '인수': 'size_t'에서 'UINT'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CRenderMgr.cpp'을(를) 컴파일하는 중)
+  
+  CRenderMgr_Init.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(29,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CRenderMgr_Init.cpp'을(를) 컴파일하는 중)
+  
+  func.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(29,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/func.cpp'을(를) 컴파일하는 중)
+  
+  코드를 생성하고 있습니다...
   Engine.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\Engine_debug.lib

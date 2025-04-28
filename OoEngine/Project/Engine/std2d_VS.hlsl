@@ -13,6 +13,8 @@ struct VS_OUT
     float4 vPosition : SV_Position; // SystemValue Semamtic
     float4 vColor : COLOR;
     float2 vUV : TEXCOORD;
+    
+    float3 vWorldPos : POSITION;
 };
 
 VS_OUT main(VS_IN _input)
@@ -24,6 +26,8 @@ VS_OUT main(VS_IN _input)
             
     output.vColor = _input.vColor;
     output.vUV = _input.vUV;
+    
+    output.vWorldPos = mul(float4(_input.vPos, 1.f), g_matWorld);
     
     return output;
 }

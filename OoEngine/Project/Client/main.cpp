@@ -26,6 +26,7 @@ INT_PTR CALLBACK    About(HWND, UINT, WPARAM, LPARAM);
 
 void ReportLiveObjects()
 {
+#ifdef _DEBUG
     ComPtr<IDXGIDebug> dxgiDebug;
 
     HRESULT hr = DXGIGetDebugInterface1(0, IID_PPV_ARGS(&dxgiDebug));
@@ -40,6 +41,7 @@ void ReportLiveObjects()
     dxgiDebug->ReportLiveObjects(DXGI_DEBUG_ALL, DXGI_DEBUG_RLO_DETAIL);
 
     dxgiDebug->Release();
+#endif
 }
 
 
