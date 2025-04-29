@@ -32,19 +32,15 @@ float4 main(VS_OUT _input) : SV_Target
         {
         // 원래 텍스쳐 샘플링 코드
             vColor = g_tex_0.Sample(g_sam_1, _input.vUV);
-            
-        ////! Light2D SB Test
-        //    vColor = g_Data[0]; // RenderMgr_Init에서 설정한 값.
-        //    vColor.a = 1.f;
         
-        ////saturate 0 ~ 1 을 넘지 않게 보정
-        //    float fAlpha = 1.f - saturate(dot(vColor.rb, vColor.rb) / 2.f);
+            //saturate 0 ~ 1 을 넘지 않게 보정
+            float fAlpha = 1.f - saturate(dot(vColor.rb, vColor.rb) / 2.f);
         
-        //    if (fAlpha < 0.1f)
-        //    {
-        //// 픽셀 쉐이더를 중간에 폐기처리
-        //        discard; //clip(-1);            
-        //    }
+            if (fAlpha < 0.1f)
+            {
+                // 픽셀 쉐이더를 중간에 폐기처리
+                discard; //clip(-1);            
+            }
         }
     }
     
@@ -52,7 +48,7 @@ float4 main(VS_OUT _input) : SV_Target
     
     if (0 == g_Light2DBuffer[0].LightType) // Directional Light
     {
-        vLightPow = g_Light2DBuffer[0].vAmbient.rgb + g_Light2DBuffer[0].vColor.rgb; // 최소한의 빛 세기 + 기본
+        vLightPow = g_Light2DBuffer[0].vAmbient.rgb + g_Light2DBuffer[0].vColor.rgb; 
     }
     else if (1 == g_Light2DBuffer[0].LightType) // Point Light
     {

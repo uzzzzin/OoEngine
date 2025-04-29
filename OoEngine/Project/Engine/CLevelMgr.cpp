@@ -47,6 +47,24 @@ void CLevelMgr::init()
 	CCollisionMgr::GetInst()->LayerCollisionActiveToggle(L"Monster", L"Monster");
 	//CCollisionMgr::GetInst()->LayerCollisionActiveToggle(L"Monster", L"Monster");
 
+	// Test Light2D GO 持失
+	CGameObject* pLight = new CGameObject;
+	pLight->AddComponent(new CTransform);
+	//pLight->AddComponent(new CMeshRender);
+	pLight->AddComponent(new CLight2D);
+
+	pLight->Transform()->SetRelativePos(Vec3(0.f, 0.f, 0.f));
+
+	//pLight->Light2D()->SetLightType(LIGHT_TYPE::DIRECTIONAL);
+	//pLight->Light2D()->SetLightColor(Vec3(0.f,0.f,0.f));
+	//pLight->Light2D()->SetAmbient(Vec3(1.f,1.f,1.f));
+
+	pLight->Light2D()->SetLightType(LIGHT_TYPE::POINT);
+	pLight->Light2D()->SetRadius(500.f);
+	pLight->Light2D()->SetLightColor(Vec3(1.f, 1.f, 1.f));
+
+	m_CurLevel->AddObject(pLight, L"Light");
+
 	// Main Camera Object 持失
 	CGameObject* pCamObj = new CGameObject;
 	pCamObj->SetName(L"MainCamera");
@@ -162,24 +180,21 @@ void CLevelMgr::init()
 
 	m_CurLevel->AddObject(pObj, L"UI", false);
 
+	// Test BackGround GO 持失
+	CGameObject* pBGObj = new CGameObject;
+	pBGObj->SetName(L"Background");
 
-	// Test Light2D GO 持失
-	CGameObject* pLight = new CGameObject;
-	pLight->AddComponent(new CTransform);
-	pLight->AddComponent(new CMeshRender);
-	pLight->AddComponent(new CLight2D);
+	pBGObj->AddComponent(new CTransform);
+	pBGObj->AddComponent(new CMeshRender);
 
-	//pLight->Light2D()->SetLightType(LIGHT_TYPE::DIRECTIONAL);
-	//pLight->Light2D()->SetLightColor(Vec3(0,0,0));
-	//pLight->Light2D()->SetAmbient(Vec3(1.f, 1.f, 1.f));
+	pBGObj->Transform()->SetRelativePos(Vec3(0, 0.f, 501));
+	pBGObj->Transform()->SetRelativeScale(Vec3(1920.f, 1080.f, 1.f));
 
-	pLight->Light2D()->SetLightType(LIGHT_TYPE::POINT);
-	pLight->Light2D()->SetRadius(100.f);
-	pLight->Light2D()->SetLightColor(Vec3(1.f, 1.0, 0.f));
+	pBGObj->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
+	pBGObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"BackgroundMtrl"));
+	pBGObj->MeshRender()->GetMaterial()->SetTexParam(TEX_0, CAssetMgr::GetInst()->Load<CTexture>(L"testBG.png", L"texture\\Background.jpg"));
 
-	pLight->Transform()->SetRelativePos(Vec3(0.f, 0.f, 100.f));
-	m_CurLevel->AddObject(pLight, L"Light");
-
+	m_CurLevel->AddObject(pBGObj, L"Background");
 	
 	//! Test Part End !
 

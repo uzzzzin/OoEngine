@@ -227,4 +227,12 @@ void CAssetMgr::CreateDefaultMaterial()
 	pMtrl->SetShader(FindAsset<CGraphicsShader>(L"DebugShader"));
 
 	AddAsset<CMaterial>(L"DebugMtrl", pMtrl);
+
+	// ===================
+	// Background Material
+	// ===================
+	pMtrl = new CMaterial;
+	pMtrl->SetShader(FindAsset<CGraphicsShader>(L"Std2DShader"));
+
+	AddAsset<CMaterial>(L"BackgroundMtrl", pMtrl);
 }
