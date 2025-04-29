@@ -173,6 +173,9 @@ int CDevice::CreateSwapChain()
 		return E_FAIL;
 	}
 
+	// 전역 데이터에 렌더링 해상도 기록
+	g_GlobalData.g_RenderResolution = m_RenderResolution;
+
 	return S_OK;
 }
 
@@ -405,6 +408,9 @@ int CDevice::CreateConstBuffer()
 
 	m_arrCB[(UINT)CB_TYPE::ANIM2D_DATA] = new CConstBuffer(CB_TYPE::ANIM2D_DATA);
 	m_arrCB[(UINT)CB_TYPE::ANIM2D_DATA]->Create(sizeof(tAnimData2D));
+
+	m_arrCB[(UINT)CB_TYPE::GLOBAL_DATA] = new CConstBuffer(CB_TYPE::GLOBAL_DATA);
+	m_arrCB[(UINT)CB_TYPE::GLOBAL_DATA]->Create(sizeof(tGlobalData));
 
 	return S_OK;
 }

@@ -420,5 +420,8 @@
     <None Include="registerBinding.hlsli">
       <Filter>Shader Code</Filter>
     </None>
+    <None Include="func.hlsli">
+      <Filter>Shader Code</Filter>
+    </None>
   </ItemGroup>
 </Project>

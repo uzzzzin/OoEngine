@@ -49,8 +49,8 @@ void CLevelMgr::init()
 
 	// Test Light2D GO 持失
 	CGameObject* pLight = new CGameObject;
+	pLight->SetName(L"Light1");
 	pLight->AddComponent(new CTransform);
-	//pLight->AddComponent(new CMeshRender);
 	pLight->AddComponent(new CLight2D);
 
 	pLight->Transform()->SetRelativePos(Vec3(0.f, 0.f, 0.f));
@@ -62,6 +62,24 @@ void CLevelMgr::init()
 	pLight->Light2D()->SetLightType(LIGHT_TYPE::POINT);
 	pLight->Light2D()->SetRadius(500.f);
 	pLight->Light2D()->SetLightColor(Vec3(1.f, 1.f, 1.f));
+
+	m_CurLevel->AddObject(pLight, L"Light");
+
+	// Test Light2D GO 2 持失
+	pLight = new CGameObject;
+	pLight->SetName(L"Light2");
+	pLight->AddComponent(new CTransform);
+	pLight->AddComponent(new CLight2D);
+
+	pLight->Transform()->SetRelativePos(Vec3(0.f, 100.f, 0));
+
+	pLight->Light2D()->SetLightType(LIGHT_TYPE::DIRECTIONAL);
+	pLight->Light2D()->SetLightColor(Vec3(0.f,0.f,0.f));
+	pLight->Light2D()->SetAmbient(Vec3(0.8f,0.5f,1.f));
+
+	//pLight->Light2D()->SetLightType(LIGHT_TYPE::POINT);
+	//pLight->Light2D()->SetRadius(200.f);
+	//pLight->Light2D()->SetLightColor(Vec3(0.f, 1.f, 1.f));
 
 	m_CurLevel->AddObject(pLight, L"Light");
 

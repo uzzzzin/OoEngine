@@ -4,6 +4,7 @@
 #include "CTimeMgr.h"
 #include "CDevice.h"
 #include "CStructuredBuffer.h"
+#include "CConstBuffer.h"
 
 #include "CCamera.h"
 #include "CTransform.h"
@@ -143,6 +144,15 @@ void CRenderMgr::render_debug()
 
 void CRenderMgr::UpdateData()
 {
+	g_GlobalData.g_Light2DCount = (int)m_vecLight2DGO.size();
+	//g_Global.g_Light3DCount = (int)m_vecLight3DGO.size();
+
+	// 전역 데이터 업데이트
+	static CConstBuffer* pCB = GET_CONSTBUFFER(CB_TYPE::GLOBAL_DATA);
+	pCB->SetData(&g_GlobalData);
+	pCB->UpdateData();
+
+	// Light2D 광원 데이터 업데이트
 	static vector<tLightInfo> info{};	
 
 	for (int i = 0; i < m_vecLight2DGO.size(); ++i)

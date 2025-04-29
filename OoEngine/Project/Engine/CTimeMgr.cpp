@@ -66,4 +66,7 @@ void CTimeMgr::tick()
 	}
 
 	m_DTClamping = false;
+
+	g_GlobalData.g_dt = DT;
+	g_GlobalData.g_time += DT;
 }
