@@ -44,10 +44,11 @@ float4 main(VS_OUT _input) : SV_Target
             }
         }
     }
+    float3 vLightPow = float3(0.f, 0.f, 0.f);
     for (int i = 0; i < g_Light2DCount; ++i)
     {
-        float3 vLightPow = CalculateLight2D(i, _input.vWorldPos);
-        vColor.rgb *= vLightPow;
+        vLightPow += CalculateLight2D(i, _input.vWorldPos);
     }
+    vColor.rgb *= vLightPow;
     return vColor;
 }
