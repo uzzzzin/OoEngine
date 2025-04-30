@@ -35,6 +35,9 @@ private:
     // BlendState
     BS_TYPE                         m_BSType;
 
+    // Shader Domain
+    SHADER_DOMAIN                   m_Domain;
+
 public:
     int CreateVertexShader(const wstring& _strFileName, const string& _strFuncName); // +Vertex Layout 생성도 여기서 진행
     int CreateHullShader();
@@ -46,8 +49,10 @@ public:
     void SetRSType(RS_TYPE _Type) { m_RSType = _Type; }
     void SetDSType(DS_TYPE _Type) { m_DSType = _Type; }
     void SetBSType(BS_TYPE _Type) { m_BSType = _Type; }
+    void SetDomain(SHADER_DOMAIN _domain) { m_Domain = _domain; }
 
     D3D11_PRIMITIVE_TOPOLOGY GetTopology() { return m_Topology; }
+    SHADER_DOMAIN GetDomain() { return m_Domain; }
 
 public:
     virtual void UpdateData();

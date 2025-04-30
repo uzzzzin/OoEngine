@@ -66,7 +66,7 @@ void CRenderMgr::RegisterCamera(CCamera* _Cam, int _Idx) // Idx로 들어온 것은 카
 
 void CRenderMgr::tick()
 {
-	float ClearColor[4] = { 0.f, 0.f, 0.f, 1.f };
+	float ClearColor[4] = { 0.2f, 0.2f, 0.2f, 1.f };
 	CDevice::GetInst()->ClearRenderTarget(ClearColor);
 
 	UpdateData();
@@ -81,7 +81,8 @@ void CRenderMgr::render()
 {
 	for (size_t i = 0; i < m_vecCam.size(); ++i)
 	{
-		m_vecCam[i]->render();
+		m_vecCam[i]->SortGOByShaderDomain(); // domain Shader에 따라 GO 구분하고,
+		m_vecCam[i]->render(); // 렌더링 순서에 따라 렌더링 진행해요.
 	}
 }
 
@@ -161,7 +162,11 @@ void CRenderMgr::UpdateData()
 		info.push_back(pInfo);
 	}
 
-	m_Light2DBuffer->SetData(info.data(), m_vecLight2DGO.size());
+	if (!info.empty())
+	{
+		m_Light2DBuffer->SetData(info.data(), m_vecLight2DGO.size());
+	}
+
 	m_Light2DBuffer->UpdateData(14);
 	info.clear();
 }

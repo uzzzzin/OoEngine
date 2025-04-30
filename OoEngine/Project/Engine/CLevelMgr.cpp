@@ -45,7 +45,6 @@ void CLevelMgr::init()
 	// Collision 설정
 	CCollisionMgr::GetInst()->LayerCollisionActiveToggle(L"Player", L"Monster");
 	CCollisionMgr::GetInst()->LayerCollisionActiveToggle(L"Monster", L"Monster");
-	//CCollisionMgr::GetInst()->LayerCollisionActiveToggle(L"Monster", L"Monster");
 
 	// Test Light2D GO 생성
 	CGameObject* pLight = new CGameObject;
@@ -53,33 +52,14 @@ void CLevelMgr::init()
 	pLight->AddComponent(new CTransform);
 	pLight->AddComponent(new CLight2D);
 
-	pLight->Transform()->SetRelativePos(Vec3(-200.f, 0.f, 0.f));
+	pLight->Transform()->SetRelativePos(Vec3(0.f, 0.f, 0.f));
 
 	//pLight->Light2D()->SetLightType(LIGHT_TYPE::DIRECTIONAL);
 	//pLight->Light2D()->SetLightColor(Vec3(0.f,0.f,0.f));
 	//pLight->Light2D()->SetAmbient(Vec3(1.f,1.f,1.f));
 
 	pLight->Light2D()->SetLightType(LIGHT_TYPE::POINT);
-	pLight->Light2D()->SetRadius(400.f);
-	pLight->Light2D()->SetLightColor(Vec3(1.f, 1.f, 1.f));
-
-	m_CurLevel->AddObject(pLight, L"Light");
-
-	// Test Light2D GO 2 생성
-	pLight = new CGameObject;
-	pLight->SetName(L"Light2");
-	pLight->AddComponent(new CTransform);
-	//pLight->AddComponent(new CMeshRender);
-	pLight->AddComponent(new CLight2D);
-
-	pLight->Transform()->SetRelativePos(Vec3(200.f, 0.f, 0));
-
-	//pLight->Light2D()->SetLightType(LIGHT_TYPE::DIRECTIONAL);
-	//pLight->Light2D()->SetLightColor(Vec3(0.f,0.f,0.f));
-	//pLight->Light2D()->SetAmbient(Vec3(0.5f,0.5f,1.f));
-
-	pLight->Light2D()->SetLightType(LIGHT_TYPE::POINT);
-	pLight->Light2D()->SetRadius(400.f);
+	pLight->Light2D()->SetRadius(700.f);
 	pLight->Light2D()->SetLightColor(Vec3(1.f, 1.f, 1.f));
 
 	m_CurLevel->AddObject(pLight, L"Light");
@@ -135,34 +115,35 @@ void CLevelMgr::init()
 	pObj->Collider2D()->SetAbsolute(false);
 	pObj->Collider2D()->SetOffsetScale(Vec2(1.f, 1.f));
 	pObj->Collider2D()->SetOffsetPos(Vec2(0.f, 0.f));
-	//pObj->Collider2D()->SetOffsetRotationZ(45.f);
 
 	//Ptr<CTexture> pAltasTex = CAssetMgr::GetInst()->Load<CTexture>(L"AnimAtlasTex", L"texture\\Ex.png");
 	//pObj->Animator2D()->Create(L"Explosion", pAltasTex,
 	//	 Vec2(320.f, 240.f), Vec2(0.f, 0.f), Vec2(0.f, 0.f), 90, 24.f);
 
 	Ptr<CTexture> pAltasTex = CAssetMgr::GetInst()->Load<CTexture>(L"AnimAtlasTex", L"texture\\link.png");
-	//Ptr<CTexture> pAltasTex = CAssetMgr::GetInst()->Load<CTexture>(L"AnimAtlasTex", L"texture\\Fighter.bmp");
 	pObj->Animator2D()->Create(L"IDLE_FRONT", pAltasTex, Vec2(120.f, 130.f), Vec2(0.f, 0.f), Vec2(0.f, 0.f), 3, 10);
 	pObj->Animator2D()->Create(L"IDlE_RIGHT", pAltasTex, Vec2(120.f, 130.f), Vec2(0.f, 390.f), Vec2(0.f, 0.f), 3, 1);
 	pObj->Animator2D()->Play(L"IDLE_FRONT", true);
 
-	// Test Monster GO 생성
+	// Test Monster GO 생성 (Domain Shader Test 진행)
 	CGameObject* pMonsterObj = new CGameObject;
 	pMonsterObj->SetName(L"Monster");
 
 	pMonsterObj->AddComponent(new CTransform);
 	pMonsterObj->AddComponent(new CMeshRender);
 	pMonsterObj->AddComponent(new CCollider2D);
+	pMonsterObj->AddComponent(new CPlayerScript);
 
 	pMonsterObj->Transform()->SetAbsolute(false);
 	pMonsterObj->Transform()->SetRelativePos(Vec3(200.f, 0.f, 500.f));
 	pMonsterObj->Transform()->SetRelativeScale(Vec3(100.f, 100.f, 1.f));
 
-	pMonsterObj->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"CircleMesh"));
-	pMonsterObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DMtrl"));
+	//pMonsterObj->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
+	//pMonsterObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DMtrl"));
+	pMonsterObj->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
+	pMonsterObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DAlphaBlendMtrl"));
 
-	Ptr<CTexture> pTex = CAssetMgr::GetInst()->Load<CTexture>(L"PlayerTexture", L"texture\\Character.png");
+	Ptr<CTexture> pTex = CAssetMgr::GetInst()->Load<CTexture>(L"EffectTex", L"texture\\bubble.png");
 	pMonsterObj->MeshRender()->GetMaterial()->SetTexParam(TEX_0, pTex);
 
 	pMonsterObj->Collider2D()->SetAbsolute(false);
@@ -180,8 +161,6 @@ void CLevelMgr::init()
 	m_CurLevel->AddObject(pMonsterObj, L"Monster", false);
 	//! 자식일 때는 Transform->Absolute도 잘 설정하기
 	//! 자식일 때는 Collider2D->Absolute도 잘 설정하기
-
-	pObj->GetScript<CPlayerScript>()->SetTarget(pMonsterObj);
 
 	// Test UI GO 생성
 	pObj = new CGameObject;
@@ -214,7 +193,7 @@ void CLevelMgr::init()
 	pBGObj->MeshRender()->GetMaterial()->SetTexParam(TEX_0, CAssetMgr::GetInst()->Load<CTexture>(L"testBG.png", L"texture\\Background.jpg"));
 
 	m_CurLevel->AddObject(pBGObj, L"Background");
-	
+
 	//! Test Part End !
 
 	//! Test - Asset Load (Mesh)

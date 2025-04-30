@@ -28,6 +28,7 @@ public:
     void AddComponent(CComponent* _Component); // Add Script Æ÷ÇÔ
 
     CComponent* GetComponent(COMPONENT_TYPE _Type) { return m_arrComs[(UINT)_Type]; }
+    CRenderComponent* GetRenderComponent() { return m_RenderCom; }
     const vector<CScript*>& GetScripts() { return m_vecScripts; }
 
     template<typename T>

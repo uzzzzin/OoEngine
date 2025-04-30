@@ -39,6 +39,12 @@ private:
     // 비트 연산을 통해 32개의 레이어 모두 한 변수로 관리 가능.
     UINT    m_bLayerRenderActive;
 
+    // 물체 분류 (Shader Domain)
+    vector<CGameObject*>    m_vecOpaqueGO;
+    vector<CGameObject*>    m_vecMaskedGO;
+    vector<CGameObject*>    m_vecTransparentGO;
+    vector<CGameObject*>    m_vecPostProcessGO;
+
 public:
     const Matrix& GetViewMat() { return m_matView; }
     const Matrix& GetProjMat() { return m_matProj; }
@@ -61,7 +67,11 @@ public:
 
 public:
     virtual void finaltick() override;
+    void SortGOByShaderDomain(); // 쉐이더 도메인에 따라 GO를 분류
     void render();
+
+private:
+    void render(vector<CGameObject*>& _vecGO);
 
 public:
     CCamera();

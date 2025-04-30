@@ -10,6 +10,7 @@
 
 #include "CGameObject.h"
 #include "CTransform.h"
+#include "CRenderComponent.h"
 
 CCamera::CCamera()
 	: CComponent(COMPONENT_TYPE::CAMERA)
@@ -85,23 +86,70 @@ void CCamera::render()
 	g_Transform.matView = m_matView;
 	g_Transform.matProj = m_matProj;
 
+	// 렌더되기로 한 레이어 GO 구분 후, Domain에 따라 또 구별된 GO들의 렌더링 순서를 정렬해 렌더링해요.
+	render(m_vecOpaqueGO);
+	render(m_vecMaskedGO);
+	render(m_vecTransparentGO);
+	render(m_vecPostProcessGO);
+}
+
+void CCamera::render(vector<CGameObject*>& _vecGO)
+{
+	if (0 != _vecGO.size())
+	{
+		for (size_t i = 0; i < _vecGO.size(); ++i)
+		{
+			_vecGO[i]->render();
+		}
+		_vecGO.clear();
+	}
+}
+
+void CCamera::SortGOByShaderDomain()
+{
 	CLevel* pCurLevel = CUR_LEVEL;
 
 	for (int i = 0; i < LAYER_MAX; ++i)
 	{
-		// 카메라가 찍도록 설정된 Layer 가 아니면 무시
+		// 카메라가 찍도록 설정된 Layer 가 아니면 무시해요.
 		if (false == (m_bLayerRenderActive & (1 << i)))
 			continue;
 
 		CLayer* pLayer = pCurLevel->GetLayer(i);
 		const vector<CGameObject*>& vecObjects = pLayer->GetLayerObjects();
-		for (size_t i = 0; i < vecObjects.size(); ++i)
+		for (int j = 0; j < vecObjects.size(); ++j)
 		{
-			vecObjects[i]->render();
+			// Render Component, Mesh, Material, Shader 존재 확인
+			if (!(vecObjects[j]->GetRenderComponent()
+				&& vecObjects[j]->GetRenderComponent()->GetMesh().Get()
+				&& vecObjects[j]->GetRenderComponent()->GetMaterial().Get()
+				&& vecObjects[j]->GetRenderComponent()->GetMaterial()->GetShader().Get()))
+			{
+				continue; // 하나라도 없으면 false라 continue
+			}
+
+			SHADER_DOMAIN domain = vecObjects[j]->GetRenderComponent()->GetMaterial()->GetShader()->GetDomain();
+
+			switch (domain)
+			{
+			case SHADER_DOMAIN::DOMAIN_OPAQUE:
+				m_vecOpaqueGO.push_back(vecObjects[j]);
+				break;
+			case SHADER_DOMAIN::DOMAIN_MASKED:
+				m_vecMaskedGO.push_back(vecObjects[j]);
+				break;
+			case SHADER_DOMAIN::DOMAIN_TRANSPARENT:
+				m_vecTransparentGO.push_back(vecObjects[j]);
+				break;
+			case SHADER_DOMAIN::DOMAIN_POSTPROCESS:
+				m_vecPostProcessGO.push_back(vecObjects[j]);
+				break;
+			case SHADER_DOMAIN::DOMAIN_DEBUG:
+				break;
+			}
 		}
 	}
 }
-
 
 void CCamera::SetCameraPriority(int _Priority)
 {

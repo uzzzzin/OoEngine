@@ -7,8 +7,8 @@ c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\clevel.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\clayer.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\ckeymgr.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cgraphicsshader.obj
-c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cgc.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cgameobject.obj
+c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cgc.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\centity.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cengine.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cdevice.obj
@@ -46,6 +46,7 @@ c:\users\woo06\desktop\oo\ooengine\external\library\engine\debug_ps.cso
 c:\users\woo06\desktop\oo\ooengine\external\library\engine\debug_vs.cso
 c:\users\woo06\desktop\oo\ooengine\external\library\engine\std2d_vs.cso
 c:\users\woo06\desktop\oo\ooengine\external\library\engine\std2d_ps.cso
+c:\users\woo06\desktop\oo\ooengine\external\library\engine\std2d_alphablend_ps.cso
 c:\users\woo06\desktop\oo\ooengine\external\library\engine\engine_debug.lib
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\engine.tlog\cl.command.1.tlog
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\engine.tlog\cl.items.tlog

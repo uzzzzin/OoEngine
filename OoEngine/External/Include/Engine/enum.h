@@ -118,6 +118,18 @@ enum class BS_TYPE
 	END,
 };
 
+// Domain Shader
+enum class SHADER_DOMAIN
+{
+	DOMAIN_OPAQUE,			// 불투명
+	DOMAIN_MASKED,			// 불투명 or 투명 --> 극단적으로 Alpha가 0이거나 1이 으로 처리됨.
+	DOMAIN_TRANSPARENT,		// 반투명
+	
+	DOMAIN_POSTPROCESS,		// 후처리
+
+	DOMAIN_DEBUG,
+};
+
 // ScalarParam
 enum SCALAR_PARAM
 {

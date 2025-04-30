@@ -33,22 +33,26 @@ float4 main(VS_OUT _input) : SV_Target
         {
         // 원래 텍스쳐 샘플링 코드
             vColor = g_tex_0.Sample(g_sam_1, _input.vUV);
+            ////saturate 0 ~ 1 을 넘지 않게 보정
+            //float fAlpha = 1.f - saturate(dot(vColor.rb, vColor.rb) / 2.f);
         
-            //saturate 0 ~ 1 을 넘지 않게 보정
-            float fAlpha = 1.f - saturate(dot(vColor.rb, vColor.rb) / 2.f);
-        
-            if (fAlpha < 0.1f)
-            {
-                // 픽셀 쉐이더를 중간에 폐기처리
-                discard; //clip(-1);            
-            }
+            //if (fAlpha < 0.1f)
+            //{
+            //    // 픽셀 쉐이더를 중간에 폐기처리
+            //    discard; //clip(-1);            
+            //}
         }
     }
+    
     float3 vLightPow = float3(0.f, 0.f, 0.f);
     for (int i = 0; i < g_Light2DCount; ++i)
     {
         vLightPow += CalculateLight2D(i, _input.vWorldPos);
     }
     vColor.rgb *= vLightPow;
+    
+    if (0.f == vColor.a)
+        discard;   
+    
     return vColor;
 }
