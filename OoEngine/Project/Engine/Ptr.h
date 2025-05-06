@@ -8,12 +8,12 @@ private:
 
 public:
 	T* Get() const { return Asset; }
-	T** GetAdressOf() const { return &Asset; }
+	T** GetAddressOf() const { return &Asset; }
 	T* operator->() const { return Asset; }
 
 
 public:
-	void operator = (const Ptr& _ptr)
+	Ptr<T>& operator = (const Ptr& _ptr)
 	{
 		if (nullptr != Asset) // 다른 걸 가리키고 있었다면
 			Asset->Release(); // 해제
@@ -22,9 +22,11 @@ public:
 
 		if (nullptr != Asset) // 확인 후, 레퍼 카운터 올림
 			Asset->AddRef();
+
+		return *this;
 	}
 
-	void operator = (T* _Asset)
+	Ptr<T>& operator = (T* _Asset)
 	{
 		if (nullptr != Asset)
 			Asset->Release();
@@ -33,6 +35,8 @@ public:
 
 		if (nullptr != Asset)
 			Asset->AddRef();
+
+		return *this;
 	}
 
 	bool operator ==(const Ptr<T>& _Other)

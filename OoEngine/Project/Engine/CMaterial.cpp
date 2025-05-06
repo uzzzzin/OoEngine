@@ -10,11 +10,20 @@
 CMaterial::CMaterial()
 	: CAsset(ASSET_TYPE::MATERIAL)
 	, m_MtrlConst{}
+	, m_bDynamic(false)
 {
 }
 
 CMaterial::~CMaterial()
 {
+}
+
+Ptr<CMaterial> CMaterial::GetDynamicMtrl()
+{
+	Ptr<CMaterial> pMtrl = new CMaterial(*this);
+	pMtrl->m_bDynamic = true; // shared의 사본 동적 재질 생성
+
+	return pMtrl;
 }
 
 void CMaterial::UpdateData()

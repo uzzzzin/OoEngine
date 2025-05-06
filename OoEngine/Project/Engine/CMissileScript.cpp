@@ -5,6 +5,8 @@
 
 CMissileScript::CMissileScript()
 	: m_Speed(500.f)
+	, m_accTime(0.f)
+	, m_time(1.f)
 {
 }
 
@@ -19,6 +21,15 @@ void CMissileScript::tick()
 	vPos.y += m_Speed * DT;
 
 	Transform()->SetRelativePos(vPos);
+
+	if (m_accTime > m_time)
+	{
+		GetOwner()->Destroy();
+	}
+	else
+	{
+		m_accTime += DT;
+	}
 }
 
 void CMissileScript::begin()

@@ -6,6 +6,9 @@ class CMissileScript :
 private:
     float   m_Speed;
 
+    float m_accTime;
+    float m_time;
+
 public:
     virtual void tick() override;
     virtual void begin() override;

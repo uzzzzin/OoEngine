@@ -1,7 +1,8 @@
 #pragma once
 #include "CEntity.h"
-
 #include "CGameObject.h"
+class CRenderComponent;
+
 #define GET_OTHER_COMPONENT(Type) C##Type* Type() { return m_Owner->Type(); }
 
 class CComponent :
@@ -14,6 +15,7 @@ private:
 public:
     COMPONENT_TYPE GetType() { return m_Type; }
     CGameObject* GetOwner() { return m_Owner; }
+    CRenderComponent* GetRenderComponent() { return m_Owner->GetRenderComponent(); }
 
     GET_OTHER_COMPONENT(Transform);
     GET_OTHER_COMPONENT(MeshRender);

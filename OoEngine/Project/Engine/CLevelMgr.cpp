@@ -54,13 +54,13 @@ void CLevelMgr::init()
 
 	pLight->Transform()->SetRelativePos(Vec3(0.f, 0.f, 0.f));
 
-	//pLight->Light2D()->SetLightType(LIGHT_TYPE::DIRECTIONAL);
-	//pLight->Light2D()->SetLightColor(Vec3(0.f,0.f,0.f));
-	//pLight->Light2D()->SetAmbient(Vec3(1.f,1.f,1.f));
+	pLight->Light2D()->SetLightType(LIGHT_TYPE::DIRECTIONAL);
+	pLight->Light2D()->SetLightColor(Vec3(0.f,0.f,0.f));
+	pLight->Light2D()->SetAmbient(Vec3(1.f,1.f,1.f));
 
-	pLight->Light2D()->SetLightType(LIGHT_TYPE::POINT);
-	pLight->Light2D()->SetRadius(700.f);
-	pLight->Light2D()->SetLightColor(Vec3(1.f, 1.f, 1.f));
+	//pLight->Light2D()->SetLightType(LIGHT_TYPE::POINT);
+	//pLight->Light2D()->SetRadius(700.f);
+	//pLight->Light2D()->SetLightColor(Vec3(1.f, 1.f, 1.f));
 
 	m_CurLevel->AddObject(pLight, L"Light");
 
@@ -132,18 +132,16 @@ void CLevelMgr::init()
 	pMonsterObj->AddComponent(new CTransform);
 	pMonsterObj->AddComponent(new CMeshRender);
 	pMonsterObj->AddComponent(new CCollider2D);
-	pMonsterObj->AddComponent(new CPlayerScript);
 
 	pMonsterObj->Transform()->SetAbsolute(false);
 	pMonsterObj->Transform()->SetRelativePos(Vec3(200.f, 0.f, 500.f));
 	pMonsterObj->Transform()->SetRelativeScale(Vec3(100.f, 100.f, 1.f));
 
-	//pMonsterObj->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
-	//pMonsterObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DMtrl"));
 	pMonsterObj->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
-	pMonsterObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DAlphaBlendMtrl"));
+	pMonsterObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DMtrl"));
+	//pMonsterObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DAlphaBlendMtrl"));
 
-	Ptr<CTexture> pTex = CAssetMgr::GetInst()->Load<CTexture>(L"EffectTex", L"texture\\bubble.png");
+	Ptr<CTexture> pTex = CAssetMgr::GetInst()->Load<CTexture>(L"monsterTex", L"texture\\Character.png");
 	pMonsterObj->MeshRender()->GetMaterial()->SetTexParam(TEX_0, pTex);
 
 	pMonsterObj->Collider2D()->SetAbsolute(false);

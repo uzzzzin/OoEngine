@@ -34,6 +34,15 @@ void CPlayerScript::begin()
 
 void CPlayerScript::tick()
 {
+	if (KEY_TAP(KEY::Q))
+	{
+		GetRenderComponent()->GetDynamicMaterial()->SetScalarParam(SCALAR_PARAM::INT_0, 1);
+	}
+	else if (KEY_RELEASED(KEY::Q))
+	{
+		GetRenderComponent()->RevertToSharedMaterial();
+	}
+
 	Vec3 vPos = Transform()->GetRelativePos();
 	Vec3 vRot = Transform()->GetRelativeRotation();
 
@@ -90,20 +99,13 @@ void CPlayerScript::tick()
 		pObj->Transform()->SetRelativeScale(Vec3(50.f, 50.f, 1.f));
 
 		pObj->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
-		pObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DMtrl"));
+		pObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DAlphaBlendMtrl"));
+
+		Ptr<CTexture> pTex = CAssetMgr::GetInst()->Load<CTexture>(L"missile", L"texture\\bubble.png");
+		pObj->MeshRender()->GetMaterial()->SetTexParam(TEX_0, pTex);
 
 		GamePlayStatic::SpawnGameObject(pObj, 0);
 	}
-
-	//if (GamePlayStatic::IsValid(target))
-	//{
-	//	Vec3 vDir = target->Transform()->GetWorldPos() - Transform()->GetWorldPos();
-	//	vDir.Normalize();
-
-	//	vPos += vDir * m_Speed * DT;
-
-	//	Transform()->SetRelativePos(vPos);
-	//}
 
 	if (KEY_TAP(KEY::L))
 	{
