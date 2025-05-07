@@ -36,7 +36,7 @@ void CLevelMgr::init()
 	m_CurLevel = new CLevel;
 	m_CurLevel->GetLayer(0)->SetName(L"Default");
 	m_CurLevel->GetLayer(1)->SetName(L"Background");
-	m_CurLevel->GetLayer(2)->SetName(L"Tile");
+	m_CurLevel->GetLayer(2)->SetName(L"TileMap");
 	m_CurLevel->GetLayer(3)->SetName(L"Player");
 	m_CurLevel->GetLayer(4)->SetName(L"Monster");
 	m_CurLevel->GetLayer(6)->SetName(L"Light");
@@ -192,11 +192,21 @@ void CLevelMgr::init()
 
 	m_CurLevel->AddObject(pBGObj, L"Background");
 
+	// Test TileMap GO 생성
+	CGameObject* pTileMapObj = new CGameObject;
+	pTileMapObj->SetName(L"TileMap");
+
+	pTileMapObj->AddComponent(new CTransform);
+	pTileMapObj->AddComponent(new CTileMap);
+
+	pTileMapObj->Transform()->SetRelativePos(Vec3(-500, 0.f, 500.f));
+	pTileMapObj->Transform()->SetRelativeScale(Vec3(400.f, 300.f, 1.f));
+	
+	pTileMapObj->TileMap()->SetAtlasTex(CAssetMgr::GetInst()->Load<CTexture>(L"tile.bmp", L"texture\\tile.bmp"));
+
+	m_CurLevel->AddObject(pTileMapObj, L"TileMap");
+
 	//! Test Part End !
-
-	//! Test - Asset Load (Mesh)
-	//CAssetMgr::GetInst()->Load<CMesh>(L"Test", L"Test");
-
 
 	// Mgr Init 끝내고 -> Level Begin
 	// 추후에 레벨에 추가되는?(레벨이 시작된 후에 생성되는) GO는 Begin()이 안 들어오기 때문에

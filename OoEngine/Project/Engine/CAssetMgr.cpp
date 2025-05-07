@@ -172,6 +172,7 @@ void CAssetMgr::CreateDefaultGraphicsShader()
 	Ptr<CGraphicsShader> pShader = nullptr;
 
 	pShader = new CGraphicsShader;
+	pShader->SetName(L"Std2DShader");
 	pShader->CreateVertexShader(L"std2d_VS.hlsl", "main");
 	pShader->CreatePixelShader(L"std2d_PS.hlsl", "main");
 
@@ -181,12 +182,13 @@ void CAssetMgr::CreateDefaultGraphicsShader()
 	pShader->SetBSType(BS_TYPE::DEFAULT);
 	pShader->SetDomain(SHADER_DOMAIN::DOMAIN_MASKED);
 
-	AddAsset<CGraphicsShader>(L"Std2DShader", pShader);
+	AddAsset<CGraphicsShader>(pShader->GetName(), pShader);
 
 	// ========================
 	// Std 2D AlphaBlend Shader
 	// ========================
 	pShader = new CGraphicsShader;
+	pShader->SetName(L"Std2DAlphaBlendShader");
 	pShader->CreateVertexShader(L"std2d_VS.hlsl", "main");
 	pShader->CreatePixelShader(L"std2d_AlphaBlend_PS.hlsl", "main");
 
@@ -195,12 +197,13 @@ void CAssetMgr::CreateDefaultGraphicsShader()
 	pShader->SetBSType(BS_TYPE::ALPHA_BLEND);
 	pShader->SetDomain(SHADER_DOMAIN::DOMAIN_TRANSPARENT);
 
-	AddAsset<CGraphicsShader>(L"Std2DAlphaBlendShader", pShader);
+	AddAsset<CGraphicsShader>(pShader->GetName(), pShader);
 
 	// ==================
 	// Debug Shape Shader
 	// ==================
 	pShader = new CGraphicsShader;
+	pShader->SetName(L"DebugShader");
 	pShader->CreateVertexShader(L"debug_VS.hlsl", "main");
 	pShader->CreatePixelShader(L"debug_PS.hlsl", "main");
 
@@ -211,42 +214,71 @@ void CAssetMgr::CreateDefaultGraphicsShader()
 	pShader->SetDSType(DS_TYPE::NO_TEST_NO_WRITE);
 	pShader->SetDomain(SHADER_DOMAIN::DOMAIN_DEBUG);
 
-	AddAsset<CGraphicsShader>(L"DebugShader", pShader);
+	AddAsset<CGraphicsShader>(pShader->GetName(), pShader);
+
+	// ===============
+	// TileMap Shader
+	// ===============
+	pShader = new CGraphicsShader;
+	pShader->SetName(L"TileMapShader");
+	pShader->CreateVertexShader(L"TileMap_VS.hlsl", "main");
+	pShader->CreatePixelShader(L"TileMap_PS.hlsl", "main");
+
+	pShader->SetRSType(RS_TYPE::CULL_NONE);
+	pShader->SetDSType(DS_TYPE::LESS);
+	pShader->SetBSType(BS_TYPE::DEFAULT);
+	pShader->SetDomain(SHADER_DOMAIN::DOMAIN_MASKED);
+
+	AddAsset<CGraphicsShader>(pShader->GetName(), pShader);
 }
 
 void CAssetMgr::CreateDefaultMaterial()
 {
+	Ptr<CMaterial> pMtrl = nullptr;
+
 	// ================
 	// Std 2D Material
 	// ================
-	Ptr<CMaterial> pMtrl = nullptr;
 	pMtrl = new CMaterial;
+	pMtrl->SetName(L"Std2DMtrl");
 	pMtrl->SetShader(FindAsset<CGraphicsShader>(L"Std2DShader"));
 
-	AddAsset<CMaterial>(L"Std2DMtrl", pMtrl);
+	AddAsset<CMaterial>(pMtrl->GetName(), pMtrl);
 
 	// ======================
 	// Std 2D Effect Material
 	// ======================
 	pMtrl = nullptr;
 	pMtrl = new CMaterial;
+	pMtrl->SetName(L"Std2DAlphaBlendMtrl");
 	pMtrl->SetShader(FindAsset<CGraphicsShader>(L"Std2DAlphaBlendShader"));
 
-	AddAsset<CMaterial>(L"Std2DAlphaBlendMtrl", pMtrl);
+	AddAsset<CMaterial>(pMtrl->GetName(), pMtrl);
 
 	// ===============
 	// Debug Material
 	// ===============
 	pMtrl = new CMaterial;
+	pMtrl->SetName(L"DebugMtrl");
 	pMtrl->SetShader(FindAsset<CGraphicsShader>(L"DebugShader"));
 
-	AddAsset<CMaterial>(L"DebugMtrl", pMtrl);
+	AddAsset<CMaterial>(pMtrl->GetName(), pMtrl);
 
 	// ===================
 	// Background Material
 	// ===================
 	pMtrl = new CMaterial;
+	pMtrl->SetName(L"BackgroundMtrl");
 	pMtrl->SetShader(FindAsset<CGraphicsShader>(L"Std2DShader"));
 
-	AddAsset<CMaterial>(L"BackgroundMtrl", pMtrl);
+	AddAsset<CMaterial>(pMtrl->GetName(), pMtrl);
+
+	// ===================
+	// TileMap Material
+	// ===================
+	pMtrl = new CMaterial;
+	pMtrl->SetName(L"TileMapMtrl");
+	pMtrl->SetShader(FindAsset<CGraphicsShader>(L"TileMapShader"));
+
+	AddAsset<CMaterial>(pMtrl->GetName(), pMtrl);
 }

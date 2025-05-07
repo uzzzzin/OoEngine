@@ -17,6 +17,12 @@
     <ContentFile>
       <FullPath>C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\std2d_VS.cso</FullPath>
     </ContentFile>
+    <ContentFile>
+      <FullPath>C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\TileMap_PS.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\TileMap_VS.cso</FullPath>
+    </ContentFile>
   </ContentFiles>
   <SatelliteDlls />
   <NonRecipeFileRefs />

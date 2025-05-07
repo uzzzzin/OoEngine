@@ -55,10 +55,10 @@ float4 main(VS_OUT _input) : SV_Target
         discard;   
     
     //! Test : Dynamic Mtrl
-    if (g_int_0)
-    {       
-        vColor.r *= 1.5f;
-    }
+    //if (g_int_0)
+    //{       
+    //    vColor.r *= 1.5f;
+    //}
     
         return vColor;
     }

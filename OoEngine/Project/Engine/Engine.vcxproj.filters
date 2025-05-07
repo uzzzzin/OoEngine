@@ -273,6 +273,9 @@
     <ClInclude Include="CLight2D.h">
       <Filter>08. Component\06. Light2D</Filter>
     </ClInclude>
+    <ClInclude Include="CTileMap.h">
+      <Filter>08. Component\Render Component\02. Tile Map</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Engine.cpp">
@@ -398,6 +401,9 @@
     <ClCompile Include="CLight2D.cpp">
       <Filter>08. Component\06. Light2D</Filter>
     </ClCompile>
+    <ClCompile Include="CTileMap.cpp">
+      <Filter>08. Component\Render Component\02. Tile Map</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="std2d_PS.hlsl">
@@ -413,6 +419,12 @@
       <Filter>Shader Code</Filter>
     </FxCompile>
     <FxCompile Include="std2d_AlphaBlend_PS.hlsl">
+      <Filter>Shader Code</Filter>
+    </FxCompile>
+    <FxCompile Include="TileMap_VS.hlsl">
+      <Filter>Shader Code</Filter>
+    </FxCompile>
+    <FxCompile Include="TileMap_PS.hlsl">
       <Filter>Shader Code</Filter>
     </FxCompile>
   </ItemGroup>

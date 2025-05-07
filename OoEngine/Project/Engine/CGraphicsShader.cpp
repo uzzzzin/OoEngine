@@ -36,7 +36,8 @@ int CGraphicsShader::CreateVertexShader(const wstring& _strFileName, const strin
 		}
 		else
 		{
-			MessageBox(nullptr, L"파일을 찾을 수 없습니다.", L"Vertex Shader Compile Failed!!", MB_OK);
+			wstring msg = GetName() + L" : 파일을 찾을 수 없습니다.";
+			MessageBox(nullptr,  msg.c_str(), L"Vertex Shader Compile Failed!!", MB_OK);
 		}
 
 		return E_FAIL;
@@ -116,7 +117,8 @@ int CGraphicsShader::CreatePixelShader(const wstring& _strFileName, const string
 		}
 		else
 		{
-			MessageBox(nullptr, L"파일을 찾을 수 없습니다.", L"Pixel Shader Compile Failed!!", MB_OK);
+			wstring msg = GetName() + L" : 파일을 찾을 수 없습니다.";
+			MessageBox(nullptr, msg.c_str(), L"Pixel Shader Compile Failed!!", MB_OK);
 		}
 
 		return E_FAIL;
