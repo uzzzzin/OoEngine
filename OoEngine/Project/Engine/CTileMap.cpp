@@ -2,12 +2,14 @@
 #include "CTileMap.h"
 
 #include "CAssetMgr.h"
+#include "CRenderMgr.h"
 #include "components.h"
 
 CTileMap::CTileMap()
 	: CRenderComponent(COMPONENT_TYPE::TILEMAP)
 	, m_Column(1)
 	, m_Row(1)
+	, m_TileSize(32.f,32.f)
 {
 	SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
 	SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"TileMapMtrl"));
@@ -17,27 +19,65 @@ CTileMap::~CTileMap()
 {
 }
 
-void CTileMap::SetGridSize(UINT _Column, UINT _Row)
+void CTileMap::SetGridCount(UINT _Column, UINT _Row)
 {
 	m_Column = _Column;
 	m_Row = _Row;
+
+	// 그리드 개수가 바뀌면 크기도 바뀌어야 하므로 다시 세팅
+	Transform()->SetRelativeScale(Vec3(m_Column * m_TileSize.x, m_Row * m_TileSize.y, 1.f));
+}
+
+void CTileMap::SetTileSize(Vec2 _CellSize)
+{
+	m_TileSize = _CellSize;
+
+	// 렌더될 타일의 한 칸 크기 * 각각 Column, Row --> 타일맵 GO의 전체 크기
+	Transform()->SetRelativeScale(Vec3(m_Column* m_TileSize.x, m_Row* m_TileSize.y, 1.f ));
 }
 
 void CTileMap::SetAtlasTex(Ptr<CTexture> _atlasTex)
 {
 	m_AtlasTex = _atlasTex;
+	m_AtlasResolution = Vec2(m_AtlasTex->GetWidth(), m_AtlasTex->GetHeight()); // 해상도 세팅
+
 	GetMaterial()->SetTexParam(TEX_0, m_AtlasTex);
+	GetMaterial()->SetScalarParam(VEC2_0, m_AtlasResolution);
+}
+
+void CTileMap::SetAtlasTileSize(Vec2 _CellSize)
+{
+	assert(m_AtlasTex.Get());
+
+	m_AtlasTileSize = _CellSize;
+
+	// 아틀라스의 실제 크기(해상도)에서 아틀라스에서의 각 타일 한 칸의 크기(해상도 기준)를 나누어
+	// 아틀라스에서의 가로, 세로 타일 개수를 알아내요.
+	m_AtlasMaxColumn = m_AtlasTex->GetWidth() / m_AtlasTileSize.x;
+	m_AtlasMaxRow = m_AtlasTex->GetHeight() / m_AtlasTileSize.y;
+
+	GetMaterial()->SetScalarParam(VEC2_1, m_AtlasTileSize);
+	GetMaterial()->SetScalarParam(INT_0, m_AtlasMaxColumn);
+	GetMaterial()->SetScalarParam(INT_1, m_AtlasMaxRow);
 }
 
 void CTileMap::UpdateData()
 {
 	Transform()->UpdateData(); // 위치 정보 업데이트
 
+	GetMaterial()->SetScalarParam(INT_2, 27); //! Test Parameter, 타일 텍스처의 몇번째 조각을 가져올건지(인덱스)
+
 	GetMaterial()->UpdateData(); // 재질 정보 업데이트
+
 }
 
 void CTileMap::finaltick()
 {
+	if (CRenderMgr::GetInst()->IsDebugOption()) // 디버그 모드 활성화 상태
+	{
+		//TODO 추후, 그리드 모양으로 디버그 모양 바꾸기
+		GamePlayStatic::DrawDebugCross(Transform()->GetWorldPos(), 20.f, Vec3(1.f, 0.f, 1.f), true);
+	}
 }
 
 void CTileMap::render()

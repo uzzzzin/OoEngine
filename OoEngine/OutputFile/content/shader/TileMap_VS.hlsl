@@ -1,5 +1,21 @@
 #include "registerBinding.hlsli"
 
+// -----------------------------------------
+//! TileMap Material Parameter       
+// -----------------------------------------
+// TEX_0 : Tile Atlas Texture
+// VEC2_0 : Atlas Texture Resolution
+// VEC2_1 : Atlas Tile Size
+// INT_0 : Atlas Max Column (Column 개수)
+// INT_1 : Atlas Max Row (Row 개수)
+// INT_2 : Tile Idx
+#define AtlasResolution g_vec2_0
+#define AtlasTileSize   g_vec2_1
+#define AtlasMaxColumn  g_int_0
+#define AtlasMaxRow     g_int_1
+#define TileIdx         g_int_2
+// -----------------------------------------
+
 struct VS_IN
 {
     float3 vPos : POSITION;

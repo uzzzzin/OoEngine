@@ -126,27 +126,27 @@ void CLevelMgr::init()
 	pObj->Animator2D()->Play(L"IDLE_FRONT", true);
 
 	// Test Monster GO 생성 (Domain Shader Test 진행)
-	CGameObject* pMonsterObj = new CGameObject;
-	pMonsterObj->SetName(L"Monster");
+	//CGameObject* pMonsterObj = new CGameObject;
+	//pMonsterObj->SetName(L"Monster");
 
-	pMonsterObj->AddComponent(new CTransform);
-	pMonsterObj->AddComponent(new CMeshRender);
-	pMonsterObj->AddComponent(new CCollider2D);
+	//pMonsterObj->AddComponent(new CTransform);
+	//pMonsterObj->AddComponent(new CMeshRender);
+	//pMonsterObj->AddComponent(new CCollider2D);
 
-	pMonsterObj->Transform()->SetAbsolute(false);
-	pMonsterObj->Transform()->SetRelativePos(Vec3(200.f, 0.f, 500.f));
-	pMonsterObj->Transform()->SetRelativeScale(Vec3(100.f, 100.f, 1.f));
+	//pMonsterObj->Transform()->SetAbsolute(false);
+	//pMonsterObj->Transform()->SetRelativePos(Vec3(200.f, 0.f, 500.f));
+	//pMonsterObj->Transform()->SetRelativeScale(Vec3(100.f, 100.f, 1.f));
 
-	pMonsterObj->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
-	pMonsterObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DMtrl"));
-	//pMonsterObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DAlphaBlendMtrl"));
+	//pMonsterObj->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
+	//pMonsterObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DMtrl"));
+	////pMonsterObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DAlphaBlendMtrl"));
 
 	Ptr<CTexture> pTex = CAssetMgr::GetInst()->Load<CTexture>(L"monsterTex", L"texture\\Character.png");
-	pMonsterObj->MeshRender()->GetMaterial()->SetTexParam(TEX_0, pTex);
+	//pMonsterObj->MeshRender()->GetMaterial()->SetTexParam(TEX_0, pTex);
 
-	pMonsterObj->Collider2D()->SetAbsolute(false);
-	pMonsterObj->Collider2D()->SetOffsetScale(Vec2(1.f, 1.f));
-	pMonsterObj->Collider2D()->SetOffsetPos(Vec2(0.f, 0.f));
+	//pMonsterObj->Collider2D()->SetAbsolute(false);
+	//pMonsterObj->Collider2D()->SetOffsetScale(Vec2(1.f, 1.f));
+	//pMonsterObj->Collider2D()->SetOffsetPos(Vec2(0.f, 0.f));
 
 	// Test -> Player <-> Monster 자식 관계 
 	//pObj->AddChild(pMonsterObj);
@@ -156,7 +156,7 @@ void CLevelMgr::init()
 	//! 자식은 일반적으로 레벨이 관리하는 오브젝트가 아니다! 헷갈리지마라.
 	//! 부모가 레벨에 등록되면, 자식도 암묵적으로 포함된 걸로 간주하자.
 	m_CurLevel->AddObject(pObj, L"Player", false);
-	m_CurLevel->AddObject(pMonsterObj, L"Monster", false);
+	//m_CurLevel->AddObject(pMonsterObj, L"Monster", false);
 	//! 자식일 때는 Transform->Absolute도 잘 설정하기
 	//! 자식일 때는 Collider2D->Absolute도 잘 설정하기
 
@@ -172,25 +172,26 @@ void CLevelMgr::init()
 
 	pObj->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
 	pObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DMtrl"));
+	pObj->MeshRender()->GetMaterial()->SetTexParam(TEX_0, pTex);
 	//pObj->MeshRender()->GetMaterial()->SetScalarParam<int>(SCALAR_PARAM::INT_0, 5);
 
 	m_CurLevel->AddObject(pObj, L"UI", false);
 
 	// Test BackGround GO 생성
-	CGameObject* pBGObj = new CGameObject;
-	pBGObj->SetName(L"Background");
+	//CGameObject* pBGObj = new CGameObject;
+	//pBGObj->SetName(L"Background");
 
-	pBGObj->AddComponent(new CTransform);
-	pBGObj->AddComponent(new CMeshRender);
+	//pBGObj->AddComponent(new CTransform);
+	//pBGObj->AddComponent(new CMeshRender);
 
-	pBGObj->Transform()->SetRelativePos(Vec3(0, 0.f, 501));
-	pBGObj->Transform()->SetRelativeScale(Vec3(1920.f, 1080.f, 1.f));
+	//pBGObj->Transform()->SetRelativePos(Vec3(0, 0.f, 501));
+	//pBGObj->Transform()->SetRelativeScale(Vec3(1920.f, 1080.f, 1.f));
 
-	pBGObj->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
-	pBGObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"BackgroundMtrl"));
-	pBGObj->MeshRender()->GetMaterial()->SetTexParam(TEX_0, CAssetMgr::GetInst()->Load<CTexture>(L"testBG.png", L"texture\\Background.jpg"));
+	//pBGObj->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
+	//pBGObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"BackgroundMtrl"));
+	//pBGObj->MeshRender()->GetMaterial()->SetTexParam(TEX_0, CAssetMgr::GetInst()->Load<CTexture>(L"testBG.png", L"texture\\Background.jpg"));
 
-	m_CurLevel->AddObject(pBGObj, L"Background");
+	//m_CurLevel->AddObject(pBGObj, L"Background");
 
 	// Test TileMap GO 생성
 	CGameObject* pTileMapObj = new CGameObject;
@@ -200,9 +201,14 @@ void CLevelMgr::init()
 	pTileMapObj->AddComponent(new CTileMap);
 
 	pTileMapObj->Transform()->SetRelativePos(Vec3(-500, 0.f, 500.f));
-	pTileMapObj->Transform()->SetRelativeScale(Vec3(400.f, 300.f, 1.f));
+	//pTileMapObj->Transform()->SetRelativeScale(Vec3(400.f, 300.f, 1.f));
 	
 	pTileMapObj->TileMap()->SetAtlasTex(CAssetMgr::GetInst()->Load<CTexture>(L"tile.bmp", L"texture\\tile.bmp"));
+	//pTileMapObj->TileMap()->SetAtlasTex(CAssetMgr::GetInst()->Load<CTexture>(L"tile.png", L"texture\\tile.png"));
+	pTileMapObj->TileMap()->SetAtlasTileSize(Vec2(64.f, 64.f));
+	pTileMapObj->TileMap()->SetTileSize(Vec2(64.f, 64.f));
+	pTileMapObj->TileMap()->SetGridCount(1,1);
+
 
 	m_CurLevel->AddObject(pTileMapObj, L"TileMap");
 
