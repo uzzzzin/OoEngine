@@ -14,6 +14,8 @@ namespace GamePlayStatic
 	void DrawDebugCircle(Vec3 _vWorldPos, float _fRadius, Vec3 _Color, bool _bDepthTest, float _LifeTime = 0.f);
 	void DrawDebugCross(Vec3 _vWorldPos, float _fScale, Vec3 _Color, bool _bDepthTest, float _Duration = 0.f);
 
+	string WStringToString(const wstring& wstr);
+
 }
 
 template<typename T, UINT SIZE>
@@ -49,4 +51,25 @@ void Delete_Map(map<T1, T2>& _map)
 		delete pair.second;
 	}
 	_map.clear();
+}
+
+template<typename T>
+void SetD3DDebugName(T obj, const char* name)
+{
+	string decorated = "---------" + string(name) + "---------";
+	obj->SetPrivateData(WKPDID_D3DDebugObjectName, (UINT)decorated.size(), decorated.c_str());
+}
+
+template<typename T>
+void SetD3DDebugName(T obj, string name)
+{
+	string decorated = "---------" + name + "---------";
+	obj->SetPrivateData(WKPDID_D3DDebugObjectName, (UINT)decorated.size(), decorated.c_str());
+}
+
+template<typename T>
+void SetD3DDebugName(T obj, wstring name)
+{
+	string decorated = "---------" + GamePlayStatic::WStringToString(name) + "---------";
+	obj->SetPrivateData(WKPDID_D3DDebugObjectName, (UINT)decorated.size(), decorated.c_str());
 }

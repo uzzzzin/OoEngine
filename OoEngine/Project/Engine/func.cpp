@@ -115,3 +115,12 @@ void GamePlayStatic::DrawDebugCross(Vec3 _vWorldPos, float _fScale, Vec3 _Color,
 
 	CRenderMgr::GetInst()->AddDebugShapeInfo(info);
 }
+
+string GamePlayStatic::WStringToString(const wstring& wstr)
+{
+	int size = WideCharToMultiByte(CP_UTF8, 0, wstr.c_str(), -1, nullptr, 0, nullptr, nullptr);
+	string str(size, 0);
+	WideCharToMultiByte(CP_UTF8, 0, wstr.c_str(), -1, &str[0], size, nullptr, nullptr);
+	str.pop_back(); // 마지막 널문자 제거
+	return str;
+}

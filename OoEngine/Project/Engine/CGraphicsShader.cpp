@@ -48,6 +48,8 @@ int CGraphicsShader::CreateVertexShader(const wstring& _strFileName, const strin
 		, m_VSBlob->GetBufferSize(), nullptr
 		, m_VS.GetAddressOf());
 
+	SET_D3D_DEBUG_NAME(m_VS, GetName() + L"_VS");
+
 	// 정점 구조정보(Layout) 생성
 	D3D11_INPUT_ELEMENT_DESC arrElement[3] = {};
 
@@ -81,21 +83,26 @@ int CGraphicsShader::CreateVertexShader(const wstring& _strFileName, const strin
 		, m_VSBlob->GetBufferSize()
 		, m_Layout.GetAddressOf());
 
+	SET_D3D_DEBUG_NAME(m_Layout, GetName() + L"_INPUTLAYOUT");
+
 	return S_OK;
 }
 
 int CGraphicsShader::CreateHullShader()
 {
+	//SET_D3D_DEBUG_NAME();
     return 0;
 }
 
 int CGraphicsShader::CreateDomainShader()
 {
+	//SET_D3D_DEBUG_NAME();
     return 0;
 }
 
 int CGraphicsShader::CreateGeometryShader()
 {
+	//SET_D3D_DEBUG_NAME();
     return 0;
 }
 
@@ -128,6 +135,10 @@ int CGraphicsShader::CreatePixelShader(const wstring& _strFileName, const string
 	DEVICE->CreatePixelShader(m_PSBlob->GetBufferPointer()
 		, m_PSBlob->GetBufferSize(), nullptr
 		, m_PS.GetAddressOf());
+
+	SET_D3D_DEBUG_NAME(m_PS, GetName() + L"_PS");
+
+	//SET_D3D_DEBUG_NAME(CDevice::GetInst()->GetDSState(m_DSType).Get(), GetName() + L"_DS");
 
 	return S_OK;
 }

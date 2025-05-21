@@ -56,6 +56,8 @@ int CStructuredBuffer::Create(UINT _ElementSize, UINT _ElementCount, SB_TYPE _Ty
 	if (FAILED(hr)) 
 		return E_FAIL;
 
+	SET_D3D_DEBUG_NAME(m_SB, GetName());
+
 	// Shader Resource View 생성
 	D3D11_SHADER_RESOURCE_VIEW_DESC SRVDesc = {};
 	SRVDesc.ViewDimension = D3D11_SRV_DIMENSION_BUFFER; // 버퍼에서 사용하는 SRV 예요.
@@ -65,6 +67,8 @@ int CStructuredBuffer::Create(UINT _ElementSize, UINT _ElementCount, SB_TYPE _Ty
 
 	if (FAILED(hr)) 
 		return E_FAIL;
+
+	SET_D3D_DEBUG_NAME(m_SRV, GetName() + L"_SRV");
 
 	if (true == m_bAllowCPUAccess) // CPU에서 SB의 데이터를 이용할 생각이에요.
 	{
@@ -80,12 +84,14 @@ int CStructuredBuffer::Create(UINT _ElementSize, UINT _ElementCount, SB_TYPE _Ty
 		tDesc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
 		tDesc.Usage = D3D11_USAGE_DYNAMIC; // CPU 에서 쓰기가 가능.
 		hr = DEVICE->CreateBuffer(&tDesc, nullptr, m_SB_Write.GetAddressOf());
+		SET_D3D_DEBUG_NAME(m_SB_Write, GetName() + L"_Write");
 
 		// Read Buffer
 		// GPU의 데이터를 CPU가 읽는다
 		tDesc.CPUAccessFlags = D3D11_CPU_ACCESS_READ;
 		tDesc.Usage = D3D11_USAGE_DEFAULT;
 		hr = DEVICE->CreateBuffer(&tDesc, nullptr, m_SB_Read.GetAddressOf());
+		SET_D3D_DEBUG_NAME(m_SB_Read, GetName() + L"_Read");
 	}
 
 	return 0;

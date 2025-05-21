@@ -51,12 +51,17 @@ int CDevice::init(HWND _hWnd, Vec2 _Resolution)
 		return E_FAIL;
 	}
 
+	SET_D3D_DEBUG_NAME(m_Device, "M_DEVICE");
+	SET_D3D_DEBUG_NAME(m_Context, "M_CONTEXT");
+
 	// 스왚체인 생성 
 	if (FAILED(CreateSwapChain()))
 	{
 		MessageBox(nullptr, L"SwapChain 생성 실패", L"Device 초기화 실패", MB_OK);
 		return E_FAIL;
 	}
+
+	SET_D3D_DEBUG_NAME(m_SwapChain, "M_SWAPCHAIN");
 
 	// 렌더타겟, 렌더타겟 뷰, 뎁스스텐실 타겟, 뎁스스텐실 뷰 생성
 	if (FAILED(CreateTargetView()))
@@ -65,11 +70,21 @@ int CDevice::init(HWND _hWnd, Vec2 _Resolution)
 		return E_FAIL;
 	}
 
+	SET_D3D_DEBUG_NAME(m_RTTex, "M_SWAPCHAIN->M_RTTEX");
+	SET_D3D_DEBUG_NAME(m_RTView,"M_SWAPCHAIN->M_RTVIEW");
+	SET_D3D_DEBUG_NAME(m_DSTex, "M_SWAPCHAIN->M_DSTEX");
+	SET_D3D_DEBUG_NAME(m_DSView,"M_SWAPCHAIN->M_DSVIEW");
+
 	if (FAILED(CreateRasterizerState()))
 	{
 		MessageBox(nullptr, L"Rasterizer State 생성 실패", L"Device 초기화 실패", MB_OK);
 		return E_FAIL;
 	}
+
+	SET_D3D_DEBUG_NAME(m_arrRS[(UINT)RS_TYPE::CULL_BACK], "M_ARRRS[CULL_BACK]");
+	SET_D3D_DEBUG_NAME(m_arrRS[(UINT)RS_TYPE::CULL_FRONT], "M_ARRRS[CULL_FRONT]");
+	SET_D3D_DEBUG_NAME(m_arrRS[(UINT)RS_TYPE::CULL_NONE], "M_ARRRS[CULL_NONE]");
+	SET_D3D_DEBUG_NAME(m_arrRS[(UINT)RS_TYPE::WIRE_FRAME], "M_ARRRS[WIRE_FRAME]");
 
 	if (FAILED(CreateDepthStencilState()))
 	{
@@ -77,17 +92,34 @@ int CDevice::init(HWND _hWnd, Vec2 _Resolution)
 		return E_FAIL;
 	}
 
+	SET_D3D_DEBUG_NAME(m_arrRS[(UINT)DS_TYPE::LESS], "M_ARRDS[LESS]");
+	SET_D3D_DEBUG_NAME(m_arrRS[(UINT)DS_TYPE::LESS_EQUAL], "M_ARRDS[LESS_EQUAL]");
+	SET_D3D_DEBUG_NAME(m_arrRS[(UINT)DS_TYPE::GRATER], "M_ARRDS[GRATER]");
+	SET_D3D_DEBUG_NAME(m_arrRS[(UINT)DS_TYPE::GRATER_EQUAL], "M_ARRDS[GRATER_EQUAL]");
+	SET_D3D_DEBUG_NAME(m_arrRS[(UINT)DS_TYPE::NO_TEST], "M_ARRDS[NO_TEST]");
+	SET_D3D_DEBUG_NAME(m_arrRS[(UINT)DS_TYPE::NO_WRITE], "M_ARRDS[NO_WRITE]");
+	SET_D3D_DEBUG_NAME(m_arrRS[(UINT)DS_TYPE::NO_TEST_NO_WRITE], "M_ARRDS[NO_TEST_NO_WRITE]");
+
+
 	if (FAILED(CreateBlendState()))
 	{
 		MessageBox(nullptr, L"Blend State 생성 실패", L"Device 초기화 실패", MB_OK);
 		return E_FAIL;
 	}
 
+	SET_D3D_DEBUG_NAME(m_arrBS[(UINT)BS_TYPE::DEFAULT], "M_ARRBS[DEFAULT]");
+	SET_D3D_DEBUG_NAME(m_arrBS[(UINT)BS_TYPE::ALPHA_BLEND], "M_ARRBS[ALPHA_BLEND]");
+	//SET_D3D_DEBUG_NAME(m_arrBS[(UINT)BS_TYPE::ONE_ZERO], "M_ARRBS[ONE_ZERO]");
+	SET_D3D_DEBUG_NAME(m_arrBS[(UINT)BS_TYPE::ONE_ONE], "M_ARRBS[ONE_ONE]");
+
 	if (FAILED(CreateSamplerState()))
 	{
 		MessageBox(nullptr, L"Sampler State 생성 실패", L"Device 초기화 실패", MB_OK);
 		return E_FAIL;
 	}
+
+	SET_D3D_DEBUG_NAME(m_arrSampler[0], "M_ARRSAMPLER[0]");
+	SET_D3D_DEBUG_NAME(m_arrSampler[1], "M_ARRSAMPLER[1]");
 
 	// ViewPort 설정
 	D3D11_VIEWPORT ViewportDesc = {};
@@ -110,6 +142,12 @@ int CDevice::init(HWND _hWnd, Vec2 _Resolution)
 		MessageBox(nullptr, L"상수버퍼 생성 실패", L"Device 초기화 실패", MB_OK);
 		return E_FAIL;
 	}
+
+	SET_D3D_DEBUG_NAME(m_arrCB[(UINT)CB_TYPE::TRANSFORM]->GetCB(), "CONSTBUFFER_TRANSFORM");
+	SET_D3D_DEBUG_NAME(m_arrCB[(UINT)CB_TYPE::MATERIAL_CONST]->GetCB(), "CONSTBUFFER_MATERIAL_CONST");
+	SET_D3D_DEBUG_NAME(m_arrCB[(UINT)CB_TYPE::ANIM2D_DATA]->GetCB(), "CONSTBUFFER_ANIM2D_DATA");
+	SET_D3D_DEBUG_NAME(m_arrCB[(UINT)CB_TYPE::GLOBAL_DATA]->GetCB(), "CONSTBUFFER_GLOBAL_DATA");
+	//SET_D3D_DEBUG_NAME(m_arrCB[(UINT)CB_TYPE::ANIMATION]->GetCB(), "CONSTBUFFER_ANIMATION");
 
 	return S_OK;
 }
@@ -223,9 +261,22 @@ int CDevice::CreateRasterizerState()
 	// RasterizerState가 지정되어 있지 않으면, 자동으로 CULL_BACK으로 처리됨.
 	m_arrRS[(UINT)RS_TYPE::CULL_BACK] = nullptr;
 
-	HRESULT result = S_OK;
-
 	D3D11_RASTERIZER_DESC tDesc = {};
+	HRESULT result = S_OK;
+	
+	tDesc.FillMode = D3D11_FILL_SOLID;             // 실선 렌더링 (Solid Fill)
+	tDesc.CullMode = D3D11_CULL_BACK;              // 뒷면 컬링 기본값
+	tDesc.FrontCounterClockwise = FALSE;           // 시계방향이 앞면 (정방향)
+	tDesc.DepthClipEnable = TRUE;                  // Z clip 사용
+	tDesc.ScissorEnable = FALSE;
+	tDesc.MultisampleEnable = FALSE;
+	tDesc.AntialiasedLineEnable = FALSE;
+	tDesc.DepthBias = 0;
+	tDesc.DepthBiasClamp = 0.0f;
+	tDesc.SlopeScaledDepthBias = 0.0f;
+	result = DEVICE->CreateRasterizerState(&tDesc, m_arrRS[(UINT)RS_TYPE::CULL_BACK].GetAddressOf());
+	if (FAILED(result))
+		return E_FAIL;
 
 	tDesc.CullMode = D3D11_CULL_FRONT;
 	tDesc.FillMode = D3D11_FILL_SOLID;
@@ -251,12 +302,21 @@ int CDevice::CreateRasterizerState()
 int CDevice::CreateDepthStencilState()
 {
 	HRESULT hr = S_OK;
+	D3D11_DEPTH_STENCIL_DESC tDesc = {};
 
 	// Less
 	// 미설정시의 Default가 Less라 미설정함.
-	m_arrDS[(UINT)DS_TYPE::LESS] = nullptr; // 작은 게 통과, 깊이 기록 ㅇ
+	//m_arrDS[(UINT)DS_TYPE::LESS] = nullptr; // 작은 게 통과, 깊이 기록 ㅇ
 
-	D3D11_DEPTH_STENCIL_DESC tDesc = {};
+	tDesc.DepthEnable = true;
+	tDesc.DepthFunc = D3D11_COMPARISON_LESS;        // 기본 비교 함수 = Less
+	tDesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ALL;
+	tDesc.StencilEnable = false;
+	tDesc.StencilReadMask = D3D11_DEFAULT_STENCIL_READ_MASK;
+	tDesc.StencilWriteMask = D3D11_DEFAULT_STENCIL_WRITE_MASK;
+	// Stencil 부분은 무시됨 (StencilEnable = false이므로)
+	hr = DEVICE->CreateDepthStencilState(&tDesc, m_arrDS[(UINT)DS_TYPE::LESS].GetAddressOf());
+	if (FAILED(hr)) return E_FAIL;
 
 	// Less Equal
 	tDesc.DepthEnable = true;
@@ -311,9 +371,24 @@ int CDevice::CreateDepthStencilState()
 
 int CDevice::CreateBlendState()
 {
-	m_arrBS[(UINT)BS_TYPE::DEFAULT] = nullptr;
-
 	D3D11_BLEND_DESC tDesc = {};
+	//m_arrBS[(UINT)BS_TYPE::DEFAULT] = nullptr;
+
+	tDesc.AlphaToCoverageEnable = false;
+	tDesc.IndependentBlendEnable = false;
+	tDesc.RenderTarget[0].BlendEnable = false;
+
+	tDesc.RenderTarget[0].BlendOp = D3D11_BLEND_OP_ADD;
+	tDesc.RenderTarget[0].BlendOpAlpha = D3D11_BLEND_OP_ADD;
+
+	tDesc.RenderTarget[0].SrcBlend = D3D11_BLEND_ONE;
+	tDesc.RenderTarget[0].DestBlend = D3D11_BLEND_ZERO;
+	tDesc.RenderTarget[0].RenderTargetWriteMask = D3D11_COLOR_WRITE_ENABLE_ALL;
+
+	tDesc.RenderTarget[0].SrcBlendAlpha = D3D11_BLEND_ONE;
+	tDesc.RenderTarget[0].DestBlendAlpha = D3D11_BLEND_ZERO;
+
+	DEVICE->CreateBlendState(&tDesc, m_arrBS[(UINT)BS_TYPE::DEFAULT].GetAddressOf());
 
 	// TODO: 추후 RenderTarget별 BlendState Desc 수정.
 	//tDesc.IndependentBlendEnable = true; // 렌더타겟들이 각각 다른 블렌딩 설정을 할 때 true.
@@ -333,7 +408,6 @@ int CDevice::CreateBlendState()
 	// 알파끼리의 혼합식
 	tDesc.RenderTarget[0].SrcBlendAlpha = D3D11_BLEND_ONE;
 	tDesc.RenderTarget[0].DestBlendAlpha = D3D11_BLEND_ONE;
-
 
 	DEVICE->CreateBlendState(&tDesc, m_arrBS[(UINT)BS_TYPE::ALPHA_BLEND].GetAddressOf());
 
@@ -411,6 +485,9 @@ int CDevice::CreateConstBuffer()
 
 	m_arrCB[(UINT)CB_TYPE::GLOBAL_DATA] = new CConstBuffer(CB_TYPE::GLOBAL_DATA);
 	m_arrCB[(UINT)CB_TYPE::GLOBAL_DATA]->Create(sizeof(tGlobalData));
+
+	//m_arrCB[(UINT)CB_TYPE::ANIMATION] = new CConstBuffer(CB_TYPE::ANIMATION);
+	//m_arrCB[(UINT)CB_TYPE::ANIMATION]->Create(sizeof(tGlobalData));
 
 	return S_OK;
 }

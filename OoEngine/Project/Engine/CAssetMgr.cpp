@@ -61,9 +61,10 @@ void CAssetMgr::CreateDefaultMesh()
 	arrIdx[5] = 3;
 
 	pMesh = new CMesh;
+	pMesh->SetName(L"RectMesh");
 	pMesh->Create(arrVtx, 4, arrIdx, 6);
 
-	AddAsset<CMesh>(L"RectMesh", pMesh);
+	AddAsset<CMesh>(pMesh->GetName(), pMesh);
 
 	// ==================
 	// Debug Rect Mesh (Topology LineStrip ¿ëµµ)
@@ -80,8 +81,9 @@ void CAssetMgr::CreateDefaultMesh()
 	arrIdx[4] = 0;
 
 	pMesh = new CMesh;
+	pMesh->SetName(L"RectMesh_Debug");
 	pMesh->Create(arrVtx, 4, arrIdx, 5);
-	AddAsset<CMesh>(L"RectMesh_Debug", pMesh);
+	AddAsset<CMesh>(pMesh->GetName(), pMesh);
 
 	// ============
 	// Circle Mesh
@@ -119,8 +121,9 @@ void CAssetMgr::CreateDefaultMesh()
 	}
 
 	pMesh = new CMesh;
+	pMesh->SetName(L"CircleMesh");
 	pMesh->Create(vecVtx.data(), (UINT)vecVtx.size(), vecIdx.data(), (UINT)vecIdx.size());
-	AddAsset<CMesh>(L"CircleMesh", pMesh);
+	AddAsset<CMesh>(pMesh->GetName(), pMesh);
 
 	// ===================
 	// Debug¿ë Circle Mesh
@@ -132,8 +135,9 @@ void CAssetMgr::CreateDefaultMesh()
 	}
 
 	pMesh = new CMesh;
+	pMesh->SetName(L"CircleMesh_Debug");
 	pMesh->Create(vecVtx.data(), (UINT)vecVtx.size(), vecIdx.data(), (UINT)vecIdx.size());
-	AddAsset<CMesh>(L"CircleMesh_Debug", pMesh);
+	AddAsset<CMesh>(pMesh->GetName(), pMesh);
 	vecVtx.clear();
 	vecIdx.clear();
 
@@ -158,8 +162,9 @@ void CAssetMgr::CreateDefaultMesh()
 	vecIdx.push_back(2); vecIdx.push_back(3);
 
 	pMesh = new CMesh;
+	pMesh->SetName(L"CrossMesh");
 	pMesh->Create(vecVtx.data(), (UINT)vecVtx.size(), vecIdx.data(), (UINT)vecIdx.size());
-	AddAsset<CMesh>(L"CrossMesh", pMesh);
+	AddAsset<CMesh>(pMesh->GetName(), pMesh);
 	vecVtx.clear();
 	vecIdx.clear();
 }
@@ -183,6 +188,8 @@ void CAssetMgr::CreateDefaultGraphicsShader()
 	pShader->SetDomain(SHADER_DOMAIN::DOMAIN_MASKED);
 
 	AddAsset<CGraphicsShader>(pShader->GetName(), pShader);
+
+	//SET_D3D_DEBUG_NAME(pShader->GetVS(), pShader->GetName().c_str());
 
 	// ========================
 	// Std 2D AlphaBlend Shader

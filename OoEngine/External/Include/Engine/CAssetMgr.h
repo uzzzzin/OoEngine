@@ -110,6 +110,9 @@ Ptr<T> CAssetMgr::Load(const wstring& _strKey, const wstring& _strRelativePath)
 
     pAsset = new T;
 
+    pAsset->SetKey(_strKey);
+    pAsset->SetRelativePath(_strRelativePath);
+
     if (FAILED(pAsset->Load(strFilePath))) // 각 Asset들의 Load함수는 private 선언되어있음.
     {
         MessageBox(nullptr, strFilePath.c_str(), L"Failed to load the Asset !!", MB_OK);
@@ -117,8 +120,6 @@ Ptr<T> CAssetMgr::Load(const wstring& _strKey, const wstring& _strRelativePath)
         return nullptr;
     }
 
-    pAsset->SetKey(_strKey);
-    pAsset->SetRelativePath(_strRelativePath);
     AddAsset<T>(_strKey, (T*)pAsset.Get());
 
     return (T*)pAsset.Get();
