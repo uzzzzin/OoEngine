@@ -26,6 +26,8 @@ void CTileMap::SetGridCount(UINT _Column, UINT _Row)
 
 	// 그리드 개수가 바뀌면 크기도 바뀌어야 하므로 다시 세팅
 	Transform()->SetRelativeScale(Vec3(m_Column * m_TileSize.x, m_Row * m_TileSize.y, 1.f));
+
+	GetMaterial()->SetScalarParam(VEC2_2, Vec2(m_Column, m_Row));
 }
 
 void CTileMap::SetTileSize(Vec2 _CellSize)
@@ -65,7 +67,7 @@ void CTileMap::UpdateData()
 {
 	Transform()->UpdateData(); // 위치 정보 업데이트
 
-	GetMaterial()->SetScalarParam(INT_2, 27); //! Test Parameter, 타일 텍스처의 몇번째 조각을 가져올건지(인덱스)
+	GetMaterial()->SetScalarParam(INT_2, 0); //! Test Parameter, 타일 텍스처의 몇번째 조각을 가져올건지(인덱스)
 
 	GetMaterial()->UpdateData(); // 재질 정보 업데이트
 

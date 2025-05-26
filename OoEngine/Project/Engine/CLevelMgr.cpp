@@ -207,7 +207,7 @@ void CLevelMgr::init()
 	//pTileMapObj->TileMap()->SetAtlasTex(CAssetMgr::GetInst()->Load<CTexture>(L"tile.png", L"texture\\tile.png"));
 	pTileMapObj->TileMap()->SetAtlasTileSize(Vec2(64.f, 64.f));
 	pTileMapObj->TileMap()->SetTileSize(Vec2(64.f, 64.f));
-	pTileMapObj->TileMap()->SetGridCount(1,1);
+	pTileMapObj->TileMap()->SetGridCount(3,3);
 
 
 	m_CurLevel->AddObject(pTileMapObj, L"TileMap");

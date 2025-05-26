@@ -14,6 +14,7 @@
 #define AtlasMaxColumn  g_int_0
 #define AtlasMaxRow     g_int_1
 #define TileIdx         g_int_2
+#define TileColRow      g_vec2_2
 // -----------------------------------------
 
 struct VS_IN

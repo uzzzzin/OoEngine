@@ -14,6 +14,7 @@
 #define AtlasMaxColumn  g_int_0
 #define AtlasMaxRow     g_int_1
 #define TileIdx         g_int_2
+#define TileColRow      g_vec2_2
 // -----------------------------------------
 
 struct VS_IN
@@ -34,6 +35,14 @@ float4 main(VS_OUT _input) : SV_Target
        
     if (g_btex_0)
     {
+        // UV를 원하는 타일 칸수만큼 늘림 -> 범위가 넓어져서 텍스쳐가 상대적으로 작아보임
+        // 해당 UV의 시작하는 부분에서의 텍스쳐의 크기(비율)만큼만 원하는 타일이기 때문에
+        // UV에서 소수부분만이 그 비율에 해당한다.
+        // SamplerState-Wrap 을 통해 해당 비율만큼 계속 반복할 수 있다.
+        _input.vUV *= TileColRow;
+        _input.vUV = frac(_input.vUV);
+        //_input.vUV = _input.vUV - floor(_input.vUV);
+        
         float2 UVRatio = AtlasTileSize / AtlasResolution; // 전체 해상도에서 타일 한 칸 사이즈의 비율
         float2 UV = _input.vUV * UVRatio;
         
