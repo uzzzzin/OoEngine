@@ -33,6 +33,8 @@ VS_OUT main(VS_IN _input)
 {
     VS_OUT output = (VS_OUT)0.f;
     
+    _input.vPos.xy += float2(0.5f, -0.5f); // 오브젝트의 렌더 시작을 오브젝트의 중심이 아닌 좌상단으로 변경
+    
     output.vPosition = mul(float4(_input.vPos, 1.f), g_matWVP);
     output.vUV = _input.vUV;
     
