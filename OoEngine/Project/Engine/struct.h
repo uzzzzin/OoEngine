@@ -101,3 +101,10 @@ struct tLightInfo
 
 	Vec3	vPadding;
 };
+
+
+struct tTileInfo
+{
+	UINT renderTileIdx; // 아틀라스의 몇번째 인덱스 부분을 렌더할건지
+	Vec3 vPadding;
+};

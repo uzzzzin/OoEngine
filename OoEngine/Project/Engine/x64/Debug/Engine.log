@@ -57,5 +57,17 @@
   .\Project\Engine\registerBinding.hlsli
   .\Project\Engine\struct.hlsli
   3개 파일이 복사되었습니다.
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\TileMap_VS.cso
+  CLevelMgr.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(48,5): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+  (소스 파일 '/CLevelMgr.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(50,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+  (소스 파일 '/CLevelMgr.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(52,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+  (소스 파일 '/CLevelMgr.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(54,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+  (소스 파일 '/CLevelMgr.cpp'을(를) 컴파일하는 중)
+  
   Engine.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\Engine_debug.lib

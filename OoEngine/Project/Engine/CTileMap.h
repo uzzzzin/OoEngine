@@ -13,6 +13,10 @@ private:
 	UINT		  m_AtlasMaxRow;	 // 아틀라스에서의 세로 타일 개수
 	Vec2		  m_AtlasTileSize;	 // 아틀라스에서의 각 타일 한 칸의 크기
 	Vec2		  m_AtlasResolution; // 아틀라스의 크기 해상도 정보
+
+	vector<tTileInfo>			m_vecTileInfo;
+	class CStructuredBuffer*	m_TileMapBuffer;
+
 public:
 	void SetGridCount(UINT _Column, UINT _Row); // 총 몇 칸의 그리드를 만들건지 (초기 세팅 필요함)
 	void SetTileSize(Vec2 _TileSize); // 한 칸의 크기느 어떻게 설정할건지 (초기 세팅 필요함)
@@ -21,6 +25,7 @@ public:
 	void SetAtlasTileSize(Vec2 _CellSize); // (초기 세팅 필요함)
 
 public:
+	virtual void begin() override;
 	virtual void UpdateData() override;
 	virtual void finaltick() override;
 	virtual void render() override;

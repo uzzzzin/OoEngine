@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "CTileMap.h"
-
+#include "CStructuredBuffer.h"
 #include "CAssetMgr.h"
 #include "CRenderMgr.h"
 #include "components.h"
@@ -13,10 +13,15 @@ CTileMap::CTileMap()
 {
 	SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
 	SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"TileMapMtrl"));
+
+	m_TileMapBuffer = new CStructuredBuffer;
+	m_TileMapBuffer->SetName(L"m_TileMapBuffer");
+	m_TileMapBuffer->Create(sizeof(tTileInfo),0, SB_TYPE::READ_ONLY, true, nullptr);
 }
 
 CTileMap::~CTileMap()
 {
+	delete m_TileMapBuffer;
 }
 
 void CTileMap::SetGridCount(UINT _Column, UINT _Row)
@@ -26,6 +31,15 @@ void CTileMap::SetGridCount(UINT _Column, UINT _Row)
 
 	// 그리드 개수가 바뀌면 크기도 바뀌어야 하므로 다시 세팅
 	Transform()->SetRelativeScale(Vec3(m_Column * m_TileSize.x, m_Row * m_TileSize.y, 1.f));
+
+	m_vecTileInfo.clear();
+	m_vecTileInfo.resize(m_Column * m_Row);
+
+	//! TileMap StructuredBuffer Test
+	for (int i = 0; i < m_vecTileInfo.size(); ++i)
+	{
+		m_vecTileInfo[i].renderTileIdx = i % (m_AtlasMaxRow * m_AtlasMaxColumn);
+	}
 
 	GetMaterial()->SetScalarParam(VEC2_2, Vec2(m_Column, m_Row));
 }
@@ -42,9 +56,6 @@ void CTileMap::SetAtlasTex(Ptr<CTexture> _atlasTex)
 {
 	m_AtlasTex = _atlasTex;
 	m_AtlasResolution = Vec2(m_AtlasTex->GetWidth(), m_AtlasTex->GetHeight()); // 해상도 세팅
-
-	GetMaterial()->SetTexParam(TEX_0, m_AtlasTex);
-	GetMaterial()->SetScalarParam(VEC2_0, m_AtlasResolution);
 }
 
 void CTileMap::SetAtlasTileSize(Vec2 _CellSize)
@@ -57,10 +68,11 @@ void CTileMap::SetAtlasTileSize(Vec2 _CellSize)
 	// 아틀라스에서의 가로, 세로 타일 개수를 알아내요.
 	m_AtlasMaxColumn = m_AtlasTex->GetWidth() / m_AtlasTileSize.x;
 	m_AtlasMaxRow = m_AtlasTex->GetHeight() / m_AtlasTileSize.y;
+}
 
-	GetMaterial()->SetScalarParam(VEC2_1, m_AtlasTileSize);
-	GetMaterial()->SetScalarParam(INT_0, m_AtlasMaxColumn);
-	GetMaterial()->SetScalarParam(INT_1, m_AtlasMaxRow);
+void CTileMap::begin()
+{
+	//SetGridCount(1, 1);
 }
 
 void CTileMap::UpdateData()
@@ -71,6 +83,14 @@ void CTileMap::UpdateData()
 
 	GetMaterial()->UpdateData(); // 재질 정보 업데이트
 
+	GetMaterial()->SetTexParam(TEX_0, m_AtlasTex);
+	GetMaterial()->SetScalarParam(VEC2_0, m_AtlasResolution);
+	GetMaterial()->SetScalarParam(VEC2_1, m_AtlasTileSize);
+	GetMaterial()->SetScalarParam(INT_0, m_AtlasMaxColumn);
+	GetMaterial()->SetScalarParam(INT_1, m_AtlasMaxRow);
+
+	m_TileMapBuffer->SetData(m_vecTileInfo.data(), m_vecTileInfo.size());
+	m_TileMapBuffer->UpdateData(15);
 }
 
 void CTileMap::finaltick()

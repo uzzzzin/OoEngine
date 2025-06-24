@@ -18,4 +18,10 @@ struct tLightInfo
     float3 vPadding;
 };
 
+struct tTileInfo
+{
+    int     renderTileIdx;
+    float3  vPadding;
+};
+
 #endif
