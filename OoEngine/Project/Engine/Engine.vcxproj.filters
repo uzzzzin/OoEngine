@@ -130,6 +130,15 @@
     <Filter Include="03. Device\Structured Buffer">
       <UniqueIdentifier>{039f1ca6-f43d-40fd-9b82-44cfaf0a3c9a}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Shader Code\Header">
+      <UniqueIdentifier>{c4f9b5ce-c95a-4d54-9478-86a8e404a906}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shader Code\Render">
+      <UniqueIdentifier>{5fca693d-d639-42ec-9315-2f24880d3f9c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shader Code\Compute">
+      <UniqueIdentifier>{31096f46-c528-4999-b640-40ec5ba6eaed}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -276,6 +285,9 @@
     <ClInclude Include="CTileMap.h">
       <Filter>08. Component\Render Component\02. Tile Map</Filter>
     </ClInclude>
+    <ClInclude Include="CComputeShader.h">
+      <Filter>06. Asset\Shader\Compute Shader</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Engine.cpp">
@@ -404,39 +416,45 @@
     <ClCompile Include="CTileMap.cpp">
       <Filter>08. Component\Render Component\02. Tile Map</Filter>
     </ClCompile>
+    <ClCompile Include="CComputeShader.cpp">
+      <Filter>06. Asset\Shader\Compute Shader</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <FxCompile Include="std2d_PS.hlsl">
-      <Filter>Shader Code</Filter>
-    </FxCompile>
-    <FxCompile Include="std2d_VS.hlsl">
-      <Filter>Shader Code</Filter>
+    <FxCompile Include="debug_PS.hlsl">
+      <Filter>Shader Code\Render</Filter>
     </FxCompile>
     <FxCompile Include="debug_VS.hlsl">
-      <Filter>Shader Code</Filter>
-    </FxCompile>
-    <FxCompile Include="debug_PS.hlsl">
-      <Filter>Shader Code</Filter>
+      <Filter>Shader Code\Render</Filter>
     </FxCompile>
     <FxCompile Include="std2d_AlphaBlend_PS.hlsl">
-      <Filter>Shader Code</Filter>
+      <Filter>Shader Code\Render</Filter>
     </FxCompile>
-    <FxCompile Include="TileMap_VS.hlsl">
-      <Filter>Shader Code</Filter>
+    <FxCompile Include="std2d_PS.hlsl">
+      <Filter>Shader Code\Render</Filter>
+    </FxCompile>
+    <FxCompile Include="std2d_VS.hlsl">
+      <Filter>Shader Code\Render</Filter>
     </FxCompile>
     <FxCompile Include="TileMap_PS.hlsl">
-      <Filter>Shader Code</Filter>
+      <Filter>Shader Code\Render</Filter>
+    </FxCompile>
+    <FxCompile Include="TileMap_VS.hlsl">
+      <Filter>Shader Code\Render</Filter>
+    </FxCompile>
+    <FxCompile Include="Test_CS.hlsl">
+      <Filter>Shader Code\Compute</Filter>
     </FxCompile>
   </ItemGroup>
   <ItemGroup>
-    <None Include="struct.hlsli">
-      <Filter>Shader Code</Filter>
-    </None>
     <None Include="registerBinding.hlsli">
-      <Filter>Shader Code</Filter>
+      <Filter>Shader Code\Header</Filter>
     </None>
     <None Include="func.hlsli">
-      <Filter>Shader Code</Filter>
+      <Filter>Shader Code\Header</Filter>
+    </None>
+    <None Include="struct.hlsli">
+      <Filter>Shader Code\Header</Filter>
     </None>
   </ItemGroup>
 </Project>

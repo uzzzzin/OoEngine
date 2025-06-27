@@ -239,6 +239,17 @@ void CAssetMgr::CreateDefaultGraphicsShader()
 	AddAsset<CGraphicsShader>(pShader->GetName(), pShader);
 }
 
+void CAssetMgr::CreateDefaultComputeShader()
+{
+	Ptr<CComputeShader> pShader = nullptr;
+
+	pShader = new CComputeShader;
+	pShader->SetName(L"TestComputeShader");
+	pShader->CreateComputeShader(L"Test_CS.hlsl", "main");
+
+	AddAsset<CComputeShader>(pShader->GetName(), pShader);
+}
+
 void CAssetMgr::CreateDefaultMaterial()
 {
 	Ptr<CMaterial> pMtrl = nullptr;

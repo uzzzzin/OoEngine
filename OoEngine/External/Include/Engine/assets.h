@@ -3,4 +3,5 @@
 #include "CTexture.h"
 #include "CMesh.h"
 #include "CGraphicsShader.h"
+#include "CComputeShader.h"
 #include "CMaterial.h"

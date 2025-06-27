@@ -19,6 +19,7 @@ public:
 private:
     void CreateDefaultMesh();
     void CreateDefaultGraphicsShader();
+    void CreateDefaultComputeShader();
     void CreateDefaultMaterial();
 
 
