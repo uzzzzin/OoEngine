@@ -300,3 +300,49 @@ void CAssetMgr::CreateDefaultMaterial()
 
 	AddAsset<CMaterial>(pMtrl->GetName(), pMtrl);
 }
+
+Ptr<CTexture> CAssetMgr::CreateTexture(const wstring& _strKey, UINT _Width, UINT _Height, DXGI_FORMAT _Format, UINT _BindFlag, D3D11_USAGE _Usage)
+{
+	Ptr<CTexture> pTex = FindAsset<CTexture>(_strKey);
+
+	if (nullptr != pTex)
+	{
+		return pTex;
+	}
+
+	pTex = new CTexture;
+
+	if (FAILED(pTex->Create(_Width, _Height, _Format, _BindFlag, _Usage)))
+	{
+		MessageBox(nullptr, _strKey.c_str(), L" : Failed to Create Texture.", MB_OK);
+		//MessageBox(nullptr, L"텍스쳐 생성 실패", L"리소스 생성 실패", MB_OK);
+		return nullptr;
+	}
+
+	pTex->SetKey(_strKey);
+	m_mapAssets[(UINT)ASSET_TYPE::TEXTURE].insert(make_pair(_strKey, pTex.Get()));
+	return pTex;
+}
+
+Ptr<CTexture> CAssetMgr::CreateTexture(const wstring& _strKey, ComPtr<ID3D11Texture2D> _Texture2D)
+{
+	Ptr<CTexture> pTex = FindAsset<CTexture>(_strKey);
+
+	if (nullptr != pTex)
+	{
+		return pTex;
+	}
+
+	pTex = new CTexture;
+
+	if (FAILED(pTex->Create(_Texture2D)))
+	{
+		MessageBox(nullptr, _strKey.c_str(), L" : Failed to Create Texture.", MB_OK);
+		//MessageBox(nullptr, L"텍스쳐 생성 실패", L"리소스 생성 실패", MB_OK);
+		return nullptr;
+	}
+
+	pTex->SetKey(_strKey);
+	m_mapAssets[(UINT)ASSET_TYPE::TEXTURE].insert(make_pair(_strKey, pTex.Get()));
+	return pTex;
+}

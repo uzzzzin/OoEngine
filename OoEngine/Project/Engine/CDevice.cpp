@@ -1,8 +1,9 @@
 #include "pch.h"
 #include "CDevice.h"
 
-
 #include "CConstBuffer.h"
+#include "CAssetMgr.h"
+#include "CTexture.h"
 
 CDevice::CDevice()
 	: m_RenderWnd(nullptr)
@@ -70,11 +71,6 @@ int CDevice::init(HWND _hWnd, Vec2 _Resolution)
 		return E_FAIL;
 	}
 
-	SET_D3D_DEBUG_NAME(m_RTTex, "M_SWAPCHAIN->M_RTTEX");
-	SET_D3D_DEBUG_NAME(m_RTView,"M_SWAPCHAIN->M_RTVIEW");
-	SET_D3D_DEBUG_NAME(m_DSTex, "M_SWAPCHAIN->M_DSTEX");
-	SET_D3D_DEBUG_NAME(m_DSView,"M_SWAPCHAIN->M_DSVIEW");
-
 	if (FAILED(CreateRasterizerState()))
 	{
 		MessageBox(nullptr, L"Rasterizer State 생성 실패", L"Device 초기화 실패", MB_OK);
@@ -92,13 +88,13 @@ int CDevice::init(HWND _hWnd, Vec2 _Resolution)
 		return E_FAIL;
 	}
 
-	SET_D3D_DEBUG_NAME(m_arrRS[(UINT)DS_TYPE::LESS], "M_ARRDS[LESS]");
-	SET_D3D_DEBUG_NAME(m_arrRS[(UINT)DS_TYPE::LESS_EQUAL], "M_ARRDS[LESS_EQUAL]");
-	SET_D3D_DEBUG_NAME(m_arrRS[(UINT)DS_TYPE::GRATER], "M_ARRDS[GRATER]");
-	SET_D3D_DEBUG_NAME(m_arrRS[(UINT)DS_TYPE::GRATER_EQUAL], "M_ARRDS[GRATER_EQUAL]");
-	SET_D3D_DEBUG_NAME(m_arrRS[(UINT)DS_TYPE::NO_TEST], "M_ARRDS[NO_TEST]");
-	SET_D3D_DEBUG_NAME(m_arrRS[(UINT)DS_TYPE::NO_WRITE], "M_ARRDS[NO_WRITE]");
-	SET_D3D_DEBUG_NAME(m_arrRS[(UINT)DS_TYPE::NO_TEST_NO_WRITE], "M_ARRDS[NO_TEST_NO_WRITE]");
+	SET_D3D_DEBUG_NAME(m_arrDS[(UINT)DS_TYPE::LESS], "M_ARRDS[LESS]");
+	SET_D3D_DEBUG_NAME(m_arrDS[(UINT)DS_TYPE::LESS_EQUAL], "M_ARRDS[LESS_EQUAL]");
+	SET_D3D_DEBUG_NAME(m_arrDS[(UINT)DS_TYPE::GRATER], "M_ARRDS[GRATER]");
+	SET_D3D_DEBUG_NAME(m_arrDS[(UINT)DS_TYPE::GRATER_EQUAL], "M_ARRDS[GRATER_EQUAL]");
+	SET_D3D_DEBUG_NAME(m_arrDS[(UINT)DS_TYPE::NO_TEST], "M_ARRDS[NO_TEST]");
+	SET_D3D_DEBUG_NAME(m_arrDS[(UINT)DS_TYPE::NO_WRITE], "M_ARRDS[NO_WRITE]");
+	SET_D3D_DEBUG_NAME(m_arrDS[(UINT)DS_TYPE::NO_TEST_NO_WRITE], "M_ARRDS[NO_TEST_NO_WRITE]");
 
 
 	if (FAILED(CreateBlendState()))
@@ -154,8 +150,9 @@ int CDevice::init(HWND _hWnd, Vec2 _Resolution)
 
 void CDevice::ClearRenderTarget(float(&Color)[4])
 {
-	m_Context->ClearRenderTargetView(m_RTView.Get(), Color);
-	m_Context->ClearDepthStencilView(m_DSView.Get(), D3D11_CLEAR_DEPTH | D3D11_CLEAR_STENCIL, 1.f, 0);
+	//m_Context->ClearRenderTargetView(m_RTView.Get(), Color);
+	m_Context->ClearRenderTargetView(m_RTTex->GetRTV().Get(), Color);
+	m_Context->ClearDepthStencilView(m_DSTex->GetDSV().Get(), D3D11_CLEAR_DEPTH | D3D11_CLEAR_STENCIL, 1.f, 0);
 }
 
 void CDevice::Present()
@@ -219,38 +216,20 @@ int CDevice::CreateSwapChain()
 
 int CDevice::CreateTargetView()
 {
-	// 렌더타겟 텍스쳐를 스왚체인으로부터 얻어온다.
-	m_SwapChain->GetBuffer(0, __uuidof(ID3D11Texture2D), (void**)m_RTTex.GetAddressOf());
+	ComPtr<ID3D11Texture2D> Tex2D = nullptr;
 
-	// 얻어온 RenderTarget Texture를 이용해 RenderTargetView 만들거예요.
-	m_Device->CreateRenderTargetView(m_RTTex.Get(), nullptr, m_RTView.GetAddressOf());
+	// 렌더타겟 텍스쳐를 스왚체인으로부터 얻어오기
+	m_SwapChain->GetBuffer(0, __uuidof(ID3D11Texture2D), (void**)Tex2D.GetAddressOf());
+	
+	// 엔진 전용 RenderTarget Texture로 변경
+	m_RTTex = CAssetMgr::GetInst()->CreateTexture(L"RenderTargetTex", Tex2D);
 
-	// DepthStencilTexture Desc
-	D3D11_TEXTURE2D_DESC Desc = {};
-	// 픽셀 포맷은 Depth 3바이트 Stencil 1바이트
-	Desc.Format = DXGI_FORMAT_D24_UNORM_S8_UINT;
-	Desc.Width = (UINT)m_RenderResolution.x; // DepthStencilState 텍스쳐 해상도는 반드시 RenderTargetTexture 와 동일해야한다.
-	Desc.Height = (UINT)m_RenderResolution.y;
-	Desc.BindFlags = D3D11_BIND_DEPTH_STENCIL; // DepthStencil 용도의 텍스쳐
-	Desc.CPUAccessFlags = 0; // CPU 접근 불가
-	Desc.Usage = D3D11_USAGE_DEFAULT;
-	Desc.SampleDesc.Count = 1; // 샘플링
-	Desc.SampleDesc.Quality = 0;
-	Desc.MipLevels = 1; // 저퀄리티 버전의 사본 생성여부
-	Desc.MiscFlags = 0;
-	Desc.ArraySize = 1;
+	// DepthStencil Texture 만들기
+	m_DSTex = CAssetMgr::GetInst()->CreateTexture(L"DepthStencilTex",(UINT)m_RenderResolution.x,(UINT)m_RenderResolution.y,
+						DXGI_FORMAT_D24_UNORM_S8_UINT, D3D11_BIND_DEPTH_STENCIL, D3D11_USAGE_DEFAULT);
 
-	// DepthStencilTexture를 만들어요.
-	if (FAILED(m_Device->CreateTexture2D(&Desc, nullptr, m_DSTex.GetAddressOf())))
-	{
-		return E_FAIL;
-	}
-
-	// 만든 DepthStencilTexture를 이용해 DepthStencilView 만들어요.
-	m_Device->CreateDepthStencilView(m_DSTex.Get(), nullptr, m_DSView.GetAddressOf());
-
-	// OM(Output Merge State) 에 RenderTarget, DepthStencil을 전달한다.
-	m_Context->OMSetRenderTargets(1, m_RTView.GetAddressOf(), m_DSView.Get());
+	// OM(Output Merge State) 에 RenderTargetView, DepthStencilView을 전달
+	m_Context->OMSetRenderTargets(1, m_RTTex->GetRTV().GetAddressOf(), m_DSTex->GetDSV().Get());
 
 	return S_OK;
 }

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "CTexture.h";
 class CConstBuffer;
 
 class CDevice
@@ -18,11 +19,10 @@ private:
 	Vec2							m_RenderResolution;
 
 	// OM(OutputMergeState)
-	ComPtr<ID3D11Texture2D>			m_RTTex;     // Render Target Texture
-	ComPtr<ID3D11RenderTargetView>	m_RTView;    // Render Target View
-
-	ComPtr<ID3D11Texture2D>			m_DSTex;	 // Depth Stencil Texture
-	ComPtr<ID3D11DepthStencilView>	m_DSView;	 // Depth Stencil View
+	//ComPtr<ID3D11Texture2D>			m_RTTex;     // Render Target Texture
+	//ComPtr<ID3D11RenderTargetView>	m_RTView;    // Render Target View
+	Ptr<CTexture>					m_RTTex;
+	Ptr<CTexture>					m_DSTex;
 
 	CConstBuffer*					m_arrCB[(UINT)CB_TYPE::END]; // Const Buffers .. array
 

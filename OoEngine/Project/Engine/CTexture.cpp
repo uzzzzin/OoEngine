@@ -13,6 +13,97 @@ CTexture::~CTexture()
 {
 }
 
+int CTexture::Create(UINT _Width, UINT _Height, DXGI_FORMAT _Format, UINT _BindFlag, D3D11_USAGE _Usage)
+{
+	m_Desc.Format = _Format;
+	m_Desc.Width = _Width;
+	m_Desc.Height = _Height;
+	m_Desc.ArraySize = 1;
+	m_Desc.BindFlags = _BindFlag;
+	m_Desc.MipLevels = 1;
+	m_Desc.Usage = _Usage; // CPU
+	if(D3D11_USAGE_DYNAMIC == m_Desc.Usage)
+	{
+		m_Desc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+	}
+
+	// 基敲傅
+	m_Desc.SampleDesc.Count = 1;
+	m_Desc.SampleDesc.Quality = 0;
+
+	// Texture2D 积己
+	if (FAILED(DEVICE->CreateTexture2D(&m_Desc, nullptr, &m_Tex2D)))
+	{
+		return E_FAIL;
+	}
+
+	// View 积己
+	if (m_Desc.BindFlags & D3D11_BIND_DEPTH_STENCIL)
+	{
+		DEVICE->CreateDepthStencilView(m_Tex2D.Get(), nullptr, m_DSV.GetAddressOf());
+	}
+	else
+	{
+		if (m_Desc.BindFlags & D3D11_BIND_RENDER_TARGET)
+		{
+			DEVICE->CreateRenderTargetView(m_Tex2D.Get(), nullptr, m_RTV.GetAddressOf());
+		}
+
+		if (m_Desc.BindFlags & D3D11_BIND_SHADER_RESOURCE)
+		{
+			D3D11_SHADER_RESOURCE_VIEW_DESC Desc = {};
+			Desc.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2D;
+			Desc.Texture2D.MipLevels = 1;
+			Desc.Texture2D.MostDetailedMip = 0;
+			DEVICE->CreateShaderResourceView(m_Tex2D.Get(), &Desc, m_SRV.GetAddressOf());
+		}
+
+		if (m_Desc.BindFlags & D3D11_BIND_UNORDERED_ACCESS)
+		{
+			D3D11_UNORDERED_ACCESS_VIEW_DESC Desc = {};
+			Desc.ViewDimension = D3D11_UAV_DIMENSION_TEXTURE2D;
+			DEVICE->CreateUnorderedAccessView(m_Tex2D.Get(), &Desc, m_UAV.GetAddressOf());
+		}
+	}
+	return S_OK;
+}
+
+int CTexture::Create(ComPtr<ID3D11Texture2D> _Texture2D)
+{
+	m_Tex2D = _Texture2D;
+	m_Tex2D->GetDesc(&m_Desc);
+
+	// View 惶酒坷扁
+	if (m_Desc.BindFlags & D3D11_BIND_DEPTH_STENCIL)
+	{
+		DEVICE->CreateDepthStencilView(m_Tex2D.Get(), nullptr, m_DSV.GetAddressOf());
+	}
+	else
+	{
+		if (m_Desc.BindFlags & D3D11_BIND_RENDER_TARGET)
+		{
+			DEVICE->CreateRenderTargetView(m_Tex2D.Get(), nullptr, m_RTV.GetAddressOf());
+		}
+
+		if (m_Desc.BindFlags & D3D11_BIND_SHADER_RESOURCE)
+		{
+			D3D11_SHADER_RESOURCE_VIEW_DESC Desc = {};
+			Desc.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2D;
+			Desc.Texture2D.MipLevels = 1;
+			Desc.Texture2D.MostDetailedMip = 0;
+			DEVICE->CreateShaderResourceView(m_Tex2D.Get(), &Desc, m_SRV.GetAddressOf());
+		}
+
+		if (m_Desc.BindFlags & D3D11_BIND_UNORDERED_ACCESS)
+		{
+			D3D11_UNORDERED_ACCESS_VIEW_DESC Desc = {};
+			Desc.ViewDimension = D3D11_UAV_DIMENSION_TEXTURE2D;
+			DEVICE->CreateUnorderedAccessView(m_Tex2D.Get(), &Desc, m_UAV.GetAddressOf());
+		}
+	}
+	return S_OK;
+}
+
 int CTexture::Load(const wstring& _strFilePath)
 {
 	wchar_t szExt[20] = {};
