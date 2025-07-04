@@ -4,8 +4,14 @@
 #include "CPathMgr.h"
 #include "CDevice.h"
 
-CComputeShader::CComputeShader()
-	:CShader(ASSET_TYPE::COMPUTE_SHADER)
+CComputeShader::CComputeShader(UINT _ThreadPerGroupX, UINT _ThreadPerGroupY, UINT _ThreadPerGroupZ)
+	: CShader(ASSET_TYPE::COMPUTE_SHADER)
+	, m_GroupX(1)
+	, m_GroupY(1)
+	, m_GroupZ(1)
+	, m_ThreadsPerGroupX(_ThreadPerGroupX)
+	, m_ThreadsPerGroupY(_ThreadPerGroupY)
+	, m_ThreadsPerGroupZ(_ThreadPerGroupZ)
 {
 }
 
@@ -31,7 +37,7 @@ int CComputeShader::CreateComputeShader(const wstring& _strFileName, const strin
 		else
 		{
 			wstring msg = GetName() + L" : 파일을 찾을 수 없습니다.";
-			MessageBox(nullptr, msg.c_str(), L"Compute Shader Compile Failed!!", MB_OK);
+			MessageBox(nullptr, msg.c_str(), L"Compute Shader file does not exist !!", MB_OK);
 		}
 		return E_FAIL;
 	}
@@ -43,6 +49,15 @@ int CComputeShader::CreateComputeShader(const wstring& _strFileName, const strin
 	return S_OK;
 }
 
-void CComputeShader::UpdateData()
+void CComputeShader::Execute()
 {
+	if(FAILED(UpdateData()))
+	{
+		return;
+	}
+
+	CONTEXT->CSSetShader(m_CS.Get(), nullptr, 0);
+	CONTEXT->Dispatch(m_GroupX, m_GroupY, m_GroupZ);
+
+	Clear();
 }

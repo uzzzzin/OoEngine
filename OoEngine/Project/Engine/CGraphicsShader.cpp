@@ -37,7 +37,7 @@ int CGraphicsShader::CreateVertexShader(const wstring& _strFileName, const strin
 		else
 		{
 			wstring msg = GetName() + L" : 파일을 찾을 수 없습니다.";
-			MessageBox(nullptr,  msg.c_str(), L"Vertex Shader Compile Failed!!", MB_OK);
+			MessageBox(nullptr,  msg.c_str(), L" Vertex Shader file does not exist !!", MB_OK);
 		}
 
 		return E_FAIL;
@@ -143,7 +143,7 @@ int CGraphicsShader::CreatePixelShader(const wstring& _strFileName, const string
 	return S_OK;
 }
 
-void CGraphicsShader::UpdateData()
+int CGraphicsShader::UpdateData()
 {
 	CONTEXT->IASetInputLayout(m_Layout.Get());
 	CONTEXT->IASetPrimitiveTopology(m_Topology);
@@ -158,4 +158,6 @@ void CGraphicsShader::UpdateData()
 	CONTEXT->DSSetShader(m_DS.Get(), nullptr, 0);
 	CONTEXT->GSSetShader(m_GS.Get(), nullptr, 0);
 	CONTEXT->PSSetShader(m_PS.Get(), nullptr, 0);
+
+	return S_OK;
 }

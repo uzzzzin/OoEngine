@@ -210,6 +210,11 @@ void CLevelMgr::init()
 	pTileMapObj->TileMap()->SetGridCount(3,3);
 
 
+	// Test Texture, Compute Shader
+	Ptr<CTexture> testTex = CAssetMgr::GetInst()->CreateTexture(L"testTex", 500, 500, 
+		DXGI_FORMAT_B8G8R8A8_UNORM, D3D11_BIND_UNORDERED_ACCESS);
+
+
 	m_CurLevel->AddObject(pTileMapObj, L"TileMap");
 
 	//! Test Part End !

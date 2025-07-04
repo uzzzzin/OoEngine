@@ -5,6 +5,8 @@
 //#include "CGraphicsShader.h"
 //#include "CMaterial.h"
 
+#include "CSetColorShader.h"
+
 CAssetMgr::CAssetMgr()
 {
 
@@ -243,9 +245,9 @@ void CAssetMgr::CreateDefaultComputeShader()
 {
 	Ptr<CComputeShader> pShader = nullptr;
 
-	pShader = new CComputeShader;
-	pShader->SetName(L"TestComputeShader");
-	pShader->CreateComputeShader(L"Test_CS.hlsl", "main");
+	pShader = new CSetColorShader;
+	pShader->SetName(L"SetColorShader");
+	pShader->CreateComputeShader(L"SetColor_CS.hlsl", "main");
 
 	AddAsset<CComputeShader>(pShader->GetName(), pShader);
 }

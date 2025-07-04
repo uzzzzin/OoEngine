@@ -55,7 +55,7 @@ public:
     SHADER_DOMAIN GetDomain() { return m_Domain; }
 
 public:
-    virtual void UpdateData();
+    virtual int UpdateData();
 private:
     virtual int Load(const wstring& _strFilePath) { return E_FAIL; }
     virtual int Save(const wstring& _strFilePath) { return E_FAIL; }

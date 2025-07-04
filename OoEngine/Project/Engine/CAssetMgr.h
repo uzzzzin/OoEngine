@@ -55,7 +55,9 @@ ASSET_TYPE GetAssetType() // T 타입과 두번째 인자의 타입이 같다면 true 예요.
     if constexpr (sameCheck<T, CMesh>)
         return ASSET_TYPE::MESH;
     else if constexpr (sameCheck<T, CGraphicsShader>)
-        return ASSET_TYPE::GRAPHICS_SHADER;
+        return ASSET_TYPE::GRAPHICS_SHADER;    
+    else if constexpr (sameCheck<T, CComputeShader>)
+        return ASSET_TYPE::COMPUTE_SHADER;
     else if constexpr (sameCheck<T, CTexture>)
         return ASSET_TYPE::TEXTURE;
     else if constexpr (sameCheck<T, CMaterial>)

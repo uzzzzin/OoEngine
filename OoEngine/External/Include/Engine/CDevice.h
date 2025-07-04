@@ -19,8 +19,6 @@ private:
 	Vec2							m_RenderResolution;
 
 	// OM(OutputMergeState)
-	//ComPtr<ID3D11Texture2D>			m_RTTex;     // Render Target Texture
-	//ComPtr<ID3D11RenderTargetView>	m_RTView;    // Render Target View
 	Ptr<CTexture>					m_RTTex;
 	Ptr<CTexture>					m_DSTex;
 

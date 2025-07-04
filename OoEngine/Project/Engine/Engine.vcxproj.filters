@@ -130,14 +130,17 @@
     <Filter Include="03. Device\Structured Buffer">
       <UniqueIdentifier>{039f1ca6-f43d-40fd-9b82-44cfaf0a3c9a}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Shader Code\Header">
+    <Filter Include="Shader Code\01. Header">
       <UniqueIdentifier>{c4f9b5ce-c95a-4d54-9478-86a8e404a906}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Shader Code\Render">
+    <Filter Include="Shader Code\02. Render">
       <UniqueIdentifier>{5fca693d-d639-42ec-9315-2f24880d3f9c}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Shader Code\Compute">
+    <Filter Include="Shader Code\03. Compute">
       <UniqueIdentifier>{31096f46-c528-4999-b640-40ec5ba6eaed}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shader Code\03. Compute\SetColorShader">
+      <UniqueIdentifier>{927d0e19-3afc-49f9-aa8f-c9fcae482afb}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -288,6 +291,9 @@
     <ClInclude Include="CComputeShader.h">
       <Filter>06. Asset\Shader\Compute Shader</Filter>
     </ClInclude>
+    <ClInclude Include="CSetColorShader.h">
+      <Filter>Shader Code\03. Compute\SetColorShader</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Engine.cpp">
@@ -419,42 +425,45 @@
     <ClCompile Include="CComputeShader.cpp">
       <Filter>06. Asset\Shader\Compute Shader</Filter>
     </ClCompile>
+    <ClCompile Include="CSetColorShader.cpp">
+      <Filter>Shader Code\03. Compute\SetColorShader</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="debug_PS.hlsl">
-      <Filter>Shader Code\Render</Filter>
+      <Filter>Shader Code\02. Render</Filter>
     </FxCompile>
     <FxCompile Include="debug_VS.hlsl">
-      <Filter>Shader Code\Render</Filter>
+      <Filter>Shader Code\02. Render</Filter>
     </FxCompile>
     <FxCompile Include="std2d_AlphaBlend_PS.hlsl">
-      <Filter>Shader Code\Render</Filter>
+      <Filter>Shader Code\02. Render</Filter>
     </FxCompile>
     <FxCompile Include="std2d_PS.hlsl">
-      <Filter>Shader Code\Render</Filter>
+      <Filter>Shader Code\02. Render</Filter>
     </FxCompile>
     <FxCompile Include="std2d_VS.hlsl">
-      <Filter>Shader Code\Render</Filter>
+      <Filter>Shader Code\02. Render</Filter>
     </FxCompile>
     <FxCompile Include="TileMap_PS.hlsl">
-      <Filter>Shader Code\Render</Filter>
+      <Filter>Shader Code\02. Render</Filter>
     </FxCompile>
     <FxCompile Include="TileMap_VS.hlsl">
-      <Filter>Shader Code\Render</Filter>
+      <Filter>Shader Code\02. Render</Filter>
     </FxCompile>
-    <FxCompile Include="Test_CS.hlsl">
-      <Filter>Shader Code\Compute</Filter>
+    <FxCompile Include="SetColor_CS.hlsl">
+      <Filter>Shader Code\03. Compute\SetColorShader</Filter>
     </FxCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="registerBinding.hlsli">
-      <Filter>Shader Code\Header</Filter>
+      <Filter>Shader Code\01. Header</Filter>
     </None>
     <None Include="func.hlsli">
-      <Filter>Shader Code\Header</Filter>
+      <Filter>Shader Code\01. Header</Filter>
     </None>
     <None Include="struct.hlsli">
-      <Filter>Shader Code\Header</Filter>
+      <Filter>Shader Code\01. Header</Filter>
     </None>
   </ItemGroup>
 </Project>
