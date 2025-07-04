@@ -20,6 +20,7 @@ void CAssetMgr::init()
 {
 	CreateDefaultMesh();
 	CreateDefaultGraphicsShader();
+	CreateDefaultComputeShader();
 	CreateDefaultMaterial();
 }
 

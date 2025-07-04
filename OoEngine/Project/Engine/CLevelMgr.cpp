@@ -17,6 +17,8 @@
 #include "CGraphicsShader.h"
 #include "CTexture.h"
 
+#include "CSetColorShader.h"
+
 CLevelMgr::CLevelMgr()
 	: m_CurLevel(nullptr)
 {
@@ -125,28 +127,37 @@ void CLevelMgr::init()
 	pObj->Animator2D()->Create(L"IDlE_RIGHT", pAltasTex, Vec2(120.f, 130.f), Vec2(0.f, 390.f), Vec2(0.f, 0.f), 3, 1);
 	pObj->Animator2D()->Play(L"IDLE_FRONT", true);
 
-	// Test Monster GO 생성 (Domain Shader Test 진행)
-	//CGameObject* pMonsterObj = new CGameObject;
-	//pMonsterObj->SetName(L"Monster");
 
-	//pMonsterObj->AddComponent(new CTransform);
-	//pMonsterObj->AddComponent(new CMeshRender);
-	//pMonsterObj->AddComponent(new CCollider2D);
+	// Test Create Texture, Compute Shader 생성
+	Ptr<CTexture> CSTestTex = CAssetMgr::GetInst()->CreateTexture(L"testTex", 1000, 1000,
+		DXGI_FORMAT_B8G8R8A8_UNORM, D3D11_BIND_SHADER_RESOURCE | D3D11_BIND_UNORDERED_ACCESS);
 
-	//pMonsterObj->Transform()->SetAbsolute(false);
-	//pMonsterObj->Transform()->SetRelativePos(Vec3(200.f, 0.f, 500.f));
-	//pMonsterObj->Transform()->SetRelativeScale(Vec3(100.f, 100.f, 1.f));
+	Ptr<CSetColorShader> pCS = (CSetColorShader*)CAssetMgr::GetInst()->FindAsset<CComputeShader>(L"SetColorShader").Get();
+	pCS->SetTargetTexture(CSTestTex);
+	pCS->SetClearColor(Vec4(0.f, 0.f, 1.f, 1.f));
+	pCS->Execute();
 
-	//pMonsterObj->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
-	//pMonsterObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DMtrl"));
+	// Test Monster GO 생성 (Texture Create, CS Test 진행)
+	CGameObject* pMonsterObj = new CGameObject;
+	pMonsterObj->SetName(L"Monster");
+
+	pMonsterObj->AddComponent(new CTransform);
+	pMonsterObj->AddComponent(new CMeshRender);
+	pMonsterObj->AddComponent(new CCollider2D);
+
+	pMonsterObj->Transform()->SetAbsolute(false);
+	pMonsterObj->Transform()->SetRelativePos(Vec3(200.f, 0.f, 500.f));
+	pMonsterObj->Transform()->SetRelativeScale(Vec3(100.f, 100.f, 1.f));
+
+	pMonsterObj->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
+	pMonsterObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DMtrl"));
 	////pMonsterObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DAlphaBlendMtrl"));
 
-	Ptr<CTexture> pTex = CAssetMgr::GetInst()->Load<CTexture>(L"monsterTex", L"texture\\Character.png");
-	//pMonsterObj->MeshRender()->GetMaterial()->SetTexParam(TEX_0, pTex);
+	pMonsterObj->MeshRender()->GetDynamicMaterial()->SetTexParam(TEX_0, CSTestTex);
 
-	//pMonsterObj->Collider2D()->SetAbsolute(false);
-	//pMonsterObj->Collider2D()->SetOffsetScale(Vec2(1.f, 1.f));
-	//pMonsterObj->Collider2D()->SetOffsetPos(Vec2(0.f, 0.f));
+	pMonsterObj->Collider2D()->SetAbsolute(false);
+	pMonsterObj->Collider2D()->SetOffsetScale(Vec2(1.f, 1.f));
+	pMonsterObj->Collider2D()->SetOffsetPos(Vec2(0.f, 0.f));
 
 	// Test -> Player <-> Monster 자식 관계 
 	//pObj->AddChild(pMonsterObj);
@@ -156,9 +167,11 @@ void CLevelMgr::init()
 	//! 자식은 일반적으로 레벨이 관리하는 오브젝트가 아니다! 헷갈리지마라.
 	//! 부모가 레벨에 등록되면, 자식도 암묵적으로 포함된 걸로 간주하자.
 	m_CurLevel->AddObject(pObj, L"Player", false);
-	//m_CurLevel->AddObject(pMonsterObj, L"Monster", false);
+	m_CurLevel->AddObject(pMonsterObj, L"Monster", false);
 	//! 자식일 때는 Transform->Absolute도 잘 설정하기
 	//! 자식일 때는 Collider2D->Absolute도 잘 설정하기
+
+	Ptr<CTexture> pTex = CAssetMgr::GetInst()->Load<CTexture>(L"monsterTex", L"texture\\Character.png");
 
 	// Test UI GO 생성
 	pObj = new CGameObject;
@@ -204,16 +217,9 @@ void CLevelMgr::init()
 	//pTileMapObj->Transform()->SetRelativeScale(Vec3(400.f, 300.f, 1.f));
 	
 	pTileMapObj->TileMap()->SetAtlasTex(CAssetMgr::GetInst()->Load<CTexture>(L"tile.bmp", L"texture\\tile.bmp"));
-	//pTileMapObj->TileMap()->SetAtlasTex(CAssetMgr::GetInst()->Load<CTexture>(L"tile.png", L"texture\\tile.png"));
 	pTileMapObj->TileMap()->SetAtlasTileSize(Vec2(64.f, 64.f));
 	pTileMapObj->TileMap()->SetTileSize(Vec2(64.f, 64.f));
 	pTileMapObj->TileMap()->SetGridCount(3,3);
-
-
-	// Test Texture, Compute Shader
-	Ptr<CTexture> testTex = CAssetMgr::GetInst()->CreateTexture(L"testTex", 500, 500, 
-		DXGI_FORMAT_B8G8R8A8_UNORM, D3D11_BIND_UNORDERED_ACCESS);
-
 
 	m_CurLevel->AddObject(pTileMapObj, L"TileMap");
 

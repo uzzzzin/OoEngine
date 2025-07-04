@@ -16,6 +16,7 @@ public:
     void SetData(void* _Src); // CPU -> GPU
 
     void UpdateData();
+    void UpdateData_CS();
 
     ID3D11Buffer* GetCB() { return m_CB.Get(); }
 

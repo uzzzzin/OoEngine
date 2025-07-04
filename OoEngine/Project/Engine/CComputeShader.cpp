@@ -3,6 +3,7 @@
 
 #include "CPathMgr.h"
 #include "CDevice.h"
+#include "CConstBuffer.h"
 
 CComputeShader::CComputeShader(UINT _ThreadPerGroupX, UINT _ThreadPerGroupY, UINT _ThreadPerGroupZ)
 	: CShader(ASSET_TYPE::COMPUTE_SHADER)
@@ -56,6 +57,13 @@ void CComputeShader::Execute()
 		return;
 	}
 
+	CalculateGroupCount();
+
+	static CConstBuffer* pCB = GET_CONSTBUFFER(CB_TYPE::MATERIAL_CONST); // 상수 데이터 -> CS로
+	pCB->SetData(&m_ConstBuffer);
+	pCB->UpdateData_CS();
+
+	// CS 실행
 	CONTEXT->CSSetShader(m_CS.Get(), nullptr, 0);
 	CONTEXT->Dispatch(m_GroupX, m_GroupY, m_GroupZ);
 

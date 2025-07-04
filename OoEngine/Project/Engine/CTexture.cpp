@@ -165,6 +165,18 @@ void CTexture::Clear(int _RegisterNum)
 	CONTEXT->PSSetShaderResources(_RegisterNum, 1, &pSRV);
 }
 
+void CTexture::Clear_CS_SRV(int _RegisterNum)
+{
+	ID3D11ShaderResourceView* pSRV = nullptr;
+	CONTEXT->CSSetShaderResources(_RegisterNum, 1, &pSRV);
+}
+
+void CTexture::Clear_CS_UAV(int _RegisterNum)
+{
+	ID3D11UnorderedAccessView* pUAV = nullptr;
+	CONTEXT->CSSetUnorderedAccessViews(_RegisterNum, 1, &pUAV, nullptr);
+}
+
 void CTexture::UpdateData(int _RegisterNum)
 {
 	CONTEXT->VSSetShaderResources(_RegisterNum, 1, m_SRV.GetAddressOf());
@@ -172,4 +184,14 @@ void CTexture::UpdateData(int _RegisterNum)
 	CONTEXT->DSSetShaderResources(_RegisterNum, 1, m_SRV.GetAddressOf());
 	CONTEXT->GSSetShaderResources(_RegisterNum, 1, m_SRV.GetAddressOf());
 	CONTEXT->PSSetShaderResources(_RegisterNum, 1, m_SRV.GetAddressOf());
+}
+
+void CTexture::UpdateData_CS_SRV(int _RegisterNum)
+{
+	CONTEXT->CSSetShaderResources(_RegisterNum, 1, m_SRV.GetAddressOf());
+}
+
+void CTexture::UpdateData_CS_UAV(int _RegisterNum)
+{
+	CONTEXT->CSSetUnorderedAccessViews(_RegisterNum, 1, m_UAV.GetAddressOf(), nullptr);
 }
