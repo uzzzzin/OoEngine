@@ -22,9 +22,10 @@ int CStructuredBuffer::Create(UINT _ElementSize, UINT _ElementCount, SB_TYPE _Ty
 	// 기존에 가리키던 버퍼나 SRV를 가리키지 않는다.
 	// (알아서 레퍼런스 카운트를 줄이고 메모리 해제 될 수 있도록)
 	m_SB = nullptr;
-	m_SRV = nullptr;
 	m_SB_Read = nullptr;
 	m_SB_Write = nullptr;
+	m_SRV = nullptr;
+	m_UAV = nullptr;
 
 	m_Type = _Type;
 	m_bAllowCPUAccess = _bAllowCPUAccess;
@@ -34,10 +35,17 @@ int CStructuredBuffer::Create(UINT _ElementSize, UINT _ElementCount, SB_TYPE _Ty
 
 	D3D11_BUFFER_DESC tDesc = {};
 	tDesc.ByteWidth = m_ElementSize * m_ElementCount;
-	tDesc.BindFlags = D3D11_BIND_SHADER_RESOURCE; // 텍스처 레지스터에 전달해야 하니까 SR
+	tDesc.BindFlags = D3D11_BIND_SHADER_RESOURCE; // 텍스처 레지스터에 전달해야 하니까 SRV
+	
+	if (SB_TYPE::READ_WRITE == m_Type)
+	{
+		tDesc.BindFlags |= D3D11_BIND_UNORDERED_ACCESS;
+	}
+
 	tDesc.MiscFlags = D3D11_RESOURCE_MISC_BUFFER_STRUCTURED; // 구조화 버퍼로 사용할 거예요.
 	tDesc.StructureByteStride = m_ElementSize; // 어떤 간격으로 데이터를 읽어들일지 == 구조체 사이즈 하나 단위로
 
+	// 메인 버퍼 -> CPU랑 소통 안 됨
 	tDesc.CPUAccessFlags = 0; // CPU 접근 X 상태예요.
 	tDesc.Usage = D3D11_USAGE_DEFAULT;
 
@@ -62,39 +70,64 @@ int CStructuredBuffer::Create(UINT _ElementSize, UINT _ElementCount, SB_TYPE _Ty
 	D3D11_SHADER_RESOURCE_VIEW_DESC SRVDesc = {};
 	SRVDesc.ViewDimension = D3D11_SRV_DIMENSION_BUFFER; // 버퍼에서 사용하는 SRV 예요.
 	SRVDesc.Buffer.NumElements = m_ElementCount;
-
-	hr = DEVICE->CreateShaderResourceView(m_SB.Get(), &SRVDesc, m_SRV.GetAddressOf());
-
-	if (FAILED(hr)) 
+	if (FAILED(DEVICE->CreateShaderResourceView(m_SB.Get(), &SRVDesc, m_SRV.GetAddressOf())))
+	{
+		assert(nullptr);
 		return E_FAIL;
-
+	}
 	SET_D3D_DEBUG_NAME(m_SRV, GetName() + L"_SRV");
 
-	if (true == m_bAllowCPUAccess) // CPU에서 SB의 데이터를 이용할 생각이에요.
+	// Unordered Access View 생성
+	if (tDesc.BindFlags & D3D11_BIND_UNORDERED_ACCESS)
 	{
-		// (CPU가 데이터를 동적으로 수정해야 하거나?) GPU에서 처리한 결과를 CPU가 읽어야 할 필요성이 있기 때문에, 
-		// 읽기용 및 쓰기용 버퍼를 모두 생성하여 데이터의 전송과 처리를 효율적으로 관리합니닷.
-		
-		// 쓰기 전용 버퍼로 쓰고 메인 버퍼로 데이터를 옮김.
-		// 메인 버퍼에 든 데이터를 읽기 전용 버퍼로 옮기고 데이터를 읽어옴.
-		
-		// Write Buffer
-		// CPU의 데이터를 GPU에 쓴다
-		// 아래 두 옵션은 런타임 중에 GPU로 메모리 복사가 가능한 옵션.
-		tDesc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
-		tDesc.Usage = D3D11_USAGE_DYNAMIC; // CPU 에서 쓰기가 가능.
-		hr = DEVICE->CreateBuffer(&tDesc, nullptr, m_SB_Write.GetAddressOf());
-		SET_D3D_DEBUG_NAME(m_SB_Write, GetName() + L"_Write");
+		D3D11_UNORDERED_ACCESS_VIEW_DESC UAVDesc = {};
+		UAVDesc.ViewDimension = D3D11_UAV_DIMENSION_BUFFER;
+		UAVDesc.Buffer.NumElements = m_ElementCount;
+		if (FAILED(DEVICE->CreateUnorderedAccessView(m_SB.Get(), &UAVDesc, m_UAV.GetAddressOf())))
+		{
+			assert(nullptr);
+			return E_FAIL;
+		}
 
-		// Read Buffer
-		// GPU의 데이터를 CPU가 읽는다
-		tDesc.CPUAccessFlags = D3D11_CPU_ACCESS_READ;
-		tDesc.Usage = D3D11_USAGE_DEFAULT;
-		hr = DEVICE->CreateBuffer(&tDesc, nullptr, m_SB_Read.GetAddressOf());
-		SET_D3D_DEBUG_NAME(m_SB_Read, GetName() + L"_Read");
+		SET_D3D_DEBUG_NAME(m_UAV, GetName() + L"_UAV");
 	}
 
-	return 0;
+	if (true == m_bAllowCPUAccess)
+	{
+		// 메인 버퍼는 CPU와 Access 하지 않는다. UAV, SRV 뷰만 가질 뿐. 데이터 바인딩 전용
+		// 쓰기, 읽기 전용 버퍼들은 Map/UnMap 전용
+
+		// 쓰기 전용 버퍼에 데이터를 쓰고 메인 버퍼로 데이터를 옮긴다.(copy, GPU에서는 매우 값쌈.)
+		// 메인 버퍼에 든 데이터를 읽기 전용 버퍼로 옮기고(copy), 데이터를 CPU로 읽어온다.
+		
+		// Write Buffer
+		// CPU의 데이터를 GPU에 쓴다.
+		// 아래 두 옵션은 런타임 중에 GPU로 메모리 복사가 가능한 옵션.
+		tDesc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;  // GPU로 보낼 버퍼(데이터)의 내용을 CPU가 직접 채울 수 있음 ㅇㅇ
+		tDesc.Usage = D3D11_USAGE_DYNAMIC; // CPU 에서 쓰기가 가능.
+		tDesc.BindFlags = 0;
+		tDesc.BindFlags = D3D11_BIND_SHADER_RESOURCE;
+		if (FAILED(DEVICE->CreateBuffer(&tDesc, nullptr, m_SB_Write.GetAddressOf())))
+		{
+			assert(nullptr);
+			return E_FAIL;
+		}
+		//SET_D3D_DEBUG_NAME(m_SB_Write, GetName() + L"_Write");
+
+		// Read Buffer
+		// GPU의 데이터를 -> CPU가 읽는다. (그럴 수 있는 버퍼)
+		tDesc.CPUAccessFlags = D3D11_CPU_ACCESS_READ;
+		tDesc.Usage = D3D11_USAGE_DEFAULT;
+		//tDesc.BindFlags = (WriteBuffer와 동일, Desc 재활용)
+		if (FAILED(DEVICE->CreateBuffer(&tDesc, nullptr, m_SB_Read.GetAddressOf())))
+		{
+			assert(nullptr);
+			return E_FAIL;
+		}
+		//SET_D3D_DEBUG_NAME(m_SB_Read, GetName() + L"_Read");
+	}
+
+	return S_OK;
 }
 
 void CStructuredBuffer::UpdateData(UINT _RegisterNum)
@@ -105,6 +138,17 @@ void CStructuredBuffer::UpdateData(UINT _RegisterNum)
 	CONTEXT->GSSetShaderResources(_RegisterNum, 1, m_SRV.GetAddressOf());
 	CONTEXT->PSSetShaderResources(_RegisterNum, 1, m_SRV.GetAddressOf());
 }
+
+void CStructuredBuffer::UpdateData_CS_SRV(UINT _RegisterNum)
+{
+	CONTEXT->CSSetShaderResources(_RegisterNum, 1, m_SRV.GetAddressOf());
+}
+
+void CStructuredBuffer::UpdateData_CS_UAV(UINT _RegisterNum)
+{
+	CONTEXT->CSSetUnorderedAccessViews(_RegisterNum, 1, m_UAV.GetAddressOf(), nullptr);
+}
+
 
 void CStructuredBuffer::SetData(void* _SysMem, UINT _ElementCount)
 {
@@ -119,15 +163,14 @@ void CStructuredBuffer::SetData(void* _SysMem, UINT _ElementCount)
 		Create(m_ElementSize, _ElementCount, m_Type, m_bAllowCPUAccess, nullptr);
 	}
 
-	// 쓰기 전용 버퍼로 쓰고 메인 버퍼로 데이터를 옮김.
-	// 그리고 ElementCount 에 해당하는 양만큼만 보내겠다는..
+	// 쓰기 전용 버퍼에 cpu데이터를 쓰기.
 	D3D11_MAPPED_SUBRESOURCE tSub = {};
 	CONTEXT->Map(m_SB_Write.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &tSub);
-	memcpy(tSub.pData, _SysMem, m_ElementSize * _ElementCount);
-	CONTEXT->Unmap(m_SB_Write.Get(), 0);
+	memcpy(tSub.pData, _SysMem, m_ElementSize * _ElementCount); // tSub.pData가 Write버퍼(GPU)에 담기는 임시 주소, 
+	CONTEXT->Unmap(m_SB_Write.Get(), 0); // UnMap할 때 실질적으로 Write버퍼로 데이터가 옮겨짐.
 
 	// Write Buffer -> Main Buffer
-	CONTEXT->CopyResource(m_SB.Get(), m_SB_Write.Get());
+	CONTEXT->CopyResource(m_SB.Get(), m_SB_Write.Get()); // Write버퍼에 CPU의 데이터가 써지고, 그걸 Main버퍼로 옮긴다
 }
 
 void CStructuredBuffer::GetData(void* _Dest, UINT _ElementCount)
@@ -138,12 +181,11 @@ void CStructuredBuffer::GetData(void* _Dest, UINT _ElementCount)
 		_ElementCount = m_ElementCount;
 
 	// 메인 버퍼에 든 데이터를 읽기 전용 버퍼로 옮기고 데이터를 읽어옴.
-	
 	// Main Buffer -> Read Buffer
 	CONTEXT->CopyResource(m_SB_Read.Get(), m_SB.Get());
 
 	D3D11_MAPPED_SUBRESOURCE tSub = {};
-	CONTEXT->Map(m_SB_Read.Get(), 0, D3D11_MAP_READ, 0, &tSub);
-	memcpy(_Dest, tSub.pData, m_ElementSize * _ElementCount);
-	CONTEXT->Unmap(m_SB_Read.Get(), 0);
+	CONTEXT->Map(m_SB_Read.Get(), 0, D3D11_MAP_READ, 0, &tSub); // Read버퍼에 담긴 내용을 (CPU)Dest로 보내기 위해 Map
+	memcpy(_Dest, tSub.pData, m_ElementSize * _ElementCount); //tSub.pData는 Dest로 가기 위한 임시 데이터 주소
+	CONTEXT->Unmap(m_SB_Read.Get(), 0); // UnMap할 때 실질적으로 Dest에 데이터가 옮겨짐.
 }

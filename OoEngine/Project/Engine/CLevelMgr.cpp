@@ -18,6 +18,7 @@
 #include "CTexture.h"
 
 #include "CSetColorShader.h"
+#include "CStructuredBuffer.h"
 
 CLevelMgr::CLevelMgr()
 	: m_CurLevel(nullptr)
@@ -222,6 +223,30 @@ void CLevelMgr::init()
 	pTileMapObj->TileMap()->SetGridCount(3,3);
 
 	m_CurLevel->AddObject(pTileMapObj, L"TileMap");
+
+	// Test Particle GO »ý¼º
+	CGameObject* pParticleObj = new CGameObject;
+	pParticleObj->SetName(L"ParticleObj");
+	pParticleObj->AddComponent(new CTransform);
+	pParticleObj->AddComponent(new CParticleSystem);
+
+	pParticleObj->Transform()->SetRelativePos(Vec3(0, 500.f, 500.f));
+
+	m_CurLevel->AddObject(pParticleObj, 0);
+
+	//! StructuredBuffer Test - Read/Write Buffer
+	CStructuredBuffer* pTestSB = new CStructuredBuffer;
+	pTestSB->Create(sizeof(tParticle), 1, SB_TYPE::READ_WRITE, true, nullptr);
+
+	tParticle ptcle1 = {};
+	ptcle1.Life = 5.f;
+	ptcle1.vWorldPos = Vec3(1.f, 1.f, 1.f);
+	pTestSB->SetData(&ptcle1);
+
+	tParticle ptcle2 = {};
+	pTestSB->GetData(&ptcle2);
+
+	delete pTestSB;
 
 	//! Test Part End !
 

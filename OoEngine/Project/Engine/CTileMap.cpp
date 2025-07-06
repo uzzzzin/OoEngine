@@ -16,7 +16,7 @@ CTileMap::CTileMap()
 
 	m_TileMapBuffer = new CStructuredBuffer;
 	m_TileMapBuffer->SetName(L"m_TileMapBuffer");
-	m_TileMapBuffer->Create(sizeof(tTileInfo),0, SB_TYPE::READ_ONLY, true, nullptr);
+	m_TileMapBuffer->Create(sizeof(tTileInfo), m_vecTileInfo.size(), SB_TYPE::READ_ONLY, true, nullptr);
 }
 
 CTileMap::~CTileMap()

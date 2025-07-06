@@ -294,6 +294,9 @@
     <ClInclude Include="CSetColorShader.h">
       <Filter>Shader Code\03. Compute\SetColorShader</Filter>
     </ClInclude>
+    <ClInclude Include="CParticleSystem.h">
+      <Filter>08. Component\Render Component\03. Particle System</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Engine.cpp">
@@ -427,6 +430,9 @@
     </ClCompile>
     <ClCompile Include="CSetColorShader.cpp">
       <Filter>Shader Code\03. Compute\SetColorShader</Filter>
+    </ClCompile>
+    <ClCompile Include="CParticleSystem.cpp">
+      <Filter>08. Component\Render Component\03. Particle System</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
