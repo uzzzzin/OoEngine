@@ -21,6 +21,7 @@ private:
 public:
     int Create(Vtx* _VtxSysMem, UINT _VtxCount, UINT* _IdxSysMem, UINT _IdxCount);
     void render();
+    void render_particle(UINT _instanceCount);
 private:
     virtual int Load(const wstring& _strFilePath) { return E_FAIL; }
     virtual int Save(const wstring& _strFilePath) { return E_FAIL; }

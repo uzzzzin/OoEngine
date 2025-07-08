@@ -94,3 +94,9 @@ void CMesh::render()
     UpdateData();
     CONTEXT->DrawIndexed(m_IdxCount, 0, 0);
 }
+
+void CMesh::render_particle(UINT _instanceCount)
+{
+    UpdateData();
+    CONTEXT->DrawIndexedInstanced(m_IdxCount, _instanceCount, 0, 0, 0);
+}

@@ -59,12 +59,8 @@ void CParticleSystem::render()
 	m_ParticleBuffer->UpdateData(17);
 	Transform()->UpdateData();
 
-	for (int i = 0; i < m_ParticleCapacity; ++i)
-	{
-		GetMaterial()->SetScalarParam(INT_0, i); // 몇 번째 입자인지 전달
-		GetMaterial()->UpdateData();
-		GetMesh()->render();
-	}
+	GetMaterial()->UpdateData();
+	GetMesh()->render_particle(m_ParticleCapacity);
 
 	m_ParticleBuffer->Clear_SRV();
 }

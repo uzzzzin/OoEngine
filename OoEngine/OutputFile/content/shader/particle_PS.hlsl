@@ -2,12 +2,12 @@
 // -----------------------------------------
 //! Particle Material Parameter       
 // -----------------------------------------
-#define curIdx g_int_0 // 현재 파티클 인덱스
 
 struct VS_PARTICLE_IN
 {
     float3 vPos : POSITION;
     float2 vUV : TEXCOORD;
+    uint vInstID : SV_InstanceID;
 };
 
 struct VS_PARTICLE_OUT
