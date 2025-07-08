@@ -25,12 +25,17 @@ private:
     UINT                                m_ElementSize;  // 프레임 마다 GPU가 읽는 구조체 하나의 사이즈
     UINT                                m_ElementCount; // 위 사이즈(ElementSize)의 구조체의 개수
 
+    UINT                                m_SRV_RegisterNum; // 제일 최근에 바인딩한 레지스터 넘버
+    UINT                                m_UAV_RegisterNum;
+
 public:
     int Create(UINT _ElementSize, UINT _ElementCount, SB_TYPE _Type, bool _bAllowCPUAccess = false, void* _pSysMem = nullptr);
     
     void UpdateData(UINT _RegisterNum);
     void UpdateData_CS_SRV(UINT _RegisterNum);
     void UpdateData_CS_UAV(UINT _RegisterNum);
+    void Clear_SRV();
+    void Clear_UAV();
     void SetData(void* _SysMem, UINT _ElementCount = 0);
     void GetData(void* _Dest, UINT _ElementCount = 0);
 

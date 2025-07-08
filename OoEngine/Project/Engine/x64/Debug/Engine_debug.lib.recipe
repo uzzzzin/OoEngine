@@ -9,6 +9,12 @@
       <FullPath>C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\debug_VS.cso</FullPath>
     </ContentFile>
     <ContentFile>
+      <FullPath>C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\particle_PS.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\particle_VS.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
       <FullPath>C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\std2d_AlphaBlend_PS.cso</FullPath>
     </ContentFile>
     <ContentFile>

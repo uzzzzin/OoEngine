@@ -96,6 +96,8 @@ Texture2D g_anim2d_tex : register(t10);
 StructuredBuffer<tLightInfo> g_Light2DBuffer : register(t14);
 StructuredBuffer<tTileInfo> g_TileMapBuffer : register(t15);
 
+StructuredBuffer<tParticle> ParticleBuffer : register(t17);
+
 SamplerState g_sam_0 : register(s0);
 SamplerState g_sam_1 : register(s1);
 

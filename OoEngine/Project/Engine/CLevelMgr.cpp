@@ -224,16 +224,6 @@ void CLevelMgr::init()
 
 	m_CurLevel->AddObject(pTileMapObj, L"TileMap");
 
-	// Test Particle GO 积己
-	CGameObject* pParticleObj = new CGameObject;
-	pParticleObj->SetName(L"ParticleObj");
-	pParticleObj->AddComponent(new CTransform);
-	pParticleObj->AddComponent(new CParticleSystem);
-
-	pParticleObj->Transform()->SetRelativePos(Vec3(0, 500.f, 500.f));
-
-	m_CurLevel->AddObject(pParticleObj, 0);
-
 	//! StructuredBuffer Test - Read/Write Buffer
 	CStructuredBuffer* pTestSB = new CStructuredBuffer;
 	pTestSB->Create(sizeof(tParticle), 1, SB_TYPE::READ_WRITE, true, nullptr);
@@ -248,6 +238,15 @@ void CLevelMgr::init()
 
 	delete pTestSB;
 
+	// Test Particle GO 积己
+	CGameObject* pParticleObj = new CGameObject;
+	pParticleObj->SetName(L"ParticleObj");
+	pParticleObj->AddComponent(new CTransform);
+	pParticleObj->AddComponent(new CParticleSystem);
+
+	pParticleObj->Transform()->SetRelativePos(Vec3(0, 200.f, 500.f));
+
+	m_CurLevel->AddObject(pParticleObj, 0);
 	//! Test Part End !
 
 	// Mgr Init 场郴绊 -> Level Begin

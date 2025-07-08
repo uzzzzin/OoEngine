@@ -240,6 +240,21 @@ void CAssetMgr::CreateDefaultGraphicsShader()
 	pShader->SetDomain(SHADER_DOMAIN::DOMAIN_MASKED);
 
 	AddAsset<CGraphicsShader>(pShader->GetName(), pShader);
+
+	// ======================
+	// Particle Render Shader
+	// ======================
+	pShader = new CGraphicsShader;
+	pShader->SetName(L"ParticleRenderShader");
+	pShader->CreateVertexShader(L"particle_VS.hlsl", "main");
+	pShader->CreatePixelShader(L"particle_PS.hlsl", "main");
+
+	pShader->SetRSType(RS_TYPE::CULL_NONE);
+	pShader->SetDSType(DS_TYPE::NO_WRITE); // 파티클 자신은 깊이를 남기지 않을 것(기록 X), 렌더될 때 테스트는 진행
+	pShader->SetBSType(BS_TYPE::ALPHA_BLEND);
+	pShader->SetDomain(SHADER_DOMAIN::DOMAIN_TRANSPARENT);
+
+	AddAsset<CGraphicsShader>(pShader->GetName(), pShader);
 }
 
 void CAssetMgr::CreateDefaultComputeShader()
@@ -300,6 +315,15 @@ void CAssetMgr::CreateDefaultMaterial()
 	pMtrl = new CMaterial;
 	pMtrl->SetName(L"TileMapMtrl");
 	pMtrl->SetShader(FindAsset<CGraphicsShader>(L"TileMapShader"));
+
+	AddAsset<CMaterial>(pMtrl->GetName(), pMtrl);
+
+	// ===================
+	// Particle Material
+	// ===================
+	pMtrl = new CMaterial;
+	pMtrl->SetName(L"ParticleMtrl");
+	pMtrl->SetShader(FindAsset<CGraphicsShader>(L"ParticleRenderShader"));
 
 	AddAsset<CMaterial>(pMtrl->GetName(), pMtrl);
 }

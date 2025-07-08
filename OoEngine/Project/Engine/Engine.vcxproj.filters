@@ -142,6 +142,12 @@
     <Filter Include="Shader Code\03. Compute\SetColorShader">
       <UniqueIdentifier>{927d0e19-3afc-49f9-aa8f-c9fcae482afb}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Shader Code\02. Render\2D">
+      <UniqueIdentifier>{8b14d410-f1fe-43da-ac20-c79451584d70}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shader Code\02. Render\3D">
+      <UniqueIdentifier>{085e1a90-d585-4a12-90f5-d4a3ea9735ff}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -436,29 +442,35 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <FxCompile Include="debug_PS.hlsl">
-      <Filter>Shader Code\02. Render</Filter>
-    </FxCompile>
-    <FxCompile Include="debug_VS.hlsl">
-      <Filter>Shader Code\02. Render</Filter>
-    </FxCompile>
-    <FxCompile Include="std2d_AlphaBlend_PS.hlsl">
-      <Filter>Shader Code\02. Render</Filter>
-    </FxCompile>
-    <FxCompile Include="std2d_PS.hlsl">
-      <Filter>Shader Code\02. Render</Filter>
-    </FxCompile>
-    <FxCompile Include="std2d_VS.hlsl">
-      <Filter>Shader Code\02. Render</Filter>
-    </FxCompile>
-    <FxCompile Include="TileMap_PS.hlsl">
-      <Filter>Shader Code\02. Render</Filter>
-    </FxCompile>
-    <FxCompile Include="TileMap_VS.hlsl">
-      <Filter>Shader Code\02. Render</Filter>
-    </FxCompile>
     <FxCompile Include="SetColor_CS.hlsl">
       <Filter>Shader Code\03. Compute\SetColorShader</Filter>
+    </FxCompile>
+    <FxCompile Include="TileMap_VS.hlsl">
+      <Filter>Shader Code\02. Render\2D</Filter>
+    </FxCompile>
+    <FxCompile Include="debug_PS.hlsl">
+      <Filter>Shader Code\02. Render\2D</Filter>
+    </FxCompile>
+    <FxCompile Include="debug_VS.hlsl">
+      <Filter>Shader Code\02. Render\2D</Filter>
+    </FxCompile>
+    <FxCompile Include="std2d_AlphaBlend_PS.hlsl">
+      <Filter>Shader Code\02. Render\2D</Filter>
+    </FxCompile>
+    <FxCompile Include="std2d_PS.hlsl">
+      <Filter>Shader Code\02. Render\2D</Filter>
+    </FxCompile>
+    <FxCompile Include="std2d_VS.hlsl">
+      <Filter>Shader Code\02. Render\2D</Filter>
+    </FxCompile>
+    <FxCompile Include="TileMap_PS.hlsl">
+      <Filter>Shader Code\02. Render\2D</Filter>
+    </FxCompile>
+    <FxCompile Include="particle_VS.hlsl">
+      <Filter>Shader Code\02. Render\3D</Filter>
+    </FxCompile>
+    <FxCompile Include="particle_PS.hlsl">
+      <Filter>Shader Code\02. Render\3D</Filter>
     </FxCompile>
   </ItemGroup>
   <ItemGroup>

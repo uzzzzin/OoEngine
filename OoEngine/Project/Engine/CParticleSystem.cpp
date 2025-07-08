@@ -1,15 +1,37 @@
 #include "pch.h"
 #include "CParticleSystem.h"
 
+#include "CDevice.h"
 #include "CStructuredBuffer.h"
+#include "CAssetMgr.h"
+#include "CRenderMgr.h"
+#include "components.h"
 
 CParticleSystem::CParticleSystem()
 	: CRenderComponent(COMPONENT_TYPE::PARTICLESYSTEM)
 	, m_ParticleBuffer(nullptr)
 	, m_ParticleCapacity(10)
 {
+	// ParticleSystem Component가 사용할 메시, 머터리얼 설정
+	SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
+	SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"ParticleMtrl"));
+
+	//! ParticleSystem Test - 파티클 10개의 정보를 구조화 버퍼에 강제 세팅
+	Vec2 vResolution = CDevice::GetInst()->GetRenderResolution();
+	float fTerm = vResolution.x / (m_ParticleCapacity + 1);
+
+	tParticle arrPtcle[10] = {};
+
+	for (int i = 0; i < m_ParticleCapacity; ++i)
+	{
+		arrPtcle[i].vWorldPos = Vec3((i + 1) * fTerm - (vResolution.x / 2.f), 0, 500);
+		arrPtcle[i].vWorldScale = Vec3(5.f, 5.f, 5.f);
+		arrPtcle[i].Active = true;
+	}
+
+	// 파티클 정보를 저장할 구조화 버퍼 생성
 	m_ParticleBuffer = new CStructuredBuffer;
-	m_ParticleBuffer->Create(sizeof(tParticle), m_ParticleCapacity, SB_TYPE::READ_WRITE, false, nullptr); // gpu 상에서만 파티클 데이터 업뎃
+	m_ParticleBuffer->Create(sizeof(tParticle), m_ParticleCapacity, SB_TYPE::READ_WRITE, false, &arrPtcle); // gpu 상에서만 파티클 데이터 업뎃
 	m_ParticleBuffer->SetName(L"ParticleBuffer");
 }
 
@@ -20,11 +42,31 @@ CParticleSystem::~CParticleSystem()
 
 void CParticleSystem::finaltick()
 {
+	// Compute Shader
+	// UpdateData -> CS Execute -> Clear
 	m_ParticleBuffer->UpdateData_CS_UAV(0);
+	m_ParticleBuffer->Clear_UAV();
+
+	if (CRenderMgr::GetInst()->IsDebugOption()) // 디버그 모드 활성화 상태
+	{
+		GamePlayStatic::DrawDebugCross(Transform()->GetWorldPos(), 20.f, Vec3(1.f, 0.f, 1.f), true);
+		//GamePlayStatic::DrawDebugCircle(Transform()->GetWorldPos(), 100, Vec3(1,0,1), true);
+	}
 }
 
 void CParticleSystem::render()
 {
+	m_ParticleBuffer->UpdateData(17);
+	Transform()->UpdateData();
+
+	for (int i = 0; i < m_ParticleCapacity; ++i)
+	{
+		GetMaterial()->SetScalarParam(INT_0, i); // 몇 번째 입자인지 전달
+		GetMaterial()->UpdateData();
+		GetMesh()->render();
+	}
+
+	m_ParticleBuffer->Clear_SRV();
 }
 
 void CParticleSystem::UpdateData()

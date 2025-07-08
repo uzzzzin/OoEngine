@@ -8,6 +8,8 @@ CStructuredBuffer::CStructuredBuffer()
 	, m_ElementCount(0)
 	, m_Type(SB_TYPE::READ_ONLY)
 	, m_bAllowCPUAccess(false)
+	, m_SRV_RegisterNum(0)
+	, m_UAV_RegisterNum(0)
 {
 }
 
@@ -132,6 +134,7 @@ int CStructuredBuffer::Create(UINT _ElementSize, UINT _ElementCount, SB_TYPE _Ty
 
 void CStructuredBuffer::UpdateData(UINT _RegisterNum)
 {
+	m_SRV_RegisterNum = _RegisterNum;
 	CONTEXT->VSSetShaderResources(_RegisterNum, 1, m_SRV.GetAddressOf());
 	CONTEXT->HSSetShaderResources(_RegisterNum, 1, m_SRV.GetAddressOf());
 	CONTEXT->DSSetShaderResources(_RegisterNum, 1, m_SRV.GetAddressOf());
@@ -141,12 +144,31 @@ void CStructuredBuffer::UpdateData(UINT _RegisterNum)
 
 void CStructuredBuffer::UpdateData_CS_SRV(UINT _RegisterNum)
 {
+	m_SRV_RegisterNum = _RegisterNum;
 	CONTEXT->CSSetShaderResources(_RegisterNum, 1, m_SRV.GetAddressOf());
 }
 
 void CStructuredBuffer::UpdateData_CS_UAV(UINT _RegisterNum)
 {
+	m_UAV_RegisterNum = _RegisterNum;
 	CONTEXT->CSSetUnorderedAccessViews(_RegisterNum, 1, m_UAV.GetAddressOf(), nullptr);
+}
+
+void CStructuredBuffer::Clear_SRV()
+{
+	ID3D11ShaderResourceView* pSRV = nullptr;
+	CONTEXT->VSSetShaderResources(m_SRV_RegisterNum, 1, &pSRV);
+	CONTEXT->HSSetShaderResources(m_SRV_RegisterNum, 1, &pSRV);
+	CONTEXT->DSSetShaderResources(m_SRV_RegisterNum, 1, &pSRV);
+	CONTEXT->GSSetShaderResources(m_SRV_RegisterNum, 1, &pSRV);
+	CONTEXT->PSSetShaderResources(m_SRV_RegisterNum, 1, &pSRV);
+	CONTEXT->CSSetShaderResources(m_SRV_RegisterNum, 1, &pSRV);
+}
+
+void CStructuredBuffer::Clear_UAV()
+{
+	ID3D11UnorderedAccessView* pUAV = nullptr;
+	CONTEXT->CSSetUnorderedAccessViews(m_UAV_RegisterNum, 1, &pUAV, nullptr);
 }
 
 

@@ -24,12 +24,13 @@ CMeshRender::~CMeshRender()
 
 void CMeshRender::UpdateData()
 {
+	Transform()->UpdateData();
+
 	if (nullptr != GetMaterial())
 	{
 		GetMaterial()->UpdateData();
 	}
 
-	Transform()->UpdateData();
 }
 
 void CMeshRender::finaltick()

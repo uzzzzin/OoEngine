@@ -112,12 +112,13 @@ struct tTileInfo
 // 입자 하나가 가져야 할 정보
 struct tParticle
 {
+	Vec3    vLocalPos;
 	Vec3	vWorldPos;		// 위치
-	Vec4	vWorldScale;	// 크기
-	Vec4	vWorldRotation;	// 회전값
+	Vec3	vWorldScale;	// 크기
+	Vec3	vWorldRotation;	// 회전값
 
 	Vec4	vVelocity;		// 속도
-	Vec4	vColor;			// 색상
+	Vec3	vColor;			// 색상
 
 	float	Mass;			// 질량
 	float	Age;			// 현재 나이 (얼마나 살아왔는지)

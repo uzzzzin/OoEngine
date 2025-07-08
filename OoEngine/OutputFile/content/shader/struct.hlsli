@@ -24,4 +24,20 @@ struct tTileInfo
     float3  vPadding;
 };
 
+struct tParticle
+{
+    float3 vLocalPos;
+    float3 vWorldPos; // 위치
+    float3 vWorldScale; // 크기
+    float3 vWorldRotation; // 회전값
+
+    float4 vVelocity; // 속도
+    float3 vColor; // 색상
+
+    float Mass; // 질량
+    float Age; // 현재 나이 (얼마나 살아왔는지)
+    float NormalizedAge; // 정규화된 나이(비율?)
+    float Life; // 수명
+    int Active; // 활성화, 비활성화 여부
+};
 #endif
