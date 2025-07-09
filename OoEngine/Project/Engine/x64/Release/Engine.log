@@ -50,6 +50,7 @@
   49개 파일이 복사되었습니다.
   .\Project\Engine\debug_PS.hlsl
   .\Project\Engine\debug_VS.hlsl
+  .\Project\Engine\particle_GS.hlsl
   .\Project\Engine\particle_PS.hlsl
   .\Project\Engine\particle_VS.hlsl
   .\Project\Engine\SetColor_CS.hlsl
@@ -58,11 +59,12 @@
   .\Project\Engine\std2d_VS.hlsl
   .\Project\Engine\TileMap_PS.hlsl
   .\Project\Engine\TileMap_VS.hlsl
-  10개 파일이 복사되었습니다.
+  11개 파일이 복사되었습니다.
   .\Project\Engine\func.hlsli
   .\Project\Engine\registerBinding.hlsli
   .\Project\Engine\struct.hlsli
   3개 파일이 복사되었습니다.
+  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\particle_GS.cso
   CAssetMgr.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(55,5): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
   (소스 파일 '/CAssetMgr.cpp'을(를) 컴파일하는 중)
@@ -79,10 +81,10 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(61,10): warning C4
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(63,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
   (소스 파일 '/CAssetMgr.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.cpp(108,20): warning C4018: '<=': signed 또는 unsigned가 일치하지 않습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.cpp(123,20): warning C4018: '<=': signed 또는 unsigned가 일치하지 않습니다.
   (소스 파일 '/CAssetMgr.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.cpp(119,20): warning C4018: '<': signed 또는 unsigned가 일치하지 않습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.cpp(134,20): warning C4018: '<': signed 또는 unsigned가 일치하지 않습니다.
   (소스 파일 '/CAssetMgr.cpp'을(를) 컴파일하는 중)
   
   CCamera.cpp
@@ -139,6 +141,10 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(29,32): warning C
   (소스 파일 '/CEngine.cpp'을(를) 컴파일하는 중)
   
   CGameObject.cpp
+  CGraphicsShader.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
+  (소스 파일 '/CGraphicsShader.cpp'을(를) 컴파일하는 중)
+  
   CLevelMgr.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CLevelMgr.cpp'을(를) 컴파일하는 중)
@@ -158,9 +164,9 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(61,10): warning C4
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(63,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
   (소스 파일 '/CLevelMgr.cpp'을(를) 컴파일하는 중)
   
-  CMesh.cpp
+  CMaterial.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
-  (소스 파일 '/CMesh.cpp'을(를) 컴파일하는 중)
+  (소스 파일 '/CMaterial.cpp'을(를) 컴파일하는 중)
   
   CMeshRender.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(29,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
@@ -190,6 +196,9 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(29,32): warning C
   (소스 파일 '/CParticleSystem.cpp'을(를) 컴파일하는 중)
   
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CParticleSystem.cpp(25,20): warning C4018: '<': signed 또는 unsigned가 일치하지 않습니다.
+  (소스 파일 '/CParticleSystem.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CParticleSystem.cpp(31,9): warning C4018: '>': signed 또는 unsigned가 일치하지 않습니다.
   (소스 파일 '/CParticleSystem.cpp'을(를) 컴파일하는 중)
   
   CPlayerScript.cpp

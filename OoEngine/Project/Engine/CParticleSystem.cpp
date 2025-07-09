@@ -10,23 +10,28 @@
 CParticleSystem::CParticleSystem()
 	: CRenderComponent(COMPONENT_TYPE::PARTICLESYSTEM)
 	, m_ParticleBuffer(nullptr)
-	, m_ParticleCapacity(10)
+	, m_ParticleCapacity(100)
 {
 	// ParticleSystem Component가 사용할 메시, 머터리얼 설정
-	SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
+	SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"PointMesh"));
 	SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"ParticleMtrl"));
 
 	//! ParticleSystem Test - 파티클 10개의 정보를 구조화 버퍼에 강제 세팅
 	Vec2 vResolution = CDevice::GetInst()->GetRenderResolution();
 	float fTerm = vResolution.x / (m_ParticleCapacity + 1);
 
-	tParticle arrPtcle[10] = {};
+	tParticle arrPtcle[100] = {};
 
 	for (int i = 0; i < m_ParticleCapacity; ++i)
 	{
 		arrPtcle[i].vWorldPos = Vec3((i + 1) * fTerm - (vResolution.x / 2.f), 0, 500);
 		arrPtcle[i].vWorldScale = Vec3(5.f, 5.f, 5.f);
 		arrPtcle[i].Active = true;
+
+		if (i > m_ParticleCapacity / 2)
+		{
+			arrPtcle[i].Active = true;
+		}
 	}
 
 	// 파티클 정보를 저장할 구조화 버퍼 생성

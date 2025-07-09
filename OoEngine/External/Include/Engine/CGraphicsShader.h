@@ -40,9 +40,9 @@ private:
 
 public:
     int CreateVertexShader(const wstring& _strFileName, const string& _strFuncName); // +Vertex Layout 생성도 여기서 진행
-    int CreateHullShader();
-    int CreateDomainShader();
-    int CreateGeometryShader();
+    int CreateHullShader(const wstring& _strFileName, const string& _strFuncName);
+    int CreateDomainShader(const wstring& _strFileName, const string& _strFuncName);
+    int CreateGeometryShader(const wstring& _strFileName, const string& _strFuncName);
     int CreatePixelShader(const wstring& _strFileName, const string& _strFuncName);
 
     void SetTopology(D3D11_PRIMITIVE_TOPOLOGY _Topology) { m_Topology = _Topology; }

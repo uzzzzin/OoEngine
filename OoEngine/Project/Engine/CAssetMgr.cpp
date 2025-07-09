@@ -28,6 +28,21 @@ void CAssetMgr::CreateDefaultMesh()
 {
 	Ptr<CMesh> pMesh = nullptr;
 
+	// ===========
+	// Point Mesh
+	// ===========
+
+	Vtx p = {};
+	p.vPos = Vec3(0.f, 0.f, 0.f);
+	p.vColor = Vec4(1.f, 1.f, 1.f, 1.f);
+	p.vUV = Vec2(0.f, 0.f);
+	UINT idx = 0;
+
+	pMesh = new CMesh;
+	pMesh->SetName(L"PointMesh");
+	pMesh->Create(&p, 1, &idx, 1);
+	AddAsset<CMesh>(L"PointMesh", pMesh);
+
 	// ==========
 	// Rect Mesh
 	// ==========
@@ -248,11 +263,13 @@ void CAssetMgr::CreateDefaultGraphicsShader()
 	pShader->SetName(L"ParticleRenderShader");
 	pShader->CreateVertexShader(L"particle_VS.hlsl", "main");
 	pShader->CreatePixelShader(L"particle_PS.hlsl", "main");
+	pShader->CreateGeometryShader(L"particle_GS.hlsl", "main");
 
 	pShader->SetRSType(RS_TYPE::CULL_NONE);
 	pShader->SetDSType(DS_TYPE::NO_WRITE); // 파티클 자신은 깊이를 남기지 않을 것(기록 X), 렌더될 때 테스트는 진행
 	pShader->SetBSType(BS_TYPE::ALPHA_BLEND);
 	pShader->SetDomain(SHADER_DOMAIN::DOMAIN_TRANSPARENT);
+	pShader->SetTopology(D3D11_PRIMITIVE_TOPOLOGY_POINTLIST); // PointMesh와 관련
 
 	AddAsset<CGraphicsShader>(pShader->GetName(), pShader);
 }

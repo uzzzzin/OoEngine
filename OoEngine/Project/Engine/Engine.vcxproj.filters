@@ -472,6 +472,9 @@
     <FxCompile Include="particle_PS.hlsl">
       <Filter>Shader Code\02. Render\3D</Filter>
     </FxCompile>
+    <FxCompile Include="particle_GS.hlsl">
+      <Filter>Shader Code\02. Render\3D</Filter>
+    </FxCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="registerBinding.hlsli">
