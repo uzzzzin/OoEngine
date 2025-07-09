@@ -113,6 +113,7 @@ enum class BS_TYPE
 {
 	DEFAULT,		// SrcBlend = One, DestBlend = Zero
 	ALPHA_BLEND,	// SrcBlend = Src¿« Alpha, DestBlend = (1-Src¿«Alpha) 
+	ALPHA_TO_COVERAGE,
 	ONE_ZERO,		// SrcBlend = One, DestBlend = Zero
 	ONE_ONE,		// SrcBlend = One, DestBlend = One
 	END,

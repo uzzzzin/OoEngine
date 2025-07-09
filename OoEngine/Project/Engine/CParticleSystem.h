@@ -11,6 +11,11 @@ private:
 
     UINT m_ParticleCapacity; // 파티클 최대 개수(용량)
 
+    Ptr<CTexture> m_ParticleTexture;
+
+public:
+    void SetParticleTexture(Ptr<CTexture> _Texture) { m_ParticleTexture = _Texture; }
+
 public:
     virtual void finaltick() override;
     virtual void render() override;
@@ -20,4 +25,3 @@ public:
     CParticleSystem();
     ~CParticleSystem();
 };
-

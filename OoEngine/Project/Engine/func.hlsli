@@ -34,4 +34,22 @@ float3 CalculateLight2D(int _lightIdx, float3 _worldPos)
     return vLightPow;
 }
 
+// 텍스쳐가 바인딩 되었는지 확인하는 함수
+int IsBinding(in Texture2D _texture) // 성능이 비교적 좋지 않아 테스트 용 함수임.
+{
+    uint width = 0;
+    uint height = 0;
+    _texture.GetDimensions(width, height); 
+    // width, height 변수에 해당 픽셀에 바인딩된 텍스쳐의 실제 크기 값이 들어감.
+    // 하나라도 0이라면 텍스쳐는 없다고 판단. 
+    if ((0 != width) && (0 != height))
+    {
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
+}
+
 #endif

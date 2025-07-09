@@ -27,11 +27,7 @@ CParticleSystem::CParticleSystem()
 		arrPtcle[i].vWorldPos = Vec3((i + 1) * fTerm - (vResolution.x / 2.f), 0, 500);
 		arrPtcle[i].vWorldScale = Vec3(5.f, 5.f, 5.f);
 		arrPtcle[i].Active = true;
-
-		if (i > m_ParticleCapacity / 2)
-		{
-			arrPtcle[i].Active = true;
-		}
+		arrPtcle[i].vColor = Vec3(1.f, 1.f, 0.f);
 	}
 
 	// 파티클 정보를 저장할 구조화 버퍼 생성
@@ -64,6 +60,7 @@ void CParticleSystem::render()
 	m_ParticleBuffer->UpdateData(17);
 	Transform()->UpdateData();
 
+	GetMaterial()->SetTexParam(TEX_0, m_ParticleTexture);
 	GetMaterial()->UpdateData();
 	GetMesh()->render_particle(m_ParticleCapacity);
 

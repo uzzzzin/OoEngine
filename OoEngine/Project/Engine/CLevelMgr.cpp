@@ -245,6 +245,7 @@ void CLevelMgr::init()
 	pParticleObj->AddComponent(new CParticleSystem);
 
 	pParticleObj->Transform()->SetRelativePos(Vec3(0, 200.f, 500.f));
+	pParticleObj->ParticleSystem()->SetParticleTexture(CAssetMgr::GetInst()->Load<CTexture>(L"alphaCircle.png", L"texture\\alphaCircle.png"));
 
 	m_CurLevel->AddObject(pParticleObj, 0);
 	//! Test Part End !

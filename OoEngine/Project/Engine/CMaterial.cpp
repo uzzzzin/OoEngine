@@ -38,12 +38,12 @@ void CMaterial::UpdateData()
 		if (nullptr != m_arrTex[i])
 		{
 			m_arrTex[i]->UpdateData(i);
-			m_MtrlConst.bTex[i] = 1;
+			m_MtrlConst.bTex[i] = 1; // bool ON
 		}
 		else
 		{
 			CTexture::Clear(i);
-			m_MtrlConst.bTex[i] = 0;
+			m_MtrlConst.bTex[i] = 0; // bool OFF
 		}
 	}
 
