@@ -1,9 +1,5 @@
 #include "registerBinding.hlsli"
 
-// -----------------------------------------
-//! Particle Material Parameter       
-// -----------------------------------------
-
 struct VS_PARTICLE_IN
 {
     float3 vPos : POSITION;

@@ -152,6 +152,7 @@ void CRenderMgr::UpdateData()
 	static CConstBuffer* pCB = GET_CONSTBUFFER(CB_TYPE::GLOBAL_DATA);
 	pCB->SetData(&g_GlobalData);
 	pCB->UpdateData();
+	pCB->UpdateData_CS();
 
 	// Light2D 광원 데이터 업데이트
 	static vector<tLightInfo> info{};	

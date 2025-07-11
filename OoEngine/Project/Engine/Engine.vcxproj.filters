@@ -148,6 +148,9 @@
     <Filter Include="Shader Code\02. Render\3D">
       <UniqueIdentifier>{085e1a90-d585-4a12-90f5-d4a3ea9735ff}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Shader Code\03. Compute\ParticleUpdateShader">
+      <UniqueIdentifier>{a14cd968-4979-473a-ba3c-271f98c8d51c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -303,6 +306,9 @@
     <ClInclude Include="CParticleSystem.h">
       <Filter>08. Component\Render Component\03. Particle System</Filter>
     </ClInclude>
+    <ClInclude Include="CParticleUpdateShader.h">
+      <Filter>Shader Code\03. Compute\ParticleUpdateShader</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Engine.cpp">
@@ -440,6 +446,9 @@
     <ClCompile Include="CParticleSystem.cpp">
       <Filter>08. Component\Render Component\03. Particle System</Filter>
     </ClCompile>
+    <ClCompile Include="CParticleUpdateShader.cpp">
+      <Filter>Shader Code\03. Compute\ParticleUpdateShader</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="SetColor_CS.hlsl">
@@ -474,6 +483,9 @@
     </FxCompile>
     <FxCompile Include="particle_GS.hlsl">
       <Filter>Shader Code\02. Render\3D</Filter>
+    </FxCompile>
+    <FxCompile Include="ParticleUpdate_CS.hlsl">
+      <Filter>Shader Code\03. Compute\ParticleUpdateShader</Filter>
     </FxCompile>
   </ItemGroup>
   <ItemGroup>

@@ -1,9 +1,9 @@
 #include "registerBinding.hlsli"
 
 // -----------------------------------------
-//! Particle Material Parameter       
-// -----------------------------------------
+//! Define       
 #define Particle ParticleBuffer[_in[0].InstID]
+// -----------------------------------------
 	
 struct VS_PARTICLE_OUT // GS_INPUT
 {

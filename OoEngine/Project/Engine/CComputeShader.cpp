@@ -50,11 +50,11 @@ int CComputeShader::CreateComputeShader(const wstring& _strFileName, const strin
 	return S_OK;
 }
 
-void CComputeShader::Execute()
+int CComputeShader::Execute()
 {
 	if(FAILED(UpdateData()))
 	{
-		return;
+		return E_FAIL;
 	}
 
 	CalculateGroupCount();
@@ -68,4 +68,6 @@ void CComputeShader::Execute()
 	CONTEXT->Dispatch(m_GroupX, m_GroupY, m_GroupZ);
 
 	Clear();
+
+	return S_OK;
 }

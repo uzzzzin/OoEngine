@@ -1,17 +1,19 @@
 #pragma once
 #include "CRenderComponent.h"
 
+#include "CParticleUpdateShader.h";
 class CStructuredBuffer;
 
 class CParticleSystem :
     public CRenderComponent
 {
 private:
-    CStructuredBuffer* m_ParticleBuffer;
+    Ptr<CParticleUpdateShader>  m_ParticleUpdateCS;
+    CStructuredBuffer*          m_ParticleBuffer;
 
-    UINT m_ParticleCapacity; // 파티클 최대 개수(용량)
+    UINT                        m_ParticleCapacity; // 파티클 최대 개수(용량)
 
-    Ptr<CTexture> m_ParticleTexture;
+    Ptr<CTexture>               m_ParticleTexture;
 
 public:
     void SetParticleTexture(Ptr<CTexture> _Texture) { m_ParticleTexture = _Texture; }

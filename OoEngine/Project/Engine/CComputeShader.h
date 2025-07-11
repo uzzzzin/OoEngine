@@ -29,7 +29,7 @@ public:
     virtual void CalculateGroupCount() = 0; // 그룹의 개수를 구하는(계산하는) 함수
 
 public:
-    void Execute();
+    int Execute();
 
 private:
     virtual int Load(const wstring& _strFilePath) { return E_FAIL; }

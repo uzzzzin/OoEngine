@@ -6,6 +6,7 @@
 //#include "CMaterial.h"
 
 #include "CSetColorShader.h"
+#include "CParticleUpdateShader.h"
 
 CAssetMgr::CAssetMgr()
 {
@@ -278,9 +279,21 @@ void CAssetMgr::CreateDefaultComputeShader()
 {
 	Ptr<CComputeShader> pShader = nullptr;
 
+	// ========================
+	// Set Color Compute Shader
+	// ========================
 	pShader = new CSetColorShader;
 	pShader->SetName(L"SetColorShader");
 	pShader->CreateComputeShader(L"SetColor_CS.hlsl", "main");
+
+	AddAsset<CComputeShader>(pShader->GetName(), pShader);
+
+	// ====================================
+	// Particle Update(Tick) Compute Shader
+	// ====================================
+	pShader = new CParticleUpdateShader;
+	pShader->SetName(L"ParticleUpdateShader");
+	pShader->CreateComputeShader(L"ParticleUpdate_CS.hlsl", "main");
 
 	AddAsset<CComputeShader>(pShader->GetName(), pShader);
 }

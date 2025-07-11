@@ -130,13 +130,13 @@ void CLevelMgr::init()
 
 
 	// Test Create Texture, Compute Shader 생성
-	Ptr<CTexture> CSTestTex = CAssetMgr::GetInst()->CreateTexture(L"testTex", 1000, 1000,
-		DXGI_FORMAT_B8G8R8A8_UNORM, D3D11_BIND_SHADER_RESOURCE | D3D11_BIND_UNORDERED_ACCESS);
+	//Ptr<CTexture> CSTestTex = CAssetMgr::GetInst()->CreateTexture(L"testTex", 1000, 1000,
+	//	DXGI_FORMAT_B8G8R8A8_UNORM, D3D11_BIND_SHADER_RESOURCE | D3D11_BIND_UNORDERED_ACCESS);
 
-	Ptr<CSetColorShader> pCS = (CSetColorShader*)CAssetMgr::GetInst()->FindAsset<CComputeShader>(L"SetColorShader").Get();
-	pCS->SetTargetTexture(CSTestTex);
-	pCS->SetClearColor(Vec4(0.f, 0.f, 1.f, 1.f));
-	pCS->Execute();
+	//Ptr<CSetColorShader> pCS = (CSetColorShader*)CAssetMgr::GetInst()->FindAsset<CComputeShader>(L"SetColorShader").Get();
+	//pCS->SetTargetTexture(CSTestTex);
+	//pCS->SetClearColor(Vec4(0.f, 0.f, 1.f, 1.f));
+	//pCS->Execute();
 
 	// Test Monster GO 생성 (Texture Create, CS Test 진행)
 	CGameObject* pMonsterObj = new CGameObject;
@@ -154,7 +154,8 @@ void CLevelMgr::init()
 	pMonsterObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DMtrl"));
 	////pMonsterObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DAlphaBlendMtrl"));
 
-	pMonsterObj->MeshRender()->GetDynamicMaterial()->SetTexParam(TEX_0, CSTestTex);
+	Ptr<CTexture> pTex = CAssetMgr::GetInst()->Load<CTexture>(L"monsterTex", L"texture\\Character.png");
+	pMonsterObj->MeshRender()->GetDynamicMaterial()->SetTexParam(TEX_0, pTex);
 
 	pMonsterObj->Collider2D()->SetAbsolute(false);
 	pMonsterObj->Collider2D()->SetOffsetScale(Vec2(1.f, 1.f));
@@ -172,7 +173,6 @@ void CLevelMgr::init()
 	//! 자식일 때는 Transform->Absolute도 잘 설정하기
 	//! 자식일 때는 Collider2D->Absolute도 잘 설정하기
 
-	Ptr<CTexture> pTex = CAssetMgr::GetInst()->Load<CTexture>(L"monsterTex", L"texture\\Character.png");
 
 	// Test UI GO 생성
 	pObj = new CGameObject;
@@ -225,18 +225,18 @@ void CLevelMgr::init()
 	m_CurLevel->AddObject(pTileMapObj, L"TileMap");
 
 	//! StructuredBuffer Test - Read/Write Buffer
-	CStructuredBuffer* pTestSB = new CStructuredBuffer;
-	pTestSB->Create(sizeof(tParticle), 1, SB_TYPE::READ_WRITE, true, nullptr);
+	//CStructuredBuffer* pTestSB = new CStructuredBuffer;
+	//pTestSB->Create(sizeof(tParticle), 1, SB_TYPE::READ_WRITE, true, nullptr);
 
-	tParticle ptcle1 = {};
-	ptcle1.Life = 5.f;
-	ptcle1.vWorldPos = Vec3(1.f, 1.f, 1.f);
-	pTestSB->SetData(&ptcle1);
+	//tParticle ptcle1 = {};
+	//ptcle1.Life = 5.f;
+	//ptcle1.vWorldPos = Vec3(1.f, 1.f, 1.f);
+	//pTestSB->SetData(&ptcle1);
 
-	tParticle ptcle2 = {};
-	pTestSB->GetData(&ptcle2);
+	//tParticle ptcle2 = {};
+	//pTestSB->GetData(&ptcle2);
 
-	delete pTestSB;
+	//delete pTestSB;
 
 	// Test Particle GO 생성
 	CGameObject* pParticleObj = new CGameObject;

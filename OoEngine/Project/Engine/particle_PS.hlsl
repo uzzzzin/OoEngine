@@ -1,8 +1,5 @@
 #include "registerBinding.hlsli"
 #include "func.hlsli"
-// -----------------------------------------
-//! Particle Material Parameter       
-// -----------------------------------------
 
 struct GS_PARTICLE_OUT // PS_INPUT
 {

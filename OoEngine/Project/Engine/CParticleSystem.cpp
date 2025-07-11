@@ -12,6 +12,9 @@ CParticleSystem::CParticleSystem()
 	, m_ParticleBuffer(nullptr)
 	, m_ParticleCapacity(100)
 {
+	// ParticleSystem Component가 사용할 Particle Update 용도의 Compute Shader 설정
+	m_ParticleUpdateCS = (CParticleUpdateShader*)CAssetMgr::GetInst()->FindAsset<CComputeShader>(L"ParticleUpdateShader").Get();
+
 	// ParticleSystem Component가 사용할 메시, 머터리얼 설정
 	SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"PointMesh"));
 	SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"ParticleMtrl"));
@@ -44,9 +47,12 @@ CParticleSystem::~CParticleSystem()
 void CParticleSystem::finaltick()
 {
 	// Compute Shader
-	// UpdateData -> CS Execute -> Clear
-	m_ParticleBuffer->UpdateData_CS_UAV(0);
-	m_ParticleBuffer->Clear_UAV();
+	m_ParticleUpdateCS->SetParticleBuffer(m_ParticleBuffer);
+
+	if (FAILED(m_ParticleUpdateCS->Execute()))
+	{
+		assert(nullptr);
+	}
 
 	if (CRenderMgr::GetInst()->IsDebugOption()) // 디버그 모드 활성화 상태
 	{
