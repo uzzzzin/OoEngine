@@ -70,6 +70,12 @@ void CParticleSystem::finaltick()
 		m_AccTime -= (float)m_SpawnCount * spawnInterval; // 생성한 파티클 개수만큼의 시간만큼 빼서, 다음 틱을 위한 잔여 시간만 남김
 	}
 
+	//if (1.f < m_AccTime) // Test Code
+	//{
+	//	m_SpawnCount = 5;
+	//	m_AccTime = 0.f;
+	//}
+
 	// SpawnCount -> GPU로 전달
 	tParticleSpawnCount sc = { m_SpawnCount, };
 	m_SpawnCountBuffer->SetData(&sc);
