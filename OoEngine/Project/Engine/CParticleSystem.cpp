@@ -11,8 +11,8 @@
 CParticleSystem::CParticleSystem()
 	: CRenderComponent(COMPONENT_TYPE::PARTICLESYSTEM)
 	, m_ParticleBuffer(nullptr)
-	, m_ParticleCapacity(100)
-	, m_SpawnRate(3)
+	, m_ParticleCapacity(1000)
+	, m_SpawnRate(30)
 	, m_AccTime(0)
 {
 	// ParticleSystem Component가 사용할 Particle Update 용도의 Compute Shader 설정
@@ -26,7 +26,7 @@ CParticleSystem::CParticleSystem()
 	Vec2 vResolution = CDevice::GetInst()->GetRenderResolution();
 	float fTerm = vResolution.x / (m_ParticleCapacity + 1);
 
-	tParticle arrPtcle[100] = {};
+	tParticle arrPtcle[1000] = {};
 
 	for (int i = 0; i < m_ParticleCapacity; ++i)
 	{
@@ -56,25 +56,7 @@ CParticleSystem::~CParticleSystem()
 void CParticleSystem::finaltick()
 {
 	// Spawn Rate에 따른 이번 틱에서 생성시킬 파티클의 수 구하기
-	float spawnInterval = 1.f / (float)m_SpawnRate; // 파티클 하나가 생성되기 까지 걸리는 시간 간격 
-	// ex) 10개/초 → 0.1초마다 1개 생성
-	m_AccTime += DT;
-	m_SpawnCount = 0;
-
-	if (spawnInterval < m_AccTime) // 다음 파티클의 스폰 간격
-	{
-		// 흘러간 시간이 파티클 하나의 텀보다 클 때,
-		// 생성해야 할 파티클의 개수를 계산 (누적 시간 안에 몇 개 생성 가능한지)
-		float val = m_AccTime / spawnInterval;
-		m_SpawnCount = (UINT)val;
-		m_AccTime -= (float)m_SpawnCount * spawnInterval; // 생성한 파티클 개수만큼의 시간만큼 빼서, 다음 틱을 위한 잔여 시간만 남김
-	}
-
-	//if (1.f < m_AccTime) // Test Code
-	//{
-	//	m_SpawnCount = 5;
-	//	m_AccTime = 0.f;
-	//}
+	CalculateSpawnCount();
 
 	// SpawnCount -> GPU로 전달
 	tParticleSpawnCount sc = { m_SpawnCount, };
@@ -83,6 +65,7 @@ void CParticleSystem::finaltick()
 	// Compute Shader
 	m_ParticleUpdateCS->SetParticleBuffer(m_ParticleBuffer);
 	m_ParticleUpdateCS->SetSpawnCountBuffer(m_SpawnCountBuffer);
+	m_ParticleUpdateCS->SetParticleGOWorldPos(Transform()->GetWorldPos());
 
 	if (FAILED(m_ParticleUpdateCS->Execute()))
 	{
@@ -111,4 +94,28 @@ void CParticleSystem::render()
 
 void CParticleSystem::UpdateData()
 {
+}
+
+void CParticleSystem::CalculateSpawnCount()
+{
+	// Spawn Rate에 따른 이번 틱에서 생성시킬 파티클의 수 구하기
+	float spawnInterval = 1.f / (float)m_SpawnRate; // 파티클 하나가 생성되기 까지 걸리는 시간 간격 
+	// ex) 10개/초 → 0.1초마다 1개 생성
+	m_AccTime += DT;
+	m_SpawnCount = 0;
+
+	if (spawnInterval < m_AccTime) // 다음 파티클의 스폰 간격
+	{
+		// 흘러간 시간이 파티클 하나의 텀보다 클 때,
+		// 생성해야 할 파티클의 개수를 계산 (누적 시간 안에 몇 개 생성 가능한지)
+		float val = m_AccTime / spawnInterval;
+		m_SpawnCount = (UINT)val;
+		m_AccTime -= (float)m_SpawnCount * spawnInterval; // 생성한 파티클 개수만큼의 시간만큼 빼서, 다음 틱을 위한 잔여 시간만 남김
+	}
+
+	//if (1.f < m_AccTime) // Test Code
+	//{
+	//	m_SpawnCount = 5;
+	//	m_AccTime = 0.f;
+	//}
 }

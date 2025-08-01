@@ -2,12 +2,15 @@
 #include "CParticleUpdateShader.h"
 
 #include "CStructuredBuffer.h"
+#include "CAssetMgr.h"
 
 CParticleUpdateShader::CParticleUpdateShader()
 	: CComputeShader(32, 1, 1)
 	, m_ParticleBuffer(nullptr)
 	, m_SpawnCountBuffer(nullptr)
 {
+	//m_NoiseTexture = CAssetMgr::GetInst()->Load<CTexture>(L"noise\\noise_03.jpg",L"texture\\noise\\noise_03.jpg");
+	m_NoiseTexture = CAssetMgr::GetInst()->Load<CTexture>(L"noise\\noise_04.png",L"texture\\noise\\noise_04.png");
 }
 
 CParticleUpdateShader::~CParticleUpdateShader()
@@ -16,15 +19,17 @@ CParticleUpdateShader::~CParticleUpdateShader()
 
 int CParticleUpdateShader::UpdateData()
 {
-	if (nullptr == m_ParticleBuffer)
+	if (nullptr == m_ParticleBuffer || nullptr == m_SpawnCountBuffer || nullptr == m_NoiseTexture)
 	{
 		return E_FAIL;
 	}
 
 	m_ParticleBuffer->UpdateData_CS_UAV(0);
 	m_SpawnCountBuffer->UpdateData_CS_UAV(1);
-	m_ConstBuffer.iArr[0] = m_ParticleBuffer->GetElementCount(); // Particle Capacity 전달
+	m_NoiseTexture->UpdateData_CS_SRV(20);
 
+	m_ConstBuffer.iArr[0] = m_ParticleBuffer->GetElementCount(); // Particle Capacity 전달
+	m_ConstBuffer.v4Arr[0] = Vec4(m_ParticleGOWorldPos.x, m_ParticleGOWorldPos.y, m_ParticleGOWorldPos.z, 1.f);
 	return S_OK;
 }
 
@@ -35,6 +40,8 @@ void CParticleUpdateShader::Clear()
 
 	m_SpawnCountBuffer->Clear_UAV();
 	m_SpawnCountBuffer = nullptr;
+
+	m_NoiseTexture->Clear_CS_SRV(20);
 }
 
 void CParticleUpdateShader::CalculateGroupCount()

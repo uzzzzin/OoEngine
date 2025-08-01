@@ -72,7 +72,7 @@ cbuffer GLOBAL_DATA : register(b3)
 {
     float2 g_RenderResolution;
     float g_dt;
-    float g_time;
+    float g_time; // Acc
     int g_Light2DCount;
     int g_Light3DCount;
     float2 globalpadding;
@@ -100,6 +100,8 @@ StructuredBuffer<tParticle> ParticleBuffer : register(t17);
 RWStructuredBuffer<tParticle> CS_ParticleBuffer : register(u0);
 
 RWStructuredBuffer<tSpawnCount> SpawnCountBuffer : register(u1);
+
+Texture2D NoiseTex : register(t20);
 
 SamplerState g_sam_0 : register(s0);
 SamplerState g_sam_1 : register(s1);

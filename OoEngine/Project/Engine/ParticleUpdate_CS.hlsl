@@ -2,9 +2,11 @@
 
 // -----------------------------------------
 //! Define    
+#define PI 3.1415926535f
 #define Particle CS_ParticleBuffer[_ThreadID.x]
 #define ParticleBufferSize g_int_0
 #define SpawnCount SpawnCountBuffer[0].spawnCount
+#define ParticleGOPos g_vec4_0
 // -----------------------------------------
 
 [numthreads(32, 1, 1)]
@@ -46,6 +48,29 @@ void main( uint3 _ThreadID : SV_DispatchThreadID ) // _ThreadID : ParticleBuffer
         
             if (CurSpawnCount == OriginValue) // 이 코드를 실행하면서도 쓰레드가 더 재빠르게 InterlockedExchange 함수 실행중
             {
+                float2 vUV = (float2)0.f;
+                
+                // 쓰레드 별로 Random값을 추출할 수 있음.
+                // UV.x : 각 쓰레드 ID를 전체 파티클 개수로 나눠 균일하고 쓰레드 별로 다른 랜덤 값 추출 가능 + 시간에 따라 우측으로 조금씩 이동
+                // UV.y : X값에 따라 sin 곡선을 따라 이동 + 시간에 따라 위로 이동
+                // --> sin의 주기를 10PI로 늘려 더 복잡한 곡선을 만들고, 결과 범위를 -1~1 → -0.5~0.5로 축소한 뒤 시간 오프셋 추가
+                vUV.x = (float) _ThreadID.x / (float) (ParticleBufferSize - 1) + (g_time * 0.1f);
+                vUV.y = (sin((vUV.x) * 10 * PI)) * 0.5f + (g_time * 0.1f); // sin값을 통해 나올 수 있는 범위를 10PI로 늘리고, 
+                
+                float3 vNoise = NoiseTex.SampleLevel(g_sam_0, vUV, 0);
+                
+                float BoxRange = 100.f; // 임의의 범위
+                float3 vRandomPos = (float3)0.f;
+                
+                // 임의의 박스 범위 안으로 들어올 수 있도록 함
+                vRandomPos.x = vNoise.x * BoxRange - (BoxRange / 2.f);
+                vRandomPos.y = vNoise.y * BoxRange - (BoxRange / 2.f);
+                vRandomPos.z = vNoise.z * BoxRange - (BoxRange / 2.f);
+                
+                Particle.vLocalPos = vRandomPos;
+                Particle.vWorldPos = Particle.vLocalPos + ParticleGOPos.xyz;
+                Particle.Age = 0.f;
+                Particle.Life = 1.5f;
                 Particle.Active = 1;
                 break; // 성공한 쓰레드는 탈출
                 // 성공해서 break된 쓰레드는 또 아래의 각자 할 일을 함.
@@ -59,12 +84,18 @@ void main( uint3 _ThreadID : SV_DispatchThreadID ) // _ThreadID : ParticleBuffer
             //// 초기 SpawnCount가 5라 가정했을 떄, 첫 쓰레드가 조건에 들어와 break 되던 말던 OriginValue에 값만 넣은 후에 다음 쓰레드는 계산 시작한거네?
             //// 아래 코드는 SpawnCount는 4고 Value도 4고 OriginValue도 4라서 조건에 안 들어가 실패하고 CurSpawnCount를 4로 바꾸는거고?
             //// 아 그러면 성공실패성공실패 보다는 성공실패실패실패실패...성공이겠다 맞아?
-            //// CurSpawnCount = SpawnCount 대입하는 코드를 진행하는 와중에도 다음 쓰레드는 계속 할일을 할 거 아냐?      
+            //// CurSpawnCount = SpawnCount 대입하는 코드를 진행하는 와중에도 다음 쓰레드는 계속 할일을 할 거 아냐?
         }
     }
     else// true == Particle.Active --> tick돌아야 함
     {
-        Particle.vWorldPos.y += 50.f * g_dt;
+      //  Particle.vWorldPos.y += 50.f * g_dt;
+        Particle.Age += g_dt;
+        if (Particle.Age >= Particle.Life)
+        {
+            Particle.Active = 0;
+        }
+
     }
 
 }

@@ -29,6 +29,8 @@ private:
 public:
     void SetParticleTexture(Ptr<CTexture> _Texture) { m_ParticleTexture = _Texture; }
 
+    void CalculateSpawnCount();
+
 public:
     virtual void finaltick() override;
     virtual void render() override;
