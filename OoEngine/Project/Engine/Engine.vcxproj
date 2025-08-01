@@ -364,6 +364,7 @@ call EngineCopy.bat</Command>
   </ItemGroup>
   <ItemGroup>
     <None Include="func.hlsli" />
+    <None Include="particle_.hlsli" />
     <None Include="registerBinding.hlsli" />
     <None Include="struct.hlsli" />
   </ItemGroup>

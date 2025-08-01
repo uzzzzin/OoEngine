@@ -1,23 +1,9 @@
 #include "registerBinding.hlsli"
-
+#include "particle_.hlsli"
 // -----------------------------------------
 //! Define       
 #define Particle ParticleBuffer[_in[0].InstID]
 // -----------------------------------------
-	
-struct VS_PARTICLE_OUT // GS_INPUT
-{
-    float3 vPos : POSITION;
-    float2 vUV : TEXCOORD;
-    uint InstID : FOG;
-};
-
-struct GS_PARTICLE_OUT
-{
-	float4 vPosition : SV_POSITION;
-    float2 vUV : TEXCOORD;
-    uint InstID : FOG;
-};
 
 [maxvertexcount(6)]
 void main(point VS_PARTICLE_OUT _in[1], inout TriangleStream<GS_PARTICLE_OUT> _outStream)

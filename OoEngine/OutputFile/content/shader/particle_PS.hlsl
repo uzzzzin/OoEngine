@@ -1,12 +1,6 @@
 #include "registerBinding.hlsli"
 #include "func.hlsli"
-
-struct GS_PARTICLE_OUT // PS_INPUT
-{
-    float4 vPosition : SV_POSITION;
-    float2 vUV : TEXCOORD;
-    uint InstID : FOG;
-};
+#include "particle_.hlsli"
 
 float4 main(GS_PARTICLE_OUT _in) : SV_TARGET
 {

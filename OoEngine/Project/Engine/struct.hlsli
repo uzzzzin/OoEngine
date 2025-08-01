@@ -40,4 +40,10 @@ struct tParticle
     float Life; // 수명
     int Active; // 활성화, 비활성화 여부
 };
+
+struct tSpawnCount
+{
+    int spawnCount;
+    uint3 padding;
+};
 #endif

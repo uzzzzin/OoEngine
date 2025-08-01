@@ -1,18 +1,5 @@
 #include "registerBinding.hlsli"
-
-struct VS_PARTICLE_IN
-{
-    float3 vPos : POSITION;
-    float2 vUV : TEXCOORD;
-    uint InstID : SV_InstanceID;
-};
-
-struct VS_PARTICLE_OUT
-{
-    float3 vPos : POSITION;
-    float2 vUV : TEXCOORD;
-    uint InstID : FOG;
-};
+#include "particle_.hlsli"
 
 VS_PARTICLE_OUT main(VS_PARTICLE_IN _in)
 {

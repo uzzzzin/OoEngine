@@ -151,6 +151,9 @@
     <Filter Include="Shader Code\03. Compute\ParticleUpdateShader">
       <UniqueIdentifier>{a14cd968-4979-473a-ba3c-271f98c8d51c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Shader Code\02. Render\3D\particle">
+      <UniqueIdentifier>{edaca3ac-8302-4741-949a-99bd57a6b63d}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -475,17 +478,17 @@
     <FxCompile Include="TileMap_PS.hlsl">
       <Filter>Shader Code\02. Render\2D</Filter>
     </FxCompile>
-    <FxCompile Include="particle_VS.hlsl">
-      <Filter>Shader Code\02. Render\3D</Filter>
-    </FxCompile>
-    <FxCompile Include="particle_PS.hlsl">
-      <Filter>Shader Code\02. Render\3D</Filter>
-    </FxCompile>
-    <FxCompile Include="particle_GS.hlsl">
-      <Filter>Shader Code\02. Render\3D</Filter>
-    </FxCompile>
     <FxCompile Include="ParticleUpdate_CS.hlsl">
       <Filter>Shader Code\03. Compute\ParticleUpdateShader</Filter>
+    </FxCompile>
+    <FxCompile Include="particle_VS.hlsl">
+      <Filter>Shader Code\02. Render\3D\particle</Filter>
+    </FxCompile>
+    <FxCompile Include="particle_PS.hlsl">
+      <Filter>Shader Code\02. Render\3D\particle</Filter>
+    </FxCompile>
+    <FxCompile Include="particle_GS.hlsl">
+      <Filter>Shader Code\02. Render\3D\particle</Filter>
     </FxCompile>
   </ItemGroup>
   <ItemGroup>
@@ -497,6 +500,9 @@
     </None>
     <None Include="struct.hlsli">
       <Filter>Shader Code\01. Header</Filter>
+    </None>
+    <None Include="particle_.hlsli">
+      <Filter>Shader Code\02. Render\3D\particle</Filter>
     </None>
   </ItemGroup>
 </Project>
