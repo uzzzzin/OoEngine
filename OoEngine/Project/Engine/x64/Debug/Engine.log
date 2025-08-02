@@ -68,11 +68,8 @@
   .\Project\Engine\struct.hlsli
   4개 파일이 복사되었습니다.
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\ParticleUpdate_CS.hlsl(14,9-41): warning X3203: signed/unsigned mismatch, unsigned assumed
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\ParticleUpdate_CS.hlsl(63,21-156): warning X3206: implicit truncation of vector type
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\ParticleUpdate_CS.hlsl(64,21-66): warning X3206: implicit truncation of vector type
   
   compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\ParticleUpdate_CS.cso
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\particle_.hlsli(1,9-12): warning X3568: 'once' : unknown pragma ignored
-  
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\particle_PS.cso
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\std2d_AlphaBlend_PS.cso
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\std2d_PS.cso
   Engine.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\Engine_debug.lib

@@ -126,3 +126,21 @@ struct tParticle
 	float	Life;			// 수명
 	int		Active;			// 활성화, 비활성화 여부
 };
+
+// 파티클에게 적용할 Module
+struct tParticleModule
+{
+	// SPAWN
+	UINT SpawnRate;  // 초당 파티클 생성 개수 Spawn Per Second
+
+	Vec4 SpawnColor; // 스폰될 때의 색깔
+
+	Vec4 MinSpawnScale; // 스폰될 때의 최소 크기
+	Vec4 MaxSpawnScale; // 스폰될 떄의 최대 크기
+	
+	float MinLife; // 최소 수명
+	float MaxLife; // 최대 수명
+
+	// Module ON,OFF 기능 담음
+	int enabled[(UINT)PARTICLE_MODULE::END];
+};

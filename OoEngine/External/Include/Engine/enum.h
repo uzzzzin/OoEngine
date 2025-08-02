@@ -194,3 +194,15 @@ enum class LIGHT_TYPE
 	POINT,
 	SPOT,
 };
+
+enum class PARTICLE_MODULE
+{
+	SPAWN,
+	// ADD_VELOCITY
+	// SCALE,
+	// DRAG, 
+	// NOISE_FORCE
+	// RENDER
+
+	END,
+};

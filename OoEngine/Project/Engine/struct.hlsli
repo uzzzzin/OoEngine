@@ -46,4 +46,22 @@ struct tSpawnCount
     int spawnCount;
     uint3 padding;
 };
+
+// 파티클에게 적용할 Module
+struct tParticleModule
+{
+	// SPAWN
+    uint SpawnRate; // 초당 생성 개수
+
+    float4 SpawnColor; // 스폰될 때의 색깔
+
+    float4 MinSpawnScale; // 스폰될 때의 최소 크기
+    float4 MaxSpawnScale; // 스폰될 떄의 최대 크기
+	
+    float MinLife; // 최소 수명
+    float MaxLife; // 최대 수명
+
+	// Module ON,OFF 기능 담음
+    int enabled[1];
+};
 #endif

@@ -103,6 +103,8 @@ RWStructuredBuffer<tSpawnCount> SpawnCountBuffer : register(u1);
 
 Texture2D NoiseTex : register(t20);
 
+StructuredBuffer<tParticleModule> ParticleModule : register(t21);
+
 SamplerState g_sam_0 : register(s0);
 SamplerState g_sam_1 : register(s1);
 

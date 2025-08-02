@@ -27,6 +27,7 @@ int CParticleUpdateShader::UpdateData()
 	m_ParticleBuffer->UpdateData_CS_UAV(0);
 	m_SpawnCountBuffer->UpdateData_CS_UAV(1);
 	m_NoiseTexture->UpdateData_CS_SRV(20);
+	m_ModuleBuffer->UpdateData_CS_SRV(21);
 
 	m_ConstBuffer.iArr[0] = m_ParticleBuffer->GetElementCount(); // Particle Capacity РќДо
 	m_ConstBuffer.v4Arr[0] = Vec4(m_ParticleGOWorldPos.x, m_ParticleGOWorldPos.y, m_ParticleGOWorldPos.z, 1.f);
@@ -42,6 +43,9 @@ void CParticleUpdateShader::Clear()
 	m_SpawnCountBuffer = nullptr;
 
 	m_NoiseTexture->Clear_CS_SRV(20);
+
+	m_ModuleBuffer->Clear_SRV();
+	m_ModuleBuffer = nullptr;
 }
 
 void CParticleUpdateShader::CalculateGroupCount()
