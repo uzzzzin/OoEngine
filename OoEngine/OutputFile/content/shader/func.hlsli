@@ -52,4 +52,20 @@ int IsBinding(in Texture2D _texture) // 성능이 비교적 좋지 않아 테스트 용 함수임
     }
 }
 
+float3 GetRandom(in Texture2D _NoiseTex, float _NormalizedThreadID) // NoiseTexture, 0-1 사이로 정규화 된 ThreadID
+{
+    // 쓰레드 별로 Random값을 추출할 수 있음.
+    
+    float2 vUV = (float2) 0.f;             
+    // UV.x : NormalizedThreadID를 통해 균일하고 쓰레드 별로 다른 랜덤 값 추출 가능 + 시간에 따라 우측으로 조금씩 이동
+    // UV.y : X값에 따라 sin 곡선을 따라 이동 + 시간에 따라 위로 이동
+    // --> sin의 주기를 10PI로 늘려 더 복잡한 곡선을 만들고, 결과 범위를 -1~1 → -0.5~0.5로 축소한 뒤 시간 오프셋 추가
+    vUV.x = _NormalizedThreadID + (g_time * 0.1f);
+    vUV.y = (sin((vUV.x) * 10 * PI)) * 0.5f + (g_time * 0.1f); // sin값을 통해 나올 수 있는 범위를 10PI로 늘리고, 
+                
+    float3 vRandom = NoiseTex.SampleLevel(g_sam_0, vUV, 0).xyz;  
+    return vRandom;
+}
+
+
 #endif

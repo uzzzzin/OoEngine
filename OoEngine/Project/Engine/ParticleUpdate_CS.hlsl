@@ -1,8 +1,7 @@
 #include "registerBinding.hlsli"
-
+#include "func.hlsli"
 // -----------------------------------------
 //! Define    
-#define PI 3.1415926535f
 #define Particle CS_ParticleBuffer[_ThreadID.x]
 #define ParticleBufferSize g_int_0
 #define SpawnCount SpawnCountBuffer[0].spawnCount
@@ -47,20 +46,12 @@ void main( uint3 _ThreadID : SV_DispatchThreadID ) // _ThreadID : ParticleBuffer
             // 
         
             if (CurSpawnCount == OriginValue) // 이 코드를 실행하면서도 쓰레드가 더 재빠르게 InterlockedExchange 함수 실행중
-            {
-                float2 vUV = (float2)0.f;
-                
-                // 쓰레드 별로 Random값을 추출할 수 있음.
-                // UV.x : 각 쓰레드 ID를 전체 파티클 개수로 나눠 균일하고 쓰레드 별로 다른 랜덤 값 추출 가능 + 시간에 따라 우측으로 조금씩 이동
-                // UV.y : X값에 따라 sin 곡선을 따라 이동 + 시간에 따라 위로 이동
-                // --> sin의 주기를 10PI로 늘려 더 복잡한 곡선을 만들고, 결과 범위를 -1~1 → -0.5~0.5로 축소한 뒤 시간 오프셋 추가
-                vUV.x = (float) _ThreadID.x / (float) (ParticleBufferSize - 1) + (g_time * 0.1f);
-                vUV.y = (sin((vUV.x) * 10 * PI)) * 0.5f + (g_time * 0.1f); // sin값을 통해 나올 수 있는 범위를 10PI로 늘리고, 
-                
-                float3 vNoise = NoiseTex.SampleLevel(g_sam_0, vUV, 0);
+            {     
+                float NormalizedThreadID = (float) _ThreadID.x / (float) (ParticleBufferSize - 1); // 각 쓰레드 ID를 전체 파티클 개수로 나눠 0-1로 정규화된 쓰레드ID 값을 얻음
                 
                 float BoxRange = 100.f; // 임의의 범위
-                float3 vRandomPos = (float3)0.f;
+                float3 vNoise = GetRandom(NoiseTex, NormalizedThreadID); // NoiseTexture로 랜덤값 받아오기
+                float3 vRandomPos = (float3) 0.f;
                 
                 // 임의의 박스 범위 안으로 들어올 수 있도록 함
                 vRandomPos.x = vNoise.x * BoxRange - (BoxRange / 2.f);
