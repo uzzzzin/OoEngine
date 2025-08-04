@@ -6,6 +6,9 @@
 #define ParticleBufferSize g_int_0
 #define SpawnCount SpawnCountBuffer[0].spawnCount
 #define ParticleGOPos g_vec4_0
+
+#define Module_Spawn ParticleModule[0].enabled[0]
+#define Module_SpawnBurst ParticleModule[0].enabled[1]
 // -----------------------------------------
 
 [numthreads(32, 1, 1)]
@@ -21,7 +24,7 @@ void main( uint3 _ThreadID : SV_DispatchThreadID ) // _ThreadID : ParticleBuffer
   
     if (0 == Particle.Active)
     {
-        if (ParticleModule[0].enabled[0])
+        if (Module_Spawn || Module_SpawnBurst)
         {   
             int CurSpawnCount = SpawnCount; // 이번 틱에서 활성화 가능한 파티클 수
         
@@ -46,11 +49,15 @@ void main( uint3 _ThreadID : SV_DispatchThreadID ) // _ThreadID : ParticleBuffer
                 // 
         
                 if (CurSpawnCount == OriginValue) // 이 코드를 실행하면서도 쓰레드가 더 재빠르게 InterlockedExchange 함수 실행중
-                {     
+                {
                     float NormalizedThreadID = (float) _ThreadID.x / (float) (ParticleBufferSize - 1); // 각 쓰레드 ID를 전체 파티클 개수로 나눠 0-1로 정규화된 쓰레드ID 값을 얻음
                 
                     float BoxRange = 90.f; // 임의의 범위
+                    
                     float3 vRandom = GetRandom(NoiseTex, NormalizedThreadID); // NoiseTexture로 랜덤값 받아오기
+                    float3 vRandom1 = GetRandom(NoiseTex, (float) (_ThreadID.x + 1) / (float) (ParticleBufferSize - 1)); // NormalizedThreadID를 조금 변형
+                    float3 vRandom2 = GetRandom(NoiseTex, (float) (_ThreadID.x + 2) / (float) (ParticleBufferSize - 1)); // NormalizedThreadID를 조금 변형
+                    
                     float3 vRandomPos = (float3) 0.f;
                 
                     // 임의의 박스 범위 안으로 들어올 수 있도록 함
@@ -63,9 +70,8 @@ void main( uint3 _ThreadID : SV_DispatchThreadID ) // _ThreadID : ParticleBuffer
                     Particle.vWorldScale = (ParticleModule[0].MaxSpawnScale - ParticleModule[0].MinSpawnScale) * vRandom.y + ParticleModule[0].MinSpawnScale;
                     Particle.vColor = ParticleModule[0].SpawnColor;
                     Particle.Age = 0.f;
-                    Particle.Life = (ParticleModule[0].MaxLife - ParticleModule[0].MinLife) * vRandom.z + ParticleModule[0].MinLife;
+                    Particle.Life = (ParticleModule[0].MaxLife - ParticleModule[0].MinLife) * vRandom1.z + ParticleModule[0].MinLife;
                     Particle.Active = 1;
-                    
                     break; // 성공한 쓰레드는 탈출
                     // 성공해서 break된 쓰레드는 또 아래의 각자 할 일을 함.
                 }

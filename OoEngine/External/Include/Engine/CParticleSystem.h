@@ -26,6 +26,7 @@ private:
     // Module
     tParticleModule             m_Module;
     CStructuredBuffer*          m_ModuleBuffer; // Module Data Buffer;
+    float                       m_BurstAccTime; // Burst 누적 시간
 
 public:
     void SetParticleTexture(Ptr<CTexture> _Texture) { m_ParticleTexture = _Texture; }

@@ -32,6 +32,7 @@ struct tParticle
     float3 vWorldRotation; // 회전값
 
     float4 vVelocity; // 속도
+    float3 vForce; // 힘
     float3 vColor; // 색상
 
     float Mass; // 질량
@@ -39,6 +40,8 @@ struct tParticle
     float NormalizedAge; // 정규화된 나이(비율?)
     float Life; // 수명
     int Active; // 활성화, 비활성화 여부
+    
+    int padding;
 };
 
 struct tSpawnCount
@@ -60,8 +63,18 @@ struct tParticleModule
 	
     float MinLife; // 최소 수명
     float MaxLife; // 최대 수명
+    
+    uint SpawnRangeShape; // 0 : Box, 1 : Sphere
+    float3 SpawnRangeShapeScale; // Box : side, Sphere : radius
+
+	// SPAWN_BURST
+    uint SpawnBurstCount;
+    uint SpawnBurstRepeat; // 반복할건지 말건지
+    float SpawnBurstInterval; // 반복한다면, 주기
 
 	// Module ON,OFF 기능 담음
-    int enabled[1];
+    int enabled[7];
+    
+    int padding[3];
 };
 #endif
