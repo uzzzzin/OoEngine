@@ -68,14 +68,22 @@ void main( uint3 _ThreadID : SV_DispatchThreadID ) // _ThreadID : ParticleBuffer
                     }
                     else if (1 == ParticleModule[0].SpawnRangeShape) // 1 : Sphere
                     {
-                        float radius = ParticleModule[0].SpawnRangeShapeScale.x;
+                        //float radius = ParticleModule[0].SpawnRangeShapeScale.x;
+                        //float3 dir = normalize(vRandom2 - 0.5); // -0.5해서 원점으로 기준을 옮김.
+                        //float r = radius * pow(vRandom2.x, 1.f / 3.f); // 균일한 원형 분포를 위해 세제곱근 적용
+                        //vSpawnPos = dir * r; // 방향 * 크기
                         
-                        float3 dir = normalize(vRandom2 - 0.5); // -0.5해서 원점으로 기준을 옮김.
-                        float r = radius * pow(vRandom2.x, 1.f / 3.f); // 균일한 원형 분포를 위해 세제곱근 적용
-                        vSpawnPos = dir * r; // 방향 * 크기
+                        float radius = ParticleModule[0].SpawnRangeShapeScale.x;
+                        float blockRadius = ParticleModule[0].SpawnBlockRangeShapeScale.x;
+                        float aliveRange = radius - blockRadius;
+                            
+                        float3 dir = normalize(vRandom2 - 0.5); 
+                        float r = aliveRange * pow(vRandom2.x, 1.f / 3.f); 
+                        vSpawnPos = dir * r + dir * blockRadius;
                     }
     
-                    Particle.vLocalPos = vSpawnPos;
+                    Particle.
+                        vLocalPos = vSpawnPos;
                     Particle.vWorldPos = Particle.vLocalPos + ParticleGOPos.xyz;
                     Particle.vWorldScale = (ParticleModule[0].MaxSpawnScale - ParticleModule[0].MinSpawnScale) * vRandom.y + ParticleModule[0].MinSpawnScale;
                     Particle.vColor = ParticleModule[0].SpawnColor;

@@ -64,10 +64,8 @@ struct tParticleModule
     float MinLife; // 최소 수명
     float MaxLife; // 최대 수명
     
-    uint SpawnRangeShape; // 0 : Box, 1 : Sphere
+    uint SpawnRangeShape; // Block Shape도 동일, 0 : Box, 1 : Sphere
     float3 SpawnRangeShapeScale; // Box : side, Sphere : radius
-    
-    uint SpawnBlockRangeShape; // 해당 범위만 Spawn이 진행되지 않음. 0 : Box, 1 : Sphere 
     float3 SpawnBlockRangeShapeScale; // Box : side, Sphere : radius
 
 	// SPAWN_BURST
@@ -83,6 +81,6 @@ struct tParticleModule
 	// Module ON,OFF 기능 담음
     int enabled[7];
     
-    int padding[2];
+    int padding[3];
 };
 #endif

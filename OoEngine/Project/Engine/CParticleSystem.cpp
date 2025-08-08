@@ -40,8 +40,9 @@ CParticleSystem::CParticleSystem()
 	m_Module.MaxLife = 4.f;
 	m_Module.MinSpawnScale = Vec4(5.f, 5.f, 5.f, 1.f);
 	m_Module.MaxSpawnScale = Vec4(15.f, 15.f, 15.f, 1.f);
-	m_Module.SpawnRangeShape = 0;
-	m_Module.SpawnRangeShapeScale = Vec3(50.f, 50.f, 50.f);
+	m_Module.SpawnRangeShape = 1;
+	m_Module.SpawnRangeShapeScale = Vec3(200.f, 50.f, 50.f);
+	m_Module.SpawnBlockRangeShapeScale = Vec3(190.f, 90.f, 90.f);
 
 	// Spawn Burst Module
 	m_Module.enabled[(UINT)PARTICLE_MODULE::SPAWN_BURST] = true;
