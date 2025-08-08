@@ -201,7 +201,7 @@ enum class PARTICLE_MODULE
 	SPAWN_BURST,
 	ADD_VELOCITY, // : 입자가 생성 시점에 속도를 일정량 주고 시작하는 모듈
 	SCALE, // : 남은 생존 기간(수명)에 따라 Start 크기에서 End 크기로 점점 변하는 모듈
-	DRAG, 
+	DRAG, // : 일정 Age까지 감속하는 모듈
 	RENDER,
 	NOISE_FORCE,
 

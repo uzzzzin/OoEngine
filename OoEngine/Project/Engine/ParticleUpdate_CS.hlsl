@@ -11,6 +11,7 @@
 #define Module_SpawnBurst ParticleModule[0].enabled[1]
 #define Module_AddVelocity ParticleModule[0].enabled[2]
 #define Module_Scale ParticleModule[0].enabled[3]
+#define Module_Drag ParticleModule[0].enabled[4]
 // -----------------------------------------
 
 [numthreads(32, 1, 1)]
@@ -145,6 +146,34 @@ void main( uint3 _ThreadID : SV_DispatchThreadID ) // _ThreadID : ParticleBuffer
             Particle.vWorldCurScale = ((ParticleModule[0].EndScale - ParticleModule[0].StartScale) * Particle.NormalizedAge + ParticleModule[0].StartScale) * Particle.vWorldInitScale;
         }
         
+        // Drag 모듈 적용
+        if (Module_Drag)
+        {    
+            if(ParticleModule[0].EndNormalizedAge > Particle.NormalizedAge)
+            {
+                // 현재 속도로부터 목표 속도(LimitSpeed)까지,
+                // 남은 정규화 Age(0~1) 구간 동안 변화해야 하는 속도 비율(기울기) 계산 (증분 방식)
+                float speedPerAge = (ParticleModule[0].LimitSpeed - length(Particle.vVelocity)) / // (목적 속력 - 현재 속력) / (목적 NA - 현재 NA)
+                                    (ParticleModule[0].EndNormalizedAge - Particle.NormalizedAge);
+            
+                // 이번 프레임이 차지하는 정규화 Age 증가량(ΔAge) 계산
+                float normalizedDT = g_dt / Particle.Life;
+            
+                // 현재 속도에서 이번 프레임 변화량(기울기 × ΔAge)만큼 더하여 새 속도 계산
+                float newSpeed = length(Particle.vVelocity) + (speedPerAge * normalizedDT);
+            
+                Particle.vVelocity = normalize(Particle.vVelocity) * newSpeed; // 갱신된 속도로 변경
+            }
+            else
+            {
+                if (length(Particle.vVelocity) > ParticleModule[0].LimitSpeed) 
+                {
+                    // 현재 속력이 limit보다 길다면, 강제로 속도 찍어 누르기
+                    Particle.vVelocity = normalize(Particle.vVelocity) * ParticleModule[0].LimitSpeed;
+                }
+            }
+        }
+  
         Particle.Age += g_dt;
         Particle.NormalizedAge = Particle.Age / Particle.Life;
         if (Particle.Age >= Particle.Life)

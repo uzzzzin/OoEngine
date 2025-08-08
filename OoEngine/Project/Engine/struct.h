@@ -164,6 +164,12 @@ struct tParticleModule
 	float StartScale; // 초기 크기의 비율값(배수)
 	float EndScale; // 소멸할 때 크기의 비율값(배수)
 
+	// DRAG
+	float EndNormalizedAge; // 감속이 끝나는 시점의 Normalized Age, 값이 작을 수록 빠른 limit
+	float LimitSpeed; // 감속이 끝나는 시점의 Speed
+
 	// Module ON,OFF 기능 담음
 	int enabled[(UINT)PARTICLE_MODULE::END]; // 7
+
+	int padding[2];
 };

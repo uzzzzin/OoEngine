@@ -37,7 +37,7 @@ CParticleSystem::CParticleSystem()
 	m_Module.SpawnRate = 100;
 	m_Module.SpawnColor = Vec4(1.f, 1.f, 1.f, 1.f);
 	m_Module.MinLife = 1.f;
-	m_Module.MaxLife = 4.f;
+	m_Module.MaxLife = 3.f;
 	m_Module.MinSpawnScale = Vec4(5.f, 5.f, 5.f, 1.f);
 	m_Module.MaxSpawnScale = Vec4(15.f, 15.f, 15.f, 1.f);
 	m_Module.SpawnRangeShape = 1;
@@ -58,9 +58,15 @@ CParticleSystem::CParticleSystem()
 	m_Module.AddMaxSpeed = 1000;
 
 	// Scale Module
-	m_Module.enabled[(UINT)PARTICLE_MODULE::SCALE] = true;
+	m_Module.enabled[(UINT)PARTICLE_MODULE::SCALE] = false;
 	m_Module.StartScale = 1.f;
 	m_Module.EndScale = 20.f;
+
+	// Drag Module
+	m_Module.enabled[(UINT)PARTICLE_MODULE::DRAG] = true;
+	m_Module.EndNormalizedAge = 0.5f;
+	m_Module.LimitSpeed = 0.f;
+
 	// Module 구조화 버퍼 생성
 	m_ModuleBuffer = new CStructuredBuffer;
 	m_ModuleBuffer->Create(sizeof(tParticleModule), 1, SB_TYPE::READ_WRITE, true, &m_Module);
