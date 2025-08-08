@@ -34,7 +34,7 @@ CParticleSystem::CParticleSystem()
 	//! Module 초기값 데이터 설정
 	// Spawn Module
 	m_Module.enabled[(UINT)PARTICLE_MODULE::SPAWN] = true;
-	m_Module.SpawnRate = 4;
+	m_Module.SpawnRate = 100;
 	m_Module.SpawnColor = Vec4(1.f, 1.f, 1.f, 1.f);
 	m_Module.MinLife = 1.f;
 	m_Module.MaxLife = 4.f;
@@ -42,13 +42,20 @@ CParticleSystem::CParticleSystem()
 	m_Module.MaxSpawnScale = Vec4(15.f, 15.f, 15.f, 1.f);
 	m_Module.SpawnRangeShape = 1;
 	m_Module.SpawnRangeShapeScale = Vec3(200.f, 50.f, 50.f);
-	m_Module.SpawnBlockRangeShapeScale = Vec3(190.f, 90.f, 90.f);
+	m_Module.SpawnBlockRangeShapeScale = Vec3(0, 90.f, 90.f);
 
 	// Spawn Burst Module
-	m_Module.enabled[(UINT)PARTICLE_MODULE::SPAWN_BURST] = true;
+	m_Module.enabled[(UINT)PARTICLE_MODULE::SPAWN_BURST] = false;
 	m_Module.SpawnBurstRepeat = true;
 	m_Module.SpawnBurstCount = 100;
 	m_Module.SpawnBurstInterval = 2.f;
+
+	// Add Velocity Module
+	m_Module.enabled[(UINT)PARTICLE_MODULE::ADD_VELOCITY] = true;
+	m_Module.AddVelocityType = 3;
+	m_Module.AddVelocityFixedDir = Vec3(1.f , 0.f, 0.f);
+	m_Module.AddMinSpeed = 100;
+	m_Module.AddMaxSpeed = 1000;
 
 	// Module 구조화 버퍼 생성
 	m_ModuleBuffer = new CStructuredBuffer;

@@ -9,6 +9,7 @@
 
 #define Module_Spawn ParticleModule[0].enabled[0]
 #define Module_SpawnBurst ParticleModule[0].enabled[1]
+#define Module_AddVelocity ParticleModule[0].enabled[2]
 // -----------------------------------------
 
 [numthreads(32, 1, 1)]
@@ -24,7 +25,7 @@ void main( uint3 _ThreadID : SV_DispatchThreadID ) // _ThreadID : ParticleBuffer
   
     if (0 == Particle.Active)
     {
-        if (Module_Spawn || Module_SpawnBurst)
+        if (Module_Spawn || Module_SpawnBurst) // Spawn Module, SpawnBurst Module
         {   
             int CurSpawnCount = SpawnCount; // 이번 틱에서 활성화 가능한 파티클 수
         
@@ -61,6 +62,7 @@ void main( uint3 _ThreadID : SV_DispatchThreadID ) // _ThreadID : ParticleBuffer
                     //float BoxRange = 90.f; // 임의의 범위
                     if (0 == ParticleModule[0].SpawnRangeShape) // 0 : Box
                     {
+                        //TODO: SpawnBlockRangeShapeScale크기의 Box만큼을 제외하고 Particle Spawn 될 수 있도록 추후 변경
                         // 박스 범위 안으로 들어올 수 있도록 함
                         vSpawnPos.x = vRandom.x * ParticleModule[0].SpawnRangeShapeScale.x - (ParticleModule[0].SpawnRangeShapeScale.x / 2.f);
                         vSpawnPos.y = vRandom.y * ParticleModule[0].SpawnRangeShapeScale.y - (ParticleModule[0].SpawnRangeShapeScale.y / 2.f);
@@ -81,9 +83,32 @@ void main( uint3 _ThreadID : SV_DispatchThreadID ) // _ThreadID : ParticleBuffer
                         float r = aliveRange * pow(vRandom2.x, 1.f / 3.f); 
                         vSpawnPos = dir * r + dir * blockRadius;
                     }
-    
-                    Particle.
-                        vLocalPos = vSpawnPos;
+                    
+                    // Add Velocity Module
+                    Particle.vVelocity = (float4) 0.f;
+                    if (Module_AddVelocity)
+                    {
+                        float speed = ParticleModule[0].AddMinSpeed + (ParticleModule[0].AddMaxSpeed - ParticleModule[0].AddMinSpeed) * vRandom2.x;
+                        
+                        if (0 == ParticleModule[0].AddVelocityType) // Random
+                        {
+                            Particle.vVelocity = normalize(vRandom - 0.5f) * speed;
+                        }
+                        else if (1 == ParticleModule[0].AddVelocityType) // FromCenter
+                        {
+                            Particle.vVelocity = normalize(vSpawnPos) * speed;
+                        }
+                        else if (2 == ParticleModule[0].AddVelocityType) // ToCenter
+                        {
+                            Particle.vVelocity = -normalize(vSpawnPos) * speed;
+                        }
+                        else // 3 == (ParticleModule[0].AddVelocityType) FixedDir
+                        {
+                            Particle.vVelocity = normalize(ParticleModule[0].AddVelocityFixedDir) * speed;
+                        }
+                    }
+
+                    Particle.vLocalPos = vSpawnPos;
                     Particle.vWorldPos = Particle.vLocalPos + ParticleGOPos.xyz;
                     Particle.vWorldScale = (ParticleModule[0].MaxSpawnScale - ParticleModule[0].MinSpawnScale) * vRandom.y + ParticleModule[0].MinSpawnScale;
                     Particle.vColor = ParticleModule[0].SpawnColor;
@@ -108,7 +133,8 @@ void main( uint3 _ThreadID : SV_DispatchThreadID ) // _ThreadID : ParticleBuffer
     }
     else// true == Particle.Active --> tick돌아야 함
     {
-      //  Particle.vWorldPos.y += 50.f * g_dt;
+        Particle.vWorldPos += Particle.vVelocity * g_dt;
+        
         Particle.Age += g_dt;
         if (Particle.Age >= Particle.Life)
         {

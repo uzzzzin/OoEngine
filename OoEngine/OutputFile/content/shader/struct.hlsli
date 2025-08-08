@@ -31,7 +31,7 @@ struct tParticle
     float3 vWorldScale; // 크기
     float3 vWorldRotation; // 회전값
 
-    float4 vVelocity; // 속도
+    float3 vVelocity; // 속도
     float3 vForce; // 힘
     float3 vColor; // 색상
 
@@ -41,7 +41,7 @@ struct tParticle
     float Life; // 수명
     int Active; // 활성화, 비활성화 여부
     
-    int padding;
+    int padding[2];
 };
 
 struct tSpawnCount
@@ -76,11 +76,12 @@ struct tParticleModule
     // ADD_VELOCITY
     uint AddVelocityType; // 0 : Random, 1 : FromCenter, 2 : ToCenter, 3 : Fixed
     float3 AddVelocityFixedDir; // Type-Fixed
-    float AddSpeed;
+    float AddMinSpeed; // 초기에 적용할 속력의 최소
+    float AddMaxSpeed; // 초기에 적용할 속력의 최대
 
 	// Module ON,OFF 기능 담음
     int enabled[7];
     
-    int padding[3];
+    int padding[2];
 };
 #endif
