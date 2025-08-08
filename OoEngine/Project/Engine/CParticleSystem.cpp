@@ -57,6 +57,10 @@ CParticleSystem::CParticleSystem()
 	m_Module.AddMinSpeed = 100;
 	m_Module.AddMaxSpeed = 1000;
 
+	// Scale Module
+	m_Module.enabled[(UINT)PARTICLE_MODULE::SCALE] = true;
+	m_Module.StartScale = 1.f;
+	m_Module.EndScale = 20.f;
 	// Module 구조화 버퍼 생성
 	m_ModuleBuffer = new CStructuredBuffer;
 	m_ModuleBuffer->Create(sizeof(tParticleModule), 1, SB_TYPE::READ_WRITE, true, &m_Module);

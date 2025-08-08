@@ -10,6 +10,7 @@
 #define Module_Spawn ParticleModule[0].enabled[0]
 #define Module_SpawnBurst ParticleModule[0].enabled[1]
 #define Module_AddVelocity ParticleModule[0].enabled[2]
+#define Module_Scale ParticleModule[0].enabled[3]
 // -----------------------------------------
 
 [numthreads(32, 1, 1)]
@@ -110,9 +111,10 @@ void main( uint3 _ThreadID : SV_DispatchThreadID ) // _ThreadID : ParticleBuffer
 
                     Particle.vLocalPos = vSpawnPos;
                     Particle.vWorldPos = Particle.vLocalPos + ParticleGOPos.xyz;
-                    Particle.vWorldScale = (ParticleModule[0].MaxSpawnScale - ParticleModule[0].MinSpawnScale) * vRandom.y + ParticleModule[0].MinSpawnScale;
+                    Particle.vWorldInitScale = (ParticleModule[0].MaxSpawnScale - ParticleModule[0].MinSpawnScale) * vRandom.y + ParticleModule[0].MinSpawnScale;
                     Particle.vColor = ParticleModule[0].SpawnColor;
                     Particle.Age = 0.f;
+                    Particle.NormalizedAge = 0.f;
                     Particle.Life = (ParticleModule[0].MaxLife - ParticleModule[0].MinLife) * vRandom1.z + ParticleModule[0].MinLife;
                     Particle.Active = 1;
                     break; // 성공한 쓰레드는 탈출
@@ -133,9 +135,18 @@ void main( uint3 _ThreadID : SV_DispatchThreadID ) // _ThreadID : ParticleBuffer
     }
     else// true == Particle.Active --> tick돌아야 함
     {
+        // Add_Velocity 모듈 적용
         Particle.vWorldPos += Particle.vVelocity * g_dt;
         
+        // Scale 모듈 적용
+        Particle.vWorldCurScale = Particle.vWorldInitScale;
+        if (Module_Scale)
+        {
+            Particle.vWorldCurScale = ((ParticleModule[0].EndScale - ParticleModule[0].StartScale) * Particle.NormalizedAge + ParticleModule[0].StartScale) * Particle.vWorldInitScale;
+        }
+        
         Particle.Age += g_dt;
+        Particle.NormalizedAge = Particle.Age / Particle.Life;
         if (Particle.Age >= Particle.Life)
         {
             Particle.Active = 0;

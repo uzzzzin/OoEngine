@@ -28,7 +28,8 @@ struct tParticle
 {
     float3 vLocalPos;
     float3 vWorldPos; // 위치
-    float3 vWorldScale; // 크기
+    float3 vWorldInitScale; // 초기 크기
+    float3 vWorldCurScale; // 현재 크기
     float3 vWorldRotation; // 회전값
 
     float3 vVelocity; // 속도
@@ -41,7 +42,7 @@ struct tParticle
     float Life; // 수명
     int Active; // 활성화, 비활성화 여부
     
-    int padding[2];
+    int padding[3];
 };
 
 struct tSpawnCount
@@ -78,10 +79,12 @@ struct tParticleModule
     float3 AddVelocityFixedDir; // Type-Fixed
     float AddMinSpeed; // 초기에 적용할 속력의 최소
     float AddMaxSpeed; // 초기에 적용할 속력의 최대
+    
+    // SCALE
+    float StartScale; // 초기 크기의 비율값(배수)
+    float EndScale; // 소멸할 때 크기의 비율값(배수)
 
 	// Module ON,OFF 기능 담음
     int enabled[7];
-    
-    int padding[2];
 };
 #endif
