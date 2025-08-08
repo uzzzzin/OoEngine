@@ -40,11 +40,13 @@ CParticleSystem::CParticleSystem()
 	m_Module.MaxLife = 4.f;
 	m_Module.MinSpawnScale = Vec4(5.f, 5.f, 5.f, 1.f);
 	m_Module.MaxSpawnScale = Vec4(15.f, 15.f, 15.f, 1.f);
+	m_Module.SpawnRangeShape = 0;
+	m_Module.SpawnRangeShapeScale = Vec3(50.f, 50.f, 50.f);
 
 	// Spawn Burst Module
 	m_Module.enabled[(UINT)PARTICLE_MODULE::SPAWN_BURST] = true;
 	m_Module.SpawnBurstRepeat = true;
-	m_Module.SpawnBurstCount = 30;
+	m_Module.SpawnBurstCount = 100;
 	m_Module.SpawnBurstInterval = 2.f;
 
 	// Module 구조화 버퍼 생성

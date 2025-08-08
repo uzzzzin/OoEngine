@@ -66,15 +66,23 @@ struct tParticleModule
     
     uint SpawnRangeShape; // 0 : Box, 1 : Sphere
     float3 SpawnRangeShapeScale; // Box : side, Sphere : radius
+    
+    uint SpawnBlockRangeShape; // 해당 범위만 Spawn이 진행되지 않음. 0 : Box, 1 : Sphere 
+    float3 SpawnBlockRangeShapeScale; // Box : side, Sphere : radius
 
 	// SPAWN_BURST
     uint SpawnBurstCount;
     uint SpawnBurstRepeat; // 반복할건지 말건지
     float SpawnBurstInterval; // 반복한다면, 주기
+    
+    // ADD_VELOCITY
+    uint AddVelocityType; // 0 : Random, 1 : FromCenter, 2 : ToCenter, 3 : Fixed
+    float3 AddVelocityFixedDir; // Type-Fixed
+    float AddSpeed;
 
 	// Module ON,OFF 기능 담음
     int enabled[7];
     
-    int padding[3];
+    int padding[2];
 };
 #endif

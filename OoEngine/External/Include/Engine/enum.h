@@ -199,7 +199,7 @@ enum class PARTICLE_MODULE
 {
 	SPAWN,
 	SPAWN_BURST,
-	ADD_VELOCITY,
+	ADD_VELOCITY, // : 입자가 생성 시점에 속도를 일정량 주고 시작하는 모듈
 	SCALE,
 	DRAG, 
 	RENDER,

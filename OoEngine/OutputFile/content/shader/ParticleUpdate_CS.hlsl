@@ -51,21 +51,31 @@ void main( uint3 _ThreadID : SV_DispatchThreadID ) // _ThreadID : ParticleBuffer
                 if (CurSpawnCount == OriginValue) // 이 코드를 실행하면서도 쓰레드가 더 재빠르게 InterlockedExchange 함수 실행중
                 {
                     float NormalizedThreadID = (float) _ThreadID.x / (float) (ParticleBufferSize - 1); // 각 쓰레드 ID를 전체 파티클 개수로 나눠 0-1로 정규화된 쓰레드ID 값을 얻음
-                
-                    float BoxRange = 90.f; // 임의의 범위
-                    
+   
                     float3 vRandom = GetRandom(NoiseTex, NormalizedThreadID); // NoiseTexture로 랜덤값 받아오기
                     float3 vRandom1 = GetRandom(NoiseTex, (float) (_ThreadID.x + 1) / (float) (ParticleBufferSize - 1)); // NormalizedThreadID를 조금 변형
                     float3 vRandom2 = GetRandom(NoiseTex, (float) (_ThreadID.x + 2) / (float) (ParticleBufferSize - 1)); // NormalizedThreadID를 조금 변형
                     
-                    float3 vRandomPos = (float3) 0.f;
+                    float3 vSpawnPos = (float3) 0.f;
                 
-                    // 임의의 박스 범위 안으로 들어올 수 있도록 함
-                    vRandomPos.x = vRandom.x * BoxRange - (BoxRange / 2.f);
-                    vRandomPos.y = vRandom.y * BoxRange - (BoxRange / 2.f);
-                    vRandomPos.z = vRandom.z * BoxRange - (BoxRange / 2.f);
-                
-                    Particle.vLocalPos = vRandomPos;
+                    //float BoxRange = 90.f; // 임의의 범위
+                    if (0 == ParticleModule[0].SpawnRangeShape) // 0 : Box
+                    {
+                        // 박스 범위 안으로 들어올 수 있도록 함
+                        vSpawnPos.x = vRandom.x * ParticleModule[0].SpawnRangeShapeScale.x - (ParticleModule[0].SpawnRangeShapeScale.x / 2.f);
+                        vSpawnPos.y = vRandom.y * ParticleModule[0].SpawnRangeShapeScale.y - (ParticleModule[0].SpawnRangeShapeScale.y / 2.f);
+                        vSpawnPos.z = vRandom.z * ParticleModule[0].SpawnRangeShapeScale.z - (ParticleModule[0].SpawnRangeShapeScale.z / 2.f);
+                    }
+                    else if (1 == ParticleModule[0].SpawnRangeShape) // 1 : Sphere
+                    {
+                        float radius = ParticleModule[0].SpawnRangeShapeScale.x;
+                        
+                        float3 dir = normalize(vRandom2 - 0.5); // -0.5해서 원점으로 기준을 옮김.
+                        float r = radius * pow(vRandom2.x, 1.f / 3.f); // 균일한 원형 분포를 위해 세제곱근 적용
+                        vSpawnPos = dir * r; // 방향 * 크기
+                    }
+    
+                    Particle.vLocalPos = vSpawnPos;
                     Particle.vWorldPos = Particle.vLocalPos + ParticleGOPos.xyz;
                     Particle.vWorldScale = (ParticleModule[0].MaxSpawnScale - ParticleModule[0].MinSpawnScale) * vRandom.y + ParticleModule[0].MinSpawnScale;
                     Particle.vColor = ParticleModule[0].SpawnColor;

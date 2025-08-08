@@ -103,7 +103,7 @@ struct tLightInfo
 };
 
 
-struct tTileInfo
+struct tTileInfo //TODO 사이즈 조정 필요함
 {
 	UINT renderTileIdx; // 아틀라스의 몇번째 인덱스 부분을 렌더할건지
 	Vec3 vPadding;
@@ -147,13 +147,21 @@ struct tParticleModule
 	UINT SpawnRangeShape; // 0 : Box, 1 : Sphere
 	Vec3 SpawnRangeShapeScale; // Box : side, Sphere : radius
 
+	UINT SpawnBlockRangeShape; // 해당 범위만 Spawn이 진행되지 않음. 0 : Box, 1 : Sphere 
+	Vec3 SpawnBlockRangeShapeScale; // Box : side, Sphere : radius
+
 	// SPAWN_BURST
 	UINT SpawnBurstCount; // 한 번에 몇 개를 뿜을건지
 	UINT SpawnBurstRepeat; // 반복할건지 말건지
 	float SpawnBurstInterval; // 반복한다면, 주기
 
-	// Module ON,OFF 기능 담음
-	int enabled[(UINT)PARTICLE_MODULE::END];
+	// ADD_VELOCITY
+	UINT AddVelocityType; // 0 : Random, 1 : FromCenter, 2 : ToCenter, 3 : Fixed
+	Vec3 AddVelocityFixedDir; // Type-Fixed
+	float AddSpeed;
 
-	int padding[3];
+	// Module ON,OFF 기능 담음
+	int enabled[(UINT)PARTICLE_MODULE::END]; // 7
+
+	int padding[2];
 };
