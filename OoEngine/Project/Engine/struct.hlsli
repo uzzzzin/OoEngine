@@ -68,6 +68,8 @@ struct tParticleModule
     uint SpawnRangeShape; // Block Shape도 동일, 0 : Box, 1 : Sphere
     float3 SpawnRangeShapeScale; // Box : side, Sphere : radius
     float3 SpawnBlockRangeShapeScale; // Box : side, Sphere : radius
+    
+    uint SpaceType; // 0 : Local Space, 1 : World Space
 
 	// SPAWN_BURST
     uint SpawnBurstCount;
@@ -91,6 +93,6 @@ struct tParticleModule
 	// Module ON,OFF 기능 담음
     int enabled[7];
     
-    int padding[2];
+    int padding;
 };
 #endif

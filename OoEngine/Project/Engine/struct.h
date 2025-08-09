@@ -149,6 +149,8 @@ struct tParticleModule
 	Vec3 SpawnRangeShapeScale; // Box : side, Sphere : radius
 	Vec3 SpawnBlockRangeShapeScale; // Box : side, Sphere : radius
 
+	UINT SpaceType; // 0 : Local Space(GO따라감), 1 : World Space
+
 	// SPAWN_BURST
 	UINT SpawnBurstCount; // 한 번에 몇 개를 뿜을건지
 	UINT SpawnBurstRepeat; // 반복할건지 말건지
@@ -171,5 +173,5 @@ struct tParticleModule
 	// Module ON,OFF 기능 담음
 	int enabled[(UINT)PARTICLE_MODULE::END]; // 7
 
-	int padding[2];
+	int padding;
 };

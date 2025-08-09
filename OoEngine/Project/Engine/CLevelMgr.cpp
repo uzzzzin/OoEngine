@@ -243,6 +243,7 @@ void CLevelMgr::init()
 	pParticleObj->SetName(L"ParticleObj");
 	pParticleObj->AddComponent(new CTransform);
 	pParticleObj->AddComponent(new CParticleSystem);
+	pParticleObj->AddComponent(new CPlayerScript);
 
 	pParticleObj->Transform()->SetRelativePos(Vec3(0, 200.f, 500.f));
 	pParticleObj->ParticleSystem()->SetParticleTexture(CAssetMgr::GetInst()->Load<CTexture>(L"alphaCircle.png", L"texture\\alphaCircle.png"));

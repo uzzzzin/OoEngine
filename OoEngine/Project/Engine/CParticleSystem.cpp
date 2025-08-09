@@ -8,6 +8,7 @@
 #include "CTimeMgr.h"
 #include "components.h"
 
+
 CParticleSystem::CParticleSystem()
 	: CRenderComponent(COMPONENT_TYPE::PARTICLESYSTEM)
 	, m_ParticleBuffer(nullptr)
@@ -34,18 +35,19 @@ CParticleSystem::CParticleSystem()
 	//! Module 초기값 데이터 설정
 	// Spawn Module
 	m_Module.enabled[(UINT)PARTICLE_MODULE::SPAWN] = true;
-	m_Module.SpawnRate = 100;
+	m_Module.SpawnRate = 500;
 	m_Module.SpawnColor = Vec4(1.f, 1.f, 1.f, 1.f);
 	m_Module.MinLife = 1.f;
-	m_Module.MaxLife = 3.f;
+	m_Module.MaxLife = 5.f;
 	m_Module.MinSpawnScale = Vec4(5.f, 5.f, 5.f, 1.f);
 	m_Module.MaxSpawnScale = Vec4(15.f, 15.f, 15.f, 1.f);
 	m_Module.SpawnRangeShape = 1;
-	m_Module.SpawnRangeShapeScale = Vec3(200.f, 50.f, 50.f);
+	m_Module.SpawnRangeShapeScale = Vec3(50.f, 50.f, 50.f);
 	m_Module.SpawnBlockRangeShapeScale = Vec3(0, 90.f, 90.f);
+	m_Module.SpaceType = 1;
 
 	// Spawn Burst Module
-	m_Module.enabled[(UINT)PARTICLE_MODULE::SPAWN_BURST] = false;
+	m_Module.enabled[(UINT)PARTICLE_MODULE::SPAWN_BURST] = true;
 	m_Module.SpawnBurstRepeat = true;
 	m_Module.SpawnBurstCount = 100;
 	m_Module.SpawnBurstInterval = 2.f;
@@ -53,14 +55,14 @@ CParticleSystem::CParticleSystem()
 	// Add Velocity Module
 	m_Module.enabled[(UINT)PARTICLE_MODULE::ADD_VELOCITY] = true;
 	m_Module.AddVelocityType = 3;
-	m_Module.AddVelocityFixedDir = Vec3(1.f , 0.f, 0.f);
+	m_Module.AddVelocityFixedDir = Vec3(0.f , -1.f, 0.f);
 	m_Module.AddMinSpeed = 100;
 	m_Module.AddMaxSpeed = 1000;
 
 	// Scale Module
-	m_Module.enabled[(UINT)PARTICLE_MODULE::SCALE] = false;
+	m_Module.enabled[(UINT)PARTICLE_MODULE::SCALE] = true;
 	m_Module.StartScale = 1.f;
-	m_Module.EndScale = 20.f;
+	m_Module.EndScale = 5.f;
 
 	// Drag Module
 	m_Module.enabled[(UINT)PARTICLE_MODULE::DRAG] = true;

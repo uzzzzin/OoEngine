@@ -136,9 +136,23 @@ void main( uint3 _ThreadID : SV_DispatchThreadID ) // _ThreadID : ParticleBuffer
     }
     else// true == Particle.Active --> tick돌아야 함
     {
-        // Add_Velocity 모듈 적용
-        Particle.vWorldPos += Particle.vVelocity * g_dt;
-        
+        // 파티클 SpaceType에 따른 위치 계산
+        if (0 == ParticleModule[0].SpaceType)
+        {
+            // 0 : LocalSpace
+            // Add_Velocity 모듈 적용한 값이 LocalPos.
+            Particle.vLocalPos += Particle.vVelocity * g_dt;
+            
+            // WorldPos는 본체 GO의 Position을 더해 GO를 따라다닐 수 있도록 함.
+            Particle.vWorldPos = ParticleGOPos.xyz + Particle.vLocalPos;
+        }
+        else
+        {
+             // 1 : WorldSpace
+            // Add_Velocity 모듈 적용한 값이 그냥 WorldPos.
+            Particle.vWorldPos += Particle.vVelocity * g_dt;
+        }
+             
         // Scale 모듈 적용
         Particle.vWorldCurScale = Particle.vWorldInitScale;
         if (Module_Scale)
