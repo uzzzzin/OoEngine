@@ -13,6 +13,7 @@
 #define Module_Scale ParticleModule[0].enabled[3]
 #define Module_Drag ParticleModule[0].enabled[4]
 #define Module_NoiseForce ParticleModule[0].enabled[5]
+#define Module_Render ParticleModule[0].enabled[6]
 // -----------------------------------------
 
 [numthreads(32, 1, 1)]
@@ -217,6 +218,20 @@ void main( uint3 _ThreadID : SV_DispatchThreadID ) // _ThreadID : ParticleBuffer
                     // 현재 속력이 limit보다 길다면, 강제로 속도 찍어 누르기
                     Particle.vVelocity = normalize(Particle.vVelocity) * ParticleModule[0].LimitSpeed;
                 }
+            }
+        }
+        
+        if (Module_Render)
+        {
+            // Spawn 색상과 End 색상의 차를 NormalizedAge의 비율만큼만 기존 Spawn 색상에 더함.
+            Particle.vColor.rgb = (ParticleModule[0].EndColor - ParticleModule[0].SpawnColor.rgb)
+                                    * Particle.NormalizedAge + ParticleModule[0].SpawnColor.rgb;
+            
+            if (ParticleModule[0].AlphaFade)
+            {
+                // Particle의 현재와 시작할 때의 NormalizedAge를 빼고, AlphaFade가 진행되는 기간?만큼을 나누어 줌. 이 값을 전체에서 뺌.
+                Particle.vColor.a = saturate(1 - (Particle.NormalizedAge - ParticleModule[0].AlphaFadeStartNormalizedAge)
+                                                / (1 - ParticleModule[0].AlphaFadeStartNormalizedAge));
             }
         }
   

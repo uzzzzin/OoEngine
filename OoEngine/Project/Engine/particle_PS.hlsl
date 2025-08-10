@@ -9,7 +9,7 @@ float4 main(GS_PARTICLE_OUT _in) : SV_TARGET
     if (g_btex_0)
     {
         vOutColor = g_tex_0.Sample(g_sam_1, _in.vUV); 
-        vOutColor.rgb *= ParticleBuffer[_in.InstID].vColor;
+        vOutColor *= ParticleBuffer[_in.InstID].vColor;
     }
     else
     {

@@ -74,6 +74,12 @@ CParticleSystem::CParticleSystem()
 	m_Module.NoiseForceInterval = 0.5f;
 	m_Module.NoiseForcePower = 20.f;
 
+	// Render Module
+	m_Module.enabled[(UINT)PARTICLE_MODULE::RENDER] = true;
+	m_Module.EndColor = Vec3(1.f, 0.f, 0.f);
+	m_Module.AlphaFade = true;
+	m_Module.AlphaFadeStartNormalizedAge = 0.7f;
+
 	// Module 구조화 버퍼 생성
 	m_ModuleBuffer = new CStructuredBuffer;
 	m_ModuleBuffer->Create(sizeof(tParticleModule), 1, SB_TYPE::READ_WRITE, true, &m_Module);

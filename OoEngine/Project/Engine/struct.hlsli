@@ -34,7 +34,7 @@ struct tParticle
 
     float3 vVelocity; // 속도
     float3 vForce; // 힘
-    float3 vColor; // 색상
+    float4 vColor; // 색상
 
     float Mass; // 질량
     float Age; // 현재 나이 (얼마나 살아왔는지)
@@ -45,7 +45,7 @@ struct tParticle
     float3 NoiseForceDir; // NoiseForce를 줄 랜덤 방향값
     float NoiseForceAccTime; // NoiseForce 시간(텀)에 도달할 때 까지의 누적 시간
 
-    int padding[3];
+    int padding[2];
 };
 
 struct tSpawnCount
@@ -97,9 +97,14 @@ struct tParticleModule
     float NoiseForceInterval; // NoiseForce 힘을 주는 간격(텀)
     float NoiseForcePower; // NoiseForce 힘을 얼마나 줄건지
 
+    // RENDER
+    float3 EndColor; // 소멸 시점의 컬러
+    uint AlphaFade; // 0 : OFF, 1 : Normalized Age를 기준으로 한 Alpha값 FadeOut
+    float AlphaFadeStartNormalizedAge; // FadeOut이 시작하는 시점의 Normalized Age
+    
 	// Module ON,OFF 기능 담음
     int enabled[7];
     
-    int padding[3];
+    int padding[2];
 };
 #endif
