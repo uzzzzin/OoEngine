@@ -12,6 +12,7 @@
 #define Module_AddVelocity ParticleModule[0].enabled[2]
 #define Module_Scale ParticleModule[0].enabled[3]
 #define Module_Drag ParticleModule[0].enabled[4]
+#define Module_NoiseForce ParticleModule[0].enabled[5]
 // -----------------------------------------
 
 [numthreads(32, 1, 1)]
@@ -115,9 +116,13 @@ void main( uint3 _ThreadID : SV_DispatchThreadID ) // _ThreadID : ParticleBuffer
                     Particle.vWorldInitScale = (ParticleModule[0].MaxSpawnScale - ParticleModule[0].MinSpawnScale) * vRandom.y + ParticleModule[0].MinSpawnScale;
                     Particle.vColor = ParticleModule[0].SpawnColor;
                     Particle.Age = 0.f;
+                    Particle.Mass = 1.f;
                     Particle.NormalizedAge = 0.f;
                     Particle.Life = (ParticleModule[0].MaxLife - ParticleModule[0].MinLife) * vRandom1.z + ParticleModule[0].MinLife;
                     Particle.Active = 1;
+                    Particle.NoiseForceAccTime = 0.f;
+                    Particle.NoiseForceDir = normalize(GetRandom(NoiseTex, NormalizedThreadID) - 0.5f); // 랜덤 방향 미리 지정
+
                     break; // 성공한 쓰레드는 탈출
                     // 성공해서 break된 쓰레드는 또 아래의 각자 할 일을 함.
                 }
@@ -136,7 +141,34 @@ void main( uint3 _ThreadID : SV_DispatchThreadID ) // _ThreadID : ParticleBuffer
     }
     else// true == Particle.Active --> tick돌아야 함
     {
+        Particle.vForce = float3(0.f, 0.f, 0.f);
+        
+        // NoiseForce 모듈 적용
+        if(Module_NoiseForce)
+        {
+            if (Particle.NoiseForceAccTime >= ParticleModule[0].NoiseForceInterval)
+            {
+                // 넘친 DT를 살림.
+                Particle.NoiseForceAccTime -= ParticleModule[0].NoiseForceInterval;
+                
+                // 일정 시간마다 NoiseForce의 방향을 랜덤하게 구함
+                float NormalizedThreadID = (float) _ThreadID.x / (float) (ParticleBufferSize - 1); // 각 쓰레드 ID를 전체 파티클 개수로 나눠 0-1로 정규화된 쓰레드ID 값을 얻음
+                float3 Random = GetRandom(NoiseTex, NormalizedThreadID);
+                float3 Dir = normalize(Random - 0.5f);                
+                Particle.NoiseForceDir = Dir;
+            }
+
+            // 파티클에 힘 적용
+            Particle.vForce += Particle.NoiseForceDir * ParticleModule[0].NoiseForcePower;
+            Particle.NoiseForceAccTime += g_dt;
+        }
+        
+        // 힘에 따른 가속도 계산, 속도에 붙이기
+        float3 vAccel = Particle.vForce / Particle.Mass; // A=F/M     
+        Particle.vVelocity += vAccel * g_dt;
+        
         // 파티클 SpaceType에 따른 위치 계산
+        // Add Velocity 모듈 적용
         if (0 == ParticleModule[0].SpaceType)
         {
             // 0 : LocalSpace

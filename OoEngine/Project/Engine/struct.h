@@ -128,6 +128,9 @@ struct tParticle
 	float	Life;			// 수명
 	int		Active;			// 활성화, 비활성화 여부
 
+	Vec3	NoiseForceDir; // NoiseForce를 줄 랜덤 방향값
+	float   NoiseForceAccTime; // NoiseForce 시간(텀)에 도달할 때 까지의 누적 시간
+
 	int		padding[3];
 };
 
@@ -170,8 +173,12 @@ struct tParticleModule
 	float EndNormalizedAge; // 감속이 끝나는 시점의 Normalized Age, 값이 작을 수록 빠른 limit
 	float LimitSpeed; // 감속이 끝나는 시점의 Speed
 
+	// NOISE_FORCE
+	float NoiseForceInterval; // NoiseForce를 변경하는 시간 간격(텀)
+	float NoiseForcePower; // NoiseForce 힘을 얼마나 줄건지
+
 	// Module ON,OFF 기능 담음
 	int enabled[(UINT)PARTICLE_MODULE::END]; // 7
 
-	int padding;
+	int padding[3];
 };
