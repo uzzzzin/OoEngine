@@ -39,8 +39,8 @@ CParticleSystem::CParticleSystem()
 	m_Module.SpawnColor = Vec4(1.f, 1.f, 1.f, 1.f);
 	m_Module.MinLife = 1.f;
 	m_Module.MaxLife = 3.f;
-	m_Module.MinSpawnScale = Vec4(5.f, 5.f, 5.f, 1.f);
-	m_Module.MaxSpawnScale = Vec4(15.f, 15.f, 15.f, 1.f);
+	m_Module.MinSpawnScale = Vec4(40.f, 5.f, 5.f, 1.f);
+	m_Module.MaxSpawnScale = Vec4(50.f, 15.f, 15.f, 1.f);
 	m_Module.SpawnRangeShape = 1;
 	m_Module.SpawnRangeShapeScale = Vec3(100.f, 50.f, 50.f);
 	m_Module.SpawnBlockRangeShapeScale = Vec3(0, 90.f, 90.f);
@@ -53,11 +53,11 @@ CParticleSystem::CParticleSystem()
 	m_Module.SpawnBurstInterval = 2.f;
 
 	// Add Velocity Module
-	m_Module.enabled[(UINT)PARTICLE_MODULE::ADD_VELOCITY] = false;
-	m_Module.AddVelocityType = 3;
-	m_Module.AddVelocityFixedDir = Vec3(0.f , -1.f, 0.f);
+	m_Module.enabled[(UINT)PARTICLE_MODULE::ADD_VELOCITY] = true;
+	m_Module.AddVelocityType = 1;
+	m_Module.AddVelocityFixedDir = Vec3(1.f , 0.f, 0.f);
 	m_Module.AddMinSpeed = 100;
-	m_Module.AddMaxSpeed = 1000;
+	m_Module.AddMaxSpeed = 100;
 
 	// Scale Module
 	m_Module.enabled[(UINT)PARTICLE_MODULE::SCALE] = false;
@@ -70,7 +70,7 @@ CParticleSystem::CParticleSystem()
 	m_Module.LimitSpeed = 0.f;
 
 	// NoiseForce Module
-	m_Module.enabled[(UINT)PARTICLE_MODULE::NOISE_FORCE] = true;
+	m_Module.enabled[(UINT)PARTICLE_MODULE::NOISE_FORCE] = false;
 	m_Module.NoiseForceInterval = 0.5f;
 	m_Module.NoiseForcePower = 20.f;
 
@@ -79,6 +79,7 @@ CParticleSystem::CParticleSystem()
 	m_Module.EndColor = Vec3(1.f, 0.f, 0.f);
 	m_Module.AlphaFade = true;
 	m_Module.AlphaFadeStartNormalizedAge = 0.7f;
+	m_Module.VelocityAlignment = true;
 
 	// Module 구조화 버퍼 생성
 	m_ModuleBuffer = new CStructuredBuffer;
@@ -119,6 +120,7 @@ void CParticleSystem::finaltick()
 void CParticleSystem::render()
 {
 	m_ParticleBuffer->UpdateData(17);
+	m_ModuleBuffer->UpdateData(21);
 	Transform()->UpdateData();
 
 	GetMaterial()->SetTexParam(TEX_0, m_ParticleTexture);
@@ -126,6 +128,7 @@ void CParticleSystem::render()
 	GetMesh()->render_particle(m_ParticleCapacity);
 
 	m_ParticleBuffer->Clear_SRV();
+	m_ModuleBuffer->Clear_SRV();
 }
 
 void CParticleSystem::UpdateData()

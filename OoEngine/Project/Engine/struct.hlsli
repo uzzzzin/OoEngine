@@ -99,12 +99,15 @@ struct tParticleModule
 
     // RENDER
     float3 EndColor; // 소멸 시점의 컬러
+    
     uint AlphaFade; // 0 : OFF, 1 : Normalized Age를 기준으로 한 Alpha값 FadeOut
     float AlphaFadeStartNormalizedAge; // FadeOut이 시작하는 시점의 Normalized Age
     
+    uint VelocityAlignment; // 0 : OFF, 1 : ON, 속도 방향으로 회전을 시켜 움직이는 기능
+
 	// Module ON,OFF 기능 담음
     int enabled[7];
     
-    int padding[2];
+    int padding;
 };
 #endif

@@ -267,6 +267,7 @@ void CAssetMgr::CreateDefaultGraphicsShader()
 	pShader->CreateGeometryShader(L"particle_GS.hlsl", "main");
 
 	pShader->SetRSType(RS_TYPE::CULL_NONE);
+	//pShader->SetRSType(RS_TYPE::WIRE_FRAME);
 	pShader->SetDSType(DS_TYPE::NO_WRITE); // 파티클 자신은 깊이를 남기지 않을 것(기록 X), 렌더될 때 테스트는 진행
 	pShader->SetBSType(BS_TYPE::ALPHA_BLEND);
 	pShader->SetDomain(SHADER_DOMAIN::DOMAIN_TRANSPARENT);
