@@ -37,13 +37,16 @@ void main(point VS_PARTICLE_OUT _in[1], inout TriangleStream<GS_PARTICLE_OUT> _o
     output[2].vPosition = float4(Particle.vWorldCurScale.x * 0.5f, -Particle.vWorldCurScale.y * 0.5, 0.f, 0.f);
     output[3].vPosition = float4(-Particle.vWorldCurScale.x * 0.5f, -Particle.vWorldCurScale.y * 0.5, 0.f, 0.f);
     
+    // 파티클 속도 정렬 기능을 켰을 때
     if(ParticleModule[0].VelocityAlignment)
     {
+        // 파티클을 크로스 형태로 보이기 위해 추가 정점은 Y,Z 좌표를 바꾸어준다.
         output_cross[0].vPosition = float4(-Particle.vWorldCurScale.x * 0.5f, 0.f, Particle.vWorldCurScale.y * 0.5, 0.f);
         output_cross[1].vPosition = float4(Particle.vWorldCurScale.x * 0.5f, 0.f, Particle.vWorldCurScale.y * 0.5, 0.f);
         output_cross[2].vPosition = float4(Particle.vWorldCurScale.x * 0.5f, 0.f, -Particle.vWorldCurScale.y * 0.5, 0.f);
         output_cross[3].vPosition = float4(-Particle.vWorldCurScale.x * 0.5f, 0.f, -Particle.vWorldCurScale.y * 0.5, 0.f);
         
+        // ViewSpace 기준이기 때문에, ViewSpace에 파티클의 속도 방향을 적용시킨다.
         float3 Right = normalize(mul(float4(Particle.vVelocity, 0.f), g_matView).xyz);
         float3 Front = normalize(cross(Right, float3(0.f, 1.f, 0.f)));
         float3 Up = normalize(cross(Right, Front));
@@ -55,6 +58,7 @@ void main(point VS_PARTICLE_OUT _in[1], inout TriangleStream<GS_PARTICLE_OUT> _o
                 Up
             };
 
+        // 만들어진 회전 행렬을 정점에 적용한다.
         for (int i = 0; i < 4; ++i)
         {
             output[i].vPosition.xyz = mul(output[i].vPosition.xyz, vRotation);
@@ -63,6 +67,7 @@ void main(point VS_PARTICLE_OUT _in[1], inout TriangleStream<GS_PARTICLE_OUT> _o
 
     }
   
+    // 회전까지 적용한 정점을 viewPos 기준으로 이동시켜준다.
     for (int i = 0; i < 4; ++i)
     {
         output[i].vPosition += vViewPos;
@@ -87,12 +92,13 @@ void main(point VS_PARTICLE_OUT _in[1], inout TriangleStream<GS_PARTICLE_OUT> _o
     _outStream.Append(output[3]);
     _outStream.RestartStrip();
     
+    
     if(ParticleModule[0].VelocityAlignment)
     {
         for (int i = 0; i < 4; ++i)
         {
             output_cross[i].vPosition += vViewPos;
-            output_cross[i].vPosition = mul(output_cross[i].vPosition, g_matProj); // proj
+            output_cross[i].vPosition = mul(output_cross[i].vPosition, g_matProj);
         }
     
         output_cross[0].vUV = float2(0.f, 0.f);
@@ -102,7 +108,6 @@ void main(point VS_PARTICLE_OUT _in[1], inout TriangleStream<GS_PARTICLE_OUT> _o
     
         output_cross[0].InstID = output_cross[1].InstID = output_cross[2].InstID = output_cross[3].InstID = _in[0].InstID;
     
-        // 정점의 인덱스를 지정해서 넣어줌. (= IndexBuffer..?)
         _outStream.Append(output_cross[0]);
         _outStream.Append(output_cross[1]);
         _outStream.Append(output_cross[2]);

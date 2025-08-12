@@ -5,12 +5,12 @@
 #include "CDevice.h"
 #include "CStructuredBuffer.h"
 #include "CConstBuffer.h"
+#include "CAssetMgr.h"
 
 #include "CCamera.h"
 #include "CTransform.h"
 #include "CLight2D.h"
 
-#include "CAssetMgr.h"
 #include "CMeshRender.h"
 
 CRenderMgr::CRenderMgr()
@@ -32,6 +32,29 @@ CRenderMgr::~CRenderMgr()
 	{
 		delete m_Light2DBuffer;
 	}
+}
+
+void CRenderMgr::init()
+{
+	// RenderTarget Texture를 복사받아올 Texture 생성.
+	Vec2 Resolution = CDevice::GetInst()->GetRenderResolution();
+	m_RenderTargetCopyTex = CAssetMgr::GetInst()->CreateTexture(L"RenderTargetCopyTex", Resolution.x, Resolution.y,
+		DXGI_FORMAT_R8G8B8A8_UNORM, D3D11_BIND_SHADER_RESOURCE);
+
+	m_Light2DBuffer = new CStructuredBuffer;
+	m_Light2DBuffer->SetName(L"m_Light2DBuffer");
+	m_Light2DBuffer->Create(sizeof(tLightInfo), 1, SB_TYPE::READ_ONLY, true, nullptr);
+	//m_Light2DBuffer->UpdateData(14);
+
+	m_debugGO = new CGameObject;
+	m_debugGO->AddComponent(new CTransform);
+	m_debugGO->AddComponent(new CMeshRender);
+}
+
+void CRenderMgr::CopyRenderTargetTexture()
+{
+	Ptr<CTexture> srcTex = CAssetMgr::GetInst()->FindAsset<CTexture>(L"RenderTargetTex");
+	CONTEXT->CopyResource(m_RenderTargetCopyTex->GetTex2D().Get(), srcTex->GetTex2D().Get());
 }
 
 void CRenderMgr::RegisterCamera(CCamera* _Cam, int _Idx) // Idx로 들어온 것은 카메라 고유의 Priority

@@ -154,6 +154,9 @@
     <Filter Include="Shader Code\02. Render\3D\particle">
       <UniqueIdentifier>{edaca3ac-8302-4741-949a-99bd57a6b63d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Shader Code\02. Render\2D\PostProcess">
+      <UniqueIdentifier>{e68a9547-5bd5-49ca-ba0d-55ef3e9f4890}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -416,9 +419,6 @@
     <ClCompile Include="CRenderMgr.cpp">
       <Filter>04. Manager\Render Manager</Filter>
     </ClCompile>
-    <ClCompile Include="CRenderMgr_Init.cpp">
-      <Filter>04. Manager\Render Manager</Filter>
-    </ClCompile>
     <ClCompile Include="CCollider2D.cpp">
       <Filter>08. Component\02. Collider2D</Filter>
     </ClCompile>
@@ -489,6 +489,12 @@
     </FxCompile>
     <FxCompile Include="particle_GS.hlsl">
       <Filter>Shader Code\02. Render\3D\particle</Filter>
+    </FxCompile>
+    <FxCompile Include="PP_Distortion_VS.hlsl">
+      <Filter>Shader Code\02. Render\2D\PostProcess</Filter>
+    </FxCompile>
+    <FxCompile Include="PP_Distortion_PS.hlsl">
+      <Filter>Shader Code\02. Render\2D\PostProcess</Filter>
     </FxCompile>
   </ItemGroup>
   <ItemGroup>

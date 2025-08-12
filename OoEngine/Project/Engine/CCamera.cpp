@@ -87,23 +87,73 @@ void CCamera::render()
 	g_Transform.matProj = m_matProj;
 
 	// 렌더되기로 한 레이어 GO 구분 후, Domain에 따라 또 구별된 GO들의 렌더링 순서를 정렬해 렌더링해요.
-	render(m_vecOpaqueGO);
-	render(m_vecMaskedGO);
-	render(m_vecTransparentGO);
-	render(m_vecPostProcessGO);
+	render_opaque();
+	render_masked();
+	render_transparent();
+	render_postprocess();
 }
 
-void CCamera::render(vector<CGameObject*>& _vecGO)
+void CCamera::render_opaque()
 {
-	if (0 != _vecGO.size())
+	if (0 != m_vecOpaqueGO.size())
 	{
-		for (size_t i = 0; i < _vecGO.size(); ++i)
+		for (size_t i = 0; i < m_vecOpaqueGO.size(); ++i)
 		{
-			_vecGO[i]->render();
+			m_vecOpaqueGO[i]->render();
 		}
-		_vecGO.clear();
+		m_vecOpaqueGO.clear();
 	}
 }
+
+void CCamera::render_masked()
+{
+	if (0 != m_vecMaskedGO.size())
+	{
+		for (size_t i = 0; i < m_vecMaskedGO.size(); ++i)
+		{
+			m_vecMaskedGO[i]->render();
+		}
+		m_vecMaskedGO.clear();
+	}
+}
+
+void CCamera::render_transparent()
+{
+	if (0 != m_vecTransparentGO.size())
+	{
+		for (size_t i = 0; i < m_vecTransparentGO.size(); ++i)
+		{
+			m_vecTransparentGO[i]->render();
+		}
+		m_vecTransparentGO.clear();
+	}
+}
+
+void CCamera::render_postprocess()
+{
+	if (0 != m_vecPostProcessGO.size())
+	{
+		for (size_t i = 0; i < m_vecPostProcessGO.size(); ++i)
+		{
+			CRenderMgr::GetInst()->CopyRenderTargetTexture();
+			// 지금 프레임의 렌더 타겟 텍스쳐를 복사해온다.
+			m_vecPostProcessGO[i]->render();
+		}
+		m_vecPostProcessGO.clear();
+	}
+}
+
+//void CCamera::render(vector<CGameObject*>& _vecGO)
+//{
+//	if (0 != _vecGO.size())
+//	{
+//		for (size_t i = 0; i < _vecGO.size(); ++i)
+//		{
+//			_vecGO[i]->render();
+//		}
+//		_vecGO.clear();
+//	}
+//}
 
 void CCamera::SortGOByShaderDomain()
 {

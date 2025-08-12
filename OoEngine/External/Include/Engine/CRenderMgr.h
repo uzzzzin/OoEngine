@@ -1,6 +1,7 @@
 #pragma once
 #include "singleton.h"
 
+#include "CTexture.h"
 class CCamera;
 class CStructuredBuffer;
 class CLight2D;
@@ -21,6 +22,8 @@ private:
 	CGameObject*			m_debugGO;
 	bool                    m_debugOption;
 
+	Ptr<CTexture>			m_RenderTargetCopyTex;
+
 public:
 	void RegisterCamera(CCamera* _Cam, int _Idx);
 	int RegisterLight2D(CLight2D* _Light2D) // 리턴은 현재 등록된 광원의 인덱스
@@ -33,6 +36,8 @@ public:
 	void SetDebugOption(bool _OnOff) { m_debugOption = _OnOff; }
 
 	bool IsDebugOption() { return m_debugOption; }
+
+	void CopyRenderTargetTexture();
 
 public:
 	void init();

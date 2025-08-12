@@ -192,20 +192,20 @@ void CLevelMgr::init()
 	m_CurLevel->AddObject(pObj, L"UI", false);
 
 	// Test BackGround GO 积己
-	//CGameObject* pBGObj = new CGameObject;
-	//pBGObj->SetName(L"Background");
+	CGameObject* pBGObj = new CGameObject;
+	pBGObj->SetName(L"Background");
 
-	//pBGObj->AddComponent(new CTransform);
-	//pBGObj->AddComponent(new CMeshRender);
+	pBGObj->AddComponent(new CTransform);
+	pBGObj->AddComponent(new CMeshRender);
 
-	//pBGObj->Transform()->SetRelativePos(Vec3(0, 0.f, 501));
-	//pBGObj->Transform()->SetRelativeScale(Vec3(1920.f, 1080.f, 1.f));
+	pBGObj->Transform()->SetRelativePos(Vec3(0, 0.f, 501));
+	pBGObj->Transform()->SetRelativeScale(Vec3(1920.f, 1080.f, 1.f));
 
-	//pBGObj->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
-	//pBGObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"BackgroundMtrl"));
-	//pBGObj->MeshRender()->GetMaterial()->SetTexParam(TEX_0, CAssetMgr::GetInst()->Load<CTexture>(L"testBG.png", L"texture\\Background.jpg"));
+	pBGObj->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
+	pBGObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"BackgroundMtrl"));
+	pBGObj->MeshRender()->GetMaterial()->SetTexParam(TEX_0, CAssetMgr::GetInst()->Load<CTexture>(L"testBG.png", L"texture\\Background.jpg"));
 
-	//m_CurLevel->AddObject(pBGObj, L"Background");
+	m_CurLevel->AddObject(pBGObj, L"Background");
 
 	// Test TileMap GO 积己
 	CGameObject* pTileMapObj = new CGameObject;
@@ -224,31 +224,32 @@ void CLevelMgr::init()
 
 	m_CurLevel->AddObject(pTileMapObj, L"TileMap");
 
-	//! StructuredBuffer Test - Read/Write Buffer
-	//CStructuredBuffer* pTestSB = new CStructuredBuffer;
-	//pTestSB->Create(sizeof(tParticle), 1, SB_TYPE::READ_WRITE, true, nullptr);
-
-	//tParticle ptcle1 = {};
-	//ptcle1.Life = 5.f;
-	//ptcle1.vWorldPos = Vec3(1.f, 1.f, 1.f);
-	//pTestSB->SetData(&ptcle1);
-
-	//tParticle ptcle2 = {};
-	//pTestSB->GetData(&ptcle2);
-
-	//delete pTestSB;
-
 	// Test Particle GO 积己
-	CGameObject* pParticleObj = new CGameObject;
-	pParticleObj->SetName(L"ParticleObj");
-	pParticleObj->AddComponent(new CTransform);
-	pParticleObj->AddComponent(new CParticleSystem);
-	pParticleObj->AddComponent(new CPlayerScript);
+	//CGameObject* pParticleObj = new CGameObject;
+	//pParticleObj->SetName(L"ParticleObj");
+	//pParticleObj->AddComponent(new CTransform);
+	//pParticleObj->AddComponent(new CParticleSystem);
+	//pParticleObj->AddComponent(new CPlayerScript);
 
-	pParticleObj->Transform()->SetRelativePos(Vec3(0, 200.f, 500.f));
-	pParticleObj->ParticleSystem()->SetParticleTexture(CAssetMgr::GetInst()->Load<CTexture>(L"alphaCircle.png", L"texture\\alphaCircle.png"));
+	//pParticleObj->Transform()->SetRelativePos(Vec3(0, 200.f, 500.f));
+	//pParticleObj->ParticleSystem()->SetParticleTexture(CAssetMgr::GetInst()->Load<CTexture>(L"alphaCircle.png", L"texture\\alphaCircle.png"));
 
-	m_CurLevel->AddObject(pParticleObj, 0);
+	//m_CurLevel->AddObject(pParticleObj, 0);
+
+	// Test PostProcess GO 积己
+	CGameObject* pPostProcessGO = new CGameObject;
+	pPostProcessGO->SetName(L"pPostProcessGO");
+	pPostProcessGO->AddComponent(new CTransform);
+	pPostProcessGO->AddComponent(new CMeshRender);
+
+	pPostProcessGO->Transform()->SetRelativePos(Vec3(200, 200.f, 400.f));
+	pPostProcessGO->Transform()->SetRelativeScale(Vec3(100.f, 100.f, 1.f));
+
+	pPostProcessGO->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
+	pPostProcessGO->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"PP_DistortionMtrl"));
+	pPostProcessGO->MeshRender()->GetMaterial()->SetTexParam(TEX_0, CAssetMgr::GetInst()->FindAsset<CTexture>(L"RenderTargetCopyTex"));
+	m_CurLevel->AddObject(pPostProcessGO, 0);
+
 	//! Test Part End !
 
 	// Mgr Init 场郴绊 -> Level Begin

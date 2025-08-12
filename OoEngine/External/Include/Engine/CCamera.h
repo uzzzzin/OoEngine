@@ -71,7 +71,13 @@ public:
     void render();
 
 private:
-    void render(vector<CGameObject*>& _vecGO);
+    void render_opaque();
+    void render_masked();
+    void render_transparent();
+    void render_postprocess();
+
+private:
+    //void render(vector<CGameObject*>& _vecGO);
 
 public:
     CCamera();

@@ -35,12 +35,12 @@ CParticleSystem::CParticleSystem()
 	//! Module 초기값 데이터 설정
 	// Spawn Module
 	m_Module.enabled[(UINT)PARTICLE_MODULE::SPAWN] = true;
-	m_Module.SpawnRate = 10;
+	m_Module.SpawnRate = 100;
 	m_Module.SpawnColor = Vec4(1.f, 1.f, 1.f, 1.f);
 	m_Module.MinLife = 1.f;
 	m_Module.MaxLife = 3.f;
-	m_Module.MinSpawnScale = Vec4(40.f, 5.f, 5.f, 1.f);
-	m_Module.MaxSpawnScale = Vec4(50.f, 15.f, 15.f, 1.f);
+	m_Module.MinSpawnScale = Vec4(30.f, 5.f, 5.f, 1.f);
+	m_Module.MaxSpawnScale = Vec4(40.f, 10.f, 15.f, 1.f);
 	m_Module.SpawnRangeShape = 1;
 	m_Module.SpawnRangeShapeScale = Vec3(100.f, 50.f, 50.f);
 	m_Module.SpawnBlockRangeShapeScale = Vec3(0, 90.f, 90.f);
@@ -56,8 +56,8 @@ CParticleSystem::CParticleSystem()
 	m_Module.enabled[(UINT)PARTICLE_MODULE::ADD_VELOCITY] = true;
 	m_Module.AddVelocityType = 1;
 	m_Module.AddVelocityFixedDir = Vec3(1.f , 0.f, 0.f);
-	m_Module.AddMinSpeed = 100;
-	m_Module.AddMaxSpeed = 100;
+	m_Module.AddMinSpeed = 200;
+	m_Module.AddMaxSpeed = 500;
 
 	// Scale Module
 	m_Module.enabled[(UINT)PARTICLE_MODULE::SCALE] = false;
@@ -65,9 +65,9 @@ CParticleSystem::CParticleSystem()
 	m_Module.EndScale = 5.f;
 
 	// Drag Module
-	m_Module.enabled[(UINT)PARTICLE_MODULE::DRAG] = false;
-	m_Module.EndNormalizedAge = 0.5f;
-	m_Module.LimitSpeed = 0.f;
+	m_Module.enabled[(UINT)PARTICLE_MODULE::DRAG] = true;
+	m_Module.EndNormalizedAge = 0.8f;
+	m_Module.LimitSpeed = 10.f;
 
 	// NoiseForce Module
 	m_Module.enabled[(UINT)PARTICLE_MODULE::NOISE_FORCE] = false;
