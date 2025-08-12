@@ -248,6 +248,7 @@ void CLevelMgr::init()
 	pPostProcessGO->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
 	pPostProcessGO->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"PP_DistortionMtrl"));
 	pPostProcessGO->MeshRender()->GetMaterial()->SetTexParam(TEX_0, CAssetMgr::GetInst()->FindAsset<CTexture>(L"RenderTargetCopyTex"));
+	pPostProcessGO->MeshRender()->GetMaterial()->SetTexParam(TEX_1, CAssetMgr::GetInst()->Load<CTexture>(L"noise\\noise_04.png", L"texture\\noise\\noise_04.png"));
 	m_CurLevel->AddObject(pPostProcessGO, 0);
 
 	//! Test Part End !

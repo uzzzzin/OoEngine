@@ -69,5 +69,7 @@
   .\Project\Engine\registerBinding.hlsli
   .\Project\Engine\struct.hlsli
   4개 파일이 복사되었습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\PP_Distortion_PS.hlsl(33,13-56): warning X3206: implicit truncation of vector type
+  
   compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\PP_Distortion_PS.cso
   Engine.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\Engine_debug.lib

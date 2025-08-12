@@ -19,9 +19,23 @@ float4 main(VS_OUT _in) : SV_TARGET
     
     if (g_btex_0)
     {
-        vOutColor = g_tex_0.Sample(g_sam_0, _in.vUV);
-        vOutColor = (vOutColor.r + vOutColor.g + vOutColor.b) / 3.f;
-        //vOutColor.r *= 2.f;
+        // PS에 들어온 SV_Position은 픽셀 단위의 Screen좌표임.
+        // 전체 해상도에서 좌표를 나누면 Screen 어디에 위치해있는지 UV로의 비율을 알 수 있음.
+        float2 vScreenUV = _in.vPosition.xy / g_RenderResolution;
+        
+        float2 vOffsetUV = float2(0.f, 0.f);
+        
+        // Distortion 효과를 위한 NoiseTexture
+        if (g_btex_1)
+        {
+            _in.vUV.x += g_time * 0.1f;
+            
+            vOffsetUV = g_tex_1.Sample(g_sam_0, _in.vUV);
+            vOffsetUV -= 0.5f; // 원점으로 이동
+            vOffsetUV *= 0.1f; // 세기 조정
+        }
+        
+        vOutColor = g_tex_0.Sample(g_sam_0, vOffsetUV + vScreenUV);
     }
    
     return vOutColor;
