@@ -33,6 +33,7 @@ public:
         m_AccTime = 0;
         m_bFinish = false;
     }
+    void setAnimator(CAnimator2D* _Owner) { m_Animator = _Owner; }
 
 public:
     void finaltick();
@@ -43,7 +44,9 @@ public:
         Vec2 _vSliceSize, Vec2 _vLeftTop, Vec2 _vOffset, int _FrmCount, float _FPS);
 
 public:
+    CLONE(CAnim)
     CAnim();
+    CAnim(const CAnim& _Other);
     ~CAnim();
 };
 

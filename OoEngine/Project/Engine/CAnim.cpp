@@ -13,6 +13,17 @@ CAnim::CAnim()
 {
 }
 
+CAnim::CAnim(const CAnim& _Other)
+	: CEntity(_Other)
+	, m_Animator(nullptr)
+	, m_vecFrm(_Other.m_vecFrm)
+	, m_CurFrmIdx(_Other.m_CurFrmIdx)
+	, m_bFinish(_Other.m_bFinish)
+	, m_AtlasTex(_Other.m_AtlasTex)
+	, m_AccTime(_Other.m_AccTime)
+{
+}
+
 CAnim::~CAnim()
 {
 }

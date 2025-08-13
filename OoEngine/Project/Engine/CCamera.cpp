@@ -28,6 +28,20 @@ CCamera::CCamera()
 	m_AspectRatio = vResol.x / vResol.y;
 }
 
+CCamera::CCamera(const CCamera& _Other)
+	: CComponent(_Other)
+	, m_CameraPriority(-1)
+	, m_ProjType(_Other.m_ProjType)
+	, m_AspectRatio(_Other.m_AspectRatio)
+	, m_Near(_Other.m_Near)
+	, m_Far(_Other.m_Far)
+	, m_FOV(_Other.m_FOV)
+	, m_Width(_Other.m_Width)
+	, m_Scale(_Other.m_Scale)
+	, m_bLayerRenderActive(_Other.m_bLayerRenderActive)
+{
+}
+
 CCamera::~CCamera()
 {
 }

@@ -33,6 +33,7 @@ private:
 	virtual int Save(const wstring& _strFilePath) { return E_FAIL; }
 
 public:
+	CLONE(CMaterial)
     CMaterial();
     ~CMaterial();
 };

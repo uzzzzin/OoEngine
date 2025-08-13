@@ -29,6 +29,7 @@ private:
 private:
     void UpdateData();
 
+    CLONE_DISABLE(CMesh)
 public:
     CMesh();
     ~CMesh();

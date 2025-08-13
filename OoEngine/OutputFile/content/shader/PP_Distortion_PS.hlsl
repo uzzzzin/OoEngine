@@ -36,8 +36,6 @@ float4 main(VS_OUT _in) : SV_TARGET
         }
         
         vOutColor = g_tex_0.Sample(g_sam_0, vOffsetUV + vScreenUV);
-        // 잘 보이도록 색 임시 조정
-        //vOutColor.r *= 1.5f; 
     }
    
     return vOutColor;

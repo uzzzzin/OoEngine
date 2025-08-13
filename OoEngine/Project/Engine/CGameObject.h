@@ -71,7 +71,9 @@ public:
     void render();      // 화면에 그려짐
 
 public:
+    CLONE(CGameObject)
     CGameObject();
+    CGameObject(const CGameObject& _Other);
     ~CGameObject();
 
     friend class CLayer;

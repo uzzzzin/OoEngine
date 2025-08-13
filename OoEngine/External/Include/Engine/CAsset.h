@@ -40,6 +40,8 @@ private:
     }
 
 public:
+    virtual CAsset* Clone() = 0;
+
     // 기본생성자 제거
     CAsset(ASSET_TYPE _Type);
     CAsset(const CAsset& _Origin);

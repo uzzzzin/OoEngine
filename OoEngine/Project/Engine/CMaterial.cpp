@@ -20,7 +20,7 @@ CMaterial::~CMaterial()
 
 Ptr<CMaterial> CMaterial::GetDynamicMtrl()
 {
-	Ptr<CMaterial> pMtrl = new CMaterial(*this);
+	Ptr<CMaterial> pMtrl = Clone();
 	pMtrl->m_bDynamic = true; // shared의 사본 동적 재질 생성
 
 	return pMtrl;

@@ -21,6 +21,11 @@ public:
 
     Ptr<CMesh> GetMesh() { return m_Mesh; }
     Ptr<CMaterial> GetMaterial() { return m_CurMtrl; }
+    //TODO 동적 재질은 레벨이 플레이 모드일 때만 사용가능하도록 함.
+    //TODO 레벨이 플레이 되는 도중에 필요한 순간에 일시적으로 복제를 떠서 쓰는 것.
+    //TODO 레벨이 플레이 상태가 아닐 때는, 동적 재질은 존재하지 않는 것.? 사용하지 않는 것.
+    //TODO 그래서 AssetMgr에도 동적 재질을 등록하지 않는 거임.. 이 RenderComponent의 비밀스런 소유물 정도
+    //TODO 플레이 상태가 아닐 때 SharedMtrl을 이용해 참조할 Mtrl이 이거다~ 라고 알려주는정도...의 용도?
     Ptr<CMaterial> GetDynamicMaterial();
     Ptr<CMaterial> GetSharedMaterial() { return m_SharedMtrl; }
     void RevertToSharedMaterial(); // Cur Mtrl : Dynamic -> Shared Mtrl
@@ -32,6 +37,7 @@ public:
 
 public:
     CRenderComponent(COMPONENT_TYPE _Type);
+    CRenderComponent(const CRenderComponent& _Other);
     ~CRenderComponent();
 };
 

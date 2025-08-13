@@ -25,3 +25,10 @@
 #define LAYER_MAX 32
 
 #define CUR_LEVEL CLevelMgr::GetInst()->GetCurLevel()
+
+#define CLONE(Type) virtual Type* Clone() { return new Type(*this); }
+#define CLONE_DISABLE(Type) virtual Type* Clone() { return nullptr; }\
+						private:\
+						Type(const Type& _Other) = delete;
+// 복사 생성자를 삭제하고 private 처리해서 Clone()을 막음.
+// CLONE_DISABLE은 꼭 생성자,소멸자들과는 다른 범위에서 사용하기.

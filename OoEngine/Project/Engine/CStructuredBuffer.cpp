@@ -13,6 +13,28 @@ CStructuredBuffer::CStructuredBuffer()
 {
 }
 
+CStructuredBuffer::CStructuredBuffer(const CStructuredBuffer& _Other)
+	: CEntity(_Other)
+	, m_SB(nullptr)
+	, m_SB_Read(nullptr)
+	, m_SB_Write(nullptr)
+	, m_Type(_Other.m_Type)
+	, m_bAllowCPUAccess(_Other.m_bAllowCPUAccess)
+	, m_SRV(nullptr)
+	, m_UAV(nullptr)
+	, m_ElementSize(_Other.m_ElementSize)
+	, m_ElementCount(_Other.m_ElementCount)
+	, m_SRV_RegisterNum(0)
+	, m_UAV_RegisterNum(0)
+{
+	Create(m_ElementSize, m_ElementCount, m_Type, m_bAllowCPUAccess);
+
+	if (nullptr != _Other.m_SB)
+	{
+		CONTEXT->CopyResource(m_SB.Get(), _Other.m_SB.Get());
+	}
+}
+
 CStructuredBuffer::~CStructuredBuffer()
 {
 }

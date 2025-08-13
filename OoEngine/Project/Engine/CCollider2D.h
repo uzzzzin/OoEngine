@@ -53,7 +53,9 @@ public:
     virtual void finaltick() override;
 
 public:
+    CLONE(CCollider2D)
     CCollider2D();
+    CCollider2D(const CCollider2D& _Other);
     ~CCollider2D();
 
     friend class CTaskMgr; // Collider2D Deactive 지연 처리를 위함

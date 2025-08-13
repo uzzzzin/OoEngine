@@ -20,6 +20,35 @@ CGameObject::CGameObject()
 {
 }
 
+CGameObject::CGameObject(const CGameObject& _Other)
+	: CEntity(_Other)
+	, m_arrComs{}
+	, m_RenderCom(nullptr)
+	, m_Parent(nullptr)
+	, m_iLayerNum(-1)
+	, m_bDead(false) // 금방 태어났음.
+{
+	// 컴포넌트와 스크립트도 Clone 진행
+	for (int i = 0; i < UINT(COMPONENT_TYPE::END); ++i)
+	{
+		if (nullptr != _Other.m_arrComs[i])
+		{
+			AddComponent(_Other.m_arrComs[i]->Clone());
+		}
+	}
+
+	for (size_t i = 0; i < _Other.m_vecScripts.size(); ++i)
+	{
+		AddComponent(_Other.m_vecScripts[i]->Clone());
+	}
+
+	// 재귀처럼 진행됨.
+	for (size_t i = 0; i < _Other.m_vecChild.size(); ++i)
+	{
+		AddChild(_Other.m_vecChild[i]->Clone());
+	}
+}
+
 CGameObject::~CGameObject()
 {
 	Delete_Array(m_arrComs);

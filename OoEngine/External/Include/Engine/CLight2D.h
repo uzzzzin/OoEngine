@@ -47,6 +47,7 @@ public:
     float GetAngle() { return m_Info.fAngle;}
 
 public:
+    CLONE(CLight2D)
     CLight2D();
     ~CLight2D();
 };

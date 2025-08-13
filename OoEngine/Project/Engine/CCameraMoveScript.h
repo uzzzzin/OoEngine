@@ -13,6 +13,7 @@ private:
     void MovePerspective();
 
 public:
+    CLONE(CCameraMoveScript)
     CCameraMoveScript();
     ~CCameraMoveScript();
 };

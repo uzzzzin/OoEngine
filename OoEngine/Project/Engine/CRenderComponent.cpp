@@ -7,6 +7,29 @@ CRenderComponent::CRenderComponent(COMPONENT_TYPE _Type)
 {
 }
 
+CRenderComponent::CRenderComponent(const CRenderComponent& _Other)
+	: CComponent(_Other)
+	, m_Mesh(_Other.m_Mesh)
+	, m_CurMtrl(nullptr)
+	, m_SharedMtrl(_Other.m_SharedMtrl)
+	, m_DynamicMtrl(nullptr)
+{
+	// 원본 컴포넌트가 동적 재질을 가지고 있고, 현재 원본 컴포넌트가 그 동적재질을 사용중이라면
+	if (nullptr != _Other.m_DynamicMtrl && _Other.m_DynamicMtrl == _Other.m_CurMtrl)
+	{
+		// 1. 복사되는 컴포넌트도 자신만의 동적재질을 가져야하고,
+		GetDynamicMaterial();
+		// 2. 원본 컴포넌트의 동적 재질 세팅값을 똑같이 그대로 받아와야 한다.
+		m_DynamicMtrl = _Other.m_DynamicMtrl;
+	}
+	// 원본 컴포넌트가 현재 사용중인 재질이 Shared라면
+	else if (nullptr != _Other.m_SharedMtrl && _Other.m_SharedMtrl == _Other.m_CurMtrl)
+	{
+		// 현재 재질을 (지금 사용중인)원본 컴포넌트의 Shared 재질로 복사해온다.
+		m_CurMtrl = _Other.m_SharedMtrl;
+	}
+}
+
 CRenderComponent::~CRenderComponent()
 {
 }

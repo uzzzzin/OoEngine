@@ -86,6 +86,25 @@ CParticleSystem::CParticleSystem()
 	m_ModuleBuffer->Create(sizeof(tParticleModule), 1, SB_TYPE::READ_WRITE, true, &m_Module);
 }
 
+CParticleSystem::CParticleSystem(const CParticleSystem& _Other)
+	: CRenderComponent(_Other)
+	, m_ParticleUpdateCS(_Other.m_ParticleUpdateCS)
+	, m_ParticleBuffer(nullptr)
+	, m_SpawnCountBuffer(nullptr)
+	, m_ParticleTexture(_Other.m_ParticleTexture)
+	, m_ParticleCapacity(_Other.m_ParticleCapacity)
+	, m_AccTime(0.f)
+	, m_Module(_Other.m_Module)
+	, m_ModuleBuffer(nullptr)
+	, m_BurstAccTime(0.f)
+{
+	assert(_Other.m_ParticleBuffer && _Other.m_SpawnCountBuffer && _Other.m_ModuleBuffer);
+
+	m_ParticleBuffer = new CStructuredBuffer(*_Other.m_ParticleBuffer);
+	m_SpawnCountBuffer = new CStructuredBuffer(*_Other.m_SpawnCountBuffer);
+	m_ModuleBuffer = new CStructuredBuffer(*_Other.m_ModuleBuffer);
+}
+
 CParticleSystem::~CParticleSystem()
 {
 	delete m_ParticleBuffer;

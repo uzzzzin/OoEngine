@@ -10,6 +10,24 @@ CAnimator2D::CAnimator2D()
 {
 }
 
+CAnimator2D::CAnimator2D(const CAnimator2D& _Other)
+	: CComponent(_Other)
+	, m_CurAnim(nullptr)
+	, m_bRepeat(_Other.m_bRepeat)
+{
+	for (const auto& pair : _Other.m_mapAnim)
+	{
+		CAnim* pCloneAnim = pair.second->Clone();
+		pCloneAnim->setAnimator(this);
+		m_mapAnim.insert(make_pair(pair.first, pCloneAnim));
+	}
+
+	if (nullptr != _Other.m_CurAnim)
+	{
+		m_CurAnim = FindAnim(_Other.m_CurAnim->GetName());
+	}
+}
+
 CAnimator2D::~CAnimator2D()
 {
 	Delete_Map(m_mapAnim);

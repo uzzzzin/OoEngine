@@ -31,6 +31,7 @@ public:
     const vector<CGameObject*>& GetParentObjects() { return  m_vecParentGO; }
     const vector<CGameObject*>& GetLayerObjects() { return m_vecLayerGO; }
 
+    CLONE_DISABLE(CLayer)
 public:
     CLayer();
     ~CLayer();

@@ -15,8 +15,26 @@ CTileMap::CTileMap()
 	SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"TileMapMtrl"));
 
 	m_TileMapBuffer = new CStructuredBuffer;
-	m_TileMapBuffer->SetName(L"m_TileMapBuffer");
+	//m_TileMapBuffer->SetName(L"m_TileMapBuffer");
 	m_TileMapBuffer->Create(sizeof(tTileInfo), m_vecTileInfo.size(), SB_TYPE::READ_ONLY, true, nullptr);
+}
+
+CTileMap::CTileMap(const CTileMap& _Other)
+	: CRenderComponent(_Other)
+	, m_Column(_Other.m_Column)
+	, m_Row(_Other.m_Row)
+	, m_TileSize(_Other.m_TileSize)
+	, m_AtlasTex(_Other.m_AtlasTex)
+	, m_AtlasMaxColumn(_Other.m_AtlasMaxColumn)
+	, m_AtlasMaxRow(_Other.m_AtlasMaxRow)
+	, m_AtlasTileSize(_Other.m_AtlasTileSize)
+	, m_AtlasResolution(m_AtlasResolution)
+	, m_vecTileInfo(m_vecTileInfo)
+	, m_TileMapBuffer(nullptr)
+{
+	// m_TileMapBuffer = new CStructuredBuffer(*_Other.m_TileMapBuffer);
+	m_TileMapBuffer = new CStructuredBuffer;
+	m_TileMapBuffer->Create(sizeof(tTileInfo), m_vecTileInfo.size(), SB_TYPE::READ_ONLY, true, m_vecTileInfo.data());
 }
 
 CTileMap::~CTileMap()

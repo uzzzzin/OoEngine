@@ -27,6 +27,8 @@ public:
 
 
 public:
+    CLONE(CAnimator2D)
     CAnimator2D();
+    CAnimator2D(const CAnimator2D& _Other);
     ~CAnimator2D();
 };

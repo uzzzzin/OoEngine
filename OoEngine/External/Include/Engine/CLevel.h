@@ -24,6 +24,7 @@ public:
 	CLayer* GetLayer(int _LayerNum) { return m_arrLayers[_LayerNum]; }
 	CLayer* GetLayer(const wstring& _strLayerName);
 
+	CLONE_DISABLE(CLevel)
 public:
 	CLevel();
 	~CLevel();

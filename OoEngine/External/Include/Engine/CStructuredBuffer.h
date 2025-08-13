@@ -43,7 +43,9 @@ public:
     UINT GetElementCount() { return m_ElementCount; }
 
 public:
+    CLONE(CStructuredBuffer)
     CStructuredBuffer();
+    CStructuredBuffer(const CStructuredBuffer& _Other);
     ~CStructuredBuffer();
 };
 

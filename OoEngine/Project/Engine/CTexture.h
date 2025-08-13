@@ -42,6 +42,7 @@ public:
     static void Clear_CS_SRV(int _RegisterNum);
     static void Clear_CS_UAV(int _RegisterNum);
 
+    CLONE_DISABLE(CTexture)
 public:
     CTexture();
     ~CTexture();

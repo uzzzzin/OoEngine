@@ -20,6 +20,7 @@ public:
 
     ID3D11Buffer* GetCB() { return m_CB.Get(); }
 
+    CLONE_DISABLE(CConstBuffer)
 public:
     CConstBuffer(CB_TYPE _Type); // 상수 버퍼의 용도는 생성할 때 지정해줌.
     ~CConstBuffer();

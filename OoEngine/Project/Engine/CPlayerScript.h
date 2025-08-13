@@ -24,6 +24,7 @@ public:
 
 
 public:
+    CLONE(CPlayerScript)
     CPlayerScript();
     ~CPlayerScript();
 };

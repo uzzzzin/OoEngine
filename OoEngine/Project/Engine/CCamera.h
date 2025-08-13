@@ -80,7 +80,9 @@ private:
     //void render(vector<CGameObject*>& _vecGO);
 
 public:
+    CLONE(CCamera)
     CCamera();
+    CCamera(const CCamera& _Other);
     ~CCamera();
 };
 

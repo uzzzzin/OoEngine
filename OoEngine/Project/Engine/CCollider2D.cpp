@@ -16,6 +16,20 @@ CCollider2D::CCollider2D()
 	m_matColWorld = XMMatrixIdentity();
 }
 
+CCollider2D::CCollider2D(const CCollider2D& _Other)
+	: CComponent(_Other)
+	, m_Type(_Other.m_Type)
+	, m_CollisionCount(0)
+	, m_bAbsolute(_Other.m_bAbsolute)
+	, m_vOffsetScale(_Other.m_vOffsetScale)
+	, m_vOffsetRotate(_Other.m_vOffsetRotate)
+	, m_vOffsetPos(_Other.m_vOffsetPos)
+	, m_bActive(_Other.m_bActive)
+	, m_bWillDeactive(false)
+
+{
+}
+
 CCollider2D::~CCollider2D()
 {
 }

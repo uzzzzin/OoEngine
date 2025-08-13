@@ -39,6 +39,8 @@ public:
     virtual void UpdateData() override;
 
 public:
+    CLONE(CParticleSystem)
     CParticleSystem();
+    CParticleSystem(const CParticleSystem& _Other);
     ~CParticleSystem();
 };

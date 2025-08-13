@@ -1,9 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="Default">
-      <UniqueIdentifier>{2377bc20-4391-4a6e-ad40-18c672277ebe}</UniqueIdentifier>
-    </Filter>
     <Filter Include="01. Header">
       <UniqueIdentifier>{5b11f876-ac44-43e3-931b-eb4542ffab56}</UniqueIdentifier>
     </Filter>
@@ -157,13 +154,19 @@
     <Filter Include="Shader Code\02. Render\2D\PostProcess">
       <UniqueIdentifier>{e68a9547-5bd5-49ca-ba0d-55ef3e9f4890}</UniqueIdentifier>
     </Filter>
+    <Filter Include="06. Asset\Prefab">
+      <UniqueIdentifier>{770e77ff-dab7-4cfd-8f17-9ca47e37cecc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Scripts\Default">
+      <UniqueIdentifier>{2377bc20-4391-4a6e-ad40-18c672277ebe}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
-      <Filter>Default</Filter>
+      <Filter>Scripts\Default</Filter>
     </ClInclude>
     <ClInclude Include="framework.h">
-      <Filter>Default</Filter>
+      <Filter>Scripts\Default</Filter>
     </ClInclude>
     <ClInclude Include="CEngine.h">
       <Filter>02. Engine</Filter>
@@ -315,13 +318,16 @@
     <ClInclude Include="CParticleUpdateShader.h">
       <Filter>Shader Code\03. Compute\ParticleUpdateShader</Filter>
     </ClInclude>
+    <ClInclude Include="CPrefab.h">
+      <Filter>06. Asset\Prefab</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Engine.cpp">
-      <Filter>Default</Filter>
+      <Filter>Scripts\Default</Filter>
     </ClCompile>
     <ClCompile Include="pch.cpp">
-      <Filter>Default</Filter>
+      <Filter>Scripts\Default</Filter>
     </ClCompile>
     <ClCompile Include="CEngine.cpp">
       <Filter>02. Engine</Filter>
@@ -451,6 +457,9 @@
     </ClCompile>
     <ClCompile Include="CParticleUpdateShader.cpp">
       <Filter>Shader Code\03. Compute\ParticleUpdateShader</Filter>
+    </ClCompile>
+    <ClCompile Include="CPrefab.cpp">
+      <Filter>06. Asset\Prefab</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

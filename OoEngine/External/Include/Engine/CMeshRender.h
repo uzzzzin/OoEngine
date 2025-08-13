@@ -9,6 +9,7 @@ public:
     virtual void render() override;
 
 public:
+    CLONE(CMeshRender)
     CMeshRender();
     ~CMeshRender();
 };

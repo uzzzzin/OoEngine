@@ -14,6 +14,7 @@ public:
     virtual void begin() override;
 
 public:
+    CLONE(CMissileScript)
     CMissileScript();
     ~CMissileScript();
 };

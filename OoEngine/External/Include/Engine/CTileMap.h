@@ -31,7 +31,9 @@ public:
 	virtual void render() override;
 
 public:
+	CLONE(CTileMap)
 	CTileMap();
+	CTileMap(const CTileMap& _Other);
 	~CTileMap();
 };
 

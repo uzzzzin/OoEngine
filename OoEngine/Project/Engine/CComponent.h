@@ -34,7 +34,11 @@ public:
     virtual void UpdateData() {};
 
 public:
+    // 진짜 각자 컴포넌트들이 Clone을 구현할 수 있도록 구현을 지연시킴.
+    virtual CComponent* Clone() = 0;
+
     CComponent(COMPONENT_TYPE _Type);
+    CComponent(const CComponent& _Other);
     ~CComponent();
 
     friend class CGameObject;
