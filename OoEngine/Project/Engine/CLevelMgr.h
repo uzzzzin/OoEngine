@@ -14,9 +14,6 @@ private:
 public:
     CLevel* GetCurLevel() { return m_CurLevel; }
 
-    // юс╫ц
-    void CreatePrefab();
-
 public:
     void init();
     void tick();

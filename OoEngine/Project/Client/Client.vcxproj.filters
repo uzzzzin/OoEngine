@@ -8,6 +8,12 @@
     <Filter Include="Default">
       <UniqueIdentifier>{f180a896-bdc0-466a-bdaa-24dd6a3571f2}</UniqueIdentifier>
     </Filter>
+    <Filter Include="01. Manager">
+      <UniqueIdentifier>{e0756821-917a-482b-b056-ab71362b0a54}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01. Manager\01. TestLevel">
+      <UniqueIdentifier>{cf7c23b3-e561-447a-a01d-1ba6e1df0c37}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Resource.h">
@@ -22,6 +28,10 @@
     <ClInclude Include="targetver.h">
       <Filter>Default</Filter>
     </ClInclude>
+    <ClInclude Include="CTestLevel.h">
+      <Filter>01. Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="pch.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">
@@ -37,8 +47,10 @@
     </Image>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="main.cpp">
-      <Filter>Default</Filter>
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="CTestLevel.cpp">
+      <Filter>01. Manager</Filter>
     </ClCompile>
+    <ClCompile Include="pch.cpp" />
   </ItemGroup>
 </Project>

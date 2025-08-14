@@ -1,11 +1,11 @@
 #include "pch.h"
 #include "CPlayerScript.h"
 
-#include "CAssetMgr.h"
+#include <Engine/CAssetMgr.h>
+#include <Engine/CStructuredBuffer.h>
+
 
 #include "CMissileScript.h"
-
-#include "CStructuredBuffer.h"
 
 //! Test Script
 

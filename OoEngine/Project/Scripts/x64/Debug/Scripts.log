@@ -1,0 +1,29 @@
+﻿  .\Project\Scripts\CCameraMoveScript.h
+  .\Project\Scripts\CMissileScript.h
+  .\Project\Scripts\CPlayerScript.h
+  3개 파일이 복사되었습니다.
+  CPlayerScript.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
+  (소스 파일 '/CPlayerScript.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CAssetMgr.h(55,5): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+  (소스 파일 '/CPlayerScript.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CAssetMgr.h(57,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+  (소스 파일 '/CPlayerScript.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CAssetMgr.h(59,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+  (소스 파일 '/CPlayerScript.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CAssetMgr.h(61,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+  (소스 파일 '/CPlayerScript.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CAssetMgr.h(63,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+  (소스 파일 '/CPlayerScript.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CAssetMgr.h(65,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+  (소스 파일 '/CPlayerScript.cpp'을(를) 컴파일하는 중)
+  
+  Scripts.cpp
+  코드를 생성하고 있습니다...
+  Scripts.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Scripts\Scripts_debug.lib

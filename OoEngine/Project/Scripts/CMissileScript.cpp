@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "CMissileScript.h"
-#include "CAssetMgr.h"
+#include <Engine/CAssetMgr.h>
 //! Test Script
 
 CMissileScript::CMissileScript()

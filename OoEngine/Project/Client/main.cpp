@@ -1,19 +1,25 @@
 ﻿// Client.cpp : 애플리케이션에 대한 진입점을 정의합니다.
 //
-
+#include "pch.h"
 #include "framework.h"
 #include "Client.h"
 
-#include <Engine\global.h>
-#include <Engine\CEngine.h>
 
 #ifdef _DEBUG
-#pragma comment(lib, "Engine\\Engine_debug.lib")
+#pragma comment(lib, "Engine//Engine_debug.lib")
 #else
-#pragma comment(lib, "Engine\\Engine.lib")
+#pragma comment(lib, "Engine//Engine.lib")
+#endif
+
+#ifdef _DEBUG
+#pragma comment(lib, "Scripts//Scripts_debug.lib")
+#else
+#pragma comment(lib, "Scripts//Scripts.lib")
 #endif
 
 #define MAX_LOADSTRING 100
+
+#include "CTestLevel.h"
 
 // 전역 변수:
 HINSTANCE hInst;
@@ -68,6 +74,9 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
         MessageBox(nullptr, L"Engine 초기화 실패....", L"Engine 초기화 실패", MB_OK);
         return 0;
     }
+
+    //! 임시 레벨 생성
+    CTestLevel::CreateTestLevel();
 
     // 기본 메시지 루프입니다:
     while (true)

@@ -240,9 +240,6 @@
     <ClInclude Include="CAssetMgr.h">
       <Filter>04. Manager\Asset Manager</Filter>
     </ClInclude>
-    <ClInclude Include="CPlayerScript.h">
-      <Filter>Scripts</Filter>
-    </ClInclude>
     <ClInclude Include="CAsset.h">
       <Filter>06. Asset\00. Asset</Filter>
     </ClInclude>
@@ -255,17 +252,11 @@
     <ClInclude Include="CCamera.h">
       <Filter>08. Component\08. Camera</Filter>
     </ClInclude>
-    <ClInclude Include="CCameraMoveScript.h">
-      <Filter>Scripts</Filter>
-    </ClInclude>
     <ClInclude Include="CTexture.h">
       <Filter>06. Asset\Texture</Filter>
     </ClInclude>
     <ClInclude Include="CTaskMgr.h">
       <Filter>04. Manager\Task Manager</Filter>
-    </ClInclude>
-    <ClInclude Include="CMissileScript.h">
-      <Filter>Scripts</Filter>
     </ClInclude>
     <ClInclude Include="CGC.h">
       <Filter>04. Manager\Garbage Collector</Filter>
@@ -383,9 +374,6 @@
     <ClCompile Include="CAssetMgr.cpp">
       <Filter>04. Manager\Asset Manager</Filter>
     </ClCompile>
-    <ClCompile Include="CPlayerScript.cpp">
-      <Filter>Scripts</Filter>
-    </ClCompile>
     <ClCompile Include="CAsset.cpp">
       <Filter>06. Asset\00. Asset</Filter>
     </ClCompile>
@@ -401,9 +389,6 @@
     <ClCompile Include="extern.cpp">
       <Filter>01. Header</Filter>
     </ClCompile>
-    <ClCompile Include="CCameraMoveScript.cpp">
-      <Filter>Scripts</Filter>
-    </ClCompile>
     <ClCompile Include="CTexture.cpp">
       <Filter>06. Asset\Texture</Filter>
     </ClCompile>
@@ -412,9 +397,6 @@
     </ClCompile>
     <ClCompile Include="func.cpp">
       <Filter>01. Header</Filter>
-    </ClCompile>
-    <ClCompile Include="CMissileScript.cpp">
-      <Filter>Scripts</Filter>
     </ClCompile>
     <ClCompile Include="CGC.cpp">
       <Filter>04. Manager\Garbage Collector</Filter>

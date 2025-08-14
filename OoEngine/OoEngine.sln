@@ -5,10 +5,16 @@ VisualStudioVersion = 17.10.34916.146
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Client", "Project\Client\Client.vcxproj", "{83BCEF8E-0361-4BB9-8769-F7309136ECA3}"
 	ProjectSection(ProjectDependencies) = postProject
+		{C90F7E8F-FEF1-4D65-8703-C266C822F46C} = {C90F7E8F-FEF1-4D65-8703-C266C822F46C}
 		{ECFA72D6-7147-404B-9022-BB8971BC084E} = {ECFA72D6-7147-404B-9022-BB8971BC084E}
 	EndProjectSection
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Engine", "Project\Engine\Engine.vcxproj", "{ECFA72D6-7147-404B-9022-BB8971BC084E}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Scripts", "Project\Scripts\Scripts.vcxproj", "{C90F7E8F-FEF1-4D65-8703-C266C822F46C}"
+	ProjectSection(ProjectDependencies) = postProject
+		{ECFA72D6-7147-404B-9022-BB8971BC084E} = {ECFA72D6-7147-404B-9022-BB8971BC084E}
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -34,6 +40,14 @@ Global
 		{ECFA72D6-7147-404B-9022-BB8971BC084E}.Release|x64.Build.0 = Release|x64
 		{ECFA72D6-7147-404B-9022-BB8971BC084E}.Release|x86.ActiveCfg = Release|Win32
 		{ECFA72D6-7147-404B-9022-BB8971BC084E}.Release|x86.Build.0 = Release|Win32
+		{C90F7E8F-FEF1-4D65-8703-C266C822F46C}.Debug|x64.ActiveCfg = Debug|x64
+		{C90F7E8F-FEF1-4D65-8703-C266C822F46C}.Debug|x64.Build.0 = Debug|x64
+		{C90F7E8F-FEF1-4D65-8703-C266C822F46C}.Debug|x86.ActiveCfg = Debug|Win32
+		{C90F7E8F-FEF1-4D65-8703-C266C822F46C}.Debug|x86.Build.0 = Debug|Win32
+		{C90F7E8F-FEF1-4D65-8703-C266C822F46C}.Release|x64.ActiveCfg = Release|x64
+		{C90F7E8F-FEF1-4D65-8703-C266C822F46C}.Release|x64.Build.0 = Release|x64
+		{C90F7E8F-FEF1-4D65-8703-C266C822F46C}.Release|x86.ActiveCfg = Release|Win32
+		{C90F7E8F-FEF1-4D65-8703-C266C822F46C}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
