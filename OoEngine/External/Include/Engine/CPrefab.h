@@ -10,7 +10,16 @@ private:
     CGameObject* m_ProtoGO;
 
 public:
+    CGameObject* Instantiate();
+
+    virtual int Load(const wstring& _strFilePath) { return S_OK; };
+    virtual int Save(const wstring& _strFilePath) { return S_OK; }
+
+public:
+    CLONE(CPrefab);
     CPrefab();
+    CPrefab(CGameObject* _Proto);
+    CPrefab(const CPrefab& _Other);
     ~CPrefab();
 };
 

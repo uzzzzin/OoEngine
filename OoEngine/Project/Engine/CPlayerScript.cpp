@@ -24,12 +24,9 @@ CPlayerScript::~CPlayerScript()
 
 void CPlayerScript::begin()
 {
-	/*Vec4 test = Vec4(1.f, 0.f, 0.f, 1.f);
-
-	testBuffer = new CStructuredBuffer;
-
-	testBuffer->Create(sizeof(Vec4), 1, SB_TYPE::READ_ONLY, true, &test);
-	testBuffer->UpdateData(14);*/
+	// 시작 시 사용할 프리펩 지정
+	m_ParticlePrefab = CAssetMgr::GetInst()->FindAsset<CPrefab>(L"ParticlePrefab");
+	m_MissilePrefab = CAssetMgr::GetInst()->FindAsset<CPrefab>(L"MissilePrefab");
 }
 
 void CPlayerScript::tick()
@@ -86,25 +83,8 @@ void CPlayerScript::tick()
 
 	if (KEY_TAP(KEY::SPACE))
 	{
-		// GameObject 생성
-		CGameObject* pObj = nullptr;
-
-		pObj = new CGameObject;
-		pObj->SetName(L"Missile");
-		pObj->AddComponent(new CTransform);
-		pObj->AddComponent(new CMeshRender);
-		pObj->AddComponent(new CMissileScript);
-
-		pObj->Transform()->SetRelativePos(Transform()->GetRelativePos());
-		pObj->Transform()->SetRelativeScale(Vec3(50.f, 50.f, 1.f));
-
-		pObj->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
-		pObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DAlphaBlendMtrl"));
-
-		Ptr<CTexture> pTex = CAssetMgr::GetInst()->Load<CTexture>(L"missile", L"texture\\bubble.png");
-		pObj->MeshRender()->GetMaterial()->SetTexParam(TEX_0, pTex);
-
-		GamePlayStatic::SpawnGameObject(pObj, 0);
+		Instantiate(m_MissilePrefab, 0, Transform()->GetRelativePos());
+		//Instantiate(m_ParticlePrefab, 0, Transform()->GetRelativePos());
 	}
 
 	if (KEY_TAP(KEY::L))

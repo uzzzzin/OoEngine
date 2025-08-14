@@ -12,10 +12,12 @@
 
 #include "CPlayerScript.h"
 #include "CCameraMoveScript.h"
+#include "CMissileScript.h"
 
 #include "CMesh.h"
 #include "CGraphicsShader.h"
 #include "CTexture.h"
+#include "CPrefab.h"
 
 #include "CSetColorShader.h"
 #include "CStructuredBuffer.h"
@@ -48,6 +50,9 @@ void CLevelMgr::init()
 	// Collision 설정
 	CCollisionMgr::GetInst()->LayerCollisionActiveToggle(L"Player", L"Monster");
 	CCollisionMgr::GetInst()->LayerCollisionActiveToggle(L"Monster", L"Monster");
+	
+	//! Prefab Test
+	CreatePrefab();
 
 	// Test Light2D GO 생성
 	CGameObject* pLight = new CGameObject;
@@ -56,16 +61,18 @@ void CLevelMgr::init()
 	pLight->AddComponent(new CLight2D);
 
 	pLight->Transform()->SetRelativePos(Vec3(0.f, 0.f, 0.f));
-
 	pLight->Light2D()->SetLightType(LIGHT_TYPE::DIRECTIONAL);
 	pLight->Light2D()->SetLightColor(Vec3(0.f,0.f,0.f));
 	pLight->Light2D()->SetAmbient(Vec3(1.f,1.f,1.f));
-
 	//pLight->Light2D()->SetLightType(LIGHT_TYPE::POINT);
-	//pLight->Light2D()->SetRadius(700.f);
-	//pLight->Light2D()->SetLightColor(Vec3(1.f, 1.f, 1.f));
-
+	//pLight->Light2D()->SetRadius(500.f);
+	//pLight->Light2D()->SetLightColor(Vec3(1.f, 0.f, 0.f));
 	m_CurLevel->AddObject(pLight, L"Light");
+	
+	//! Clone Test - Light2D
+	//CGameObject* pLightClone = pLight->Clone();
+	//pLightClone->Transform()->SetRelativePos(Vec3(-500.f, 0.f, 0.f));
+	//m_CurLevel->AddObject(pLightClone, L"Light");
 
 	// Main Camera Object 생성
 	CGameObject* pCamObj = new CGameObject;
@@ -80,9 +87,13 @@ void CLevelMgr::init()
 	pCamObj->Camera()->SetCameraPriority(0);
 	pCamObj->Camera()->LayerRenderAllActive();
 	pCamObj->Camera()->LayerRenderActive(L"UI", false);
-	//pCamObj->Camera()->LayerRenderActive(L"Monster", false);
-
 	m_CurLevel->AddObject(pCamObj, 0);
+
+	//! Clone Test - Camera
+	//CGameObject* pCamClone = pCamObj->Clone();
+	//pCamClone->Camera()->SetCameraPriority(0);
+	//m_CurLevel->AddObject(pCamClone, 0);
+	//delete pCamObj;
 
 	// UI Camera Object
 	pCamObj = new CGameObject;
@@ -119,24 +130,17 @@ void CLevelMgr::init()
 	pObj->Collider2D()->SetOffsetScale(Vec2(1.f, 1.f));
 	pObj->Collider2D()->SetOffsetPos(Vec2(0.f, 0.f));
 
-	//Ptr<CTexture> pAltasTex = CAssetMgr::GetInst()->Load<CTexture>(L"AnimAtlasTex", L"texture\\Ex.png");
-	//pObj->Animator2D()->Create(L"Explosion", pAltasTex,
-	//	 Vec2(320.f, 240.f), Vec2(0.f, 0.f), Vec2(0.f, 0.f), 90, 24.f);
-
 	Ptr<CTexture> pAltasTex = CAssetMgr::GetInst()->Load<CTexture>(L"AnimAtlasTex", L"texture\\link.png");
 	pObj->Animator2D()->Create(L"IDLE_FRONT", pAltasTex, Vec2(120.f, 130.f), Vec2(0.f, 0.f), Vec2(0.f, 0.f), 3, 10);
 	pObj->Animator2D()->Create(L"IDlE_RIGHT", pAltasTex, Vec2(120.f, 130.f), Vec2(0.f, 390.f), Vec2(0.f, 0.f), 3, 1);
 	pObj->Animator2D()->Play(L"IDLE_FRONT", true);
 
+	m_CurLevel->AddObject(pObj, L"Player", false);
 
-	// Test Create Texture, Compute Shader 생성
-	//Ptr<CTexture> CSTestTex = CAssetMgr::GetInst()->CreateTexture(L"testTex", 1000, 1000,
-	//	DXGI_FORMAT_B8G8R8A8_UNORM, D3D11_BIND_SHADER_RESOURCE | D3D11_BIND_UNORDERED_ACCESS);
-
-	//Ptr<CSetColorShader> pCS = (CSetColorShader*)CAssetMgr::GetInst()->FindAsset<CComputeShader>(L"SetColorShader").Get();
-	//pCS->SetTargetTexture(CSTestTex);
-	//pCS->SetClearColor(Vec4(0.f, 0.f, 1.f, 1.f));
-	//pCS->Execute();
+	//! Clone Test - GameObject 외 여러 다수 컴포넌트
+	//CGameObject* CloneGO = pObj->Clone();
+	//CloneGO->Transform()->SetRelativePos(Vec3(-200.f, 0.f, 500.f));
+	//m_CurLevel->AddObject(CloneGO, L"Player", false);
 
 	// Test Monster GO 생성 (Texture Create, CS Test 진행)
 	CGameObject* pMonsterObj = new CGameObject;
@@ -160,6 +164,13 @@ void CLevelMgr::init()
 	pMonsterObj->Collider2D()->SetAbsolute(false);
 	pMonsterObj->Collider2D()->SetOffsetScale(Vec2(1.f, 1.f));
 	pMonsterObj->Collider2D()->SetOffsetPos(Vec2(0.f, 0.f));
+	
+	m_CurLevel->AddObject(pMonsterObj, L"Monster", false);
+
+	//! Clone Test - 몬스터 및 머터리얼
+	//CGameObject* CloneGO = pMonsterObj->Clone();
+	//CloneGO->Transform()->SetRelativePos(Vec3(-200.f, 0.f, 500.f));
+	//m_CurLevel->AddObject(CloneGO, L"Monster", false);
 
 	// Test -> Player <-> Monster 자식 관계 
 	//pObj->AddChild(pMonsterObj);
@@ -168,8 +179,6 @@ void CLevelMgr::init()
 	// 안 그러고 자식을 AddObject() 해버리는 실수를 한다면 자식 무소속이라 터짐.
 	//! 자식은 일반적으로 레벨이 관리하는 오브젝트가 아니다! 헷갈리지마라.
 	//! 부모가 레벨에 등록되면, 자식도 암묵적으로 포함된 걸로 간주하자.
-	m_CurLevel->AddObject(pObj, L"Player", false);
-	m_CurLevel->AddObject(pMonsterObj, L"Monster", false);
 	//! 자식일 때는 Transform->Absolute도 잘 설정하기
 	//! 자식일 때는 Collider2D->Absolute도 잘 설정하기
 
@@ -188,11 +197,15 @@ void CLevelMgr::init()
 	pObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DMtrl"));
 	pObj->MeshRender()->GetMaterial()->SetTexParam(TEX_0, pTex);
 	//pObj->MeshRender()->GetMaterial()->SetScalarParam<int>(SCALAR_PARAM::INT_0, 5);
-
 	m_CurLevel->AddObject(pObj, L"UI", false);
+	
+	//! Clone Test - UI
+	//CGameObject* CloneGO = pObj->Clone();
+	//CloneGO->Transform()->SetRelativePos(Vec3(-500, 310.f, 500.f));
+	//m_CurLevel->AddObject(CloneGO, L"UI", false);
 
 	// Test BackGround GO 생성
-	CGameObject* pBGObj = new CGameObject;
+	/*CGameObject* pBGObj = new CGameObject;
 	pBGObj->SetName(L"Background");
 
 	pBGObj->AddComponent(new CTransform);
@@ -205,7 +218,12 @@ void CLevelMgr::init()
 	pBGObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"BackgroundMtrl"));
 	pBGObj->MeshRender()->GetMaterial()->SetTexParam(TEX_0, CAssetMgr::GetInst()->Load<CTexture>(L"testBG.png", L"texture\\Background.jpg"));
 
-	m_CurLevel->AddObject(pBGObj, L"Background");
+	m_CurLevel->AddObject(pBGObj, L"Background");*/
+
+	//! Clone Test - Script..
+	//CGameObject * CloneGO = pBGObj->Clone();
+	//CloneGO->Transform()->SetRelativePos(Vec3(-500, 310.f, 100.f));
+	//m_CurLevel->AddObject(CloneGO, L"Background", false);
 
 	// Test TileMap GO 생성
 	CGameObject* pTileMapObj = new CGameObject;
@@ -223,18 +241,6 @@ void CLevelMgr::init()
 	pTileMapObj->TileMap()->SetGridCount(3,3);
 
 	m_CurLevel->AddObject(pTileMapObj, L"TileMap");
-
-	// Test Particle GO 생성
-	//CGameObject* pParticleObj = new CGameObject;
-	//pParticleObj->SetName(L"ParticleObj");
-	//pParticleObj->AddComponent(new CTransform);
-	//pParticleObj->AddComponent(new CParticleSystem);
-	//pParticleObj->AddComponent(new CPlayerScript);
-
-	//pParticleObj->Transform()->SetRelativePos(Vec3(0, 200.f, 500.f));
-	//pParticleObj->ParticleSystem()->SetParticleTexture(CAssetMgr::GetInst()->Load<CTexture>(L"alphaCircle.png", L"texture\\alphaCircle.png"));
-
-	//m_CurLevel->AddObject(pParticleObj, 0);
 
 	// Test PostProcess GO 생성
 	CGameObject* pPostProcessGO = new CGameObject;
@@ -269,4 +275,34 @@ void CLevelMgr::tick()
 
 	m_CurLevel->tick();
 	m_CurLevel->finaltick();
+}
+
+void CLevelMgr::CreatePrefab()
+{
+	//! Prefab Test
+	// Prefab으로 만들 Particle GO
+	CGameObject* pParticleObj = new CGameObject;
+	pParticleObj->SetName(L"ParticleObj");
+	pParticleObj->AddComponent(new CTransform);
+	pParticleObj->AddComponent(new CParticleSystem);
+	pParticleObj->ParticleSystem()->SetParticleTexture(CAssetMgr::GetInst()->Load<CTexture>(L"alphaCircle.png", L"texture\\alphaCircle.png"));
+
+	// Prefab 애셋 생성
+	CAssetMgr::GetInst()->AddAsset<CPrefab>(L"ParticlePrefab", new CPrefab(pParticleObj));
+
+	// Prefab으로 만들 Missile GO
+	CGameObject* pObj = nullptr;
+
+	pObj = new CGameObject;
+	pObj->SetName(L"Missile");
+	pObj->AddComponent(new CTransform);
+	pObj->AddComponent(new CMeshRender);
+	pObj->AddComponent(new CMissileScript);
+
+	pObj->Transform()->SetRelativeScale(Vec3(40.f, 40.f, 1.f));
+
+	pObj->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
+	pObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DAlphaBlendMtrl"));
+
+	CAssetMgr::GetInst()->AddAsset<CPrefab>(L"MissilePrefab", new CPrefab(pObj));
 }

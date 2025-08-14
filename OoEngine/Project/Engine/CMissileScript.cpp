@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "CMissileScript.h"
-
+#include "CAssetMgr.h"
 //! Test Script
 
 CMissileScript::CMissileScript()
@@ -34,5 +34,5 @@ void CMissileScript::tick()
 
 void CMissileScript::begin()
 {
-	int a = 0;
+	GetRenderComponent()->GetDynamicMaterial()->SetTexParam(TEX_0, CAssetMgr::GetInst()->Load<CTexture>(L"texture\\bubble.png", L"texture\\bubble.png"));
 }

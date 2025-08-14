@@ -62,6 +62,8 @@ ASSET_TYPE GetAssetType() // T 타입과 두번째 인자의 타입이 같다면 true 예요.
         return ASSET_TYPE::TEXTURE;
     else if constexpr (sameCheck<T, CMaterial>)
         return ASSET_TYPE::MATERIAL;
+    else if constexpr (sameCheck<T, CPrefab>)
+        return ASSET_TYPE::PREFAB;
     else
         return ASSET_TYPE::END;
 }

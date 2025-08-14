@@ -66,6 +66,7 @@ public:
     void LayerRenderAllDeactive() { m_bLayerRenderActive = 0x00000000; }
 
 public:
+    virtual void begin() override;
     virtual void finaltick() override;
     void SortGOByShaderDomain(); // 쉐이더 도메인에 따라 GO를 분류
     void render();

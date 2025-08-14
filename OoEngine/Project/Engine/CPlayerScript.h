@@ -6,7 +6,9 @@ class CPlayerScript :
 private:
     float       m_Speed;
     CGameObject* target;
-    class CStructuredBuffer* testBuffer;
+
+    Ptr<CPrefab>    m_ParticlePrefab;
+    Ptr<CPrefab>    m_MissilePrefab;
 
 public:
     void SetTarget(CGameObject* _target)

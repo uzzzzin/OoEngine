@@ -7,11 +7,16 @@
 #include "CGameObject.h"
 #include "components.h"
 
+class CPrefab;
+
 class CScript :
     public CComponent
 {
 private:
     UINT        m_iScriptType;
+
+public:
+    CGameObject* Instantiate(Ptr<CPrefab> _Prefab, int _LayerIdx, const Vec3& _WorldPos);
 
 public:
     virtual void tick() = 0; // 로직을 담당할 tick은 Script에서 무조건 필요해요.

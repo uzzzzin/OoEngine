@@ -215,13 +215,19 @@ void CCamera::SortGOByShaderDomain()
 	}
 }
 
+void CCamera::begin()
+{
+	//  Level->Begin() 할 때 혹은 카메라가 스폰될 때 begin() 될텐데
+	// 이 때 렌더 매니저에 본인을 등록
+	assert(0 <= m_CameraPriority);
+	CRenderMgr::GetInst()->RegisterCamera(this, m_CameraPriority);
+}
+
+
 void CCamera::SetCameraPriority(int _Priority)
 {
+	// 이 함수에서는 Priority 값 전달만 진행.
 	m_CameraPriority = _Priority;
-	if (0 <= m_CameraPriority) // 0보다 크면 RenderMgr에 등록해서 렌더에 관여하는 카메라가 될 수 있어요.
-	{
-		CRenderMgr::GetInst()->RegisterCamera(this, _Priority);
-	}
 }
 
 void CCamera::LayerRenderActive(UINT _LayerNum, bool _bCheck)
