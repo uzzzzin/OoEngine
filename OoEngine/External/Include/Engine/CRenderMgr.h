@@ -12,7 +12,8 @@ class CRenderMgr :
 	SINGLETON(CRenderMgr)
 
 private:
-	void(CRenderMgr::* Render_Func)(void);
+	void(CRenderMgr::* Render_Func)(void); // Editor,Play 렌더 함수 포인터 변수
+
 	vector<CCamera*>        m_vecCam;
 	CCamera*				m_EditorCam;
 	vector<CLight2D*>		m_vecLight2DGO; // Light2D GO를 담고 있어요

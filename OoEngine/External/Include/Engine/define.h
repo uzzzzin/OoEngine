@@ -14,6 +14,7 @@
 	   SetD3DDebugName(obj, name)
 
 #define DT	CTimeMgr::GetInst()->GetDeltaTime()
+#define ENGINE_DT	CTimeMgr::GetInst()->GetDeltaTime_Engine()
 
 #define KEY_CHECK(Key, State) CKeyMgr::GetInst()->GetKeyState(Key) == State
 

@@ -41,21 +41,21 @@ void CEditorCameraScript::tick()
 		float scale = Camera()->GetScale();
 		if (Camera()->GetProjType() == PROJ_TYPE::ORTHOGRAPHIC)
 		{
-			scale = Camera()->GetScale() - DT * 0.2f;
+			scale = Camera()->GetScale() - ENGINE_DT * 0.2f;
 			if (scale <= 0.001)
 				scale = 0.001;
 			Camera()->SetScale(scale);
 		}
 		else
-			Camera()->SetFOV(Camera()->GetFOV() - DT * 2.f);
+			Camera()->SetFOV(Camera()->GetFOV() - ENGINE_DT * 2.f);
 	}
 
 	if (KEY_PRESSED(KEY::NUM2)) // ÁÜ ¾Æ¿ô
 	{
 		if (Camera()->GetProjType() == PROJ_TYPE::ORTHOGRAPHIC)
-			Camera()->SetScale(Camera()->GetScale() + DT * 0.2f);
+			Camera()->SetScale(Camera()->GetScale() + ENGINE_DT * 0.2f);
 		else
-			Camera()->SetFOV(Camera()->GetFOV() + DT * 2.f);
+			Camera()->SetFOV(Camera()->GetFOV() + ENGINE_DT * 2.f);
 	}
 }
 
@@ -65,22 +65,22 @@ void CEditorCameraScript::MoveOrthographic()
 
 	if (KEY_PRESSED(KEY::W))
 	{
-		vPos.y += DT * m_CamSpeed;
+		vPos.y += ENGINE_DT * m_CamSpeed;
 	}
 
 	if (KEY_PRESSED(KEY::S))
 	{
-		vPos.y -= DT * m_CamSpeed;
+		vPos.y -= ENGINE_DT * m_CamSpeed;
 	}
 
 	if (KEY_PRESSED(KEY::A))
 	{
-		vPos.x -= DT * m_CamSpeed;
+		vPos.x -= ENGINE_DT * m_CamSpeed;
 	}
 
 	if (KEY_PRESSED(KEY::D))
 	{
-		vPos.x += DT * m_CamSpeed;
+		vPos.x += ENGINE_DT * m_CamSpeed;
 	}
 
 	Transform()->SetRelativePos(vPos);
@@ -95,22 +95,22 @@ void CEditorCameraScript::MovePerspective()
 
 	if (KEY_PRESSED(KEY::W)) // ¾ÕÀ¸·Î
 	{
-		vPos += DT * m_CamSpeed * vFront;
+		vPos += ENGINE_DT * m_CamSpeed * vFront;
 	}
 
 	if (KEY_PRESSED(KEY::S))
 	{
-		vPos += DT * m_CamSpeed * -vFront;
+		vPos += ENGINE_DT * m_CamSpeed * -vFront;
 	}
 
 	if (KEY_PRESSED(KEY::A))
 	{
-		vPos += DT * m_CamSpeed * -vRight;
+		vPos += ENGINE_DT * m_CamSpeed * -vRight;
 	}
 
 	if (KEY_PRESSED(KEY::D))
 	{
-		vPos += DT * m_CamSpeed * vRight;
+		vPos += ENGINE_DT * m_CamSpeed * vRight;
 	}
 
 	Transform()->SetRelativePos(vPos);
@@ -119,8 +119,8 @@ void CEditorCameraScript::MovePerspective()
 	{
 		Vec2 vDrag = CKeyMgr::GetInst()->GetMouseDrag();
 		Vec3 vRot = Transform()->GetRelativeRotation();
-		vRot.y += vDrag.x * DT * XM_PI * 2.f;
-		vRot.x += vDrag.y * DT * XM_PI * 2.f;
+		vRot.y += vDrag.x * ENGINE_DT * XM_PI * 2.f;
+		vRot.x += vDrag.y * ENGINE_DT * XM_PI * 2.f;
 		Transform()->SetRelativeRotation(vRot);
 	}
 }

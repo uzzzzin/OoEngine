@@ -72,7 +72,9 @@ cbuffer GLOBAL_DATA : register(b3)
 {
     float2 g_RenderResolution;
     float g_dt;
+    float g_dt_engine; // Engine Delta Time
     float g_time; // Acc
+    float g_time_engine; // 누적 시간 엔진용
     int g_Light2DCount;
     int g_Light3DCount;
     float2 globalpadding;

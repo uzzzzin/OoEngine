@@ -1,7 +1,8 @@
 #include "pch.h"
 #include "CTimeMgr.h"
-
 #include "CEngine.h"
+#include "CLevelMgr.h"
+#include "CLevel.h"
 
 CTimeMgr::CTimeMgr()
 	: m_Frequency{}
@@ -32,11 +33,19 @@ void CTimeMgr::tick()
 
 	// DT = (현재 카운트 - 이전 카운트) / 초당 카운트
 	// 이전 프레임과 현재 프레임 사이의 경과된 시간을 초 단위로 변환한 값
-	m_DeltaTime = float(m_CurCount.QuadPart - m_PrevCount.QuadPart) / float(m_Frequency.QuadPart);
+	m_DeltaTime_Engine = m_DeltaTime = float(m_CurCount.QuadPart - m_PrevCount.QuadPart) / float(m_Frequency.QuadPart);
+
+	CLevel* pLevel = CUR_LEVEL;
+	// 레벨이 없거나, 레벨이 STOP, PAUSE 일 때
+	if (nullptr == pLevel || pLevel->GetState() != LEVEL_STATE::PLAY)
+	{
+		m_DeltaTime = 0.f;
+	}
 
 	m_PrevCount = m_CurCount;
 
 	m_Time += m_DeltaTime;
+	m_Time_Engine += m_DeltaTime_Engine;
 	m_AccTime += m_DeltaTime;
 	++m_iCall;
 
@@ -67,6 +76,9 @@ void CTimeMgr::tick()
 
 	m_DTClamping = false;
 
-	g_GlobalData.g_dt = DT;
-	g_GlobalData.g_time += DT;
+	g_GlobalData.g_dt = m_DeltaTime;
+	g_GlobalData.g_time += m_DeltaTime;
+
+	g_GlobalData.g_dt_engine = m_DeltaTime_Engine;
+	g_GlobalData.g_time_engine += m_Time_Engine;
 }
