@@ -4,7 +4,6 @@
   .\Project\Engine\CAsset.h
   .\Project\Engine\CAssetMgr.h
   .\Project\Engine\CCamera.h
-  .\Project\Engine\CCameraMoveScript.h
   .\Project\Engine\CCollider2D.h
   .\Project\Engine\CCollisionMgr.h
   .\Project\Engine\CComponent.h
@@ -24,12 +23,10 @@
   .\Project\Engine\CMaterial.h
   .\Project\Engine\CMesh.h
   .\Project\Engine\CMeshRender.h
-  .\Project\Engine\CMissileScript.h
   .\Project\Engine\components.h
   .\Project\Engine\CParticleSystem.h
   .\Project\Engine\CParticleUpdateShader.h
   .\Project\Engine\CPathMgr.h
-  .\Project\Engine\CPlayerScript.h
   .\Project\Engine\CPrefab.h
   .\Project\Engine\CRenderComponent.h
   .\Project\Engine\CRenderMgr.h
@@ -49,7 +46,7 @@
   .\Project\Engine\Ptr.h
   .\Project\Engine\singleton.h
   .\Project\Engine\struct.h
-  51개 파일이 복사되었습니다.
+  48개 파일이 복사되었습니다.
   .\Project\Engine\debug_PS.hlsl
   .\Project\Engine\debug_VS.hlsl
   .\Project\Engine\ParticleUpdate_CS.hlsl
@@ -70,10 +67,6 @@
   .\Project\Engine\registerBinding.hlsli
   .\Project\Engine\struct.hlsli
   4개 파일이 복사되었습니다.
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\PP_Distortion_PS.hlsl(33,13-56): warning X3206: implicit truncation of vector type
-  
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\PP_Distortion_PS.cso
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\PP_Distortion_VS.cso
   pch.cpp
   CAnim.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
@@ -97,6 +90,9 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(61,10): warning C4
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(63,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
   (소스 파일 '/CAssetMgr.cpp'을(를) 컴파일하는 중)
   
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(65,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+  (소스 파일 '/CAssetMgr.cpp'을(를) 컴파일하는 중)
+  
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.cpp(124,20): warning C4018: '<=': signed 또는 unsigned가 일치하지 않습니다.
   (소스 파일 '/CAssetMgr.cpp'을(를) 컴파일하는 중)
   
@@ -107,15 +103,8 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.cpp(135,20): warning
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CCamera.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(32,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(35,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CCamera.cpp'을(를) 컴파일하는 중)
-  
-  CCameraMoveScript.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
-  (소스 파일 '/CCameraMoveScript.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CCameraMoveScript.cpp(49,13): warning C4305: '=': 'double'에서 'float'(으)로 잘립니다.
-  (소스 파일 '/CCameraMoveScript.cpp'을(를) 컴파일하는 중)
   
   CCollider2D.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
@@ -150,6 +139,9 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(61,10): warning C4
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(63,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
   (소스 파일 '/CDevice.cpp'을(를) 컴파일하는 중)
   
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(65,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+  (소스 파일 '/CDevice.cpp'을(를) 컴파일하는 중)
+  
   CEngine.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CEngine.cpp'을(를) 컴파일하는 중)
@@ -169,15 +161,18 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(61,10): warning C4
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(63,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
   (소스 파일 '/CEngine.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(32,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(65,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+  (소스 파일 '/CEngine.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(35,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CEngine.cpp'을(를) 컴파일하는 중)
   
   CEntity.cpp
+  CGC.cpp
   CGameObject.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CGameObject.cpp'을(를) 컴파일하는 중)
   
-  CGC.cpp
   CGraphicsShader.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CGraphicsShader.cpp'을(를) 컴파일하는 중)
@@ -185,31 +180,13 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067
   CKeyMgr.cpp
   CLayer.cpp
   CLevel.cpp
-  컴파일하고 있습니다...
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(35,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CLevel.cpp'을(를) 컴파일하는 중)
+  
   CLevelMgr.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
-  (소스 파일 '/CLevelMgr.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(55,5): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CLevelMgr.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(57,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CLevelMgr.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(59,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CLevelMgr.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(61,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CLevelMgr.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(63,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CLevelMgr.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
-  (소스 파일 '/CLevelMgr.cpp'을(를) 컴파일하는 중)
-  
+  컴파일하고 있습니다...
   CLight2D.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(32,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(35,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CLight2D.cpp'을(를) 컴파일하는 중)
   
   CMaterial.cpp
@@ -221,12 +198,8 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067
   (소스 파일 '/CMesh.cpp'을(를) 컴파일하는 중)
   
   CMeshRender.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(32,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(35,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CMeshRender.cpp'을(를) 컴파일하는 중)
-  
-  CMissileScript.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
-  (소스 파일 '/CMissileScript.cpp'을(를) 컴파일하는 중)
   
   CParticleSystem.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
@@ -250,7 +223,10 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(61,10): warning C4
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(63,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
   (소스 파일 '/CParticleSystem.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(32,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(65,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+  (소스 파일 '/CParticleSystem.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(35,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CParticleSystem.cpp'을(를) 컴파일하는 중)
   
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CParticleSystem.cpp(162,59): warning C4805: '==': 연산에 'bool' 형식과 'int' 형식을 함께 사용하는 것은 안전하지 않습니다.
@@ -275,30 +251,14 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(61,10): warning C4
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(63,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
   (소스 파일 '/CParticleUpdateShader.cpp'을(를) 컴파일하는 중)
   
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(65,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+  (소스 파일 '/CParticleUpdateShader.cpp'을(를) 컴파일하는 중)
+  
   CPathMgr.cpp
-  CPlayerScript.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
-  (소스 파일 '/CPlayerScript.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(55,5): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CPlayerScript.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(57,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CPlayerScript.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(59,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CPlayerScript.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(61,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CPlayerScript.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(63,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CPlayerScript.cpp'을(를) 컴파일하는 중)
-  
   CPrefab.cpp
   CRenderComponent.cpp
   CRenderMgr.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(32,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(35,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CRenderMgr.cpp'을(를) 컴파일하는 중)
   
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
@@ -319,13 +279,16 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(61,10): warning C4
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(63,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
   (소스 파일 '/CRenderMgr.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.cpp(41,110): warning C4244: '인수': 'float'에서 'UINT'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(65,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
   (소스 파일 '/CRenderMgr.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.cpp(41,96): warning C4244: '인수': 'float'에서 'UINT'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.cpp(42,110): warning C4244: '인수': 'float'에서 'UINT'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CRenderMgr.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.cpp(191,60): warning C4267: '인수': 'size_t'에서 'UINT'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.cpp(42,96): warning C4244: '인수': 'float'에서 'UINT'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CRenderMgr.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.cpp(211,60): warning C4267: '인수': 'size_t'에서 'UINT'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CRenderMgr.cpp'을(를) 컴파일하는 중)
   
   CScript.cpp
@@ -365,7 +328,10 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(61,10): warning C4
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(63,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
   (소스 파일 '/CTileMap.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(32,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(65,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+  (소스 파일 '/CTileMap.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(35,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CTileMap.cpp'을(를) 컴파일하는 중)
   
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
@@ -398,16 +364,16 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.cpp(88,42): warning C
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.cpp(110,67): warning C4267: '인수': 'size_t'에서 'UINT'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CTileMap.cpp'을(를) 컴파일하는 중)
   
-  컴파일하고 있습니다...
   CTimeMgr.cpp
   CTransform.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CTransform.cpp'을(를) 컴파일하는 중)
   
   Engine.cpp
+  컴파일하고 있습니다...
   extern.cpp
   func.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(32,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(35,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/func.cpp'을(를) 컴파일하는 중)
   
   Engine.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\Engine.lib

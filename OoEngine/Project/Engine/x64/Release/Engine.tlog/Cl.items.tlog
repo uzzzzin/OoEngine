@@ -3,7 +3,6 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAnimator2D.cpp;C:\Users\woo06
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAsset.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CAsset.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CAssetMgr.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CCamera.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CCamera.obj
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CCameraMoveScript.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CCameraMoveScript.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CCollider2D.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CCollider2D.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CCollisionMgr.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CCollisionMgr.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CComponent.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CComponent.obj
@@ -23,11 +22,9 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CLight2D.cpp;C:\Users\woo06\De
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CMaterial.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CMaterial.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CMesh.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CMesh.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CMeshRender.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CMeshRender.obj
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CMissileScript.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CMissileScript.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CParticleSystem.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CParticleSystem.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CParticleUpdateShader.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CParticleUpdateShader.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CPathMgr.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CPathMgr.obj
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CPlayerScript.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CPlayerScript.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CPrefab.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CPrefab.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderComponent.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CRenderComponent.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CRenderMgr.obj

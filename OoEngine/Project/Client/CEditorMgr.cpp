@@ -4,6 +4,7 @@
 #include "CGameObjectEx.h"
 #include <Engine/CRenderMgr.h>
 #include <Engine/components.h>
+#include "CEditorCameraScript.h"
 
 CEditorMgr::CEditorMgr()
 {
@@ -20,8 +21,9 @@ void CEditorMgr::init()
 	CGameObject* pEditorCam = new CGameObjectEx;
 	pEditorCam->AddComponent(new CTransform);
 	pEditorCam->AddComponent(new CCamera);
+	pEditorCam->AddComponent(new CEditorCameraScript);
 	pEditorCam->Camera()->LayerRenderAllActive();
-	pEditorCam->Camera()->SetProjType(PROJ_TYPE::ORTHOGRAPHIC);
+	//pEditorCam->Camera()->SetProjType(PROJ_TYPE::PERSPECTIVE);
 
 	CRenderMgr::GetInst()->RegisterEditorCamera(pEditorCam->Camera());
 	m_vecEditorGO.push_back(pEditorCam);
