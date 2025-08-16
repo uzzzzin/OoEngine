@@ -22,6 +22,16 @@ bool GamePlayStatic::IsValid(CGameObject*& _GO)
 	}
 }
 
+void GamePlayStatic::ChangeLevel(CLevel* _NextLevel, LEVEL_STATE _NextLevelState)
+{
+	FTask task = {};
+	task.Type = TASK_TYPE::LEVEL_CHANGE;
+	task.Param_1 = (DWORD_PTR)_NextLevel;
+	task.Param_2 = (DWORD_PTR)_NextLevelState;
+
+	CTaskMgr::GetInst()->AddTask(task);
+}
+
 void GamePlayStatic::SpawnGameObject(CGameObject* _Target, int _LayerNum)
 {
 	FTask task = {};

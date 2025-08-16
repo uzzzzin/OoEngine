@@ -15,10 +15,11 @@
 
 CRenderMgr::CRenderMgr()
 	: m_debugGO(nullptr)
+	, m_EditorCam(nullptr)
 	, m_Light2DBuffer(nullptr)
 	, m_debugOption(true)
 {
-
+	Render_Func = &CRenderMgr::render_play;
 }
 
 CRenderMgr::~CRenderMgr()
@@ -94,7 +95,8 @@ void CRenderMgr::tick()
 
 	UpdateData();
 	render();
-	render_debug();
+	//render_play();
+	//render_editor();
 	ClearData();
 
 	CDevice::GetInst()->Present();
@@ -102,10 +104,28 @@ void CRenderMgr::tick()
 
 void CRenderMgr::render()
 {
+	(this->*Render_Func)();
+}
+
+void CRenderMgr::render_play()
+{
 	for (size_t i = 0; i < m_vecCam.size(); ++i)
 	{
-		m_vecCam[i]->SortGOByShaderDomain(); // domain Shader에 따라 GO 구분하고,
+		//m_vecCam[i]->SortGOByShaderDomain(); // domain Shader에 따라 GO 구분하고,
 		m_vecCam[i]->render(); // 렌더링 순서에 따라 렌더링 진행해요.
+		render_debug();
+	}
+
+}
+
+void CRenderMgr::render_editor()
+{
+	if (nullptr != m_EditorCam)
+	{
+		m_EditorCam->render();
+		//TODO Debug 함수보면 m_vecCam이 있는데 그거때문에 벡터 사이즈 터짐
+		// Editor용 debug 함수 만들어야 할 듯
+		//render_debug();
 	}
 }
 

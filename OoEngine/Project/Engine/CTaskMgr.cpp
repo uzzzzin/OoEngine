@@ -25,14 +25,15 @@ void CTaskMgr::tick()
 			case TASK_TYPE::SPAWN_OBJECT:
 			{
 				int LayerNum = (int)m_vecTask[i].Param_1;
-				CGameObject* Object = (CGameObject*)m_vecTask[i].Param_2;
+				CGameObject* pGO = (CGameObject*)m_vecTask[i].Param_2;
 
 				CLevel* pCurLevel = CUR_LEVEL;
-				pCurLevel->AddObject(Object, LayerNum, true);
+				pCurLevel->AddObject(pGO, LayerNum, true);
 
 				// 레벨 시작할 떄 부터 들어있는 GO가 아니기 떄문에
 				// 스폰될 때 직접 begin()을 호출해주어야 한다.
-				Object->begin();
+				if(LEVEL_STATE::PLAY == pCurLevel->GetState())
+					pGO->begin();
 			}
 			break;
 			case TASK_TYPE::DELETE_OBJECT:
@@ -81,6 +82,11 @@ void CTaskMgr::tick()
 
 			case TASK_TYPE::LEVEL_CHANGE:
 			{
+				CLevel* pNextLevel = (CLevel*)m_vecTask[i].Param_1;
+				LEVEL_STATE pNextState = (LEVEL_STATE)m_vecTask[i].Param_2;
+
+				CLevelMgr::GetInst()->ChangeLevel(pNextLevel);
+				pNextLevel->ChangeState(pNextState);
 			}
 			break;
 

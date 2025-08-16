@@ -19,6 +19,8 @@
 
 #define MAX_LOADSTRING 100
 
+#include <Engine/CLevel.h>
+#include "CEditorMgr.h"
 #include "CTestLevel.h"
 
 // 전역 변수:
@@ -75,6 +77,8 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
         return 0;
     }
 
+    // Editor 초기화
+    CEditorMgr::GetInst()->init();
     //! 임시 레벨 생성
     CTestLevel::CreateTestLevel();
 
@@ -95,6 +99,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
         else
         {
             CEngine::GetInst()->tick();
+            CEditorMgr::GetInst()->tick();
         }
     }
 

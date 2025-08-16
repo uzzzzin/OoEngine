@@ -21,6 +21,9 @@ CCollisionMgr::~CCollisionMgr()
 
 void CCollisionMgr::tick()
 {
+	if (nullptr == CLevelMgr::GetInst()->GetCurLevel())
+		return;
+
 	//		col
 	// 32 天天天 0
 	// 天天天天天天天
@@ -232,6 +235,7 @@ void CCollisionMgr::LayerCollisionActiveToggle(UINT _left, UINT _right)
 void CCollisionMgr::LayerCollisionActiveToggle(const wstring& _LeftLayer, const wstring& _RightLayer)
 {
 	CLevel* pCurLevel = CUR_LEVEL;
+
 	CLayer* pLeftLayer = pCurLevel->GetLayer(_LeftLayer);
 	CLayer* pRightLayer = pCurLevel->GetLayer(_RightLayer);
 

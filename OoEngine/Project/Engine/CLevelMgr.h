@@ -14,8 +14,14 @@ private:
 public:
     CLevel* GetCurLevel() { return m_CurLevel; }
 
+private:
+    // TaskMgr를 통해서만 Level Change됨.
+    void ChangeLevel(CLevel* _NextLevel);
+
 public:
     void init();
     void tick();
+
+    friend class CTaskMgr;
 };
 

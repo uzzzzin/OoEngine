@@ -100,6 +100,8 @@ void CCamera::render()
 	g_Transform.matView = m_matView;
 	g_Transform.matProj = m_matProj;
 
+	SortGOByShaderDomain();
+
 	// 렌더되기로 한 레이어 GO 구분 후, Domain에 따라 또 구별된 GO들의 렌더링 순서를 정렬해 렌더링해요.
 	render_opaque();
 	render_masked();
@@ -245,6 +247,7 @@ void CCamera::LayerRenderActive(UINT _LayerNum, bool _bCheck)
 void CCamera::LayerRenderActive(const wstring& _strLayerName, bool _bCheck)
 {
 	CLevel* pCurLevel = CUR_LEVEL;
+
 	CLayer* pLayer = pCurLevel->GetLayer(_strLayerName);
 
 	if (nullptr == pLayer)

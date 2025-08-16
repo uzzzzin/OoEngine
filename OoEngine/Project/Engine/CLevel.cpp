@@ -1,10 +1,14 @@
 #include "pch.h"
+
+#include "CLevelMgr.h"
+#include "CRenderMgr.h"
 #include "CLevel.h"
 
 #include "CLayer.h"
 
 CLevel::CLevel()
 	: m_arrLayers{}
+	, m_State(LEVEL_STATE::STOP)
 {
 	for (UINT i = 0; i < LAYER_MAX; ++i)
 	{
@@ -75,4 +79,29 @@ CLayer* CLevel::GetLayer(const wstring& _strLayerName)
 		}
 	}
 	return nullptr;
+}
+
+void CLevel::ChangeState(LEVEL_STATE _NextState)
+{
+	if (LEVEL_STATE::STOP == _NextState || LEVEL_STATE::PAUSE == _NextState)
+	{
+		CRenderMgr::GetInst()->ChangeRenderMode(RENDER_MODE::EDITOR);
+	}
+
+	// State 변화가 없으면 return
+	if(m_State == _NextState)
+		return;
+
+
+	// 현재 STOP -> PAUSE로 전환은 이루어지면 안 됨.
+	//TODO 유연한 처리 필요
+	assert(!(LEVEL_STATE::STOP == m_State && LEVEL_STATE::PAUSE == _NextState));
+
+	// STOP->PLAY : 레벨 시작
+	if (LEVEL_STATE::STOP == m_State && LEVEL_STATE::PLAY == _NextState)
+	{
+		begin();
+	}
+
+	m_State = _NextState;
 }

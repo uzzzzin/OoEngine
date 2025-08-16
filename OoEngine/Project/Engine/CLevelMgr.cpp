@@ -47,6 +47,23 @@ void CLevelMgr::tick()
 	// 이전 프레임에 등록된 레이어 별 GO들 clear..
 	m_CurLevel->clear();
 
-	m_CurLevel->tick();
+	// PLAY 상태일 때만 tick
+	if (LEVEL_STATE::PLAY == m_CurLevel->GetState())
+	{
+		m_CurLevel->tick();
+	}
+
+	// finaltick은 계속 돌도록
 	m_CurLevel->finaltick();
+}
+
+void CLevelMgr::ChangeLevel(CLevel* _NextLevel)
+{
+	if (nullptr != m_CurLevel)
+	{
+		delete m_CurLevel;
+		m_CurLevel = nullptr;
+	}
+
+	m_CurLevel = _NextLevel;
 }

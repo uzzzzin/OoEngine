@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "CTestLevel.h"
 
+#include <Engine/CLevelMgr.h>
 #include <Engine/CLevel.h>
 #include <Engine/CLayer.h>
 #include <Engine/CGameObject.h>
@@ -15,15 +16,12 @@
 #include <Scripts/CCameraMoveScript.h>
 #include <Scripts/CMissileScript.h>
 
-
-
 void CTestLevel::CreateTestLevel()
 {
 	//! Test Part
 	// Test Level
-	CLevel* pLevel = nullptr;
+	CLevel* pLevel = new CLevel;
 
-	pLevel = new CLevel;
 	pLevel->GetLayer(0)->SetName(L"Default");
 	pLevel->GetLayer(1)->SetName(L"Background");
 	pLevel->GetLayer(2)->SetName(L"TileMap");
@@ -33,8 +31,10 @@ void CTestLevel::CreateTestLevel()
 	pLevel->GetLayer(31)->SetName(L"UI");
 
 	// Collision 설정
-	CCollisionMgr::GetInst()->LayerCollisionActiveToggle(L"Player", L"Monster");
-	CCollisionMgr::GetInst()->LayerCollisionActiveToggle(L"Monster", L"Monster");
+	//CCollisionMgr::GetInst()->LayerCollisionActiveToggle(L"Player", L"Monster");
+	//CCollisionMgr::GetInst()->LayerCollisionActiveToggle(L"Monster", L"Monster");
+	CCollisionMgr::GetInst()->LayerCollisionActiveToggle(3,4);
+	CCollisionMgr::GetInst()->LayerCollisionActiveToggle(4,4);
 
 	//! Prefab Test
 	CreatePrefab();
@@ -71,7 +71,7 @@ void CTestLevel::CreateTestLevel()
 
 	pCamObj->Camera()->SetCameraPriority(0);
 	pCamObj->Camera()->LayerRenderAllActive();
-	pCamObj->Camera()->LayerRenderActive(L"UI", false);
+	//pCamObj->Camera()->LayerRenderActive(L"UI", false);
 	pLevel->AddObject(pCamObj, 0);
 
 	//! Clone Test - Camera
@@ -90,7 +90,7 @@ void CTestLevel::CreateTestLevel()
 	pCamObj->Transform()->SetRelativeRotation(Vec3(0.f, 0.f, 0.f));
 
 	pCamObj->Camera()->SetCameraPriority(1);
-	pCamObj->Camera()->LayerRenderActive(L"UI", true);
+	pCamObj->Camera()->LayerRenderActive(31, true);
 
 	pLevel->AddObject(pCamObj, 0);
 
@@ -203,7 +203,7 @@ void CTestLevel::CreateTestLevel()
 	pBGObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"BackgroundMtrl"));
 	pBGObj->MeshRender()->GetMaterial()->SetTexParam(TEX_0, CAssetMgr::GetInst()->Load<CTexture>(L"testBG.png", L"texture\\Background.jpg"));
 
-	m_CurLevel->AddObject(pBGObj, L"Background");*/
+	pLevel->AddObject(pBGObj, L"Background");*/
 
 	//! Clone Test - Script..
 	//CGameObject * CloneGO = pBGObj->Clone();
@@ -244,10 +244,11 @@ void CTestLevel::CreateTestLevel()
 
 	//! Test Part End !
 
-	// Mgr Init 끝내고 -> Level Begin
-	// 추후에 레벨에 추가되는?(레벨이 시작된 후에 생성되는) GO는 Begin()이 안 들어오기 때문에
-	// 스폰될 때 begin()이 실행됨.
-	pLevel->begin();
+	//// Mgr Init 끝내고 -> Level Begin
+	//// 추후에 레벨에 추가되는?(레벨이 시작된 후에 생성되는) GO는 Begin()이 안 들어오기 때문에
+	//// 스폰될 때 begin()이 실행됨.
+	//pLevel->begin();
+	GamePlayStatic::ChangeLevel(pLevel, LEVEL_STATE::STOP);
 }
 
 void CTestLevel::CreatePrefab()

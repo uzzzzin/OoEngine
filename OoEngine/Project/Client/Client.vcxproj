@@ -150,6 +150,8 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="CEditorMgr.h" />
+    <ClInclude Include="CGameObjectEx.h" />
     <ClInclude Include="Client.h" />
     <ClInclude Include="CTestLevel.h" />
     <ClInclude Include="framework.h" />
@@ -158,6 +160,8 @@
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="CEditorMgr.cpp" />
+    <ClCompile Include="CGameObjectEx.cpp" />
     <ClCompile Include="CTestLevel.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="pch.cpp">

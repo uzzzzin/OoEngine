@@ -61,9 +61,16 @@ enum class TASK_TYPE
 	COLLIDER2D_WILL_DEACTIVE,	// Param1 : Collider2D Address 
 	COLLIDER2D_DEACTIVE,		// Param1 : Collider2D Address 
 
-	LEVEL_CHANGE,		// Param1 : LEVEL_TYPE
+	LEVEL_CHANGE,		// Param1 : Next Level Address, Param2 : Next LEVEL_STATE
 	ADD_CHILD,			// Param1 : Parent Object, Param2 : Child Object
 	DISCONNECT_PARENT,	// Param1 : Parent Object, Param2 : Child Object
+};
+
+enum class LEVEL_STATE
+{
+	PLAY,
+	PAUSE,
+	STOP,
 };
 
 // Constant Buffer Type
@@ -207,4 +214,10 @@ enum class PARTICLE_MODULE
 	RENDER,
 
 	END,
+};
+
+enum class RENDER_MODE
+{
+	PLAY,
+	EDITOR,
 };
