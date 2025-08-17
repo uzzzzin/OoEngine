@@ -16,6 +16,7 @@ private:
 							
 	float			m_Time;			// 게임 PLAY중 전체 실행 시간 (누적 시간)
 	float			m_Time_Engine;  // 엔진 전체 실행 시간 (누적 시간)
+	
 	float			m_AccTime;		// FPS 계산을 위한 1초 측정 누적 시간
 
 	UINT			m_iCall;		// FPS

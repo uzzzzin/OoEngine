@@ -90,6 +90,11 @@ void CRenderMgr::RegisterCamera(CCamera* _Cam, int _Idx) // Idx로 들어온 것은 카
 
 void CRenderMgr::tick()
 {
+	// SwapChain의 백버퍼를 우리의 렌더타겟으로 재지정
+	Ptr<CTexture> pRTTex = CAssetMgr::GetInst()->FindAsset<CTexture>(L"RenderTargetTex");
+	Ptr<CTexture> pDSTex = CAssetMgr::GetInst()->FindAsset<CTexture>(L"DepthStencilTex");
+	CONTEXT->OMSetRenderTargets(1, pRTTex->GetRTV().GetAddressOf(), pDSTex->GetDSV().Get());
+
 	float ClearColor[4] = { 0.2f, 0.2f, 0.2f, 1.f };
 	CDevice::GetInst()->ClearRenderTarget(ClearColor);
 
@@ -98,8 +103,6 @@ void CRenderMgr::tick()
 	//render_play();
 	//render_editor();
 	ClearData();
-
-	CDevice::GetInst()->Present();
 }
 
 void CRenderMgr::render()

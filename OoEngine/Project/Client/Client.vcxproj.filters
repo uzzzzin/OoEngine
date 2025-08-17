@@ -20,6 +20,12 @@
     <Filter Include="01. Manager\02. EditorMgr\GameObjectEx">
       <UniqueIdentifier>{4627711c-1ff8-4252-91b6-98e46b3d15d2}</UniqueIdentifier>
     </Filter>
+    <Filter Include="01. Manager\03. ImGuiMgr">
+      <UniqueIdentifier>{ff91442e-9639-4329-b090-439d20f77f74}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01. Manager\03. ImGuiMgr\ImGui">
+      <UniqueIdentifier>{6125b51e-9781-4321-8980-d035052752bc}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Resource.h">
@@ -44,7 +50,36 @@
     <ClInclude Include="CGameObjectEx.h">
       <Filter>01. Manager\02. EditorMgr\GameObjectEx</Filter>
     </ClInclude>
-    <ClInclude Include="CEditorCameraScript.h" />
+    <ClInclude Include="ImGui\imconfig.h">
+      <Filter>01. Manager\03. ImGuiMgr\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imgui.h">
+      <Filter>01. Manager\03. ImGuiMgr\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imgui_impl_dx11.h">
+      <Filter>01. Manager\03. ImGuiMgr\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imgui_impl_win32.h">
+      <Filter>01. Manager\03. ImGuiMgr\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imgui_internal.h">
+      <Filter>01. Manager\03. ImGuiMgr\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imstb_rectpack.h">
+      <Filter>01. Manager\03. ImGuiMgr\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imstb_textedit.h">
+      <Filter>01. Manager\03. ImGuiMgr\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imstb_truetype.h">
+      <Filter>01. Manager\03. ImGuiMgr\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="CEditorCameraScript.h">
+      <Filter>01. Manager\02. EditorMgr</Filter>
+    </ClInclude>
+    <ClInclude Include="CImGuiMgr.h">
+      <Filter>01. Manager\03. ImGuiMgr</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">
@@ -71,6 +106,32 @@
     <ClCompile Include="CGameObjectEx.cpp">
       <Filter>01. Manager\02. EditorMgr\GameObjectEx</Filter>
     </ClCompile>
-    <ClCompile Include="CEditorCameraScript.cpp" />
+    <ClCompile Include="ImGui\imgui.cpp">
+      <Filter>01. Manager\03. ImGuiMgr\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui_demo.cpp">
+      <Filter>01. Manager\03. ImGuiMgr\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui_draw.cpp">
+      <Filter>01. Manager\03. ImGuiMgr\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui_impl_dx11.cpp">
+      <Filter>01. Manager\03. ImGuiMgr\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui_impl_win32.cpp">
+      <Filter>01. Manager\03. ImGuiMgr\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui_tables.cpp">
+      <Filter>01. Manager\03. ImGuiMgr\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui_widgets.cpp">
+      <Filter>01. Manager\03. ImGuiMgr\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="CEditorCameraScript.cpp">
+      <Filter>01. Manager\02. EditorMgr</Filter>
+    </ClCompile>
+    <ClCompile Include="CImGuiMgr.cpp">
+      <Filter>01. Manager\03. ImGuiMgr</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>

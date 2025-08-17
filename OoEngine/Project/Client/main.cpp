@@ -19,9 +19,12 @@
 
 #define MAX_LOADSTRING 100
 
+#include <Engine/CDevice.h>
 #include <Engine/CLevel.h>
 #include "CEditorMgr.h"
 #include "CTestLevel.h"
+#include "CImGuiMgr.h"
+#include <ImGui/imgui.h>
 
 // 전역 변수:
 HINSTANCE hInst;
@@ -79,8 +82,16 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 
     // Editor 초기화
     CEditorMgr::GetInst()->init();
-    //! 임시 레벨 생성
+
+    // 임시 레벨 생성
     CTestLevel::CreateTestLevel();
+
+    //ImGui 초기화
+    if (FAILED(CImGuiMgr::GetInst()->init(hWnd)))
+    {
+        MessageBox(nullptr, L"ImGui 초기화 실패....", L"ImGui 초기화 실패", MB_OK);
+        return 0;
+    }
 
     // 기본 메시지 루프입니다:
     while (true)
@@ -98,8 +109,17 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
         }
         else
         {
+            // Game Engine
             CEngine::GetInst()->tick();
+            
+            // Editor
             CEditorMgr::GetInst()->tick();
+
+            // ImGUi
+            CImGuiMgr::GetInst()->tick();
+
+            // Present
+            CDevice::GetInst()->Present();
         }
     }
 
@@ -172,8 +192,16 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 //  WM_DESTROY  - 종료 메시지를 게시하고 반환합니다.
 //
 //
+
+// Forward declare message handler from imgui_impl_win32.cpp
+extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
+
+
 LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 {
+    if (ImGui_ImplWin32_WndProcHandler(hWnd, message, wParam, lParam))
+        return true;
+
     switch (message)
     {
     case WM_COMMAND:
