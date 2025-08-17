@@ -7,6 +7,9 @@
 
 #include <Engine/CDevice.h>
 
+#include "EditorUI.h"
+#include "Inspector.h"
+
 CImGuiMgr::CImGuiMgr()
     : m_hMainWnd(nullptr)
 {
@@ -18,6 +21,8 @@ CImGuiMgr::~CImGuiMgr()
     ImGui_ImplDX11_Shutdown();
     ImGui_ImplWin32_Shutdown();
     ImGui::DestroyContext();
+
+    Delete_Map(m_MapEditorUI);
 }
 
 int CImGuiMgr::init(HWND _hWnd)
@@ -63,6 +68,8 @@ int CImGuiMgr::init(HWND _hWnd)
     if (!ImGui_ImplDX11_Init(DEVICE, CONTEXT))
         return E_FAIL;
 
+    CreateEditorUI();
+
     return S_OK;
 }
 
@@ -73,11 +80,11 @@ void CImGuiMgr::tick()
     ImGui_ImplWin32_NewFrame();
     ImGui::NewFrame();
 
-    ImGui::Begin("MyNewWindow");
-    ImGui::End();
+    for (const auto& pair : m_MapEditorUI)
+    {
+        pair.second->tick();
+    }
 
-    ImGui::Begin("OtherWindow");
-    ImGui::End();
 
     // Rendering
     ImGui::Render();
@@ -89,4 +96,13 @@ void CImGuiMgr::tick()
         ImGui::UpdatePlatformWindows();
         ImGui::RenderPlatformWindowsDefault();
     }
+}
+
+void CImGuiMgr::CreateEditorUI()
+{
+    EditorUI* pUI = nullptr;
+
+    pUI = new Inspector;
+    m_MapEditorUI.insert(make_pair(pUI->GetTitle(), pUI));
+
 }

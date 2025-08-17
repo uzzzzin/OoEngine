@@ -3,8 +3,8 @@
 #include "CLevelMgr.h"
 #include "CRenderMgr.h"
 #include "CLevel.h"
-
 #include "CLayer.h"
+#include "CGameObject.h"
 
 CLevel::CLevel()
 	: m_arrLayers{}
@@ -78,6 +78,24 @@ CLayer* CLevel::GetLayer(const wstring& _strLayerName)
 			return m_arrLayers[i];
 		}
 	}
+	return nullptr;
+}
+
+CGameObject* CLevel::FindGOByName(const wstring& _Name)
+{
+	for (int i = 0; i < LAYER_MAX; ++i)
+	{
+		const vector<CGameObject*>& vecGOs = m_arrLayers[i]->GetLayerObjects();
+
+		for (int j = 0; j < vecGOs.size(); ++j)
+		{
+			if (_Name == vecGOs[j]->GetName())
+			{
+				return vecGOs[j];
+			}
+		}
+	}
+
 	return nullptr;
 }
 

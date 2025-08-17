@@ -30,6 +30,8 @@ public:
 
 	LEVEL_STATE GetState() { return m_State; }
 
+	CGameObject* FindGOByName(const wstring& _Name);
+
 	CLONE_DISABLE(CLevel)
 public:
 	CLevel();

@@ -11,20 +11,32 @@
     <Filter Include="01. Manager">
       <UniqueIdentifier>{e0756821-917a-482b-b056-ab71362b0a54}</UniqueIdentifier>
     </Filter>
-    <Filter Include="01. Manager\01. TestLevel">
+    <Filter Include="TestLevel">
       <UniqueIdentifier>{cf7c23b3-e561-447a-a01d-1ba6e1df0c37}</UniqueIdentifier>
     </Filter>
-    <Filter Include="01. Manager\02. EditorMgr">
+    <Filter Include="01. Manager\01. EditorMgr">
       <UniqueIdentifier>{b49ea71d-a3b7-433d-b0ea-79b0d928519b}</UniqueIdentifier>
     </Filter>
-    <Filter Include="01. Manager\02. EditorMgr\GameObjectEx">
+    <Filter Include="01. Manager\01. EditorMgr\GameObjectEx">
       <UniqueIdentifier>{4627711c-1ff8-4252-91b6-98e46b3d15d2}</UniqueIdentifier>
     </Filter>
-    <Filter Include="01. Manager\03. ImGuiMgr">
+    <Filter Include="01. Manager\02. ImGuiMgr">
       <UniqueIdentifier>{ff91442e-9639-4329-b090-439d20f77f74}</UniqueIdentifier>
     </Filter>
-    <Filter Include="01. Manager\03. ImGuiMgr\ImGui">
+    <Filter Include="01. Manager\02. ImGuiMgr\ImGui">
       <UniqueIdentifier>{6125b51e-9781-4321-8980-d035052752bc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. EditorUI">
+      <UniqueIdentifier>{9fd1be97-dd2f-4ff9-9234-55c83ec6917b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. EditorUI\01. Inspector">
+      <UniqueIdentifier>{7c98451a-16a2-4456-aef9-3fe2b3706292}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. EditorUI\02. Content">
+      <UniqueIdentifier>{afd142b1-a3f9-427a-859f-03f9c2e468fa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. EditorUI\03. Outliner">
+      <UniqueIdentifier>{83d5fb24-e0be-4015-8697-7121d0ccaecd}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -40,45 +52,53 @@
     <ClInclude Include="targetver.h">
       <Filter>Default</Filter>
     </ClInclude>
-    <ClInclude Include="pch.h" />
     <ClInclude Include="CTestLevel.h">
-      <Filter>01. Manager\01. TestLevel</Filter>
+      <Filter>TestLevel</Filter>
     </ClInclude>
     <ClInclude Include="CEditorMgr.h">
-      <Filter>01. Manager\02. EditorMgr</Filter>
+      <Filter>01. Manager\01. EditorMgr</Filter>
     </ClInclude>
     <ClInclude Include="CGameObjectEx.h">
-      <Filter>01. Manager\02. EditorMgr\GameObjectEx</Filter>
+      <Filter>01. Manager\01. EditorMgr\GameObjectEx</Filter>
     </ClInclude>
     <ClInclude Include="ImGui\imconfig.h">
-      <Filter>01. Manager\03. ImGuiMgr\ImGui</Filter>
+      <Filter>01. Manager\02. ImGuiMgr\ImGui</Filter>
     </ClInclude>
     <ClInclude Include="ImGui\imgui.h">
-      <Filter>01. Manager\03. ImGuiMgr\ImGui</Filter>
+      <Filter>01. Manager\02. ImGuiMgr\ImGui</Filter>
     </ClInclude>
     <ClInclude Include="ImGui\imgui_impl_dx11.h">
-      <Filter>01. Manager\03. ImGuiMgr\ImGui</Filter>
+      <Filter>01. Manager\02. ImGuiMgr\ImGui</Filter>
     </ClInclude>
     <ClInclude Include="ImGui\imgui_impl_win32.h">
-      <Filter>01. Manager\03. ImGuiMgr\ImGui</Filter>
+      <Filter>01. Manager\02. ImGuiMgr\ImGui</Filter>
     </ClInclude>
     <ClInclude Include="ImGui\imgui_internal.h">
-      <Filter>01. Manager\03. ImGuiMgr\ImGui</Filter>
+      <Filter>01. Manager\02. ImGuiMgr\ImGui</Filter>
     </ClInclude>
     <ClInclude Include="ImGui\imstb_rectpack.h">
-      <Filter>01. Manager\03. ImGuiMgr\ImGui</Filter>
+      <Filter>01. Manager\02. ImGuiMgr\ImGui</Filter>
     </ClInclude>
     <ClInclude Include="ImGui\imstb_textedit.h">
-      <Filter>01. Manager\03. ImGuiMgr\ImGui</Filter>
+      <Filter>01. Manager\02. ImGuiMgr\ImGui</Filter>
     </ClInclude>
     <ClInclude Include="ImGui\imstb_truetype.h">
-      <Filter>01. Manager\03. ImGuiMgr\ImGui</Filter>
+      <Filter>01. Manager\02. ImGuiMgr\ImGui</Filter>
     </ClInclude>
     <ClInclude Include="CEditorCameraScript.h">
-      <Filter>01. Manager\02. EditorMgr</Filter>
+      <Filter>01. Manager\01. EditorMgr</Filter>
     </ClInclude>
     <ClInclude Include="CImGuiMgr.h">
-      <Filter>01. Manager\03. ImGuiMgr</Filter>
+      <Filter>01. Manager\02. ImGuiMgr</Filter>
+    </ClInclude>
+    <ClInclude Include="pch.h">
+      <Filter>Default</Filter>
+    </ClInclude>
+    <ClInclude Include="EditorUI.h">
+      <Filter>02. EditorUI</Filter>
+    </ClInclude>
+    <ClInclude Include="Inspector.h">
+      <Filter>02. EditorUI\01. Inspector</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -96,42 +116,50 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp" />
-    <ClCompile Include="pch.cpp" />
     <ClCompile Include="CTestLevel.cpp">
-      <Filter>01. Manager\01. TestLevel</Filter>
+      <Filter>TestLevel</Filter>
     </ClCompile>
     <ClCompile Include="CEditorMgr.cpp">
-      <Filter>01. Manager\02. EditorMgr</Filter>
+      <Filter>01. Manager\01. EditorMgr</Filter>
     </ClCompile>
     <ClCompile Include="CGameObjectEx.cpp">
-      <Filter>01. Manager\02. EditorMgr\GameObjectEx</Filter>
+      <Filter>01. Manager\01. EditorMgr\GameObjectEx</Filter>
     </ClCompile>
     <ClCompile Include="ImGui\imgui.cpp">
-      <Filter>01. Manager\03. ImGuiMgr\ImGui</Filter>
+      <Filter>01. Manager\02. ImGuiMgr\ImGui</Filter>
     </ClCompile>
     <ClCompile Include="ImGui\imgui_demo.cpp">
-      <Filter>01. Manager\03. ImGuiMgr\ImGui</Filter>
+      <Filter>01. Manager\02. ImGuiMgr\ImGui</Filter>
     </ClCompile>
     <ClCompile Include="ImGui\imgui_draw.cpp">
-      <Filter>01. Manager\03. ImGuiMgr\ImGui</Filter>
+      <Filter>01. Manager\02. ImGuiMgr\ImGui</Filter>
     </ClCompile>
     <ClCompile Include="ImGui\imgui_impl_dx11.cpp">
-      <Filter>01. Manager\03. ImGuiMgr\ImGui</Filter>
+      <Filter>01. Manager\02. ImGuiMgr\ImGui</Filter>
     </ClCompile>
     <ClCompile Include="ImGui\imgui_impl_win32.cpp">
-      <Filter>01. Manager\03. ImGuiMgr\ImGui</Filter>
+      <Filter>01. Manager\02. ImGuiMgr\ImGui</Filter>
     </ClCompile>
     <ClCompile Include="ImGui\imgui_tables.cpp">
-      <Filter>01. Manager\03. ImGuiMgr\ImGui</Filter>
+      <Filter>01. Manager\02. ImGuiMgr\ImGui</Filter>
     </ClCompile>
     <ClCompile Include="ImGui\imgui_widgets.cpp">
-      <Filter>01. Manager\03. ImGuiMgr\ImGui</Filter>
+      <Filter>01. Manager\02. ImGuiMgr\ImGui</Filter>
     </ClCompile>
     <ClCompile Include="CEditorCameraScript.cpp">
-      <Filter>01. Manager\02. EditorMgr</Filter>
+      <Filter>01. Manager\01. EditorMgr</Filter>
     </ClCompile>
     <ClCompile Include="CImGuiMgr.cpp">
-      <Filter>01. Manager\03. ImGuiMgr</Filter>
+      <Filter>01. Manager\02. ImGuiMgr</Filter>
+    </ClCompile>
+    <ClCompile Include="pch.cpp">
+      <Filter>Default</Filter>
+    </ClCompile>
+    <ClCompile Include="EditorUI.cpp">
+      <Filter>02. EditorUI</Filter>
+    </ClCompile>
+    <ClCompile Include="Inspector.cpp">
+      <Filter>02. EditorUI\01. Inspector</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
