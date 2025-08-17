@@ -109,6 +109,7 @@ void CImGuiMgr::CreateEditorUI()
     EditorUI* pUI = nullptr;
 
     pUI = new Inspector;
+    pUI->SetActive(true);
     m_MapEditorUI.insert(make_pair(pUI->GetTitle(), pUI));
 
 }

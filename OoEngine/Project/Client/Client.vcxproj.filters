@@ -41,6 +41,9 @@
     <Filter Include="02. EditorUI\01. Inspector\TransformUI">
       <UniqueIdentifier>{63366450-4611-4dc2-9385-237197e775b5}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02. EditorUI\01. Inspector\MeshRenderUI">
+      <UniqueIdentifier>{717fb522-4cef-4482-a234-38107d780360}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Resource.h">
@@ -106,6 +109,12 @@
     <ClInclude Include="TransformUI.h">
       <Filter>02. EditorUI\01. Inspector\TransformUI</Filter>
     </ClInclude>
+    <ClInclude Include="MeshRenderUI.h">
+      <Filter>02. EditorUI\01. Inspector\MeshRenderUI</Filter>
+    </ClInclude>
+    <ClInclude Include="ComponentUI.h">
+      <Filter>02. EditorUI\01. Inspector</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">
@@ -169,6 +178,12 @@
     </ClCompile>
     <ClCompile Include="TransformUI.cpp">
       <Filter>02. EditorUI\01. Inspector\TransformUI</Filter>
+    </ClCompile>
+    <ClCompile Include="MeshRenderUI.cpp">
+      <Filter>02. EditorUI\01. Inspector\MeshRenderUI</Filter>
+    </ClCompile>
+    <ClCompile Include="ComponentUI.cpp">
+      <Filter>02. EditorUI\01. Inspector</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

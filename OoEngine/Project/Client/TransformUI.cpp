@@ -2,7 +2,7 @@
 #include "TransformUI.h"
 
 TransformUI::TransformUI()
-	: EditorUI("Transform", "##Transform")
+	: ComponentUI("Transform", "##Transform", COMPONENT_TYPE::TRANSFORM)
 {
 	SetSize(ImVec2(0, 200));
 }

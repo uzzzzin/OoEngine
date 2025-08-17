@@ -1,7 +1,7 @@
 #pragma once
-#include "EditorUI.h"
+#include "ComponentUI.h"
 class TransformUI :
-    public EditorUI
+    public ComponentUI
 {
 private:
 

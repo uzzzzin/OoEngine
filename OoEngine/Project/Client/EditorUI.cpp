@@ -5,6 +5,7 @@ EditorUI::EditorUI(const string& _Title, const string& _ID)
 	: m_Title(_Title)
 	, m_ID(_ID)
 	, m_ParentUI(nullptr)
+	, m_Active(true)
 {
 }
 
@@ -15,6 +16,10 @@ EditorUI::~EditorUI()
 
 void EditorUI::tick()
 {
+	// 비활성화되면 tick 안 돎.
+	if (false == m_Active)
+		return;
+
 	string fullTitle = m_Title + m_ID;
 
 	// 본인이 최상단 부모일 때
