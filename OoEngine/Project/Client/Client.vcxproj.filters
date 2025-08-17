@@ -38,6 +38,9 @@
     <Filter Include="02. EditorUI\03. Outliner">
       <UniqueIdentifier>{83d5fb24-e0be-4015-8697-7121d0ccaecd}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02. EditorUI\01. Inspector\TransformUI">
+      <UniqueIdentifier>{63366450-4611-4dc2-9385-237197e775b5}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Resource.h">
@@ -100,6 +103,9 @@
     <ClInclude Include="Inspector.h">
       <Filter>02. EditorUI\01. Inspector</Filter>
     </ClInclude>
+    <ClInclude Include="TransformUI.h">
+      <Filter>02. EditorUI\01. Inspector\TransformUI</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">
@@ -160,6 +166,9 @@
     </ClCompile>
     <ClCompile Include="Inspector.cpp">
       <Filter>02. EditorUI\01. Inspector</Filter>
+    </ClCompile>
+    <ClCompile Include="TransformUI.cpp">
+      <Filter>02. EditorUI\01. Inspector\TransformUI</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

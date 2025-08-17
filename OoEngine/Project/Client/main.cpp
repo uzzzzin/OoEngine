@@ -4,6 +4,7 @@
 #include "framework.h"
 #include "Client.h"
 
+//#define GAME_RELEASE // 게임 Play용도
 
 #ifdef _DEBUG
 #pragma comment(lib, "Engine//Engine_debug.lib")
@@ -80,6 +81,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
         return 0;
     }
 
+#ifndef GAME_RELEASE
     // Editor 초기화
     CEditorMgr::GetInst()->init();
 
@@ -92,6 +94,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
         MessageBox(nullptr, L"ImGui 초기화 실패....", L"ImGui 초기화 실패", MB_OK);
         return 0;
     }
+#endif
 
     // 기본 메시지 루프입니다:
     while (true)
@@ -111,12 +114,14 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
         {
             // Game Engine
             CEngine::GetInst()->tick();
-            
+
+#ifndef GAME_RELEASE
             // Editor
             CEditorMgr::GetInst()->tick();
 
             // ImGUi
             CImGuiMgr::GetInst()->tick();
+#endif
 
             // Present
             CDevice::GetInst()->Present();

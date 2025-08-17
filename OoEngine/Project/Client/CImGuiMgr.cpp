@@ -6,12 +6,14 @@
 #include "ImGui/imgui_impl_dx11.h"
 
 #include <Engine/CDevice.h>
+#include <Engine/CKeyMgr.h>
 
 #include "EditorUI.h"
 #include "Inspector.h"
 
 CImGuiMgr::CImGuiMgr()
     : m_hMainWnd(nullptr)
+    , m_bDemo(false)
 {
 
 }
@@ -79,6 +81,10 @@ void CImGuiMgr::tick()
     ImGui_ImplDX11_NewFrame();
     ImGui_ImplWin32_NewFrame();
     ImGui::NewFrame();
+
+    // ImGui DemoÃ¢ ²°ÄÑ
+    if (KEY_TAP(KEY::L)) { m_bDemo ? m_bDemo = false : m_bDemo = true; }
+    if (m_bDemo) { ImGui::ShowDemoWindow(); }
 
     for (const auto& pair : m_MapEditorUI)
     {

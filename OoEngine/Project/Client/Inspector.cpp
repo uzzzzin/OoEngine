@@ -1,16 +1,19 @@
 #include "pch.h"
 #include "Inspector.h"
 
-#include <ImGui/imgui.h>
 #include <Engine/CLevelMgr.h>
 #include <Engine/CLevel.h>
 #include <Engine/CGameObject.h>
 #include <Engine/components.h>
 
+#include "TransformUI.h"
+
 Inspector::Inspector()
 	:EditorUI("Inspector","##Inspector")
 	, m_SelectedGO(nullptr)
 {
+	m_TransformUI = new TransformUI;
+	AddChildUI(m_TransformUI);
 }
 
 Inspector::~Inspector()
@@ -38,11 +41,5 @@ void Inspector::render_tick()
 		return;
 	}
 
-	Vec3 vPos = m_SelectedGO->Transform()->GetRelativePos();
-	Vec3 vScale = m_SelectedGO->Transform()->GetRelativeScale();
-	Vec3 vRotation = m_SelectedGO->Transform()->GetRelativeRotation();
-
-	ImGui::InputFloat3("Position", &vPos.x);
-	ImGui::InputFloat3("Scale", &vScale.x);
-	ImGui::InputFloat3("Rotation", &vRotation.x);
+	ImGui::Text("TEST-Inspector");
 }

@@ -4,7 +4,8 @@ class Inspector :
     public EditorUI
 {
 private:
-    CGameObject* m_SelectedGO;
+    CGameObject*    m_SelectedGO;
+    EditorUI*       m_TransformUI;
 
 public:
     void SetSelectedGO(CGameObject* _GO);

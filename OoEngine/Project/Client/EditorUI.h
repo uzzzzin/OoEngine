@@ -1,19 +1,43 @@
 #pragma once
+
+#include "ImGui/imgui.h"
+
 class EditorUI
 {
 private:
-	string			m_Title;
-	const string    m_ID;
+	string				m_Title;
+	const string		m_ID;
+
+	EditorUI*			m_ParentUI;		// RootUI일 경우는 nullptr
+	vector<EditorUI*>	m_vecChildUI;	// this가 포함하고 있는 자식UI들.
+	
+	ImVec2				m_vChildSize;	// 자식UI만 해당되는 본인의 사이즈.
 
 public:
+	// ParentUI == nullptr라면 RootUI
+	bool IsRootUI() { return !m_ParentUI; }
+
 	void SetTitle(string _Title) { m_Title = _Title; }
 	string GetTitle() { return m_Title; }
+
+	void SetSize(ImVec2 _Size) { m_vChildSize = _Size; }
+
+	EditorUI* GetParentUI() { return m_ParentUI; }
+	const vector<EditorUI*>& GetChildUI() { return m_vecChildUI; }
+
+	void AddChildUI(EditorUI* _ChildUI)
+	{
+		_ChildUI->m_ParentUI = this; // 자식의 부모를 본인으로 지정.
+		m_vecChildUI.push_back(_ChildUI); // 자식UI에 인자UI를 등록함.
+	}
 
 public:
 	virtual void tick();
 	virtual void render_tick() = 0; // 자식 ImGui에서 채울 tick 부분
 
 public:
+	// ImGui는 Title에 ##이 붙으면 뒤에는 눈에 보이지 않도록 설정됨.
+	// ID에는 ##을 붙이기로...
 	EditorUI(const string& _Title, const string& _ID);
 	virtual ~EditorUI();
 

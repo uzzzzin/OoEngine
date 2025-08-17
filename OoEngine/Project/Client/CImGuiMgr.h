@@ -10,6 +10,8 @@ private:
 	HWND					m_hMainWnd;
 	map<string, EditorUI*>	m_MapEditorUI;
 
+	bool					m_bDemo; // Demo ²°ÄÑ
+
 private:
 	void CreateEditorUI();
 
