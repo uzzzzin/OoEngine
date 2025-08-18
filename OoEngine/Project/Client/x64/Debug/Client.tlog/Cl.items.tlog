@@ -1,7 +1,10 @@
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\Animator2DUI.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\Animator2DUI.obj
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\CameraUI.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\CameraUI.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\CEditorCameraScript.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\CEditorCameraScript.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\CEditorMgr.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\CEditorMgr.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\CGameObjectEx.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\CGameObjectEx.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\CImGuiMgr.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\CImGuiMgr.obj
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\Collider2DUI.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\Collider2DUI.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\ComponentUI.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\ComponentUI.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\CTestLevel.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\CTestLevel.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\EditorUI.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\EditorUI.obj
@@ -13,7 +16,10 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\ImGui\imgui_impl_win32.cpp;C:\
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\ImGui\imgui_tables.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\imgui_tables.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\ImGui\imgui_widgets.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\imgui_widgets.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\Inspector.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\Inspector.obj
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\Light2DUI.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\Light2DUI.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\main.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\main.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MeshRenderUI.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\MeshRenderUI.obj
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\ParticleSystemUI.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\ParticleSystemUI.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\pch.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\pch.obj
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TileMapUI.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\TileMapUI.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TransformUI.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\TransformUI.obj

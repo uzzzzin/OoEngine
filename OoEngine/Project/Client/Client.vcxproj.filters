@@ -44,6 +44,30 @@
     <Filter Include="02. EditorUI\01. Inspector\MeshRenderUI">
       <UniqueIdentifier>{717fb522-4cef-4482-a234-38107d780360}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02. EditorUI\01. Inspector\Animator2DUI">
+      <UniqueIdentifier>{d72c87f6-e1e8-44ae-9637-70b200888b7b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. EditorUI\01. Inspector\CameraUI">
+      <UniqueIdentifier>{c911ef03-c1f8-42f0-900c-e65852c42508}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. EditorUI\01. Inspector\Collider2DUI">
+      <UniqueIdentifier>{fde6dfa0-701a-437d-9486-7ca29ecdee84}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. EditorUI\01. Inspector\Light2DUI">
+      <UniqueIdentifier>{a6fefccb-64e1-497f-92d2-1f204cc39647}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. EditorUI\01. Inspector\ParticleSystemUI">
+      <UniqueIdentifier>{33d6ca69-286c-4571-96ed-67e23fe46210}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. EditorUI\01. Inspector\TileMapUI">
+      <UniqueIdentifier>{db2070c6-86d9-450a-812e-5f75d4950c84}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. EditorUI\00. EditorUI">
+      <UniqueIdentifier>{7fc1edd5-c1e6-41d4-84ee-b85a6921ad45}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. EditorUI\01. Inspector\00.">
+      <UniqueIdentifier>{dbdbae02-9691-49bb-8615-8d1317f45ffc}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Resource.h">
@@ -100,20 +124,38 @@
     <ClInclude Include="pch.h">
       <Filter>Default</Filter>
     </ClInclude>
-    <ClInclude Include="EditorUI.h">
-      <Filter>02. EditorUI</Filter>
-    </ClInclude>
-    <ClInclude Include="Inspector.h">
-      <Filter>02. EditorUI\01. Inspector</Filter>
-    </ClInclude>
     <ClInclude Include="TransformUI.h">
       <Filter>02. EditorUI\01. Inspector\TransformUI</Filter>
     </ClInclude>
     <ClInclude Include="MeshRenderUI.h">
       <Filter>02. EditorUI\01. Inspector\MeshRenderUI</Filter>
     </ClInclude>
+    <ClInclude Include="Animator2DUI.h">
+      <Filter>02. EditorUI\01. Inspector\Animator2DUI</Filter>
+    </ClInclude>
+    <ClInclude Include="CameraUI.h">
+      <Filter>02. EditorUI\01. Inspector\CameraUI</Filter>
+    </ClInclude>
+    <ClInclude Include="Collider2DUI.h">
+      <Filter>02. EditorUI\01. Inspector\Collider2DUI</Filter>
+    </ClInclude>
+    <ClInclude Include="Light2DUI.h">
+      <Filter>02. EditorUI\01. Inspector\Light2DUI</Filter>
+    </ClInclude>
+    <ClInclude Include="ParticleSystemUI.h">
+      <Filter>02. EditorUI\01. Inspector\ParticleSystemUI</Filter>
+    </ClInclude>
+    <ClInclude Include="TileMapUI.h">
+      <Filter>02. EditorUI\01. Inspector\TileMapUI</Filter>
+    </ClInclude>
+    <ClInclude Include="EditorUI.h">
+      <Filter>02. EditorUI\00. EditorUI</Filter>
+    </ClInclude>
+    <ClInclude Include="Inspector.h">
+      <Filter>02. EditorUI\01. Inspector\00.</Filter>
+    </ClInclude>
     <ClInclude Include="ComponentUI.h">
-      <Filter>02. EditorUI\01. Inspector</Filter>
+      <Filter>02. EditorUI\01. Inspector\00.</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -130,7 +172,6 @@
     </Image>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="main.cpp" />
     <ClCompile Include="CTestLevel.cpp">
       <Filter>TestLevel</Filter>
     </ClCompile>
@@ -170,20 +211,39 @@
     <ClCompile Include="pch.cpp">
       <Filter>Default</Filter>
     </ClCompile>
-    <ClCompile Include="EditorUI.cpp">
-      <Filter>02. EditorUI</Filter>
-    </ClCompile>
-    <ClCompile Include="Inspector.cpp">
-      <Filter>02. EditorUI\01. Inspector</Filter>
-    </ClCompile>
     <ClCompile Include="TransformUI.cpp">
       <Filter>02. EditorUI\01. Inspector\TransformUI</Filter>
     </ClCompile>
     <ClCompile Include="MeshRenderUI.cpp">
       <Filter>02. EditorUI\01. Inspector\MeshRenderUI</Filter>
     </ClCompile>
+    <ClCompile Include="Animator2DUI.cpp">
+      <Filter>02. EditorUI\01. Inspector\Animator2DUI</Filter>
+    </ClCompile>
+    <ClCompile Include="CameraUI.cpp">
+      <Filter>02. EditorUI\01. Inspector\CameraUI</Filter>
+    </ClCompile>
+    <ClCompile Include="Collider2DUI.cpp">
+      <Filter>02. EditorUI\01. Inspector\Collider2DUI</Filter>
+    </ClCompile>
+    <ClCompile Include="Light2DUI.cpp">
+      <Filter>02. EditorUI\01. Inspector\Light2DUI</Filter>
+    </ClCompile>
+    <ClCompile Include="ParticleSystemUI.cpp">
+      <Filter>02. EditorUI\01. Inspector\ParticleSystemUI</Filter>
+    </ClCompile>
+    <ClCompile Include="TileMapUI.cpp">
+      <Filter>02. EditorUI\01. Inspector\TileMapUI</Filter>
+    </ClCompile>
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="EditorUI.cpp">
+      <Filter>02. EditorUI\00. EditorUI</Filter>
+    </ClCompile>
     <ClCompile Include="ComponentUI.cpp">
-      <Filter>02. EditorUI\01. Inspector</Filter>
+      <Filter>02. EditorUI\01. Inspector\00.</Filter>
+    </ClCompile>
+    <ClCompile Include="Inspector.cpp">
+      <Filter>02. EditorUI\01. Inspector\00.</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

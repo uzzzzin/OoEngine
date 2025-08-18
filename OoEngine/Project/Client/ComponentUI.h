@@ -12,6 +12,12 @@ private:
 
 public:
     void SetTarget(CGameObject* _TargetGO);
+    COMPONENT_TYPE GetComponentType() { return m_Type; }
+
+protected:
+    // 각 Component이름의 타이틀을 보여주는 함수.
+    // 자식 Component는 무조건 타이틀 출력하고 시작.
+    void DrawComponentTitle();
 
 public:
     virtual void render_tick() = 0;

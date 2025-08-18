@@ -88,7 +88,11 @@ void CImGuiMgr::tick()
 
     for (const auto& pair : m_MapEditorUI)
     {
-        pair.second->tick();
+        if (true == pair.second->IsActive())
+        {
+            // 활성화 시에만 tick
+            pair.second->tick();
+        }
     }
 
 

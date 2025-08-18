@@ -8,18 +8,19 @@
 
 #include "TransformUI.h"
 #include "MeshRenderUI.h"
+#include "Animator2DUI.h"
+#include "CameraUI.h"
+#include "Collider2DUI.h"
+#include "Light2DUI.h"
+#include "TileMapUI.h"
+#include "ParticleSystemUI.h"
 
 Inspector::Inspector()
 	:EditorUI("Inspector","##Inspector")
 	, m_TargetGO(nullptr)
 {
-	// TransformUI
-	m_arrComUI[(UINT)COMPONENT_TYPE::TRANSFORM] = new TransformUI;
-	AddChildUI(m_arrComUI[(UINT)COMPONENT_TYPE::TRANSFORM]);
-
-	// MeshRenderUI
-	m_arrComUI[(UINT)COMPONENT_TYPE::MESHRENDER] = new MeshRenderUI;
-	AddChildUI(m_arrComUI[(UINT)COMPONENT_TYPE::MESHRENDER]);
+	// ComponentUI 생성
+	CreateComponentUI();
 }
 
 Inspector::~Inspector()
@@ -58,4 +59,28 @@ void Inspector::render_tick()
 	}
 
 	ImGui::Text("TEST-Inspector");
+}
+
+void Inspector::CreateComponentUI()
+{
+	m_arrComUI[(UINT)COMPONENT_TYPE::TRANSFORM] = new TransformUI;
+	m_arrComUI[(UINT)COMPONENT_TYPE::ANIMATOR2D] = new Animator2DUI;
+	m_arrComUI[(UINT)COMPONENT_TYPE::CAMERA] = new CameraUI;
+	m_arrComUI[(UINT)COMPONENT_TYPE::COLLIDER2D] = new Collider2DUI;
+	m_arrComUI[(UINT)COMPONENT_TYPE::LIGHT2D] = new Light2DUI;
+	m_arrComUI[(UINT)COMPONENT_TYPE::MESHRENDER] = new MeshRenderUI;
+	m_arrComUI[(UINT)COMPONENT_TYPE::TILEMAP] = new TileMapUI;
+	m_arrComUI[(UINT)COMPONENT_TYPE::PARTICLESYSTEM] = new ParticleSystemUI;
+
+	
+	for (UINT i = 0; i < (UINT)COMPONENT_TYPE::END; ++i)
+	{
+		if (nullptr == m_arrComUI[i]) // 미구현된 ComponentUI는 넘어가기
+			continue;
+
+		m_arrComUI[i]->SetActive(true);
+		m_arrComUI[i]->SetShowSeparator(true);
+		AddChildUI(m_arrComUI[i]);
+
+	}
 }

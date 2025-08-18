@@ -18,6 +18,9 @@ public:
 public:
     virtual void render_tick() override;
 
+private:
+    void CreateComponentUI();
+
 public:
     Inspector();
     ~Inspector();

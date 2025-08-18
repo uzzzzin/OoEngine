@@ -14,16 +14,19 @@ private:
 	ImVec2				m_vChildSize;	// 자식UI만 해당되는 본인의 사이즈.
 
 	bool				m_Active;		// UI Active 여부
+	bool				m_ShowSeparator;// 구분선 여부
 
 public:
 	// ParentUI == nullptr라면 RootUI
 	bool IsRootUI() { return !m_ParentUI; }
+	bool IsActive() { return m_Active; }
 
 	void SetTitle(string _Title) { m_Title = _Title; }
 	string GetTitle() { return m_Title; }
 
 	void SetSize(ImVec2 _Size) { m_vChildSize = _Size; }
 	void SetActive(bool _Active) { m_Active = _Active; }
+	void SetShowSeparator(bool _Show) { m_ShowSeparator = _Show; }
 
 	EditorUI* GetParentUI() { return m_ParentUI; }
 	const vector<EditorUI*>& GetChildUI() { return m_vecChildUI; }
