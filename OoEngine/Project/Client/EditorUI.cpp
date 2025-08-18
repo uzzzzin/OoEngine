@@ -52,11 +52,6 @@ void EditorUI::tick()
 
 		for (int i = 0; i < m_vecChildUI.size(); ++i)
 		{
-			//if (true == m_vecChildUI[i]->m_ShowSeparator)
-			//{
-			//	ImGui::Separator(); // 구분선 만들기
-			//}
-
 			m_vecChildUI[i]->tick();
 		}
 

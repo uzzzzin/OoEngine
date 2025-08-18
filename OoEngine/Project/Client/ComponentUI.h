@@ -12,6 +12,7 @@ private:
 
 public:
     void SetTarget(CGameObject* _TargetGO);
+    CGameObject* GetTarget() { return m_TargetGO; }
     COMPONENT_TYPE GetComponentType() { return m_Type; }
 
 protected:

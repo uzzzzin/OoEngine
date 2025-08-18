@@ -50,10 +50,11 @@ void Inspector::render_tick()
 		if (nullptr != pLevel)
 		{
 			CGameObject* pGO = pLevel->FindGOByName(L"Player");
-			if (nullptr != pGO)
-			{
-				SetTargetGO(pGO);
-			}
+			SetTargetGO(pGO); // 못 찾으면 nullptr 그대로 세팅됨.
+		}
+		else
+		{
+			SetTargetGO(nullptr);
 		}
 		return;
 	}
