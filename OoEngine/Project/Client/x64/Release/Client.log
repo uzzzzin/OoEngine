@@ -1,7 +1,26 @@
-﻿  CImGuiMgr.cpp
+﻿  pch.cpp
+  Animator2DUI.cpp
+  CameraUI.cpp
+  CEditorCameraScript.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
+  (소스 파일 '/CEditorCameraScript.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\CEditorCameraScript.cpp(46,13): warning C4305: '=': 'double'에서 'float'(으)로 잘립니다.
+  (소스 파일 '/CEditorCameraScript.cpp'을(를) 컴파일하는 중)
+  
+  CEditorMgr.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CRenderMgr.h(36,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CEditorMgr.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
+  (소스 파일 '/CEditorMgr.cpp'을(를) 컴파일하는 중)
+  
+  CGameObjectEx.cpp
+  CImGuiMgr.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CImGuiMgr.cpp'을(를) 컴파일하는 중)
   
+  Collider2DUI.cpp
   ComponentUI.cpp
   CTestLevel.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
@@ -26,16 +45,82 @@ C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CAssetMgr.h(65,10): w
   (소스 파일 '/CTestLevel.cpp'을(를) 컴파일하는 중)
   
   EditorUI.cpp
+  imgui.cpp
+  imgui_demo.cpp
+  imgui_draw.cpp
+  imgui_impl_dx11.cpp
+  imgui_impl_win32.cpp
+  imgui_tables.cpp
+  imgui_widgets.cpp
   Inspector.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/Inspector.cpp'을(를) 컴파일하는 중)
   
+  Light2DUI.cpp
+  main.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
+  (소스 파일 '/main.cpp'을(를) 컴파일하는 중)
+  
+  컴파일하고 있습니다...
   MeshRenderUI.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CAssetMgr.h(55,5): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+  (소스 파일 '/MeshRenderUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CAssetMgr.h(57,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+  (소스 파일 '/MeshRenderUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CAssetMgr.h(59,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+  (소스 파일 '/MeshRenderUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CAssetMgr.h(61,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+  (소스 파일 '/MeshRenderUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CAssetMgr.h(63,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+  (소스 파일 '/MeshRenderUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CAssetMgr.h(65,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+  (소스 파일 '/MeshRenderUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\xutility(4813,18): warning C4244: '=': 'const wchar_t'에서 'char'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/MeshRenderUI.cpp'을(를) 컴파일하는 중)
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\xutility(4813,18):
+      템플릿 인스턴스화 컨텍스트(가장 오래된 인스턴스화 컨텍스트)가
+          C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MeshRenderUI.cpp(26,28):
+          컴파일되는 함수 템플릿 인스턴스화 'std::basic_string<char,std::char_traits<char>,std::allocator<char>>::basic_string<std::_String_const_iterator<std::_String_val<std::_Simple_types<_Elem>>>,0>(_Iter,_Iter,const _Alloc &)'에 대한 참조를 확인하세요.
+          with
+          [
+              _Elem=wchar_t,
+              _Iter=std::_String_const_iterator<std::_String_val<std::_Simple_types<wchar_t>>>,
+              _Alloc=std::allocator<char>
+          ]
+              C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MeshRenderUI.cpp(26,20):
+              'MeshRenderUI::render_tick'에서 'std::basic_string<char,std::char_traits<char>,std::allocator<char>>::basic_string'에 대한 첫 번째 참조를 확인하세요.
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\xstring(812,17):
+          컴파일되는 함수 템플릿 인스턴스화 'void std::basic_string<char,std::char_traits<char>,std::allocator<char>>::_Construct_from_iter<const wchar_t*,const wchar_t*,_Size_type>(_Iter,const _Sent,_Size)'에 대한 참조를 확인하세요.
+          with
+          [
+              _Size_type=unsigned __int64,
+              _Iter=const wchar_t *,
+              _Sent=const wchar_t *,
+              _Size=unsigned __int64
+          ]
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\xstring(968,18):
+          컴파일되는 함수 템플릿 인스턴스화 '_OutIt *std::_Copy_n_unchecked4<const wchar_t*,_Size,char*>(_InIt,_SizeTy,_OutIt)'에 대한 참조를 확인하세요.
+          with
+          [
+              _OutIt=char *,
+              _Size=unsigned __int64,
+              _InIt=const wchar_t *,
+              _SizeTy=unsigned __int64
+          ]
+  
+  ParticleSystemUI.cpp
+  TileMapUI.cpp
   TransformUI.cpp
   코드를 생성하고 있습니다.
-  26 of 5391 functions ( 0.5%) were compiled, the rest were copied from previous compilation.
-    11 functions were new in current compilation
-    150 functions had inline decision re-evaluated but remain unchanged
+  467 of 5449 functions ( 8.6%) were compiled, the rest were copied from previous compilation.
+    58 functions were new in current compilation
+    590 functions had inline decision re-evaluated but remain unchanged
   코드를 생성했습니다.
   Client.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\OutputFile\bin\Client.exe
   'pwsh.exe'은(는) 내부 또는 외부 명령, 실행할 수 있는 프로그램, 또는
