@@ -8,8 +8,9 @@
 #include <Engine/CDevice.h>
 #include <Engine/CKeyMgr.h>
 
-#include "EditorUI.h"
 #include "Inspector.h"
+#include "ListUI.h"
+
 
 CImGuiMgr::CImGuiMgr()
     : m_hMainWnd(nullptr)
@@ -114,6 +115,10 @@ void CImGuiMgr::CreateEditorUI()
 
     pUI = new Inspector;
     pUI->SetActive(true);
+    m_MapEditorUI.insert(make_pair(pUI->GetTitle(), pUI));
+
+    pUI = new ListUI;
+    pUI->SetActive(false);
     m_MapEditorUI.insert(make_pair(pUI->GetTitle(), pUI));
 
 }

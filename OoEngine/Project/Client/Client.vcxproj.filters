@@ -68,6 +68,9 @@
     <Filter Include="02. EditorUI\01. Inspector\00.">
       <UniqueIdentifier>{dbdbae02-9691-49bb-8615-8d1317f45ffc}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02. EditorUI\04. List">
+      <UniqueIdentifier>{50fcba0a-dede-4fc4-ab86-5c119bb10c2e}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Resource.h">
@@ -157,6 +160,9 @@
     <ClInclude Include="ComponentUI.h">
       <Filter>02. EditorUI\01. Inspector\00.</Filter>
     </ClInclude>
+    <ClInclude Include="ListUI.h">
+      <Filter>02. EditorUI\04. List</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">
@@ -244,6 +250,9 @@
     </ClCompile>
     <ClCompile Include="Inspector.cpp">
       <Filter>02. EditorUI\01. Inspector\00.</Filter>
+    </ClCompile>
+    <ClCompile Include="ListUI.cpp">
+      <Filter>02. EditorUI\04. List</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

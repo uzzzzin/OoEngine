@@ -5,7 +5,7 @@
 class EditorUI
 {
 private:
-	string				m_Title;
+	string				m_Title;		// 이 변수로 Find를 진행
 	const string		m_ID;
 
 	EditorUI*			m_ParentUI;		// RootUI일 경우는 nullptr

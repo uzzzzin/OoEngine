@@ -16,7 +16,24 @@ private:
 	void CreateEditorUI();
 
 public:
+	//
+	template<typename T>
+	T* FindEditorUI(const string& _strTitle);
+
+public:
 	int init(HWND _hWnd);
 	void tick();
 };
 
+template<typename T>
+inline T* CImGuiMgr::FindEditorUI(const string& _strTitle)
+{
+	map<string, EditorUI*>::iterator iter = m_MapEditorUI.find(_strTitle);
+
+	if (iter == m_MapEditorUI.end())
+		return nullptr;
+
+	T* pUI = dynamic_cast<T*>(iter->second);
+
+	return pUI;
+}

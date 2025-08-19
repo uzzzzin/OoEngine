@@ -4,6 +4,9 @@
 #include <Engine/CAssetMgr.h>
 #include <Engine/CMeshRender.h>
 
+#include "CImGuiMgr.h"
+#include "ListUI.h"
+
 MeshRenderUI::MeshRenderUI()
 	: ComponentUI("MeshRender", "##MeshRenderUI", COMPONENT_TYPE::MESHRENDER)
 {
@@ -34,7 +37,13 @@ void MeshRenderUI::render_tick()
 	ImGui::SameLine();
 	if (ImGui::Button("##MeshButton", ImVec2(17, 17)))
 	{
-		int a = 0;
+		ListUI* pListUI = CImGuiMgr::GetInst()->FindEditorUI<ListUI>("List");
+		
+		// 버튼이 눌렸을 때 -> ListUI 활성화
+		if (nullptr != pListUI)
+		{
+			pListUI->SetActive(true);
+		}
 	}
 
 
@@ -49,6 +58,12 @@ void MeshRenderUI::render_tick()
 	ImGui::SameLine();
 	if(ImGui::Button("##MaterialButton", ImVec2(17, 17)))
 	{
-		int a = 0;
+		ListUI* pListUI = CImGuiMgr::GetInst()->FindEditorUI<ListUI>("List");
+
+		// 버튼이 눌렸을 때 -> ListUI 활성화
+		if (nullptr != pListUI)
+		{
+			pListUI->SetActive(true);
+		}
 	}
 }
