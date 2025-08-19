@@ -34,18 +34,18 @@ void ComponentUI::SetTarget(CGameObject* _TargetGO)
 	}
 }
 
-void ComponentUI::DrawComponentTitle()
-{
-	//TODO CollapsingHeader로 구조 변경하기
-	//if(ImGui::CollapsingHeader(COMPONENT_TYPE_STRING[(UINT)GetComponentType()], ImGuiTreeNodeFlags_DefaultOpen))
-	//{
-		ImGui::PushID(0);
-		ImGui::PushStyleColor(ImGuiCol_Button, (ImVec4)ImColor::HSV(2 / 7.0f, 0.4f, 0.4f));
-		ImGui::PushStyleColor(ImGuiCol_ButtonHovered, (ImVec4)ImColor::HSV(2 / 7.0f, 0.4f, 0.4f));
-		ImGui::PushStyleColor(ImGuiCol_ButtonActive, (ImVec4)ImColor::HSV(2 / 7.0f, 0.4f, 0.4f));
-
-		ImGui::Button(COMPONENT_TYPE_STRING[(UINT)GetComponentType()]);
-		ImGui::PopStyleColor(3);
-		ImGui::PopID();
-	//}
-}
+//void ComponentUI::DrawComponentTitle()
+//{
+//	//TODO CollapsingHeader로 구조 변경하기
+//	//if(ImGui::CollapsingHeader(COMPONENT_TYPE_STRING[(UINT)GetComponentType()], ImGuiTreeNodeFlags_DefaultOpen))
+//	//{
+//		ImGui::PushID(0);
+//		ImGui::PushStyleColor(ImGuiCol_Button, (ImVec4)ImColor::HSV(2 / 7.0f, 0.4f, 0.4f));
+//		ImGui::PushStyleColor(ImGuiCol_ButtonHovered, (ImVec4)ImColor::HSV(2 / 7.0f, 0.4f, 0.4f));
+//		ImGui::PushStyleColor(ImGuiCol_ButtonActive, (ImVec4)ImColor::HSV(2 / 7.0f, 0.4f, 0.4f));
+//
+//		ImGui::Button(COMPONENT_TYPE_STRING[(UINT)GetComponentType()]);
+//		ImGui::PopStyleColor(3);
+//		ImGui::PopID();
+//	//}
+//}

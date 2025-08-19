@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "EditorUI.h"
+#include "ComponentUI.h"
 
 EditorUI::EditorUI(const string& _Title, const string& _ID)
 	: m_Title(_Title)
@@ -46,15 +47,33 @@ void EditorUI::tick()
 			ImGui::Separator(); // 구분선 만들기
 		}
 
-		ImGui::BeginChild(fullTitle.c_str(), m_vChildSize);
-
-		render_tick();
-
-		for (int i = 0; i < m_vecChildUI.size(); ++i)
+		// 만약 this가 ComponentUI로 캐스팅이 된다면 Component 관련 UI이기 때문에 
+		// BeginChild로 열 게 아니라 토글로 켜줘야 함.
+		if (nullptr != dynamic_cast<const ComponentUI*>(this))
 		{
-			m_vecChildUI[i]->tick();
-		}
+			//ImGui::CollapsingHeader(COMPONENT_TYPE_STRING[(UINT)GetComponentType()], ImGuiTreeNodeFlags_DefaultOpen)
+			if(ImGui::CollapsingHeader(fullTitle.c_str()))
+			{
+				render_tick();
+			}
 
-		ImGui::EndChild();
+			for (int i = 0; i < m_vecChildUI.size(); ++i)
+			{
+				m_vecChildUI[i]->tick();
+			}
+		}
+		else
+		{
+			ImGui::BeginChild(fullTitle.c_str(), m_vChildSize);
+
+			render_tick();
+
+			for (int i = 0; i < m_vecChildUI.size(); ++i)
+			{
+				m_vecChildUI[i]->tick();
+			}
+
+			ImGui::EndChild();
+		}
 	}
 }

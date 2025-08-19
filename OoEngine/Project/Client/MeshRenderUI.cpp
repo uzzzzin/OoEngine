@@ -18,9 +18,6 @@ MeshRenderUI::~MeshRenderUI()
 
 void MeshRenderUI::render_tick()
 {
-	// Component 타이틀 출력
-	DrawComponentTitle();
-
 	CMeshRender* pMeshRender = GetTarget()->MeshRender();
 
 	Ptr<CMesh> pMesh = pMeshRender->GetMesh();
@@ -45,7 +42,6 @@ void MeshRenderUI::render_tick()
 			pListUI->SetActive(true);
 		}
 	}
-
 
 	string strMtrlKey;
 	if (nullptr != pMtrl)

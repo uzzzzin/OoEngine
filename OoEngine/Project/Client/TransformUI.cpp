@@ -6,7 +6,6 @@
 TransformUI::TransformUI()
 	: ComponentUI("Transform", "##TransformUI", COMPONENT_TYPE::TRANSFORM)
 {
-	SetSize(ImVec2(0, 200));
 }
 
 TransformUI::~TransformUI()
@@ -15,9 +14,6 @@ TransformUI::~TransformUI()
 
 void TransformUI::render_tick()
 {
-	// Component 타이틀 출력
-	DrawComponentTitle();
-
 	Vec3 vPos = GetTarget()->Transform()->GetRelativePos();
 	Vec3 vScale = GetTarget()->Transform()->GetRelativeScale();
 	Vec3 vRotation = GetTarget()->Transform()->GetRelativeRotation();
