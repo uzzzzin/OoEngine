@@ -134,3 +134,13 @@ string GamePlayStatic::WStringToString(const wstring& wstr)
 	str.pop_back(); // 마지막 널문자 제거
 	return str;
 }
+
+string ToString(const wstring& _str)
+{
+	return string(_str.begin(), _str.end());
+}
+
+wstring ToWString(const string& _str)
+{
+	return wstring(_str.begin(), _str.end());
+}

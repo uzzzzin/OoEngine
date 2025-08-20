@@ -1,18 +1,5 @@
-﻿  Animator2DUI.cpp
-  CameraUI.cpp
-  Collider2DUI.cpp
-  ComponentUI.cpp
-  EditorUI.cpp
-  Inspector.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
-  (소스 파일 '/Inspector.cpp'을(를) 컴파일하는 중)
-  
-  Light2DUI.cpp
-  MeshRenderUI.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CAssetMgr.h(55,5): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/MeshRenderUI.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CAssetMgr.h(57,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+﻿  MeshRenderUI.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CAssetMgr.h(57,5): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
   (소스 파일 '/MeshRenderUI.cpp'을(를) 컴파일하는 중)
   
 C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CAssetMgr.h(59,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
@@ -25,6 +12,9 @@ C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CAssetMgr.h(63,10): w
   (소스 파일 '/MeshRenderUI.cpp'을(를) 컴파일하는 중)
   
 C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CAssetMgr.h(65,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
+  (소스 파일 '/MeshRenderUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CAssetMgr.h(67,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
   (소스 파일 '/MeshRenderUI.cpp'을(를) 컴파일하는 중)
   
 C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\xutility(4813,18): warning C4244: '=': 'const wchar_t'에서 'char'(으)로 변환하면서 데이터가 손실될 수 있습니다.
@@ -60,10 +50,6 @@ C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.3520
               _SizeTy=unsigned __int64
           ]
   
-  ParticleSystemUI.cpp
-  TileMapUI.cpp
-  TransformUI.cpp
-  코드를 생성하고 있습니다...
   Client.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\OutputFile\bin\Client_debug.exe
   'pwsh.exe'은(는) 내부 또는 외부 명령, 실행할 수 있는 프로그램, 또는
   배치 파일이 아닙니다.

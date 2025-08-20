@@ -27,8 +27,13 @@ void EditorUI::tick()
 	// 본인이 최상단 부모일 때
 	if (true == IsRootUI())
 	{
+		// Active 확인용
+		bool bActive = m_Active;
+
 		// Active 변수와 ImGui 연동
-		ImGui::Begin(fullTitle.c_str(), &m_Active);
+		ImGui::Begin(fullTitle.c_str(), &bActive);
+		
+		SetActive(bActive); // Begin()이 되었을 때 정상작동
 
 		render_tick();
 
@@ -51,8 +56,8 @@ void EditorUI::tick()
 		// BeginChild로 열 게 아니라 토글로 켜줘야 함.
 		if (nullptr != dynamic_cast<const ComponentUI*>(this))
 		{
-			//ImGui::CollapsingHeader(COMPONENT_TYPE_STRING[(UINT)GetComponentType()], ImGuiTreeNodeFlags_DefaultOpen)
-			if(ImGui::CollapsingHeader(fullTitle.c_str()))
+			if(ImGui::CollapsingHeader(fullTitle.c_str(), ImGuiTreeNodeFlags_DefaultOpen))
+			//if(ImGui::CollapsingHeader(fullTitle.c_str()))
 			{
 				render_tick();
 			}
@@ -76,4 +81,33 @@ void EditorUI::tick()
 			ImGui::EndChild();
 		}
 	}
+}
+
+bool EditorUI::SetActive(bool _Active)
+{
+	// 변화가 없다면 False 리턴
+	if (m_Active == _Active)
+		return false;
+
+	m_Active = _Active;
+
+	// False -> True
+	if (true == m_Active)
+	{
+		Activate();
+	}
+	// True -> False
+	else
+	{
+		DeActivate();
+	}
+
+	// 변경이 잘 되었으면 true 리턴
+	return true;
+}
+
+void EditorUI::SetFocus()
+{
+	string fullTitle = m_Title + m_ID;
+	ImGui::SetWindowFocus(fullTitle.c_str());
 }

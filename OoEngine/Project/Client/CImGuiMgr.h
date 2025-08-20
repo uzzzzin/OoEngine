@@ -1,5 +1,10 @@
 #pragma once
+
 class EditorUI;
+
+typedef UINT(EditorUI::* UI_DELEGATE)(void);
+typedef UINT(EditorUI::* UI_DELEGATE_PARAM1)(DWORD_PTR);
+typedef UINT(EditorUI::* UI_DELEGATE_PARAM2)(DWORD_PTR, DWORD_PTR);
 
 class CImGuiMgr
 	: public CSingleton<CImGuiMgr>

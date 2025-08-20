@@ -14,6 +14,7 @@ private:
 public:
     // ComponentUI에게 TargetGO를 세팅해줌.
     void SetTargetGO(CGameObject* _GO);
+    CGameObject* GetTargetGO() { return m_TargetGO; }
 
 public:
     virtual void render_tick() override;

@@ -382,6 +382,14 @@ void CAssetMgr::CreateDefaultMaterial()
 	AddAsset<CMaterial>(pMtrl->GetName(), pMtrl);
 }
 
+void CAssetMgr::GetAssetNames(ASSET_TYPE _Type, vector<string>& _vec)
+{
+	for (const auto& pair : m_mapAssets[(UINT)_Type])
+	{
+		_vec.push_back(string(pair.first.begin(), pair.first.end()));
+	}
+}
+
 Ptr<CTexture> CAssetMgr::CreateTexture(const wstring& _strKey, UINT _Width, UINT _Height, DXGI_FORMAT _Format, UINT _BindFlag, D3D11_USAGE _Usage)
 {
 	Ptr<CTexture> pTex = FindAsset<CTexture>(_strKey);

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "ImGui/imgui.h"
+#include "CImGuiMgr.h"
 
 class EditorUI
 {
@@ -25,7 +26,7 @@ public:
 	string GetTitle() { return m_Title; }
 
 	void SetSize(ImVec2 _Size) { m_vChildSize = _Size; }
-	void SetActive(bool _Active) { m_Active = _Active; }
+	bool SetActive(bool _Active); // 값 변경이 있으면 true
 	void SetShowSeparator(bool _Show) { m_ShowSeparator = _Show; }
 
 	EditorUI* GetParentUI() { return m_ParentUI; }
@@ -37,7 +38,13 @@ public:
 		m_vecChildUI.push_back(_ChildUI); // 자식UI에 인자UI를 등록함.
 	}
 
+	// 화면에 this를 포커싱하는 함수
+	void SetFocus();
+
 public:
+	virtual void Activate() {} // EditorUI가 활성화 될 때 실행되는 함수
+	virtual void DeActivate() {} // EditorUI가 비활성화 될 때 실행되는 함수
+
 	virtual void tick();
 	virtual void render_tick() = 0; // 자식 ImGui에서 채울 tick 부분
 
