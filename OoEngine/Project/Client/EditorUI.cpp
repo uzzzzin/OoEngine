@@ -8,6 +8,7 @@ EditorUI::EditorUI(const string& _Title, const string& _ID)
 	, m_ParentUI(nullptr)
 	, m_Active(true)
 	, m_ShowSeparator(false)
+	, m_Modal(false)
 {
 }
 
@@ -30,19 +31,43 @@ void EditorUI::tick()
 		// Active 확인용
 		bool bActive = m_Active;
 
-		// Active 변수와 ImGui 연동
-		ImGui::Begin(fullTitle.c_str(), &bActive);
-		
-		SetActive(bActive); // Begin()이 되었을 때 정상작동
-
-		render_tick();
-
-		for (int i = 0; i < m_vecChildUI.size(); ++i)
+		if(false == m_Modal)
 		{
-			m_vecChildUI[i]->tick();
-		}
+			// Active 변수와 ImGui 연동
+			ImGui::Begin(fullTitle.c_str(), &bActive);
 
-		ImGui::End();
+			SetActive(bActive); // Begin()이 되었을 때 정상작동
+
+			render_tick();
+
+			for (int i = 0; i < m_vecChildUI.size(); ++i)
+			{
+				m_vecChildUI[i]->tick();
+			}
+
+			ImGui::End();
+		}
+		else // Modal
+		{
+			ImGui::OpenPopup(fullTitle.c_str());
+			if (ImGui::BeginPopupModal(fullTitle.c_str(), &bActive))
+			{
+				SetActive(bActive);
+
+				render_tick();
+
+				for (size_t i = 0; i < m_vecChildUI.size(); ++i)
+				{
+					m_vecChildUI[i]->tick();
+				}
+
+				ImGui::EndPopup();
+			}
+			else
+			{
+				SetActive(bActive);
+			}
+		}
 	}
 	else // 자식UI인 경우
 	{

@@ -16,11 +16,13 @@ private:
 
 	bool				m_Active;		// UI Active 여부
 	bool				m_ShowSeparator;// 구분선 여부
+	bool				m_Modal;		// 모달 여부
 
 public:
 	// ParentUI == nullptr라면 RootUI
 	bool IsRootUI() { return !m_ParentUI; }
 	bool IsActive() { return m_Active; }
+	bool IsModal() { return m_Modal; }
 
 	void SetTitle(string _Title) { m_Title = _Title; }
 	string GetTitle() { return m_Title; }
@@ -28,6 +30,7 @@ public:
 	void SetSize(ImVec2 _Size) { m_vChildSize = _Size; }
 	bool SetActive(bool _Active); // 값 변경이 있으면 true
 	void SetShowSeparator(bool _Show) { m_ShowSeparator = _Show; }
+	void SetModal(bool _Modal) { m_Modal = _Modal; }
 
 	EditorUI* GetParentUI() { return m_ParentUI; }
 	const vector<EditorUI*>& GetChildUI() { return m_vecChildUI; }

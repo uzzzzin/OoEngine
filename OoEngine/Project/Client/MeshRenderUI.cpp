@@ -47,6 +47,8 @@ void MeshRenderUI::render_tick()
 			if(true == pListUI->SetActive(true))
 			{
 				pListUI->SetFocus();
+				pListUI->SetModal(true);
+
 				vector<string> vecTitles;
 				CAssetMgr::GetInst()->GetAssetNames(ASSET_TYPE::MESH, vecTitles);
 				pListUI->AddItem(vecTitles);
@@ -79,6 +81,8 @@ void MeshRenderUI::render_tick()
 			if(true == pListUI->SetActive(true))
 			{
 				pListUI->SetFocus();
+				pListUI->SetModal(true);
+
 				vector<string> vecTitles;
 				CAssetMgr::GetInst()->GetAssetNames(ASSET_TYPE::MATERIAL, vecTitles);
 				pListUI->AddItem(vecTitles);

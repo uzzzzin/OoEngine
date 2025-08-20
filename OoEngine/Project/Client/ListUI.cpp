@@ -56,4 +56,6 @@ void ListUI::DeActivate()
 
     m_Inst = nullptr;
     m_Delegate = nullptr;
+
+    SetModal(false);
 }
