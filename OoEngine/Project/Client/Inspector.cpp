@@ -49,7 +49,7 @@ void Inspector::render_tick()
 		CLevel* pLevel = CUR_LEVEL;
 		if (nullptr != pLevel)
 		{
-			CGameObject* pGO = pLevel->FindGOByName(L"Player");
+			CGameObject* pGO = pLevel->FindGOByName(L"MainCamera");
 			SetTargetGO(pGO); // 못 찾으면 nullptr 그대로 세팅됨.
 		}
 		else

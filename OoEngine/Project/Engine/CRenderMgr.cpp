@@ -67,24 +67,26 @@ void CRenderMgr::RegisterCamera(CCamera* _Cam, int _Idx) // Idx로 들어온 것은 카
 		m_vecCam.resize(_Idx + 1);
 	}
 	
-	// 만약 재Register Camera를 하는 경우 
-	// (이미 벡터에 등록된 카메라를 재등록하는 경우)
-	// 카메라 벡터를 순회해서 카메라 포인터를 찾고 벡터에서 지워주고 재등록 진행한다.
-	for (int i = 0; i < m_vecCam.size(); ++i)
-	{
-		if (_Cam == m_vecCam[i]) // 카메라가 원래 벡터에 있던 거 --> 재등록 할거예요.
-		{
-			if (_Idx == i) // 기존에 등록한 Priority를 등록하는거면 재등록을 할 필요가 없음.
-				return;
-			else // _Idx != i 새로 지정할 Priority와 원래 카메라의 Priority가 같지 않을 때만
-			{
-				m_vecCam[i] = nullptr; // 재등록 할거니까 기존 자리는 비워준다.
-			}
-		}
-	}
+	//// 만약 재Register Camera를 하는 경우 
+	//// (이미 벡터에 등록된 카메라를 재등록하는 경우)
+	//// 카메라 벡터를 순회해서 카메라 포인터를 찾고 벡터에서 지워주고 재등록 진행한다.
+	//for (int i = 0; i < m_vecCam.size(); ++i)
+	//{
+	//	if (_Cam == m_vecCam[i]) // 카메라가 원래 벡터에 있던 거 --> 재등록 할거예요.
+	//	{
+	//		if (_Idx == i) // 기존에 등록한 Priority를 등록하는거면 재등록을 할 필요가 없음.
+	//			return;
+	//		else // _Idx != i 새로 지정할 Priority와 원래 카메라의 Priority가 같지 않을 때만
+	//		{
+	//			m_vecCam[i] = nullptr; // 재등록 할거니까 기존 자리는 비워준다.
+	//		}
+	//	}
+	//}
 
-	// 동일한 우선순위의 카메라가 이미 존재하면 assert
-	assert(nullptr == m_vecCam[_Idx]);
+	//TODO Camera Priority 설정에는 늘 주의해야 할 것 같음.
+	// 동일한 Priority Index에 이미 다른 카메라가 존재하면 assert
+	if(nullptr != m_vecCam[_Idx] && _Cam != m_vecCam[_Idx])
+		assert(nullptr);
 
 	// 카메라의 Priority와 Camera 벡터의 인덱스를 맞춰준다.(등록 !!)
 	m_vecCam[_Idx] = _Cam;
@@ -92,6 +94,9 @@ void CRenderMgr::RegisterCamera(CCamera* _Cam, int _Idx) // Idx로 들어온 것은 카
 
 void CRenderMgr::tick()
 {
+	if (nullptr == CUR_LEVEL)
+		return;
+
 	// SwapChain의 백버퍼를 우리의 렌더타겟으로 재지정
 	Ptr<CTexture> pRTTex = CAssetMgr::GetInst()->FindAsset<CTexture>(L"RenderTargetTex");
 	Ptr<CTexture> pDSTex = CAssetMgr::GetInst()->FindAsset<CTexture>(L"DepthStencilTex");
@@ -116,11 +121,12 @@ void CRenderMgr::render_play()
 {
 	for (size_t i = 0; i < m_vecCam.size(); ++i)
 	{
-		//m_vecCam[i]->SortGOByShaderDomain(); // domain Shader에 따라 GO 구분하고,
+		if (nullptr == m_vecCam[i])
+			continue;
+
 		m_vecCam[i]->render(); // 렌더링 순서에 따라 렌더링 진행해요.
 		render_debug();
 	}
-
 }
 
 void CRenderMgr::render_editor()
@@ -138,17 +144,17 @@ void CRenderMgr::render_debug()
 {
 	//TODO 나중에 카메라에 맞춰서 분기처리 다시 고민하러 오기
 	// TODO 지금은 임시 상태임
-	CLevel* pCurLevel = CUR_LEVEL;
-	if (LEVEL_STATE::PLAY == pCurLevel->GetState())
-	{
-		g_Transform.matView = m_vecCam[0]->GetViewMat(); // 0번째 Cam 임시
-		g_Transform.matProj = m_vecCam[0]->GetProjMat();
-	}
-	else // LEVEL_STATE::PAUSE, STOP
-	{
-		g_Transform.matView = m_EditorCam->GetViewMat(); // 0번째 Cam 임시
-		g_Transform.matProj = m_EditorCam->GetProjMat();
-	}
+	//CLevel* pCurLevel = CUR_LEVEL;
+	//if (LEVEL_STATE::PLAY == pCurLevel->GetState())
+	//{
+	//	g_Transform.matView = m_vecCam[0]->GetViewMat(); // 0번째 Cam 임시
+	//	g_Transform.matProj = m_vecCam[0]->GetProjMat();
+	//}
+	//else // LEVEL_STATE::PAUSE, STOP
+	//{
+	//	g_Transform.matView = m_EditorCam->GetViewMat(); // 0번째 Cam 임시
+	//	g_Transform.matProj = m_EditorCam->GetProjMat();
+	//}
 
 	list<tDebugShapeInfo>::iterator iter = m_debugShapeInfoList.begin();
 	for (; iter != m_debugShapeInfoList.end();)

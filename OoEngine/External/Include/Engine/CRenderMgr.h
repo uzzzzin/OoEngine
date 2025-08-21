@@ -28,6 +28,7 @@ private:
 
 public:
 	void RegisterCamera(CCamera* _Cam, int _Idx);
+	vector<CCamera*>& GetRegisteredCamera() { return m_vecCam; }
 	void RegisterEditorCamera(CCamera* _EditorCam) { m_EditorCam = _EditorCam; }
 
 	int RegisterLight2D(CLight2D* _Light2D) // 리턴은 현재 등록된 광원의 인덱스

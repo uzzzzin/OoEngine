@@ -9,6 +9,7 @@ CTimeMgr::CTimeMgr()
 	, m_PrevCount{}
 	, m_CurCount{}
 	, m_Time(0.f)
+	, m_Time_Engine(0.f)
 	, m_AccTime(0.f)
 	, m_DTClamping(false)
 {
@@ -80,5 +81,5 @@ void CTimeMgr::tick()
 	g_GlobalData.g_time += m_DeltaTime;
 
 	g_GlobalData.g_dt_engine = m_DeltaTime_Engine;
-	g_GlobalData.g_time_engine += m_Time_Engine;
+	g_GlobalData.g_time_engine = m_Time_Engine;
 }
