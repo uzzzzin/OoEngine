@@ -6,6 +6,8 @@
 #include "CStructuredBuffer.h"
 #include "CConstBuffer.h"
 #include "CAssetMgr.h"
+#include "CLevelMgr.h"
+#include "CLevel.h"
 
 #include "CCamera.h"
 #include "CTransform.h"
@@ -128,14 +130,25 @@ void CRenderMgr::render_editor()
 		m_EditorCam->render();
 		//TODO Debug 함수보면 m_vecCam이 있는데 그거때문에 벡터 사이즈 터짐
 		// Editor용 debug 함수 만들어야 할 듯
-		//render_debug();
+		render_debug();
 	}
 }
 
 void CRenderMgr::render_debug()
 {
-	g_Transform.matView = m_vecCam[0]->GetViewMat(); // 0번째 Cam 임시
-	g_Transform.matProj = m_vecCam[0]->GetProjMat();
+	//TODO 나중에 카메라에 맞춰서 분기처리 다시 고민하러 오기
+	// TODO 지금은 임시 상태임
+	CLevel* pCurLevel = CUR_LEVEL;
+	if (LEVEL_STATE::PLAY == pCurLevel->GetState())
+	{
+		g_Transform.matView = m_vecCam[0]->GetViewMat(); // 0번째 Cam 임시
+		g_Transform.matProj = m_vecCam[0]->GetProjMat();
+	}
+	else // LEVEL_STATE::PAUSE, STOP
+	{
+		g_Transform.matView = m_EditorCam->GetViewMat(); // 0번째 Cam 임시
+		g_Transform.matProj = m_EditorCam->GetProjMat();
+	}
 
 	list<tDebugShapeInfo>::iterator iter = m_debugShapeInfoList.begin();
 	for (; iter != m_debugShapeInfoList.end();)

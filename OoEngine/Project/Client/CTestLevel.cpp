@@ -164,7 +164,7 @@ void CTestLevel::CreateTestLevel()
 	// 안 그러고 자식을 AddObject() 해버리는 실수를 한다면 자식 무소속이라 터짐.
 	//! 자식은 일반적으로 레벨이 관리하는 오브젝트가 아니다! 헷갈리지마라.
 	//! 부모가 레벨에 등록되면, 자식도 암묵적으로 포함된 걸로 간주하자.
-	//! 자식일 때는 Transform->Absolute도 잘 설정하기
+	//! 자식일 때는 Transform->Absolute도 잘 설정하기, Scale도
 	//! 자식일 때는 Collider2D->Absolute도 잘 설정하기
 
 
