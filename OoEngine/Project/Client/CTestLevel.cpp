@@ -71,7 +71,7 @@ void CTestLevel::CreateTestLevel()
 
 	pCamObj->Camera()->SetCameraPriority(0);
 	pCamObj->Camera()->LayerRenderAllActive();
-	//pCamObj->Camera()->LayerRenderActive(L"UI", false);
+	pCamObj->Camera()->LayerRenderActive(31, false);
 	pLevel->AddObject(pCamObj, 0);
 
 	//! Clone Test - Camera

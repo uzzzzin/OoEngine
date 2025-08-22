@@ -3,6 +3,9 @@
 
 #include <Engine/CRenderMgr.h>
 #include <Engine/CCamera.h>
+#include <Engine/CLevelMgr.h>
+#include <Engine/CLevel.h>
+#include <Engine/CLayer.h>
 
 CameraUI::CameraUI()
 	: ComponentUI("Camera", "##CameraUI", COMPONENT_TYPE::CAMERA)
@@ -186,5 +189,42 @@ void CameraUI::render_tick()
             }
         }
         ImGui::EndCombo();
+    }
+
+    //! Layer Render Active Check
+    if (ImGui::TreeNode("Layer Render Active Check"))
+    {
+        CLevel* pLevel = CUR_LEVEL;
+        vector<string> LayerNames;
+
+        // 리스트에 Layer 이름 세팅
+        for (int i = 0; i < 32; ++i)
+        {
+            char buffer[256] = {};
+            sprintf_s(buffer, 256, "%d : ", i);
+            string Name = buffer + ToString(pLevel->GetLayer(i)->GetName());
+
+            if (L"" == pLevel->GetLayer(i)->GetName())
+                LayerNames.push_back(Name + "Layer No Named.");
+ 
+            else
+                LayerNames.push_back(Name);
+        }
+
+        // LayerCheck 변수 비트마스킹해서 활성화 확인하고 값 다시 세팅
+        ImGuiMultiSelectFlags flags = ImGuiMultiSelectFlags_NoAutoSelect | ImGuiMultiSelectFlags_NoAutoClear | ImGuiMultiSelectFlags_ClearOnEscape;
+        bool bits[32] = {};
+        UINT pCheck = pCamera->GetLayerRenderActive();
+
+        ImGui::BeginMultiSelect(flags, -1, 32);
+        for (int i = 0; i < 32; i++)
+        {
+            bits[i] = (pCheck >> i) & 1;   // i번째 비트가 1이면 true
+            ImGui::Checkbox(LayerNames[i].c_str(), &bits[i]);
+            pCamera->LayerRenderActive(i, bits[i]);
+        }
+        ImGui::EndMultiSelect();
+
+        ImGui::TreePop();
     }
 }
