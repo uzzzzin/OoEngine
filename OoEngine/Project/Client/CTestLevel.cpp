@@ -50,7 +50,7 @@ void CTestLevel::CreateTestLevel()
 	pLight->Light2D()->SetLightColor(Vec3(0.f, 0.f, 0.f));
 	pLight->Light2D()->SetAmbient(Vec3(1.f, 1.f, 1.f));
 	//pLight->Light2D()->SetLightType(LIGHT_TYPE::POINT);
-	//pLight->Light2D()->SetRadius(500.f);
+	pLight->Light2D()->SetRadius(500.f);
 	//pLight->Light2D()->SetLightColor(Vec3(1.f, 0.f, 0.f));
 	pLevel->AddObject(pLight, L"Light");
 
@@ -190,7 +190,7 @@ void CTestLevel::CreateTestLevel()
 	//m_CurLevel->AddObject(CloneGO, L"UI", false);
 
 	// Test BackGround GO »ý¼º
-	/*CGameObject* pBGObj = new CGameObject;
+	CGameObject* pBGObj = new CGameObject;
 	pBGObj->SetName(L"Background");
 
 	pBGObj->AddComponent(new CTransform);
@@ -203,7 +203,7 @@ void CTestLevel::CreateTestLevel()
 	pBGObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"BackgroundMtrl"));
 	pBGObj->MeshRender()->GetMaterial()->SetTexParam(TEX_0, CAssetMgr::GetInst()->Load<CTexture>(L"testBG.png", L"texture\\Background.jpg"));
 
-	pLevel->AddObject(pBGObj, L"Background");*/
+	pLevel->AddObject(pBGObj, L"Background");
 
 	//! Clone Test - Script..
 	//CGameObject * CloneGO = pBGObj->Clone();

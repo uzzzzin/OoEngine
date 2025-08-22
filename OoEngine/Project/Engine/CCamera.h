@@ -58,6 +58,7 @@ public:
     float GetNear() { return m_Near; }
 
     int GetCameraPriority() { return m_CameraPriority; }
+    UINT GetLayerRenderActive() { return m_bLayerRenderActive; }
     
     void SetProjType(PROJ_TYPE _Type) { m_ProjType = _Type; }
     void SetFOV(float _FOV) { m_FOV = _FOV; }
