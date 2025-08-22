@@ -6,6 +6,7 @@
 
 CameraUI::CameraUI()
 	: ComponentUI("Camera", "##CameraUI", COMPONENT_TYPE::CAMERA)
+    , startOffset(130.f)
 {
 }
 
@@ -22,19 +23,103 @@ void CameraUI::render_tick()
     vector<CCamera*>& vecCam = CRenderMgr::GetInst()->GetRegisteredCamera();   
 
 	//! Projection Type
-	ImGui::Text("Projection Type  ");
+	ImGui::Text("Projection Type");
 
-	ImGui::SameLine();
-	if (ImGui::RadioButton("ORTHOGRAPHIC", &type, 0))
+	ImGui::SameLine(startOffset-10);
+	if (ImGui::RadioButton("PERSPECTIVE", &type, 0))
 		pCamera->SetProjType((PROJ_TYPE)type);
 
 	ImGui::SameLine();
-    if(ImGui::RadioButton("PERSPECTIVE", &type, 1))
+    if(ImGui::RadioButton("ORTHOGRAPHIC", &type, 1))
 		pCamera->SetProjType((PROJ_TYPE)type);
+
+    bool IsPerspective = (pCamera->GetProjType() == PROJ_TYPE::PERSPECTIVE);
+    bool IsOrthographic = (pCamera->GetProjType() == PROJ_TYPE::ORTHOGRAPHIC);
+
+    //! FOV - Perspective view
+    ImGui::BeginDisabled(!IsPerspective);
+    {
+        ImGui::Text("FOV"); ImGui::SameLine(startOffset);
+        float FOV = TO_DEG(pCamera->GetFOV());
+        ImGui::SetNextItemWidth(160);
+        ImGui::DragFloat("##CameraFOV", &FOV, 0.1f);
+        pCamera->SetFOV(TO_RAD(FOV));
+    }
+    ImGui::EndDisabled();
+
+    //! Scale - Orthographic view
+    ImGui::BeginDisabled(!IsOrthographic);
+    {
+        ImGui::Text("Scale"); ImGui::SameLine(startOffset);
+        float Scale = pCamera->GetScale();
+        ImGui::SetNextItemWidth(160);
+        ImGui::DragFloat("##CameraScale", &Scale, 0.005f);
+        
+        if (Scale < 0.1f)
+            Scale = 0.1f;
+        pCamera->SetScale(Scale);
+    }
+    ImGui::EndDisabled();
+
+    //! Width - Orthographic View 
+    ImGui::BeginDisabled(!IsOrthographic);
+    {
+        ImGui::Text("Width");
+        ImGui::SameLine(startOffset);
+        float Width = pCamera->GetWidth();
+        ImGui::SetNextItemWidth(160);
+        if (ImGui::DragFloat("##CameraWidth", &Width, 1.f))
+        {
+            if (Width < 1.f)
+                Width = 1.f;
+            pCamera->SetWidth(Width);
+        }
+    }
+    ImGui::EndDisabled();
+
+    //! Aspect Ratio
+    ImGui::Text("Aspect Ratio");
+    ImGui::SameLine(startOffset);
+    float ratio = pCamera->GetAspectRatio();
+    ImGui::SetNextItemWidth(160);
+    ImGui::InputFloat("##CameraAspectRatio", &ratio, 0, ImGuiInputTextFlags_ReadOnly);
+
+    //! Near
+    float Near = pCamera->GetNear();
+    float Far = pCamera->GetFar();
+
+    ImGui::Text("Near");
+    ImGui::SameLine(startOffset);
+    ImGui::SetNextItemWidth(160);
+    if (ImGui::DragFloat("##CameraNear", &Near, 1.f))
+    {
+        if (Near >= Far)
+            Near = Far - 10.f;
+
+        if (Near < 1.f)
+            Near = 1.f;
+
+        pCamera->SetNear(Near);
+    }
+
+    //! Far
+    ImGui::Text("Far");
+    ImGui::SameLine(startOffset);
+    ImGui::SetNextItemWidth(160);
+    if (ImGui::DragFloat("##CameraFar", &Far, 1.f))
+    {
+        if (Far <= Near)
+            Far = Near + 10.f;
+
+        if (Far < 2.f)
+            Far = 2.f;
+
+        pCamera->SetFar(Far);
+    }
 
 	//! Camera Priority
-	ImGui::Text("Camera Priority  ");
-    ImGui::SameLine();
+	ImGui::Text("Camera Priority");
+    ImGui::SameLine(startOffset);
 
     // Camera Priority 리스트 이름 보여주기
     vector<string> vecCamName; // 이름 담는 곳.
@@ -50,11 +135,11 @@ void CameraUI::render_tick()
             vecCamName.push_back(Name + ToString(vecCam[i]->GetOwner()->GetName()));
     }
 
-    ImGui::SameLine();
+    ImGui::SameLine(startOffset);
 
     // Priority 세팅
     int iPriority = pCamera->GetCameraPriority();
-    ImGui::SetNextItemWidth(35);
+    ImGui::SetNextItemWidth(160);
     if (ImGui::InputScalar("##CameraPriority", ImGuiDataType_S64, &iPriority, NULL, NULL, "%d"))
     {
         if (iPriority >= vecCam.size()) // 새로운 인덱스 지정
@@ -87,9 +172,10 @@ void CameraUI::render_tick()
     strCurCamName += ToString(pCamera->GetOwner()->GetName());
 
     // Combo 세팅
-    ImGui::SameLine();
-    ImGui::SetNextItemWidth(175);
-    if (ImGui::BeginCombo("##RegisteredCamera", strCurCamName.c_str(), 0))
+    ImGui::Text("");
+    ImGui::SameLine(startOffset);
+    ImGui::SetNextItemWidth(160);
+    if (ImGui::BeginCombo("##RegisteredCamera", strCurCamName.c_str()))
     {
         for (size_t i = 0; i < vecCamName.size(); ++i)
         {

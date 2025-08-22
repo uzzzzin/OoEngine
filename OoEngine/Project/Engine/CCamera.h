@@ -3,8 +3,8 @@
 
 enum class PROJ_TYPE
 {
-    ORTHOGRAPHIC, // 직교 투영
     PERSPECTIVE,  // 원근 투영
+    ORTHOGRAPHIC, // 직교 투영
 };
 
 class CCamera :
@@ -52,11 +52,20 @@ public:
     PROJ_TYPE GetProjType() { return m_ProjType; }
     float GetFOV() { return m_FOV; }
     float GetScale() { return m_Scale; }
+    float GetWidth() { return m_Width; }
+    float GetAspectRatio() { return m_AspectRatio; }
+    float GetFar() { return m_Far; }
+    float GetNear() { return m_Near; }
+
     int GetCameraPriority() { return m_CameraPriority; }
     
     void SetProjType(PROJ_TYPE _Type) { m_ProjType = _Type; }
     void SetFOV(float _FOV) { m_FOV = _FOV; }
     void SetScale(float _Scale) { m_Scale = _Scale; }
+    void SetWidth(float _Width) { m_Width = _Width; }
+    void SetFar(float _Far) { m_Far = _Far; }
+    void SetNear(float _Near) { m_Near = _Near; }
+
     void SetCameraPriority(int _Priority);
 
     // Layer Render Active

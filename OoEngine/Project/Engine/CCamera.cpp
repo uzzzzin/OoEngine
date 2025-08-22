@@ -17,7 +17,7 @@ CCamera::CCamera()
 	, m_CameraPriority(-1) // -1이면 RenderManager에 등록되어 있지 않았다는 것.
 	, m_ProjType(PROJ_TYPE::PERSPECTIVE)
 	, m_FOV(XM_PI / 2.f)
-	, m_Width(0.f)
+	, m_Width(2000.f)
 	, m_Scale(1.f)
 	, m_AspectRatio(1.f)
 	, m_Far(10000.f)
@@ -86,7 +86,8 @@ void CCamera::finaltick()
 	if (PROJ_TYPE::ORTHOGRAPHIC == m_ProjType)
 	{
 		Vec2 vResololution = CDevice::GetInst()->GetRenderResolution();
-		m_matProj = XMMatrixOrthographicLH(vResololution.x * m_Scale, (vResololution.x / m_AspectRatio) * m_Scale, 1.f, m_Far);
+		//m_matProj = XMMatrixOrthographicLH(vResololution.x * m_Scale, (vResololution.x / m_AspectRatio) * m_Scale, 1.f, m_Far);
+		m_matProj = XMMatrixOrthographicLH(m_Width * m_Scale, (m_Width / m_AspectRatio) * m_Scale, m_Near, m_Far);
 	}
 	else // (PROJ_TYPE::PERSPECTIVE == m_ProjType)
 	{

@@ -33,3 +33,6 @@
 						Type(const Type& _Other) = delete;
 // 복사 생성자를 삭제하고 private 처리해서 Clone()을 막음.
 // CLONE_DISABLE은 꼭 생성자,소멸자들과는 다른 범위에서 사용하기.
+
+#define TO_RAD(x) DirectX::XMConvertToRadians(x)
+#define TO_DEG(x) DirectX::XMConvertToDegrees(x)

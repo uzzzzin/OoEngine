@@ -11,9 +11,6 @@
     <Filter Include="01. Manager">
       <UniqueIdentifier>{e0756821-917a-482b-b056-ab71362b0a54}</UniqueIdentifier>
     </Filter>
-    <Filter Include="TestLevel">
-      <UniqueIdentifier>{cf7c23b3-e561-447a-a01d-1ba6e1df0c37}</UniqueIdentifier>
-    </Filter>
     <Filter Include="01. Manager\01. EditorMgr">
       <UniqueIdentifier>{b49ea71d-a3b7-433d-b0ea-79b0d928519b}</UniqueIdentifier>
     </Filter>
@@ -65,11 +62,14 @@
     <Filter Include="02. EditorUI\00. EditorUI">
       <UniqueIdentifier>{7fc1edd5-c1e6-41d4-84ee-b85a6921ad45}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02. EditorUI\01. Inspector\00.">
-      <UniqueIdentifier>{dbdbae02-9691-49bb-8615-8d1317f45ffc}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02. EditorUI\04. List">
       <UniqueIdentifier>{50fcba0a-dede-4fc4-ab86-5c119bb10c2e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="01. Manager\03. TestLevel">
+      <UniqueIdentifier>{2344a4d3-740c-48ac-aef4-9c478763f9c7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. EditorUI\01. Inspector\00. Inspector">
+      <UniqueIdentifier>{dbdbae02-9691-49bb-8615-8d1317f45ffc}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -84,9 +84,6 @@
     </ClInclude>
     <ClInclude Include="targetver.h">
       <Filter>Default</Filter>
-    </ClInclude>
-    <ClInclude Include="CTestLevel.h">
-      <Filter>TestLevel</Filter>
     </ClInclude>
     <ClInclude Include="CEditorMgr.h">
       <Filter>01. Manager\01. EditorMgr</Filter>
@@ -155,13 +152,16 @@
       <Filter>02. EditorUI\00. EditorUI</Filter>
     </ClInclude>
     <ClInclude Include="Inspector.h">
-      <Filter>02. EditorUI\01. Inspector\00.</Filter>
+      <Filter>02. EditorUI\01. Inspector\00. Inspector</Filter>
     </ClInclude>
     <ClInclude Include="ComponentUI.h">
-      <Filter>02. EditorUI\01. Inspector\00.</Filter>
+      <Filter>02. EditorUI\01. Inspector\00. Inspector</Filter>
     </ClInclude>
     <ClInclude Include="ListUI.h">
       <Filter>02. EditorUI\04. List</Filter>
+    </ClInclude>
+    <ClInclude Include="CTestLevel.h">
+      <Filter>01. Manager\03. TestLevel</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -178,9 +178,6 @@
     </Image>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="CTestLevel.cpp">
-      <Filter>TestLevel</Filter>
-    </ClCompile>
     <ClCompile Include="CEditorMgr.cpp">
       <Filter>01. Manager\01. EditorMgr</Filter>
     </ClCompile>
@@ -246,13 +243,16 @@
       <Filter>02. EditorUI\00. EditorUI</Filter>
     </ClCompile>
     <ClCompile Include="ComponentUI.cpp">
-      <Filter>02. EditorUI\01. Inspector\00.</Filter>
+      <Filter>02. EditorUI\01. Inspector\00. Inspector</Filter>
     </ClCompile>
     <ClCompile Include="Inspector.cpp">
-      <Filter>02. EditorUI\01. Inspector\00.</Filter>
+      <Filter>02. EditorUI\01. Inspector\00. Inspector</Filter>
     </ClCompile>
     <ClCompile Include="ListUI.cpp">
       <Filter>02. EditorUI\04. List</Filter>
+    </ClCompile>
+    <ClCompile Include="CTestLevel.cpp">
+      <Filter>01. Manager\03. TestLevel</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
