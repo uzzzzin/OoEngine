@@ -59,7 +59,7 @@ void Inspector::render_tick()
 		return;
 	}
 
-	ImGui::Text("TEST-Inspector");
+	ImGui::Text(u8"한글은 u8을 앞에 붙이면 돼요");
 }
 
 void Inspector::CreateComponentUI()

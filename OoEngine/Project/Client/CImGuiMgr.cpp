@@ -7,6 +7,7 @@
 
 #include <Engine/CDevice.h>
 #include <Engine/CKeyMgr.h>
+#include <Engine/CPathMgr.h>
 
 #include "Inspector.h"
 #include "ListUI.h"
@@ -70,6 +71,19 @@ int CImGuiMgr::init(HWND _hWnd)
 
     if (!ImGui_ImplDX11_Init(DEVICE, CONTEXT))
         return E_FAIL;
+
+
+    // 폰트 변경하기!
+    // 기존 기본 폰트는 쓰지 않음
+    io.Fonts->Clear();
+
+    // 폰트 등록
+    string path = ToString(CPathMgr::GetContentPath());
+    path += "font\\Pretendard-SemiBold.ttf"; //path += "font\\dulgi.ttf";
+    io.Fonts->AddFontFromFileTTF(path.c_str(), 17.0f, nullptr, io.Fonts->GetGlyphRangesKorean());
+
+    // 로드한 폰트를 텍스처로 빌드
+    io.Fonts->Build();
 
     CreateEditorUI();
 
