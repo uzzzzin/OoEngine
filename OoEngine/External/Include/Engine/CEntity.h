@@ -7,11 +7,11 @@ private:
 
 private:
 	const UINT	m_ID;
-	wstring		m_strName;
+	wstring		m_Name;
 
 public:
-	void SetName(const wstring& _strName) { m_strName = _strName; }
-	const wstring& GetName() { return m_strName; }
+	void SetName(const wstring& _strName) { m_Name = _strName; }
+	const wstring& GetName() { return m_Name; }
 	UINT GetID() { return m_ID; }
 
 	// 자기 자신을 반환

@@ -34,6 +34,7 @@ public:
     Ptr<T> Load(const wstring& _strKey, const wstring& _strRelativePath);
 
     void GetAssetNames(ASSET_TYPE _Type, vector<string>& _vec);
+    const map<wstring, Ptr<CAsset>>& GetAssets(ASSET_TYPE _Type) { return m_mapAssets[(UINT)_Type]; }
 
     // _BindFlag(D3D11_BIND_FLAG)
     Ptr<CTexture> CreateTexture(const wstring& _strKey, UINT _Width, UINT _Height, 

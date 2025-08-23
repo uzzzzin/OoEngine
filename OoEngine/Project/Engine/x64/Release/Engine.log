@@ -75,24 +75,6 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067
   CAnimator2D.cpp
   CAsset.cpp
   CAssetMgr.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(57,5): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CAssetMgr.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(59,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CAssetMgr.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(61,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CAssetMgr.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(63,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CAssetMgr.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(65,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CAssetMgr.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(67,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CAssetMgr.cpp'을(를) 컴파일하는 중)
-  
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.cpp(124,20): warning C4018: '<=': signed 또는 unsigned가 일치하지 않습니다.
   (소스 파일 '/CAssetMgr.cpp'을(를) 컴파일하는 중)
   
@@ -157,55 +139,19 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CDevice.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(57,5): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CDevice.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(59,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CDevice.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(61,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CDevice.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(63,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CDevice.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(65,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CDevice.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(67,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CDevice.cpp'을(를) 컴파일하는 중)
-  
   CEngine.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
-  (소스 파일 '/CEngine.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(57,5): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CEngine.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(59,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CEngine.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(61,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CEngine.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(63,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CEngine.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(65,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CEngine.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(67,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
   (소스 파일 '/CEngine.cpp'을(를) 컴파일하는 중)
   
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(37,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CEngine.cpp'을(를) 컴파일하는 중)
   
   CEntity.cpp
-  CGC.cpp
   CGameObject.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CGameObject.cpp'을(를) 컴파일하는 중)
   
+  CGC.cpp
   CGraphicsShader.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CGraphicsShader.cpp'을(를) 컴파일하는 중)
@@ -241,24 +187,6 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CParticleSystem.h(4,10): warni
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CParticleSystem.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(57,5): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CParticleSystem.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(59,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CParticleSystem.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(61,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CParticleSystem.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(63,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CParticleSystem.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(65,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CParticleSystem.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(67,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CParticleSystem.cpp'을(를) 컴파일하는 중)
-  
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(37,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CParticleSystem.cpp'을(를) 컴파일하는 중)
   
@@ -269,24 +197,6 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CParticleSystem.cpp(181,65): w
   (소스 파일 '/CParticleSystem.cpp'을(를) 컴파일하는 중)
   
   CParticleUpdateShader.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(57,5): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CParticleUpdateShader.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(59,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CParticleUpdateShader.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(61,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CParticleUpdateShader.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(63,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CParticleUpdateShader.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(65,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CParticleUpdateShader.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(67,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CParticleUpdateShader.cpp'을(를) 컴파일하는 중)
-  
   CPathMgr.cpp
   CPrefab.cpp
   CRenderComponent.cpp
@@ -295,24 +205,6 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(37,32): warning C
   (소스 파일 '/CRenderMgr.cpp'을(를) 컴파일하는 중)
   
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
-  (소스 파일 '/CRenderMgr.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(57,5): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CRenderMgr.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(59,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CRenderMgr.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(61,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CRenderMgr.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(63,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CRenderMgr.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(65,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CRenderMgr.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(67,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
   (소스 파일 '/CRenderMgr.cpp'을(를) 컴파일하는 중)
   
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.cpp(44,110): warning C4244: '인수': 'float'에서 'UINT'(으)로 변환하면서 데이터가 손실될 수 있습니다.
@@ -346,24 +238,6 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067
   (소스 파일 '/CTexture.cpp'을(를) 컴파일하는 중)
   
   CTileMap.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(57,5): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CTileMap.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(59,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CTileMap.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(61,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CTileMap.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(63,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CTileMap.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(65,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CTileMap.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.h(67,10): warning C4984: 'if constexpr'은 C++17 언어 확장입니다.
-  (소스 파일 '/CTileMap.cpp'을(를) 컴파일하는 중)
-  
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(37,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CTileMap.cpp'을(를) 컴파일하는 중)
   

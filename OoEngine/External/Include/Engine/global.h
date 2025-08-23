@@ -18,6 +18,10 @@ using std::make_pair;
 using std::wstring;
 using std::string;
 
+// FileSystem
+#include <filesystem>
+using namespace std::filesystem;
+
 #include <wrl.h>
 using namespace Microsoft::WRL;
 using std::shared_ptr;

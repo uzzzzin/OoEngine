@@ -1,0 +1,51 @@
+#include "pch.h"
+#include "ContentUI.h"
+
+#include "TreeUI.h"
+#include <Engine/CAssetMgr.h>
+
+ContentUI::ContentUI()
+	: EditorUI("Content", "##Content")
+{
+	// 자식 TreeUI 생성
+	m_Tree = new TreeUI("ContentTree");
+	m_Tree->SetShowRoot(false);
+	m_Tree->SetShowFileName(true);
+	AddChildUI(m_Tree);
+
+	// TreeUI에 들어갈 Asset Contents 채우기
+	UpdateContent();
+}
+
+ContentUI::~ContentUI()
+{
+}
+
+void ContentUI::render_tick()
+{
+}
+
+void ContentUI::UpdateContent()
+{
+	// Tree 내용을 삭제
+	m_Tree->Clear();
+
+	// Dummy용 RootNode 추가
+	TreeNode* pRootNode = m_Tree->AddTreeNode(nullptr, "DummyRoot");
+	m_Tree->SetShowRoot(false);
+
+	// AssetMgr로 부터 Asset 정보를 받아와 트리에 반영시킴.
+	for (UINT i = 0; i < (UINT)ASSET_TYPE::END; ++i)
+	{
+		// 1. Asset Type 별로, 카테고리처럼 보일 노드를 만든다.
+		TreeNode* pCategoryNode = m_Tree->AddTreeNode(pRootNode, ASSET_TYPE_STRING[i]);
+		pCategoryNode->SetFrameFlag(true);
+
+		// 2. 해당 카테고리에 들어갈 애셋들을 불러와 넣어준다.
+		const map<wstring, Ptr<CAsset>>& mapAsset = CAssetMgr::GetInst()->GetAssets((ASSET_TYPE)i);
+		for (const auto& pair : mapAsset)
+		{
+			m_Tree->AddTreeNode(pCategoryNode, ToString(pair.first).c_str(), (DWORD_PTR)pair.second.Get());
+		}
+	}
+}

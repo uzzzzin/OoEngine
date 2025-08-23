@@ -120,12 +120,12 @@ void CTestLevel::CreateTestLevel()
 	pObj->Animator2D()->Create(L"IDlE_RIGHT", pAltasTex, Vec2(120.f, 130.f), Vec2(0.f, 390.f), Vec2(0.f, 0.f), 3, 1);
 	pObj->Animator2D()->Play(L"IDLE_FRONT", true);
 
-	pLevel->AddObject(pObj, L"Player", false);
+	//pLevel->AddObject(pObj, L"Player", false);
 
 	//! Clone Test - GameObject 외 여러 다수 컴포넌트
 	//CGameObject* CloneGO = pObj->Clone();
 	//CloneGO->Transform()->SetRelativePos(Vec3(-200.f, 0.f, 500.f));
-	//m_CurLevel->AddObject(CloneGO, L"Player", false);
+	//pLevel->AddObject(CloneGO, L"Player", false);
 
 	// Test Monster GO 생성 (Texture Create, CS Test 진행)
 	CGameObject* pMonsterObj = new CGameObject;
@@ -135,7 +135,7 @@ void CTestLevel::CreateTestLevel()
 	pMonsterObj->AddComponent(new CMeshRender);
 	pMonsterObj->AddComponent(new CCollider2D);
 
-	pMonsterObj->Transform()->SetAbsolute(false);
+	pMonsterObj->Transform()->SetAbsolute(true);
 	pMonsterObj->Transform()->SetRelativePos(Vec3(200.f, 0.f, 500.f));
 	pMonsterObj->Transform()->SetRelativeScale(Vec3(100.f, 100.f, 1.f));
 
@@ -150,7 +150,7 @@ void CTestLevel::CreateTestLevel()
 	pMonsterObj->Collider2D()->SetOffsetScale(Vec2(1.f, 1.f));
 	pMonsterObj->Collider2D()->SetOffsetPos(Vec2(0.f, 0.f));
 
-	pLevel->AddObject(pMonsterObj, L"Monster", false);
+	//pLevel->AddObject(pMonsterObj, L"Monster", false);
 
 	//! Clone Test - 몬스터 및 머터리얼
 	//CGameObject* CloneGO = pMonsterObj->Clone();
@@ -158,7 +158,9 @@ void CTestLevel::CreateTestLevel()
 	//m_CurLevel->AddObject(CloneGO, L"Monster", false);
 
 	// Test -> Player <-> Monster 자식 관계 
-	//pObj->AddChild(pMonsterObj);
+	pObj->AddChild(pMonsterObj);
+	pLevel->AddObject(pObj, L"Player", false);
+	
 
 	//! AddObject는 자식 세팅이 끝난 후 진행하는 게 좋아보임.
 	// 안 그러고 자식을 AddObject() 해버리는 실수를 한다면 자식 무소속이라 터짐.

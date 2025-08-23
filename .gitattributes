@@ -1,0 +1,2 @@
+OoEngine/Project/Engine/x64/Debug/*.pch filter=lfs diff=lfs merge=lfs -text
+OoEngine/Project/Engine/x64/Release/*.pch filter=lfs diff=lfs merge=lfs -text

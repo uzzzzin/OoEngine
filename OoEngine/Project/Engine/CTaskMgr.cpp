@@ -7,6 +7,7 @@
 #include "CCollider2D.h"
 
 CTaskMgr::CTaskMgr()
+	: m_ObjectEvent(false)
 {
 
 }
@@ -18,6 +19,8 @@ CTaskMgr::~CTaskMgr()
 
 void CTaskMgr::tick()
 {
+	ClearEvent();
+
 	for (size_t i = 0; i < m_vecTask.size(); ++i)
 	{
 		switch (m_vecTask[i].Type)
@@ -34,6 +37,8 @@ void CTaskMgr::tick()
 				// 스폰될 때 직접 begin()을 호출해주어야 한다.
 				if(LEVEL_STATE::PLAY == pCurLevel->GetState())
 					pGO->begin();
+
+				m_ObjectEvent = true;
 			}
 			break;
 			case TASK_TYPE::DELETE_OBJECT:
@@ -61,6 +66,8 @@ void CTaskMgr::tick()
 							queue.push_back(pObject->m_vecChild[i]);
 						}
 					}
+
+					m_ObjectEvent = true;
 				}
 			}
 			break;
@@ -87,6 +94,8 @@ void CTaskMgr::tick()
 
 				CLevelMgr::GetInst()->ChangeLevel(pNextLevel);
 				pNextLevel->ChangeState(pNextState);
+
+				m_ObjectEvent = true;
 			}
 			break;
 

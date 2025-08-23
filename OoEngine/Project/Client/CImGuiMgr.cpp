@@ -11,6 +11,8 @@
 
 #include "Inspector.h"
 #include "ListUI.h"
+#include "ContentUI.h"
+#include "OutlinerUI.h"
 
 
 CImGuiMgr::CImGuiMgr()
@@ -135,4 +137,11 @@ void CImGuiMgr::CreateEditorUI()
     pUI->SetActive(false);
     m_MapEditorUI.insert(make_pair(pUI->GetTitle(), pUI));
 
+    pUI = new ContentUI;
+    pUI->SetActive(true);
+    m_MapEditorUI.insert(make_pair(pUI->GetTitle(), pUI));
+
+    pUI = new OutlinerUI;
+    pUI->SetActive(true);
+    m_MapEditorUI.insert(make_pair(pUI->GetTitle(), pUI));
 }

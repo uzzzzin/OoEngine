@@ -15,7 +15,13 @@ class CTaskMgr
 private:
 	vector<FTask>	m_vecTask;
 
+	bool			m_ObjectEvent; // Outliner에서 GO 업데이트를 위해 주시하고 있음.
+
 public:
+	bool IsObjectEvent() { return m_ObjectEvent; }
+
+	void ClearEvent() { m_ObjectEvent = false; }
+
 	void tick();
 
 	void AddTask(const FTask& _Task) { m_vecTask.push_back(_Task); }
