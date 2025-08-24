@@ -155,5 +155,13 @@ void TreeUI::SetClickedNode(TreeNode* _Node)
 	m_ClickedNode = _Node;
 
 	if (nullptr != _Node)
+	{
 		m_ClickedNode->m_bClicked = true;
+
+		// 등록되어 있는 Delegate 호출
+		if (nullptr != m_SelectedDelegate || nullptr != m_SelectedInst)
+		{
+			(m_SelectedInst->*m_SelectedDelegate)((DWORD_PTR)m_ClickedNode);
+		}
+	}
 }

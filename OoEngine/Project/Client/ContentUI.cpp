@@ -2,6 +2,8 @@
 #include "ContentUI.h"
 
 #include "TreeUI.h"
+#include "Inspector.h"
+
 #include <Engine/CAssetMgr.h>
 
 ContentUI::ContentUI()
@@ -12,6 +14,9 @@ ContentUI::ContentUI()
 	m_Tree->SetShowRoot(false);
 	m_Tree->SetShowFileName(true);
 	AddChildUI(m_Tree);
+
+	// 항목 선택했을 떄 동작할 Delegate 등록
+	m_Tree->RegisterSelectDelegate(this, (UI_DELEGATE_PARAM1)&ContentUI::SelectAsset);
 
 	// TreeUI에 들어갈 Asset Contents 채우기
 	UpdateContent();
@@ -48,4 +53,17 @@ void ContentUI::UpdateContent()
 			m_Tree->AddTreeNode(pCategoryNode, ToString(pair.first).c_str(), (DWORD_PTR)pair.second.Get());
 		}
 	}
+}
+
+UINT ContentUI::SelectAsset(DWORD_PTR _Data)
+{
+	// 인자로 들어온 노드의 Data는 애셋임.
+	TreeNode* pSelectedNode = (TreeNode*)_Data;
+	Ptr<CAsset> pSelectedAsset = (CAsset*)pSelectedNode->GetData();
+	
+	// 선택된 애셋을 인스펙터의 현재 타겟 애셋으로 등록
+	Inspector* pInspector = CImGuiMgr::GetInst()->FindEditorUI<Inspector>("Inspector");
+	//pInspector->SetTargetAsset(pSelectedAsset);
+
+	return 0;
 }

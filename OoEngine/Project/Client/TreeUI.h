@@ -56,6 +56,10 @@ private:
     bool        m_bShowRoot; // RootNode를 화면에 보여줄 지 말지.(visible)
     bool        m_ShowFileName; // 파일의 경로들이 보이지 않도록 할 지. (false : fullpath)
 
+    // Delegate
+    EditorUI* m_SelectedInst;
+    UI_DELEGATE_PARAM1  m_SelectedDelegate;
+
 public:
     void SetShowRoot(bool _Show) { m_bShowRoot = _Show; }
     void SetShowFileName(bool _Show) { m_ShowFileName = _Show; }
@@ -68,6 +72,12 @@ public:
             delete m_RootNode;
             m_RootNode = nullptr;
         }
+    }
+
+    void RegisterSelectDelegate(EditorUI* _Inst, UI_DELEGATE_PARAM1 _Func)
+    {
+        m_SelectedInst = _Inst;
+        m_SelectedDelegate = _Func;
     }
 
 private:

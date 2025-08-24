@@ -1,7 +1,8 @@
 #include "pch.h"
 #include "OutlinerUI.h"
-
 #include "TreeUI.h"
+#include "Inspector.h"
+
 #include <Engine/CLevelMgr.h>
 #include <Engine/CTaskMgr.h>
 #include <Engine/CLevel.h>
@@ -15,6 +16,9 @@ OutlinerUI::OutlinerUI()
 	m_Tree = new TreeUI("OutlinerTree");
 	m_Tree->SetShowRoot(false);
 	AddChildUI(m_Tree);
+
+	// 항목 선택했을 떄 동작할 Delegate 등록
+	m_Tree->RegisterSelectDelegate(this,(UI_DELEGATE_PARAM1)&OutlinerUI::SelectGO);
 
 	// TreeUI에 들어갈 Asset Contents 채우기
 	UpdateGO();
@@ -72,4 +76,17 @@ void OutlinerUI::AddGOToTree(TreeNode* _ParentNode, CGameObject* _GO)
 	{
 		AddGOToTree(pNode, vecChildren[i]);
 	}
+}
+
+UINT OutlinerUI::SelectGO(DWORD_PTR _Data)
+{
+	// 인자로 들어온 노드의 데이터가 현재 선택된 GO
+	TreeNode* pSelectedNode = (TreeNode*)_Data;
+	CGameObject* pSelectedGO = (CGameObject*)pSelectedNode->GetData();
+
+	// 현재 선택된 GO를 Inspector가 타겟으로 삼음.
+	Inspector* pInspector = CImGuiMgr::GetInst()->FindEditorUI<Inspector>("Inspector");
+	pInspector->SetTargetGO(pSelectedGO);
+
+	return 0;
 }
