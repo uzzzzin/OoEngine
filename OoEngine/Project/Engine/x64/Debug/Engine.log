@@ -67,38 +67,6 @@
   .\Project\Engine\registerBinding.hlsli
   .\Project\Engine\struct.hlsli
   4개 파일이 복사되었습니다.
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\debug_PS.cso
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\debug_VS.cso
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\ParticleUpdate_CS.hlsl(22,9-41): warning X3203: signed/unsigned mismatch, unsigned assumed
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\ParticleUpdate_CS.hlsl(92,21-53): warning X3206: implicit truncation of vector type
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\ParticleUpdate_CS.hlsl(117,21-160): warning X3206: implicit truncation of vector type
-  
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\ParticleUpdate_CS.cso
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\particle_.hlsli(1,9-12): warning X3568: 'once' : unknown pragma ignored
-  
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\particle_GS.cso
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\particle_.hlsli(1,9-12): warning X3568: 'once' : unknown pragma ignored
-  
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\particle_PS.cso
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\particle_.hlsli(1,9-12): warning X3568: 'once' : unknown pragma ignored
-  
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\particle_VS.cso
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\PP_Distortion_PS.hlsl(33,13-56): warning X3206: implicit truncation of vector type
-  
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\PP_Distortion_PS.cso
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\PP_Distortion_VS.cso
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\std2d_AlphaBlend_PS.cso
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\std2d_PS.cso
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\std2d_VS.hlsl(30,5-64): warning X3206: implicit truncation of vector type
-  
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\std2d_VS.cso
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\SetColor_CS.cso
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\TileMap_PS.hlsl(65,22-44): warning X3556: integer divides may be much slower, try using uints if possible.
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\TileMap_PS.hlsl(66,25-47): warning X3556: integer modulus may be much slower, try using uints if possible.
-  
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\TileMap_PS.cso
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\TileMap_VS.cso
-  pch.cpp
   CAnim.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CAnim.cpp'을(를) 컴파일하는 중)
@@ -156,8 +124,6 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(37,32): warning C
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CCollider2D.cpp'을(를) 컴파일하는 중)
   
-  CCollisionMgr.cpp
-  CComponent.cpp
   CComputeShader.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CComputeShader.cpp'을(를) 컴파일하는 중)
@@ -177,25 +143,18 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(37,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CEngine.cpp'을(를) 컴파일하는 중)
   
-  CEntity.cpp
   CGameObject.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CGameObject.cpp'을(를) 컴파일하는 중)
   
-  CGC.cpp
   CGraphicsShader.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CGraphicsShader.cpp'을(를) 컴파일하는 중)
   
-  CKeyMgr.cpp
-  CLayer.cpp
   CLevel.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(37,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CLevel.cpp'을(를) 컴파일하는 중)
   
-  CLevelMgr.cpp
-  코드를 생성하고 있습니다...
-  컴파일하고 있습니다...
   CLight2D.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(37,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CLight2D.cpp'을(를) 컴파일하는 중)
@@ -229,8 +188,9 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CParticleSystem.cpp(181,65): w
   (소스 파일 '/CParticleSystem.cpp'을(를) 컴파일하는 중)
   
   CParticleUpdateShader.cpp
-  CPathMgr.cpp
   CPrefab.cpp
+  코드를 생성하고 있습니다...
+  컴파일하고 있습니다...
   CRenderComponent.cpp
   CRenderMgr.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(37,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
@@ -264,7 +224,6 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CSetColorShader.cpp(23,61): wa
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CStructuredBuffer.cpp'을(를) 컴파일하는 중)
   
-  CTaskMgr.cpp
   CTexture.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CTexture.cpp'을(를) 컴파일하는 중)
@@ -303,15 +262,10 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.cpp(88,42): warning C
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.cpp(110,67): warning C4267: '인수': 'size_t'에서 'UINT'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CTileMap.cpp'을(를) 컴파일하는 중)
   
-  CTimeMgr.cpp
   CTransform.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CTransform.cpp'을(를) 컴파일하는 중)
   
-  Engine.cpp
-  코드를 생성하고 있습니다...
-  컴파일하고 있습니다...
-  extern.cpp
   func.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(37,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/func.cpp'을(를) 컴파일하는 중)

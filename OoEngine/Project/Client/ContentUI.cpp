@@ -63,7 +63,7 @@ UINT ContentUI::SelectAsset(DWORD_PTR _Data)
 	
 	// 선택된 애셋을 인스펙터의 현재 타겟 애셋으로 등록
 	Inspector* pInspector = CImGuiMgr::GetInst()->FindEditorUI<Inspector>("Inspector");
-	//pInspector->SetTargetAsset(pSelectedAsset);
+	pInspector->SetTargetAsset(pSelectedAsset);
 
 	return 0;
 }

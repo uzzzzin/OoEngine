@@ -20,13 +20,13 @@ private:
 public:
     const wstring& GetKey() { return m_Key; }
     const wstring& GetRelativePath() { return m_RelativePath; }
+    ASSET_TYPE GetType() { return m_Type; }
 
 private:
     void SetKey(const wstring& _Key) { m_Key = _Key; }
     void SetRelativePath(const wstring& _RelativePath) { m_RelativePath = _RelativePath; }
     
     int GetRefCount() { return m_RefCount; }
-    ASSET_TYPE GetType() { return m_Type; }
 
     void AddRef() { ++m_RefCount; }
     //void SubRef() { --m_RefCount; }

@@ -15,12 +15,25 @@
 #include "TileMapUI.h"
 #include "ParticleSystemUI.h"
 
+#include "MeshUI.h"
+#include "MeshDataUI.h"
+#include "MaterialUI.h"
+#include "TextureUI.h"
+#include "PrefabUI.h"
+#include "SoundUI.h"
+#include "GraphicsShaderUI.h"
+#include "ComputerShaderUI.h"
+
+
 Inspector::Inspector()
-	:EditorUI("Inspector","##Inspector")
+	:EditorUI("Inspector", "##Inspector")
 	, m_TargetGO(nullptr)
 {
 	// ComponentUI 생성
 	CreateComponentUI();
+
+	// AssetUI 생성
+	CreateAssetUI();
 }
 
 Inspector::~Inspector()
@@ -29,6 +42,13 @@ Inspector::~Inspector()
 
 void Inspector::SetTargetGO(CGameObject* _GO)
 {
+	// AssetUI 비활성화시킴
+	if (nullptr != m_TargetAsset)
+	{
+		m_arrAssetUI[(UINT)m_TargetAsset->GetType()]->SetActive(false);
+		m_TargetAsset = nullptr;
+	}
+
 	m_TargetGO = _GO;
 
 	for (UINT i = 0; i < (UINT)COMPONENT_TYPE::END; ++i)
@@ -42,23 +62,34 @@ void Inspector::SetTargetGO(CGameObject* _GO)
 	}
 }
 
-void Inspector::render_tick()
+void Inspector::SetTargetAsset(Ptr<CAsset> _Asset)
 {
-	if (nullptr == m_TargetGO)
+	// 모든 ComponentUI들을 비활성화시킴
+	SetTargetGO(nullptr);
+
+	// 타겟 애셋 지정
+	m_TargetAsset = _Asset;
+
+	// 모든 AssetUI 비활성화
+	for (UINT i = 0; i < (UINT)ASSET_TYPE::END; ++i)
 	{
-		CLevel* pLevel = CUR_LEVEL;
-		if (nullptr != pLevel)
-		{
-			CGameObject* pGO = pLevel->FindGOByName(L"MainCamera");
-			SetTargetGO(pGO); // 못 찾으면 nullptr 그대로 세팅됨.
-		}
-		else
-		{
-			SetTargetGO(nullptr);
-		}
-		return;
+		if (nullptr == m_arrAssetUI[i])
+			continue;
+			
+		m_arrAssetUI[i]->SetActive(false);
 	}
 
+	// 타겟 애셋이 nullptr이면 별 일 없이 return
+	if (nullptr == m_TargetAsset)
+		return;
+
+	// 타겟 애셋에 해당하는 AssetUI를 활성화
+	ASSET_TYPE TargetAssetType = m_TargetAsset->GetType();
+	m_arrAssetUI[(UINT)TargetAssetType]->SetActive(true);
+}
+
+void Inspector::render_tick()
+{
 	ImGui::Text(u8"한글은 u8을 앞에 붙이면 돼요");
 }
 
@@ -73,15 +104,37 @@ void Inspector::CreateComponentUI()
 	m_arrComUI[(UINT)COMPONENT_TYPE::TILEMAP] = new TileMapUI;
 	m_arrComUI[(UINT)COMPONENT_TYPE::PARTICLESYSTEM] = new ParticleSystemUI;
 
-	
+
 	for (UINT i = 0; i < (UINT)COMPONENT_TYPE::END; ++i)
 	{
 		if (nullptr == m_arrComUI[i]) // 미구현된 ComponentUI는 넘어가기
 			continue;
 
-		m_arrComUI[i]->SetActive(true);
+		m_arrComUI[i]->SetActive(false);
 		m_arrComUI[i]->SetShowSeparator(true);
 		AddChildUI(m_arrComUI[i]);
+	}
+}
+
+void Inspector::CreateAssetUI()
+{
+	m_arrAssetUI[(UINT)ASSET_TYPE::MESH] = new MeshUI;
+	m_arrAssetUI[(UINT)ASSET_TYPE::MESHDATA] = new MeshDataUI;
+	m_arrAssetUI[(UINT)ASSET_TYPE::MATERIAL] = new MaterialUI;
+	m_arrAssetUI[(UINT)ASSET_TYPE::TEXTURE] = new TextureUI;
+	m_arrAssetUI[(UINT)ASSET_TYPE::PREFAB] = new PrefabUI;
+	m_arrAssetUI[(UINT)ASSET_TYPE::SOUND] = new SoundUI;
+	m_arrAssetUI[(UINT)ASSET_TYPE::GRAPHICS_SHADER] = new GraphicsShaderUI;
+	m_arrAssetUI[(UINT)ASSET_TYPE::COMPUTE_SHADER] = new ComputerShaderUI;
+
+	for (UINT i = 0; i < (UINT)ASSET_TYPE::END; ++i)
+	{
+		if (nullptr == m_arrAssetUI[i])
+			continue;
+
+		m_arrAssetUI[i]->SetActive(false);
+		m_arrAssetUI[i]->SetShowSeparator(true);
+		AddChildUI(m_arrAssetUI[i]);
 
 	}
 }
