@@ -19,6 +19,10 @@ private:
     UINT*                   m_IdxSysMem;
 
 public:
+    UINT GetVtxCount() { return m_VtxCount; }
+    UINT GetIdxCount() { return m_IdxCount; }
+
+public:
     int Create(Vtx* _VtxSysMem, UINT _VtxCount, UINT* _IdxSysMem, UINT _IdxCount);
     void render();
     void render_particle(UINT _instanceCount);

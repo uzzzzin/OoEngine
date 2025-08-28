@@ -4,6 +4,7 @@ class TransformUI :
     public ComponentUI
 {
 private:
+    int startOffset;
 
 public:
     void render_tick() override;

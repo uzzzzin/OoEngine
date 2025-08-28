@@ -6,6 +6,7 @@
 
 Collider2DUI::Collider2DUI()
 	: ComponentUI("Collider2D", "##Collider2DUI", COMPONENT_TYPE::COLLIDER2D)
+	, startOffset(120)
 {
 }
 
@@ -33,29 +34,29 @@ void Collider2DUI::render_tick()
 		ScaleDragSpeed = 0.01f;
 	}
 
-	ImGui::Text("Offset Position ");
-	ImGui::SameLine();
+	ImGui::Text("Offset Position");
+	ImGui::SameLine(startOffset);
 	if (ImGui::DragFloat2("##Collider2DOffsetPos", vOffsetPos, ScaleDragSpeed))
 		pCollider->SetOffsetPos(vOffsetPos);
 
 
-	ImGui::Text("Offset Scale    ");
-	ImGui::SameLine();
+	ImGui::Text("Offset Scale");
+	ImGui::SameLine(startOffset);
 	if (ImGui::DragFloat2("##Collider2DOffsetScale", vOffsetScale, ScaleDragSpeed))
 		pCollider->SetOffsetScale(vOffsetScale);
 
 	ImGui::Text("Offset Rotate(Z)");
-	ImGui::SameLine();
+	ImGui::SameLine(startOffset);
 	if (ImGui::DragFloat("##Collider2DOffsetRotateZ", &vOffsetRotate, ScaleDragSpeed))
 		pCollider->SetOffsetRotationZ(vOffsetRotate);
 
-	ImGui::Text("Absolute        ");
-	ImGui::SameLine();
+	ImGui::Text("Absolute");
+	ImGui::SameLine(startOffset);
 	if (ImGui::Checkbox("##Collider2DAbsolute", &bAbsolute))
 		pCollider->SetAbsolute(bAbsolute);
 
-	ImGui::Text("FinalPos        ");
-	ImGui::SameLine();
+	ImGui::Text("FinalPos");
+	ImGui::SameLine(startOffset);
 	ImGui::InputFloat3("##Collider2DFinalPos", vFinalPos, 0, ImGuiInputTextFlags_ReadOnly);
 
 }

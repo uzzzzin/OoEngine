@@ -9,6 +9,8 @@
 
 MeshRenderUI::MeshRenderUI()
 	: ComponentUI("MeshRender", "##MeshRenderUI", COMPONENT_TYPE::MESHRENDER)
+	, startOffset(100)
+	, nextItemWidth(140)
 {
 }
 
@@ -28,8 +30,9 @@ void MeshRenderUI::render_tick()
 	{
 		strMeshKey = string(pMesh->GetKey().begin(), pMesh->GetKey().end());
 	}
-	ImGui::Text("Mesh      ");
-	ImGui::SameLine();
+	ImGui::Text("Mesh");
+	ImGui::SameLine(startOffset);
+	ImGui::SetNextItemWidth(nextItemWidth);
 	ImGui::InputText("##MeshName", (char*)strMeshKey.c_str(), strMeshKey.capacity(), ImGuiInputTextFlags_ReadOnly); // InputTextFlag는 조합 가능
 	ImGui::SameLine();
 	if (ImGui::Button("##MeshButton", ImVec2(17, 17)))
@@ -67,8 +70,9 @@ void MeshRenderUI::render_tick()
 	{
 		strMtrlKey = string(pMtrl->GetKey().begin(), pMtrl->GetKey().end());
 	}	
-	ImGui::Text("Material  ");
-	ImGui::SameLine();
+	ImGui::Text("Material");
+	ImGui::SameLine(startOffset);
+	ImGui::SetNextItemWidth(nextItemWidth);
 	ImGui::InputText("##MaterialName", (char*)strMtrlKey.c_str(), strMtrlKey.capacity(), ImGuiInputTextFlags_ReadOnly);
 	ImGui::SameLine();
 	if(ImGui::Button("##MaterialButton", ImVec2(17, 17)))

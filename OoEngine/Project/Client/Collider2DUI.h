@@ -4,6 +4,7 @@ class Collider2DUI :
     public ComponentUI
 {
 private:
+    int startOffset;
 
 public:
     void render_tick() override;

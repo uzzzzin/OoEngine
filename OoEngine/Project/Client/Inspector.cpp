@@ -86,6 +86,7 @@ void Inspector::SetTargetAsset(Ptr<CAsset> _Asset)
 	// 타겟 애셋에 해당하는 AssetUI를 활성화
 	ASSET_TYPE TargetAssetType = m_TargetAsset->GetType();
 	m_arrAssetUI[(UINT)TargetAssetType]->SetActive(true);
+	m_arrAssetUI[(UINT)TargetAssetType]->SetTarget(m_TargetAsset);
 }
 
 void Inspector::render_tick()
