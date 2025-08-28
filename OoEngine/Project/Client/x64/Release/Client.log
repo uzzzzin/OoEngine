@@ -2,15 +2,6 @@
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\AssetUI.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/AssetUI.cpp'을(를) 컴파일하는 중)
   
-  CameraUI.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CRenderMgr.h(37,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
-  (소스 파일 '/CameraUI.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\CameraUI.cpp(132,32): warning C4477: 'sprintf_s' : 서식 문자열 '%d'에 'int' 형식의 인수가 필요하지만 variadic 인수 1의 형식이 'size_t'입니다.
-  (소스 파일 '/CameraUI.cpp'을(를) 컴파일하는 중)
-      C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\CameraUI.cpp(132,32):
-      서식 문자열에서 '%zd'을(를) 사용하는 것이 좋습니다.
-  
   CEditorCameraScript.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CEditorCameraScript.cpp'을(를) 컴파일하는 중)
@@ -29,15 +20,40 @@ C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CParticleSystem.h(4,1
 C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CImGuiMgr.cpp'을(를) 컴파일하는 중)
   
+  CTestLevel.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
+  (소스 파일 '/CTestLevel.cpp'을(를) 컴파일하는 중)
+  
+  CameraUI.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CRenderMgr.h(37,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CameraUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\CameraUI.cpp(132,32): warning C4477: 'sprintf_s' : 서식 문자열 '%d'에 'int' 형식의 인수가 필요하지만 variadic 인수 1의 형식이 'size_t'입니다.
+  (소스 파일 '/CameraUI.cpp'을(를) 컴파일하는 중)
+      C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\CameraUI.cpp(132,32):
+      서식 문자열에서 '%zd'을(를) 사용하는 것이 좋습니다.
+  
+  Collider2DUI.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\Collider2DUI.cpp(38,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/Collider2DUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\Collider2DUI.cpp(44,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/Collider2DUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\Collider2DUI.cpp(49,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/Collider2DUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\Collider2DUI.cpp(54,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/Collider2DUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\Collider2DUI.cpp(59,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/Collider2DUI.cpp'을(를) 컴파일하는 중)
+  
   ComputerShaderUI.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\AssetUI.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/ComputerShaderUI.cpp'을(를) 컴파일하는 중)
   
   ContentUI.cpp
-  CTestLevel.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
-  (소스 파일 '/CTestLevel.cpp'을(를) 컴파일하는 중)
-  
   EditorUI.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\AssetUI.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/EditorUI.cpp'을(를) 컴파일하는 중)
@@ -53,10 +69,6 @@ C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CParticleSystem.h(4,1
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\AssetUI.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/Inspector.cpp'을(를) 컴파일하는 중)
   
-  main.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
-  (소스 파일 '/main.cpp'을(를) 컴파일하는 중)
-  
   MaterialUI.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\AssetUI.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/MaterialUI.cpp'을(를) 컴파일하는 중)
@@ -66,11 +78,23 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\AssetUI.h(4,10): warning C4067
   (소스 파일 '/MeshDataUI.cpp'을(를) 컴파일하는 중)
   
   MeshRenderUI.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MeshRenderUI.cpp(34,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/MeshRenderUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MeshRenderUI.cpp(35,26): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/MeshRenderUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MeshRenderUI.cpp(74,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/MeshRenderUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MeshRenderUI.cpp(75,26): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/MeshRenderUI.cpp'을(를) 컴파일하는 중)
+  
 C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\xutility(4813,18): warning C4244: '=': 'const wchar_t'에서 'char'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MeshRenderUI.cpp'을(를) 컴파일하는 중)
       C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\xutility(4813,18):
       템플릿 인스턴스화 컨텍스트(가장 오래된 인스턴스화 컨텍스트)가
-          C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MeshRenderUI.cpp(29,22):
+          C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MeshRenderUI.cpp(31,22):
           컴파일되는 함수 템플릿 인스턴스화 'std::basic_string<char,std::char_traits<char>,std::allocator<char>>::basic_string<std::_String_const_iterator<std::_String_val<std::_Simple_types<_Elem>>>,0>(_Iter,_Iter,const _Alloc &)'에 대한 참조를 확인하세요.
           with
           [
@@ -78,7 +102,7 @@ C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.3520
               _Iter=std::_String_const_iterator<std::_String_val<std::_Simple_types<wchar_t>>>,
               _Alloc=std::allocator<char>
           ]
-              C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MeshRenderUI.cpp(29,14):
+              C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MeshRenderUI.cpp(31,14):
               'MeshRenderUI::render_tick'에서 'std::basic_string<char,std::char_traits<char>,std::allocator<char>>::basic_string'에 대한 첫 번째 참조를 확인하세요.
           C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\xstring(812,17):
           컴파일되는 함수 템플릿 인스턴스화 'void std::basic_string<char,std::char_traits<char>,std::allocator<char>>::_Construct_from_iter<const wchar_t*,const wchar_t*,_Size_type>(_Iter,const _Sent,_Size)'에 대한 참조를 확인하세요.
@@ -116,12 +140,47 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\AssetUI.h(4,10): warning C4067
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\AssetUI.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/TextureUI.cpp'을(를) 컴파일하는 중)
   
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TextureUI.cpp(23,21): warning C4244: '초기화 중': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TextureUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TextureUI.cpp(24,22): warning C4244: '초기화 중': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TextureUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TextureUI.cpp(29,21): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TextureUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TextureUI.cpp(30,29): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TextureUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TextureUI.cpp(36,21): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TextureUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TextureUI.cpp(37,29): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TextureUI.cpp'을(를) 컴파일하는 중)
+  
   컴파일하고 있습니다...
+  TransformUI.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TransformUI.cpp(23,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TransformUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TransformUI.cpp(29,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TransformUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TransformUI.cpp(35,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TransformUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TransformUI.cpp(47,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TransformUI.cpp'을(를) 컴파일하는 중)
+  
   TreeUI.cpp
+  main.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
+  (소스 파일 '/main.cpp'을(를) 컴파일하는 중)
+  
   코드를 생성하고 있습니다.
-  69 of 5764 functions ( 1.2%) were compiled, the rest were copied from previous compilation.
-    51 functions were new in current compilation
-    261 functions had inline decision re-evaluated but remain unchanged
+  58 of 5771 functions ( 1.0%) were compiled, the rest were copied from previous compilation.
+    7 functions were new in current compilation
+    259 functions had inline decision re-evaluated but remain unchanged
   코드를 생성했습니다.
   Client.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\OutputFile\bin\Client.exe
   'pwsh.exe'은(는) 내부 또는 외부 명령, 실행할 수 있는 프로그램, 또는
