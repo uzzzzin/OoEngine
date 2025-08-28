@@ -65,6 +65,23 @@ void TreeNode::render_tick()
 	// 트리 노드 열기
 	if (ImGui::TreeNodeEx(pTitle.c_str(), Flags))
 	{
+		// Parent가 Drag 기능을 사용한다면
+		if (true == m_Owner->m_bUseDrag)
+		{
+			// 항목을 선택해 Drag를 진행했다면
+			if (ImGui::BeginDragDropSource())
+			{
+				// DragDrop 할 때 Payload데이터를 처리할 수 있도록 데이터를 세팅하는 것
+				// 같은 페이로드 타입끼리 호환되도록 부모의 타이틀을 타입으로 지정 (ex.. Outliner, ContentUI)
+				ImGui::SetDragDropPayload(m_Owner->GetParentUI()->GetTitle().c_str(), &m_Data, sizeof(DWORD_PTR));
+
+				// DragDrop할 때 tooltip으로 현재 DragDrop중인 this를 알 수 있도록 함.
+				ImGui::Text(m_Title.c_str());
+
+				ImGui::EndDragDropSource();
+			}
+		}
+
 		// 해당 노드 위에서 마우스 클릭 해제가 발생하면 해당 노드를 선택된 상태로 변경
 		if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(ImGuiMouseButton_Left))
 		{
@@ -93,6 +110,8 @@ TreeUI::TreeUI(const string& _Title)
 	, m_bShowRoot(true)
 	, m_ShowFileName(false)
 	, m_ClickedNode(nullptr)
+	, m_bUseDrag(false)
+	, m_bUseDrop(false)
 {
 }
 

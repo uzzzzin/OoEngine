@@ -18,6 +18,9 @@ ContentUI::ContentUI()
 	// 항목 선택했을 떄 동작할 Delegate 등록
 	m_Tree->RegisterSelectDelegate(this, (UI_DELEGATE_PARAM1)&ContentUI::SelectAsset);
 
+	// ContentUI Drag 기능 ON
+	m_Tree->SetUseDrag(true);
+
 	// TreeUI에 들어갈 Asset Contents 채우기
 	UpdateContent();
 }

@@ -56,6 +56,9 @@ private:
     bool        m_bShowRoot; // RootNode를 화면에 보여줄 지 말지.(visible)
     bool        m_ShowFileName; // 파일의 경로들이 보이지 않도록 할 지. (false : fullpath)
 
+    bool        m_bUseDrag; // 여기 안에 있는 것을 어디론가 끌고 갈 수 있음.
+    bool        m_bUseDrop; // 어디로부터 끌고 온 것을 여기에 드랍할 수 있음.
+
     // Delegate
     EditorUI* m_SelectedInst;
     UI_DELEGATE_PARAM1  m_SelectedDelegate;
@@ -63,6 +66,9 @@ private:
 public:
     void SetShowRoot(bool _Show) { m_bShowRoot = _Show; }
     void SetShowFileName(bool _Show) { m_ShowFileName = _Show; }
+
+    void SetUseDrag(bool _Drag) { m_bUseDrag = _Drag; }
+    void SetUseDrop(bool _Drop) { m_bUseDrag = _Drop; }
 
     TreeNode* AddTreeNode(TreeNode* _ParentNode, const string& _NodeTitle, DWORD_PTR _Data = 0);
     void Clear()

@@ -34,6 +34,28 @@ void MeshRenderUI::render_tick()
 	ImGui::SameLine(startOffset);
 	ImGui::SetNextItemWidth(nextItemWidth);
 	ImGui::InputText("##MeshName", (char*)strMeshKey.c_str(), strMeshKey.capacity(), ImGuiInputTextFlags_ReadOnly); // InputTextFlag는 조합 가능
+	
+	// 무언가 Drag해서 들어온 항목이 this에 Drop되었을 때
+	if (ImGui::BeginDragDropTarget())
+	{
+		// ContentUI의 것만 Drop된 걸로 인정한다.
+		const ImGuiPayload* payload = ImGui::AcceptDragDropPayload("Content");
+
+		// Drop이 되어야 payload가 채워짐.
+		if (nullptr != payload)
+		{
+			DWORD_PTR dwData = 0;
+			memcpy(&dwData, payload->Data, payload->DataSize); // Payload->Data는 데이터가 들어있는 주소를 알려줌.
+
+			Ptr<CAsset> pAsset = (CAsset*)dwData;
+			if (ASSET_TYPE::MESH == pAsset->GetType()) // Mesh만 세팅으로 들어올 수 있음.
+			{
+				pMeshRender->SetMesh((CMesh*)pAsset.Get());
+			}
+		}
+		ImGui::EndDragDropTarget();
+	}
+
 	ImGui::SameLine();
 	if (ImGui::Button("##MeshButton", ImVec2(17, 17)))
 	{
@@ -74,6 +96,28 @@ void MeshRenderUI::render_tick()
 	ImGui::SameLine(startOffset);
 	ImGui::SetNextItemWidth(nextItemWidth);
 	ImGui::InputText("##MaterialName", (char*)strMtrlKey.c_str(), strMtrlKey.capacity(), ImGuiInputTextFlags_ReadOnly);
+
+	// 무언가 Drag해서 들어온 항목이 this에 Drop되었을 때
+	if (ImGui::BeginDragDropTarget())
+	{
+		// ContentUI의 것만 Drop된 걸로 인정한다.
+		const ImGuiPayload* payload = ImGui::AcceptDragDropPayload("Content");
+
+		// Drop이 되어야 payload가 채워짐.
+		if (nullptr != payload)
+		{
+			DWORD_PTR dwData = 0;
+			memcpy(&dwData, payload->Data, payload->DataSize); // Payload->Data는 데이터가 들어있는 주소를 알려줌.
+
+			Ptr<CAsset> pAsset = (CAsset*)dwData;
+			if (ASSET_TYPE::MATERIAL == pAsset->GetType())
+			{
+				pMeshRender->SetMaterial((CMaterial*)pAsset.Get());
+			}
+		}
+		ImGui::EndDragDropTarget();
+	}
+
 	ImGui::SameLine();
 	if(ImGui::Button("##MaterialButton", ImVec2(17, 17)))
 	{
