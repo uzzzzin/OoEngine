@@ -15,6 +15,11 @@ TransformUI::~TransformUI()
 
 void TransformUI::render_tick()
 {
+	int idx = GetTarget()->GetLayerIdx();
+	ImGui::Text("LayerIdx");
+	ImGui::SameLine(startOffset);
+	ImGui::InputInt("##GoLayerIdx", &idx, 0, ImGuiInputTextFlags_ReadOnly);
+
 	Vec3 vPos = GetTarget()->Transform()->GetRelativePos();
 	Vec3 vScale = GetTarget()->Transform()->GetRelativeScale();
 	Vec3 vRotation = GetTarget()->Transform()->GetRelativeRotation();

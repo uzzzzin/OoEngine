@@ -17,8 +17,15 @@ OutlinerUI::OutlinerUI()
 	m_Tree->SetShowRoot(false);
 	AddChildUI(m_Tree);
 
-	// 항목 선택했을 떄 동작할 Delegate 등록
+	// 항목 선택했을 때 동작할 Delegate 등록
 	m_Tree->RegisterSelectDelegate(this,(UI_DELEGATE_PARAM1)&OutlinerUI::SelectGO);
+
+	// Drag & Drop 기능 On
+	m_Tree->SetUseDrag(true);
+	m_Tree->SetUseDrop(true);
+
+	// DragDrop 발생 시 동작할 Delegate 등록
+	m_Tree->RegisterDragDropDelegate(this, (UI_DELEGATE_PARAM2)&OutlinerUI::DragDropFunc);
 
 	// TreeUI에 들어갈 Asset Contents 채우기
 	UpdateGO();
@@ -88,5 +95,44 @@ UINT OutlinerUI::SelectGO(DWORD_PTR _Data)
 	Inspector* pInspector = CImGuiMgr::GetInst()->FindEditorUI<Inspector>("Inspector");
 	pInspector->SetTargetGO(pSelectedGO);
 
+	return 0;
+}
+
+UINT OutlinerUI::DragDropFunc(DWORD_PTR _DragNode, DWORD_PTR _DropNode)
+{
+	TreeNode* pDragNode = (TreeNode*)_DragNode;
+	TreeNode* pDropNode = (TreeNode*)_DropNode;
+
+	CGameObject* pDragGO = (CGameObject*)pDragNode->GetData();
+	CGameObject* pDropGO = pDropNode ? (CGameObject*)pDropNode->GetData() : nullptr;
+
+
+	// 드래그된 GO가 드랍될 GO의 조상이라면 예외처리. 자식으로 못 들어감.
+	if (nullptr != pDropGO && true == pDropGO->IsAncestor(pDragGO))
+		return 0;
+
+	// 자식으로 들어감
+	if (nullptr != pDropGO)
+	{
+		// ImGUi->Tick이 제일 마지막 과정이기 때문에 Task등록으로 처리하지 않음.
+		// (TaskMgr 거치지 않고 바로 등록)
+		pDropGO->AddChild(pDragGO);
+	}
+	// 최상위 부모가 됨
+	else
+	{
+		// 부모를 끊고 본인이 최상위가 됨.
+		int LayerIdx = pDragGO->DisconnectWithParent();
+
+		// 원래 부모가 없었다
+		if (LayerIdx == -1)
+			return 0;
+
+		CLevel* pCurLevel = CUR_LEVEL;
+		pCurLevel->AddObject(pDragGO, LayerIdx, false);
+	}
+
+	// GO 계층구조가 변경되었기 때문에 Outliner Update
+	UpdateGO();
 	return 0;
 }

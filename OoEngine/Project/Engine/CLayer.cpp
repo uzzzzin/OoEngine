@@ -114,6 +114,7 @@ void CLayer::RemoveGOInLayer(CGameObject* _Object)
 	if (nullptr != _Object->GetParent())
 	{
 		_Object->m_iLayerNum = -1;
+		return;
 	}
 
 	// 최상위 부모 GO인 경우

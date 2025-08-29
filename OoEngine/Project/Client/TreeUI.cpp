@@ -71,6 +71,9 @@ void TreeNode::render_tick()
 			// 항목을 선택해 Drag를 진행했다면
 			if (ImGui::BeginDragDropSource())
 			{
+				// TreeUI에 this노드가 Drag중인 노드로 등록
+				m_Owner->SetDragNode(this);
+				
 				// DragDrop 할 때 Payload데이터를 처리할 수 있도록 데이터를 세팅하는 것
 				// 같은 페이로드 타입끼리 호환되도록 부모의 타이틀을 타입으로 지정 (ex.. Outliner, ContentUI)
 				ImGui::SetDragDropPayload(m_Owner->GetParentUI()->GetTitle().c_str(), &m_Data, sizeof(DWORD_PTR));
@@ -79,6 +82,25 @@ void TreeNode::render_tick()
 				ImGui::Text(m_Title.c_str());
 
 				ImGui::EndDragDropSource();
+			}
+		}
+
+		// Parent가 Drag&Drop 다 설정됨 == TreeUI 내부 DragDrop
+		if ((true == m_Owner->m_bUseDrag) && (true == m_Owner->m_bUseDrop))
+		{
+			// 내부 Drag&Drop 발생
+			if (ImGui::BeginDragDropTarget())
+			{
+				// 본인과 같은 타이틀을 가진 내용만 Drop된 걸로 인정한다.
+				const ImGuiPayload* payload = ImGui::AcceptDragDropPayload(m_Owner->GetParentUI()->GetTitle().c_str());
+
+				// Drop이 되어야 payload가 채워짐.
+				if (nullptr != payload)
+				{
+					// this가 드랍되어진 노드라는 걸 TreeUI에 등록
+					m_Owner->SetDropNode(this);
+				}
+				ImGui::EndDragDropTarget();
 			}
 		}
 
@@ -110,8 +132,14 @@ TreeUI::TreeUI(const string& _Title)
 	, m_bShowRoot(true)
 	, m_ShowFileName(false)
 	, m_ClickedNode(nullptr)
+	, m_DragNode(nullptr)
+	, m_DropNode(nullptr)
 	, m_bUseDrag(false)
 	, m_bUseDrop(false)
+	, m_SelectedInst(nullptr)
+	, m_SelectedDelegate(nullptr)
+	, m_DragDropInst(nullptr)
+	, m_DragDropDelegate(nullptr)
 {
 }
 
@@ -141,6 +169,17 @@ void TreeUI::render_tick()
 		{
 			vecChildNode[i]->render_tick();
 		}
+	}
+
+	if ((nullptr != m_DragNode) && (nullptr != m_DropNode || ImGui::IsMouseReleased(ImGuiMouseButton_Left)))
+	{
+		if((nullptr != m_DragDropInst) && (nullptr != m_DragDropDelegate))
+		{
+			(m_DragDropInst->*m_DragDropDelegate)((DWORD_PTR)m_DragNode, (DWORD_PTR)m_DropNode);
+		}
+
+		m_DragNode = nullptr;
+		m_DropNode = nullptr;
 	}
 }
 

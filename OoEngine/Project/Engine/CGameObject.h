@@ -11,15 +11,15 @@ class CGameObject :
     public CEntity
 {
 private:
-    CComponent*             m_arrComs[(UINT)COMPONENT_TYPE::END];
-    CRenderComponent*       m_RenderCom;
+    CComponent* m_arrComs[(UINT)COMPONENT_TYPE::END];
+    CRenderComponent* m_RenderCom;
     vector<CScript*>        m_vecScripts;
 
     // GO 계층구조
     // 부모가 자식을 가짐. 입양, 파양
-    CGameObject*            m_Parent;
+    CGameObject* m_Parent;
     vector<CGameObject*>    m_vecChild;
-    
+
     int                     m_iLayerNum;    // GO가 소속되어있는 Layer의 Index, 무소속 : -1
 
     bool                    m_bDead;
@@ -54,9 +54,13 @@ public:
 
     const vector<CGameObject*>& GetChildren() { return m_vecChild; }
     CGameObject* GetParent() { return m_Parent; }
+    int GetLayerIdx() { return m_iLayerNum; }
+
     void AddChild(CGameObject* _Child);
-    void DisconnectWithParent(); // 내 윗층에 있는 GO와 관계를 끊겠어요
-    void DisconnectWithLayer(); // 내가 소속된 Layer를 탈퇴하겠어요
+    void AddChild(CGameObject* _Child, int _ChildIdx);
+    int DisconnectWithParent(); // 내 윗층에 있는 GO와 관계를 끊겠어요
+    int DisconnectWithLayer(); // 내가 소속된 Layer를 탈퇴하겠어요
+    bool IsAncestor(CGameObject* _GO); // 인자로 들어온 GO가 제 조상님인가요?
 
     void Destroy();
     bool IsDead() { return m_bDead; }

@@ -158,7 +158,7 @@ void CTestLevel::CreateTestLevel()
 	//m_CurLevel->AddObject(CloneGO, L"Monster", false);
 
 	// Test -> Player <-> Monster 자식 관계 
-	pObj->AddChild(pMonsterObj);
+	pObj->AddChild(pMonsterObj, 4);
 	pLevel->AddObject(pObj, L"Player", false);
 	
 
@@ -227,7 +227,7 @@ void CTestLevel::CreateTestLevel()
 	pTileMapObj->TileMap()->SetTileSize(Vec2(64.f, 64.f));
 	pTileMapObj->TileMap()->SetGridCount(3, 3);
 
-	pLevel->AddObject(pTileMapObj, L"TileMap");
+	pLevel->AddObject(pTileMapObj, 2);
 
 	// Test PostProcess GO 생성
 	CGameObject* pPostProcessGO = new CGameObject;

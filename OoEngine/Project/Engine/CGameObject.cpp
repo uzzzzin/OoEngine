@@ -183,17 +183,48 @@ void CGameObject::AddComponent(CComponent* _Component)
 
 void CGameObject::AddChild(CGameObject* _Child)
 {
+	if (-1 == _Child->m_iLayerNum)
+	{
+		// 레벨에 속하지 않았던 오브젝트가 자식으로 들어올때는 부모의 레이어를 따라간다.
+		_Child->m_iLayerNum = m_iLayerNum;
+	}
+	else if(_Child->m_Parent) // 원래 부모가 있었다면, 관계 끊어버림
+	{
+		int LayerIdx = _Child->DisconnectWithParent();
+		_Child->m_iLayerNum = LayerIdx;
+	}
+	else
+	{
+		// 자식으로 들어오는 오브젝트가 최상위 부모타입이면,
+		// 소속 레이어의 Parent 오브젝트 목록에서 제거되어야 한다.
+		// 제거되기 전의 레이어를 유지한다.
+		int LayerIdx = _Child->DisconnectWithLayer();
+		_Child->m_iLayerNum = LayerIdx;
+	}
+
+	// 부모 자식 연결
+	_Child->m_Parent = this; 
+	m_vecChild.push_back(_Child);
+}
+
+void CGameObject::AddChild(CGameObject* _Child, int _ChildIdx)
+{
 	if (_Child->m_Parent) // 원래 부모가 있었다면, 관계 끊어버림
 	{
 		_Child->DisconnectWithParent();
 	}
 
+	_Child->m_iLayerNum = _ChildIdx;
 	_Child->m_Parent = this; // 부모 자식 연결
 	m_vecChild.push_back(_Child);
 }
 
-void CGameObject::DisconnectWithParent() // 내 윗층에 있는 GO와 관계를 끊겠어요
+int CGameObject::DisconnectWithParent() // 내 윗층에 있는 GO와 관계를 끊겠어요
 {
+	if (nullptr == m_Parent)
+		return -1;
+
+	bool bSuccess = false;
 	vector<CGameObject*>::iterator iter = m_Parent->m_vecChild.begin();
 
 	for (; iter != m_Parent->m_vecChild.end(); ++iter)
@@ -202,17 +233,46 @@ void CGameObject::DisconnectWithParent() // 내 윗층에 있는 GO와 관계를 끊겠어요
 		{
 			m_Parent->m_vecChild.erase(iter);
 			m_Parent = nullptr;
-			return;
+			bSuccess = true;
+			break;
 		}
 	}
+
+	// 자식 GO는 부모를 지정했는데, 부모GO가 자식을 모르는 경우
+	if(false ==bSuccess)
+		assert(nullptr);
+
+	int layeridx = m_iLayerNum;
+
+	m_iLayerNum = -1;
+
+	return layeridx;
 }
 
-void CGameObject::DisconnectWithLayer()
+int CGameObject::DisconnectWithLayer()
 {
 	if (-1 == m_iLayerNum)
-		return;
+		return -1;
 
 	CLevel* pCurLevel = CUR_LEVEL;
 	CLayer* pThisLayer = pCurLevel->GetLayer(m_iLayerNum);
+
+	int LayerIdx = m_iLayerNum;
 	pThisLayer->RemoveGOInLayer(this);
+	return LayerIdx;
+}
+
+bool CGameObject::IsAncestor(CGameObject* _GO)
+{
+	CGameObject* pAncestor = m_Parent;
+
+	while(nullptr != pAncestor)
+	{
+		if (_GO == pAncestor)
+			return true;
+
+		pAncestor = pAncestor->GetParent();
+	}
+
+	return false;
 }

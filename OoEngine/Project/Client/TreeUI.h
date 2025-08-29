@@ -12,7 +12,7 @@ private:
     TreeNode*           m_Parent;
     vector<TreeNode*>   m_vecChildNode;
 
-    DWORD_PTR           m_Data; // Node가 담당하는 실체 객체
+    DWORD_PTR           m_Data; // Node가 담당하는 실체 객체(의 주소)
 
     bool                m_bFrame; // ImGuiTreeNodeFlags 관련 변수
 
@@ -51,24 +51,31 @@ class TreeUI :
 {
 private:
     TreeNode*   m_RootNode;
-    TreeNode*   m_ClickedNode; // 클릭된 노드
+    TreeNode*   m_ClickedNode;  // 클릭된 노드
 
-    bool        m_bShowRoot; // RootNode를 화면에 보여줄 지 말지.(visible)
+    TreeNode*   m_DragNode;     // 드래그중인 노드
+    TreeNode*   m_DropNode;     // 드롭되어진 곳(노드)
+
+    bool        m_bShowRoot;    // RootNode를 화면에 보여줄 지 말지.(visible)
     bool        m_ShowFileName; // 파일의 경로들이 보이지 않도록 할 지. (false : fullpath)
 
-    bool        m_bUseDrag; // 여기 안에 있는 것을 어디론가 끌고 갈 수 있음.
-    bool        m_bUseDrop; // 어디로부터 끌고 온 것을 여기에 드랍할 수 있음.
+    bool        m_bUseDrag;     // 여기 안에 있는 것을 어디론가 끌고 갈 수 있음.
+    bool        m_bUseDrop;     // 어디로부터 끌고 온 것을 여기에 드랍할 수 있음.
 
-    // Delegate
+    // Selected Node Delegate
     EditorUI* m_SelectedInst;
     UI_DELEGATE_PARAM1  m_SelectedDelegate;
+
+    // DragDrop Node Delegate
+    EditorUI* m_DragDropInst;
+    UI_DELEGATE_PARAM2  m_DragDropDelegate;
 
 public:
     void SetShowRoot(bool _Show) { m_bShowRoot = _Show; }
     void SetShowFileName(bool _Show) { m_ShowFileName = _Show; }
 
     void SetUseDrag(bool _Drag) { m_bUseDrag = _Drag; }
-    void SetUseDrop(bool _Drop) { m_bUseDrag = _Drop; }
+    void SetUseDrop(bool _Drop) { m_bUseDrop = _Drop; }
 
     TreeNode* AddTreeNode(TreeNode* _ParentNode, const string& _NodeTitle, DWORD_PTR _Data = 0);
     void Clear()
@@ -86,8 +93,17 @@ public:
         m_SelectedDelegate = _Func;
     }
 
+    void RegisterDragDropDelegate(EditorUI* _Inst, UI_DELEGATE_PARAM2 _Func)
+    {
+        m_DragDropInst = _Inst;
+        m_DragDropDelegate = _Func;
+    }
+
 private:
     void SetClickedNode(TreeNode* _Node);
+    void SetDragNode(TreeNode* _Node) { m_DragNode = _Node; }
+    void SetDropNode(TreeNode* _Node) { m_DropNode = _Node; }
+
 public:
     virtual void render_tick() override;
 
