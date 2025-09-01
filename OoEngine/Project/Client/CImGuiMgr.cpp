@@ -13,7 +13,7 @@
 #include "ListUI.h"
 #include "ContentUI.h"
 #include "OutlinerUI.h"
-
+#include "ParamUI.h"
 
 CImGuiMgr::CImGuiMgr()
     : m_hMainWnd(nullptr)
@@ -98,6 +98,9 @@ void CImGuiMgr::tick()
     ImGui_ImplDX11_NewFrame();
     ImGui_ImplWin32_NewFrame();
     ImGui::NewFrame();
+
+    // ParamUI ID ¸®¼Â
+    ParamUI::ResetParamUIID();
 
     // ImGui DemoÃ¢ ²°ÄÑ
     if (KEY_TAP(KEY::L)) { m_bDemo ? m_bDemo = false : m_bDemo = true; }

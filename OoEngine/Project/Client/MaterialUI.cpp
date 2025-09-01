@@ -1,8 +1,17 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "MaterialUI.h"
+
+#include <Engine/CMaterial.h>
+#include <Engine/CGraphicsShader.h>
+
+#include "ParamUI.h"
 
 MaterialUI::MaterialUI()
 	: AssetUI("MaterialUI", "##MaterialUI", ASSET_TYPE::MATERIAL)
+	, startOffset(130)
+	, nextItemWidth(200)
+	, maxParamItemWidth(0)
+	, widthOffset(15)
 {
 }
 
@@ -12,4 +21,100 @@ MaterialUI::~MaterialUI()
 
 void MaterialUI::render_tick()
 {
+	Ptr<CMaterial> pMtrl = dynamic_cast<CMaterial*>(GetTarget().Get());
+	assert(pMtrl.Get());
+	
+	// 머터리얼 이름
+	string strName = ToString(pMtrl->GetKey());
+	ImGui::Text("Material Name");
+	ImGui::SameLine(startOffset);
+	ImGui::SetNextItemWidth(nextItemWidth);
+	ImGui::InputText("##MaterialNameMaterialUI", (char*)strName.c_str(), strName.capacity(), ImGuiInputTextFlags_ReadOnly);
+
+	// 연결된 쉐이더 정보
+	string strShaderName = (nullptr == pMtrl->GetShader()) ? "" : ToString(pMtrl->GetShader()->GetKey());
+	ImGui::Text("Shader Name");
+	ImGui::SameLine(startOffset);
+	ImGui::SetNextItemWidth(nextItemWidth);
+	ImGui::InputText("##MaterialShaderNameMaterialUI", (char*)strShaderName.c_str(), strShaderName.capacity(), ImGuiInputTextFlags_ReadOnly);
+
+	if (nullptr == pMtrl->GetShader())
+		return;
+
+	// Shader Parameter 정보
+	ImGui::SeparatorText("Shader Parameter");
+
+	if (nullptr == pMtrl->GetShader())
+		return;
+
+	Ptr<CGraphicsShader> pShader = pMtrl->GetShader();
+	vector<tShaderScalarParam> ScalarParam = pShader->GetScalarParam();
+
+	// ParamUI SameLine Width 설정하기
+	if(maxParamItemWidth + widthOffset > startOffset)
+		ParamUI::SetDescWidth(maxParamItemWidth + widthOffset, nextItemWidth);
+	else
+		ParamUI::SetDescWidth(startOffset, nextItemWidth);
+	
+	// SCALAR_PARAM
+	for (size_t i = 0; i < ScalarParam.size(); ++i)
+	{
+		// Parameter의 텍스트 사이즈를 알아내고 Max와 비교한다.
+		ImVec2 vCurWidth = ImGui::CalcTextSize(ScalarParam[i].strDesc.c_str());
+
+		if (maxParamItemWidth + widthOffset < vCurWidth.x)
+			maxParamItemWidth = vCurWidth.x;
+
+		// 각 Param에 맞춰 ParamUI 함수 실행
+		switch (ScalarParam[i].Param)
+		{
+		case INT_0:
+		case INT_1:
+		case INT_2:
+		case INT_3:
+			ParamUI::Param_DragInt(ScalarParam[i].strDesc, (int*)pMtrl->GetScalarParam(ScalarParam[i].Param));
+			break;
+		case FLOAT_0:
+		case FLOAT_1:
+		case FLOAT_2:
+		case FLOAT_3:
+			ParamUI::Param_DragFloat(ScalarParam[i].strDesc, (float*)pMtrl->GetScalarParam(ScalarParam[i].Param), 0.01f);
+			break;
+		case VEC2_0:
+		case VEC2_1:
+		case VEC2_2:
+		case VEC2_3:
+			ParamUI::Param_DragVec2(ScalarParam[i].strDesc, (Vec2*)pMtrl->GetScalarParam(ScalarParam[i].Param));
+			break;
+		case VEC4_0:
+		case VEC4_1:
+		case VEC4_2:
+		case VEC4_3:
+			ParamUI::Param_DragVec4(ScalarParam[i].strDesc, (Vec4*)pMtrl->GetScalarParam(ScalarParam[i].Param));
+			break;
+		case MAT_0:
+		case MAT_1:
+		case MAT_2:
+		case MAT_3:
+			ParamUI::Param_DragMat(ScalarParam[i].strDesc, (Matrix*)pMtrl->GetScalarParam(ScalarParam[i].Param));
+			break;
+		}
+	}
+
+	// TEX_PARAM
+	vector<tShaderTexParam> TexParam = pShader->GetTexParam();
+	for (size_t i = 0; i < TexParam.size(); ++i)
+	{
+		ImVec2 vCurWidth = ImGui::CalcTextSize(TexParam[i].strDesc.c_str());
+
+		if (maxParamItemWidth + widthOffset < vCurWidth.x)
+			maxParamItemWidth = vCurWidth.x;
+
+		ParamUI::Param_Tex(TexParam[i].strDesc, pMtrl->GetTexParam(TexParam[i].Param));
+	}
+}
+
+void MaterialUI::OnTargetChanged()
+{
+	maxParamItemWidth = 0;
 }

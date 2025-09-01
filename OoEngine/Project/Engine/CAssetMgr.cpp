@@ -206,6 +206,10 @@ void CAssetMgr::CreateDefaultGraphicsShader()
 	pShader->SetBSType(BS_TYPE::DEFAULT);
 	pShader->SetDomain(SHADER_DOMAIN::DOMAIN_MASKED);
 
+	pShader->AddScalarParam("Red", SCALAR_PARAM::INT_0);
+	pShader->AddScalarParam("Red Mtrl Scalar Param Test", SCALAR_PARAM::VEC2_0);
+	pShader->AddScalarParam("Red Mtrl Scalar Param Test", SCALAR_PARAM::VEC4_0);
+
 	AddAsset<CGraphicsShader>(pShader->GetName(), pShader);
 
 	//SET_D3D_DEBUG_NAME(pShader->GetVS(), pShader->GetName().c_str());
@@ -286,6 +290,8 @@ void CAssetMgr::CreateDefaultGraphicsShader()
 	pShader->SetDSType(DS_TYPE::NO_TEST_NO_WRITE);
 	//pShader->SetBSType(BS_TYPE::ALPHA_BLEND);
 	pShader->SetDomain(SHADER_DOMAIN::DOMAIN_POSTPROCESS);
+
+	pShader->AddTexParam("Noise Texture", TEX_PARAM::TEX_1);
 
 	AddAsset<CGraphicsShader>(pShader->GetName(), pShader);
 }

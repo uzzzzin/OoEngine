@@ -1,0 +1,32 @@
+#pragma once
+
+#include <Engine/CTexture.h>
+
+class ParamUI
+{
+private:
+	static UINT		g_ParamUI_ID;
+
+	static int		g_DescWidth;
+	static int		g_nextItemWidth;
+
+public:
+	static void ResetParamUIID() { g_ParamUI_ID = 0; }
+
+	// desc ≈∏¿Ã∆≤ width, nextItemWidth
+	static void SetDescWidth(int _DescWidth, int _nextItemWidth = 150) 
+	{
+		g_DescWidth = _DescWidth; 
+		g_nextItemWidth = _nextItemWidth;
+	}
+
+public:
+	static int Param_DragInt(const string& _strName, int* _pInOut, int _Speed = 1);
+	static int Param_DragFloat(const string& _strName, float* _pInOut, float _Speed = 1.f);
+	static int Param_DragVec2(const string& _strName, Vec2* _pInOut, float _Speed = 1.f);
+	static int Param_DragVec4(const string& _strName, Vec4* _pInOut, float _Speed = 1.f);
+	static int Param_DragMat(const string& _strName, Matrix* _pInOut, float _Speed = 1.f);
+
+	static int Param_Tex(const string& _strName, Ptr<CTexture> _Tex);
+};
+

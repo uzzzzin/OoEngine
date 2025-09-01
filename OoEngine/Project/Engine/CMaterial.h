@@ -26,6 +26,9 @@ public:
 	bool IsDynamic() { return m_bDynamic; }
 	Ptr<CMaterial> GetDynamicMtrl();
 
+	void* GetScalarParam(SCALAR_PARAM _Param);
+	Ptr<CTexture> GetTexParam(TEX_PARAM _TexParam) { return m_arrTex[_TexParam]; }
+
     void UpdateData();
 
 private:
