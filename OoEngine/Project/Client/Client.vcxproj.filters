@@ -110,8 +110,11 @@
     <Filter Include="02. UI %28Editor%29\01. Inspector\02. AssetUI\08. ComputeShaderUI">
       <UniqueIdentifier>{addc54f2-7c29-4d84-8ba0-0768afdc4ed7}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02. UI %28Editor%29\06. ParamUI">
+    <Filter Include="02. UI %28Editor%29\07. ParamUI">
       <UniqueIdentifier>{48c2fda3-1afd-4bbc-8747-02a04bc26773}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. UI %28Editor%29\06. MenuUI">
+      <UniqueIdentifier>{2362b62f-a27e-4890-87b9-579717bbbfb4}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -242,7 +245,10 @@
       <Filter>02. UI %28Editor%29\01. Inspector\02. AssetUI\08. ComputeShaderUI</Filter>
     </ClInclude>
     <ClInclude Include="ParamUI.h">
-      <Filter>02. UI %28Editor%29\06. ParamUI</Filter>
+      <Filter>02. UI %28Editor%29\07. ParamUI</Filter>
+    </ClInclude>
+    <ClInclude Include="MenuUI.h">
+      <Filter>02. UI %28Editor%29\06. MenuUI</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -372,7 +378,10 @@
       <Filter>02. UI %28Editor%29\01. Inspector\02. AssetUI\08. ComputeShaderUI</Filter>
     </ClCompile>
     <ClCompile Include="ParamUI.cpp">
-      <Filter>02. UI %28Editor%29\06. ParamUI</Filter>
+      <Filter>02. UI %28Editor%29\07. ParamUI</Filter>
+    </ClCompile>
+    <ClCompile Include="MenuUI.cpp">
+      <Filter>02. UI %28Editor%29\06. MenuUI</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
