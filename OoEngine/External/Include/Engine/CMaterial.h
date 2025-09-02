@@ -27,7 +27,7 @@ public:
 	Ptr<CMaterial> GetDynamicMtrl();
 
 	void* GetScalarParam(SCALAR_PARAM _Param);
-	Ptr<CTexture> GetTexParam(TEX_PARAM _TexParam) { return m_arrTex[_TexParam]; }
+	Ptr<CTexture>& GetTexParam(TEX_PARAM _TexParam) { return m_arrTex[_TexParam]; }
 
     void UpdateData();
 

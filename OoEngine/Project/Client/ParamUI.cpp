@@ -78,7 +78,7 @@ int ParamUI::Param_DragMat(const string& _strName, Matrix* _pInOut, float _Speed
 	return false;
 }
 
-int ParamUI::Param_Tex(const string& _strName, Ptr<CTexture> _Tex)
+int ParamUI::Param_Tex(const string& _strName, Ptr<CTexture>& _Tex)
 {
 	int bBtnClicked = false;
 
@@ -89,14 +89,33 @@ int ParamUI::Param_Tex(const string& _strName, Ptr<CTexture> _Tex)
 	char key[255] = {};
 	sprintf_s(key, 255, "##InputTex_%d", g_ParamUI_ID++);
 
-	Ptr<CTexture> pTex = _Tex;
 
 	// 텍스쳐 이름 출력
 	string strTexName;
-	if (nullptr != pTex)
-		strTexName = ToString(pTex->GetKey());
+	if (nullptr != _Tex)
+		strTexName = ToString(_Tex->GetKey());
 	ImGui::InputText(key, (char*)strTexName.c_str(), strTexName.capacity(), ImGuiInputTextFlags_ReadOnly);
 	ImGui::SameLine();
+
+	// Texture DragDrop 받기
+	if (ImGui::BeginDragDropTarget())
+	{
+		// ContentUI의 것만 Drop된 걸로 인정
+		const ImGuiPayload* payload = ImGui::AcceptDragDropPayload("Content");
+
+		if (nullptr != payload) // Drop이 되어야 payload가 채워짐.
+		{
+			DWORD_PTR dwData = 0;
+			memcpy(&dwData, payload->Data, payload->DataSize); // Payload->Data는 데이터가 들어있는 주소를 알려줌.
+
+			Ptr<CAsset> pAsset = (CAsset*)dwData;
+			if (ASSET_TYPE::TEXTURE == pAsset->GetType())
+			{
+				_Tex = (CTexture*)pAsset.Get();
+			}
+		}
+		ImGui::EndDragDropTarget();
+	}
 
 	// 텍스쳐 선택해서 갈아끼울 수 있게 - ListUI 버튼
 	sprintf_s(key, 255, "##TexButton_%d", g_ParamUI_ID++);
@@ -135,7 +154,7 @@ int ParamUI::Param_Tex(const string& _strName, Ptr<CTexture> _Tex)
 	}
 
 	// 텍스쳐 이미지 출력
-	if (nullptr == pTex)
+	if (nullptr == _Tex)
 	{
 		// Texture가 없을 땐 테두리만 그릴 거라 Dummy를 냅둠.
 		ImGui::Dummy(ImVec2(250.f, 250.f));
@@ -146,7 +165,16 @@ int ParamUI::Param_Tex(const string& _strName, Ptr<CTexture> _Tex)
 	}
 	else
 	{
-		ImGui::Image(pTex->GetSRV().Get(), ImVec2(250.f, 250.f), ImVec2(0.0f, 0.0f), ImVec2(1.0f, 1.0f));
+		// 원본 텍스쳐 사이즈
+		float tex_width = _Tex->GetWidth();
+		float tex_height = _Tex->GetHeight();
+		float ratio = tex_height / tex_width;
+
+		// UI에 보여질 텍스쳐 사이즈
+		float render_width = 200.f;
+		float render_height = render_width * ratio;
+
+		ImGui::Image(_Tex->GetSRV().Get(), ImVec2(render_width, render_height), ImVec2(0.0f, 0.0f), ImVec2(1.0f, 1.0f));
 	}
 
 	return  bBtnClicked;

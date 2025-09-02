@@ -38,6 +38,6 @@ public:
 	static int Param_DragVec4(const string& _strName, Vec4* _pInOut, float _Speed = 1.f);
 	static int Param_DragMat(const string& _strName, Matrix* _pInOut, float _Speed = 1.f);
 
-	static int Param_Tex(const string& _strName, Ptr<CTexture> _Tex);
+	static int Param_Tex(const string& _strName, Ptr<CTexture>& _Tex);
 };
 
