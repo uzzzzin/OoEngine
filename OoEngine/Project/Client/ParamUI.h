@@ -1,6 +1,8 @@
 #pragma once
 
 #include <Engine/CTexture.h>
+#include "CImGuiMgr.h"
+#include "EditorUI.h"
 
 class ParamUI
 {
@@ -10,6 +12,9 @@ private:
 	static int		g_DescWidth;
 	static int		g_nextItemWidth;
 
+	static EditorUI*			g_Inst;
+	static UI_DELEGATE_PARAM1	g_Delegate;
+
 public:
 	static void ResetParamUIID() { g_ParamUI_ID = 0; }
 
@@ -18,6 +23,12 @@ public:
 	{
 		g_DescWidth = _DescWidth; 
 		g_nextItemWidth = _nextItemWidth;
+	}
+
+	static void RegisterTextureDelegate(EditorUI* _Inst, UI_DELEGATE_PARAM1 _Delegate)
+	{
+		g_Inst = _Inst;
+		g_Delegate = _Delegate;
 	}
 
 public:

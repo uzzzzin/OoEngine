@@ -3,6 +3,7 @@
 
 #include <Engine/CMaterial.h>
 #include <Engine/CGraphicsShader.h>
+#include <Engine/CAssetMgr.h>
 
 #include "ParamUI.h"
 
@@ -110,11 +111,36 @@ void MaterialUI::render_tick()
 		if (maxParamItemWidth + widthOffset < vCurWidth.x)
 			maxParamItemWidth = vCurWidth.x;
 
-		ParamUI::Param_Tex(TexParam[i].strDesc, pMtrl->GetTexParam(TexParam[i].Param));
+		// ListUI가 더블클릭 되었을 때 호출될 Delegate 등록(Inst, Func 넘겨주기)
+		ParamUI::RegisterTextureDelegate(this, (UI_DELEGATE_PARAM1)&MaterialUI::OnTextureSelected);
+		// 버튼이 눌림
+		if (true == ParamUI::Param_Tex(TexParam[i].strDesc, pMtrl->GetTexParam(TexParam[i].Param)))
+		{
+			curClickedTexParam = TexParam[i].Param;
+		}
+		
+		ImGui::NewLine();
 	}
 }
 
 void MaterialUI::OnTargetChanged()
 {
 	maxParamItemWidth = 0;
+}
+
+UINT MaterialUI::OnTextureSelected(DWORD_PTR _Selected)
+{
+	// 텍스쳐 받아와서
+	string* pStr = (string*)_Selected;
+	wstring strTexKey = ToWString(*pStr);
+	Ptr<CTexture> pSelectedTex = CAssetMgr::GetInst()->FindAsset<CTexture>(strTexKey);
+
+	assert(nullptr != GetTarget() && nullptr != pSelectedTex);
+
+	// 머터리얼 해당 TexParam 자리에 텍스쳐 세팅
+	Ptr<CMaterial> pMtrl = dynamic_cast<CMaterial*>(GetTarget().Get());
+	pMtrl->SetTexParam(curClickedTexParam, pSelectedTex);
+
+	SetFocus();
+	return 0;
 }
