@@ -5,8 +5,6 @@ class CLevel;
 
 namespace GamePlayStatic
 {
-
-
 	bool IsValid(CGameObject*& _GO); // GO의 유효성 검사 func
 	void ChangeLevel(CLevel* _NextLevel, LEVEL_STATE _NextLevelState);
 	void SpawnGameObject(CGameObject* _Target, int _LayerNum);
@@ -23,6 +21,45 @@ namespace GamePlayStatic
 
 string ToString(const wstring& _str);
 wstring ToWString(const string& _str);
+
+void SaveWString(const wstring& _Str, FILE* _File);
+void LoadWString(wstring& _str, FILE* _File);
+
+template<typename T>
+class Ptr;
+
+template<typename T>
+inline void SaveAssetRef(_In_ Ptr<T> _Asset, FILE* _File)
+{
+	bool bUse = _Asset.Get();
+	_Asset == nullptr ? bUse = false : bUse = true;
+	fwrite(&bUse, sizeof(bool), 1, _File);
+
+	if (bUse)
+	{
+		SaveWString(_Asset->GetKey(), _File);
+		SaveWString(_Asset->GetRelativePath(), _File);
+	}
+}
+
+#include "CAssetMgr.h"
+
+template<typename T>
+inline void LoadAssetRef(_Out_ Ptr<T>& _Asset, FILE* _File)
+{
+	bool bUse = 0;
+	fread(&bUse, sizeof(bool), 1, _File);
+
+	if (bUse)
+	{
+		wstring strKey, strRelativePath;
+
+		LoadWString(strKey, _File);
+		LoadWString(strRelativePath, _File);
+
+		_Asset = CAssetMgr::GetInst()->Load<T>(strKey, strRelativePath);
+	}
+}
 
 template<typename T, UINT SIZE>
 void Delete_Array(T* (&Arr)[SIZE])

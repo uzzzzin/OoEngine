@@ -39,7 +39,7 @@ void CAssetMgr::CreateDefaultMesh()
 	p.vUV = Vec2(0.f, 0.f);
 	UINT idx = 0;
 
-	pMesh = new CMesh;
+	pMesh = new CMesh(true);
 	pMesh->SetName(L"PointMesh");
 	pMesh->Create(&p, 1, &idx, 1);
 	AddAsset<CMesh>(L"PointMesh", pMesh);
@@ -79,7 +79,7 @@ void CAssetMgr::CreateDefaultMesh()
 	arrIdx[4] = 2;
 	arrIdx[5] = 3;
 
-	pMesh = new CMesh;
+	pMesh = new CMesh(true);
 	pMesh->SetName(L"RectMesh");
 	pMesh->Create(arrVtx, 4, arrIdx, 6);
 
@@ -99,7 +99,7 @@ void CAssetMgr::CreateDefaultMesh()
 	arrIdx[3] = 3; 	
 	arrIdx[4] = 0;
 
-	pMesh = new CMesh;
+	pMesh = new CMesh(true);
 	pMesh->SetName(L"RectMesh_Debug");
 	pMesh->Create(arrVtx, 4, arrIdx, 5);
 	AddAsset<CMesh>(pMesh->GetName(), pMesh);
@@ -139,7 +139,7 @@ void CAssetMgr::CreateDefaultMesh()
 		vecIdx.push_back(i + 1);
 	}
 
-	pMesh = new CMesh;
+	pMesh = new CMesh(true);
 	pMesh->SetName(L"CircleMesh");
 	pMesh->Create(vecVtx.data(), (UINT)vecVtx.size(), vecIdx.data(), (UINT)vecIdx.size());
 	AddAsset<CMesh>(pMesh->GetName(), pMesh);
@@ -153,7 +153,7 @@ void CAssetMgr::CreateDefaultMesh()
 		vecIdx.push_back(i);
 	}
 
-	pMesh = new CMesh;
+	pMesh = new CMesh(true);
 	pMesh->SetName(L"CircleMesh_Debug");
 	pMesh->Create(vecVtx.data(), (UINT)vecVtx.size(), vecIdx.data(), (UINT)vecIdx.size());
 	AddAsset<CMesh>(pMesh->GetName(), pMesh);
@@ -180,7 +180,7 @@ void CAssetMgr::CreateDefaultMesh()
 	vecIdx.push_back(0); vecIdx.push_back(1);
 	vecIdx.push_back(2); vecIdx.push_back(3);
 
-	pMesh = new CMesh;
+	pMesh = new CMesh(true);
 	pMesh->SetName(L"CrossMesh");
 	pMesh->Create(vecVtx.data(), (UINT)vecVtx.size(), vecIdx.data(), (UINT)vecIdx.size());
 	AddAsset<CMesh>(pMesh->GetName(), pMesh);
@@ -326,7 +326,7 @@ void CAssetMgr::CreateDefaultMaterial()
 	// ================
 	// Std 2D Material
 	// ================
-	pMtrl = new CMaterial;
+	pMtrl = new CMaterial(true);
 	pMtrl->SetName(L"Std2DMtrl");
 	pMtrl->SetShader(FindAsset<CGraphicsShader>(L"Std2DShader"));
 
@@ -336,7 +336,7 @@ void CAssetMgr::CreateDefaultMaterial()
 	// Std 2D Effect Material
 	// ======================
 	pMtrl = nullptr;
-	pMtrl = new CMaterial;
+	pMtrl = new CMaterial(true);
 	pMtrl->SetName(L"Std2DAlphaBlendMtrl");
 	pMtrl->SetShader(FindAsset<CGraphicsShader>(L"Std2DAlphaBlendShader"));
 
@@ -345,7 +345,7 @@ void CAssetMgr::CreateDefaultMaterial()
 	// ===============
 	// Debug Material
 	// ===============
-	pMtrl = new CMaterial;
+	pMtrl = new CMaterial(true);
 	pMtrl->SetName(L"DebugMtrl");
 	pMtrl->SetShader(FindAsset<CGraphicsShader>(L"DebugShader"));
 
@@ -354,7 +354,7 @@ void CAssetMgr::CreateDefaultMaterial()
 	// ===================
 	// Background Material
 	// ===================
-	pMtrl = new CMaterial;
+	pMtrl = new CMaterial(true);
 	pMtrl->SetName(L"BackgroundMtrl");
 	pMtrl->SetShader(FindAsset<CGraphicsShader>(L"Std2DShader"));
 
@@ -363,7 +363,7 @@ void CAssetMgr::CreateDefaultMaterial()
 	// ===================
 	// TileMap Material
 	// ===================
-	pMtrl = new CMaterial;
+	pMtrl = new CMaterial(true);
 	pMtrl->SetName(L"TileMapMtrl");
 	pMtrl->SetShader(FindAsset<CGraphicsShader>(L"TileMapShader"));
 
@@ -372,7 +372,7 @@ void CAssetMgr::CreateDefaultMaterial()
 	// ===================
 	// Particle Material
 	// ===================
-	pMtrl = new CMaterial;
+	pMtrl = new CMaterial(true);
 	pMtrl->SetName(L"ParticleMtrl");
 	pMtrl->SetShader(FindAsset<CGraphicsShader>(L"ParticleRenderShader"));
 
@@ -381,7 +381,7 @@ void CAssetMgr::CreateDefaultMaterial()
 	// =================================
 	// PostProcess - Distortion Material
 	// =================================
-	pMtrl = new CMaterial;
+	pMtrl = new CMaterial(true);
 	pMtrl->SetName(L"PP_DistortionMtrl");
 	pMtrl->SetShader(FindAsset<CGraphicsShader>(L"PP_DistortionShader"));
 

@@ -39,6 +39,27 @@ void MaterialUI::render_tick()
 	ImGui::SetNextItemWidth(nextItemWidth);
 	ImGui::InputText("##MaterialShaderNameMaterialUI", (char*)strShaderName.c_str(), strShaderName.capacity(), ImGuiInputTextFlags_ReadOnly);
 
+	// 쉐이더 DragDrop 받기
+	if (ImGui::BeginDragDropTarget())
+	{
+		// ContentUI의 것만 Drop된 걸로 인정
+		const ImGuiPayload* payload = ImGui::AcceptDragDropPayload("Content");
+
+		if (nullptr != payload) // Drop이 되어야 payload가 채워짐.
+		{
+			DWORD_PTR dwData = 0;
+			memcpy(&dwData, payload->Data, payload->DataSize); // Payload->Data는 데이터가 들어있는 주소를 알려줌.
+
+			Ptr<CAsset> pAsset = (CAsset*)dwData;
+			if (ASSET_TYPE::GRAPHICS_SHADER == pAsset->GetType())
+			{
+				Ptr<CGraphicsShader> pGraphicsShader = (CGraphicsShader*)pAsset.Get();
+				pMtrl->SetShader(pGraphicsShader);
+			}
+		}
+		ImGui::EndDragDropTarget();
+	}
+
 	if (nullptr == pMtrl->GetShader())
 		return;
 

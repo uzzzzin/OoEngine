@@ -3,8 +3,8 @@
 
 #include "CDevice.h"
 
-CMesh::CMesh()
-    : CAsset(ASSET_TYPE::MESH)
+CMesh::CMesh(bool _bEngine)
+    : CAsset(ASSET_TYPE::MESH, _bEngine)
     , m_VtxCount(0)
     , m_VBDesc()
     , m_VtxSysMem(nullptr)

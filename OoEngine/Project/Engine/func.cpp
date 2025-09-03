@@ -144,3 +144,18 @@ wstring ToWString(const string& _str)
 {
 	return wstring(_str.begin(), _str.end());
 }
+
+void SaveWString(const wstring& _Str, FILE* _File)
+{
+	size_t len = _Str.length();
+	fwrite(&len, sizeof(size_t), 1, _File);
+	fwrite(_Str.c_str(), sizeof(wchar_t), len, _File);
+}
+
+void LoadWString(wstring& _str, FILE* _File)
+{
+	size_t len = 0;
+	fread(&len, sizeof(size_t), 1, _File);
+	_str.resize(len);
+	fread((wchar_t*)_str.c_str(), sizeof(wchar_t), len, _File);
+}

@@ -7,8 +7,8 @@
 #include "CGraphicsShader.h"
 #include "CTexture.h"
 
-CMaterial::CMaterial()
-	: CAsset(ASSET_TYPE::MATERIAL)
+CMaterial::CMaterial(bool _bEngine)
+	: CAsset(ASSET_TYPE::MATERIAL, _bEngine)
 	, m_MtrlConst{}
 	, m_bDynamic(false)
 {
@@ -89,4 +89,57 @@ void* CMaterial::GetScalarParam(SCALAR_PARAM _Param)
 	}
 
 	return nullptr;
+}
+
+int CMaterial::Save(const wstring& _strFilePath)
+{
+	// 동적재질이 아니어야 함.
+	// 엔진 애셋도 아니어야 함. --> 저장/로드 가능
+	assert(false == m_bDynamic && false == IsEngineAsset());
+
+	FILE* pFile = nullptr;
+	_wfopen_s(&pFile, _strFilePath.c_str(), L"wb");
+
+	// 머터리얼 상수 데이터 저장
+	fwrite(&m_MtrlConst, sizeof(tMaterialConstBuffer), 1, pFile);
+
+	// 애셋의 참조 정보들 저장
+	SaveAssetRef(m_Shader, pFile);
+
+	for (UINT i = 0; i < (UINT)TEX_PARAM::END; ++i)
+	{
+		SaveAssetRef(m_arrTex[i], pFile);
+	}
+
+	fclose(pFile);
+	return S_OK;
+}
+
+int CMaterial::Load(const wstring& _strFilePath)
+{
+	// 동적재질이 아니어야 함.
+	// 엔진 애셋도 아니어야 함. --> 저장/로드 가능
+	assert(!m_bDynamic && !IsEngineAsset());
+
+	FILE* pFile = nullptr;
+	_wfopen_s(&pFile, _strFilePath.c_str(), L"rb");
+
+	if (nullptr == pFile)
+	{
+		return E_FAIL;
+	}
+
+	// 머터리얼 상수 데이터 읽기
+	fread(&m_MtrlConst, sizeof(tMaterialConstBuffer), 1, pFile);
+
+	// 에셋의 참조 정보들 로드
+	LoadAssetRef(m_Shader, pFile);
+
+	for (UINT i = 0; i < (UINT)TEX_PARAM::END; ++i)
+	{
+		LoadAssetRef(m_arrTex[i], pFile);
+	}
+
+	fclose(pFile);
+	return S_OK;
 }

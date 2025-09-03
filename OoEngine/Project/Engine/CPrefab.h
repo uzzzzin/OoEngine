@@ -17,7 +17,7 @@ public:
 
 public:
     CLONE(CPrefab);
-    CPrefab();
+    CPrefab(bool _bEngine = false);
     CPrefab(CGameObject* _Proto);
     CPrefab(const CPrefab& _Other);
     ~CPrefab();

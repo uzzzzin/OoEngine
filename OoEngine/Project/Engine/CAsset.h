@@ -6,10 +6,14 @@ class CAsset :
     public CEntity
 {
 private:
-    wstring             m_Key;
-    wstring             m_RelativePath;
+    wstring             m_Key; 
+    wstring             m_RelativePath; // 상대 경로
     int                 m_RefCount;     // 참조 카운트
     const ASSET_TYPE    m_Type;
+
+    bool                m_bEngine; // 엔진에서 직접 생성시킨 애셋인지 아닌지
+    // 엔진에서 직접 생성시킨 애셋 <> 파일로 로딩된 애셋
+    // 엔진 애셋은 저장하는 게 무의미함
 
 private:
     //! Asset은 AssetMgr를 통해서만 Load,Save 될 수 있도록 함. (private)
@@ -21,6 +25,7 @@ public:
     const wstring& GetKey() { return m_Key; }
     const wstring& GetRelativePath() { return m_RelativePath; }
     ASSET_TYPE GetType() { return m_Type; }
+    bool IsEngineAsset() { return m_bEngine; }
 
 private:
     void SetKey(const wstring& _Key) { m_Key = _Key; }
@@ -43,7 +48,7 @@ public:
     virtual CAsset* Clone() = 0;
 
     // 기본생성자 제거
-    CAsset(ASSET_TYPE _Type);
+    CAsset(ASSET_TYPE _Type, bool _bEngine);
     CAsset(const CAsset& _Origin);
     ~CAsset();
 

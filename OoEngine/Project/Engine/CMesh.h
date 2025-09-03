@@ -35,7 +35,7 @@ private:
 
     CLONE_DISABLE(CMesh)
 public:
-    CMesh();
+    CMesh(bool _bEngine = false);
     ~CMesh();
 };
 

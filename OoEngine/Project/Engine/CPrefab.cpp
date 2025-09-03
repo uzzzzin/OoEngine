@@ -4,14 +4,14 @@
 #include "CGameObject.h"
 #include "CTransform.h"
 
-CPrefab::CPrefab()
-	: CAsset(ASSET_TYPE::PREFAB)
+CPrefab::CPrefab(bool _bEngine)
+	: CAsset(ASSET_TYPE::PREFAB, _bEngine)
 	, m_ProtoGO(nullptr)
 {
 }
 
 CPrefab::CPrefab(CGameObject* _Proto)
-	: CAsset(ASSET_TYPE::PREFAB)
+	: CAsset(ASSET_TYPE::PREFAB, false)
 	, m_ProtoGO(_Proto)
 {
 	m_ProtoGO->Transform()->SetRelativePos(Vec3(0.f, 0.f, 0.f));

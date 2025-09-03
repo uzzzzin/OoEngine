@@ -44,7 +44,7 @@ public:
 
     CLONE_DISABLE(CTexture)
 public:
-    CTexture();
+    CTexture(bool _bEngine = false);
     ~CTexture();
 
     friend class CAssetMgr;
