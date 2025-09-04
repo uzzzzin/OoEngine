@@ -9,6 +9,7 @@
 #include <Engine/components.h>
 
 #include "Inspector.h"
+#include "ContentUI.h"
 
 MenuUI::MenuUI()
 	: EditorUI("Menu", "##Menu")
@@ -30,6 +31,8 @@ void MenuUI::tick()
         Item_Level();
 
         Item_GameObject();
+
+        Item_Asset();
 
 		ImGui::EndMainMenuBar();
 	}
@@ -164,6 +167,57 @@ void MenuUI::Item_GameObject()
 
         }
 
+        ImGui::EndMenu();
+    }
+}
+
+void MenuUI::Item_Asset()
+{
+    if (ImGui::BeginMenu("Asset"))
+    {
+        static char buff[256] = "";
+        if (ImGui::BeginMenu(u8"Material 생성"))
+        {
+            ImGui::Text("Name");
+            ImGui::SameLine();
+
+            ImGui::InputTextWithHint("##MtrlName", u8"Name 미입력 시, Material이 생성되지 않음.", buff, IM_ARRAYSIZE(buff));
+            ImGui::SameLine();
+
+            if (ImGui::Button("Create"))
+            {
+                // Mtrl 이름 지정 후 생성
+                string name(buff);
+                if ("" != name)
+                {
+                    wstring strMtrlKey = L"material\\" + ToWString(name) + L".mtrl";
+
+                    Ptr <CMaterial> pMtrl = new CMaterial(false);
+                    pMtrl->SetName(strMtrlKey);
+                    CAssetMgr::GetInst()->AddAsset<CMaterial>(strMtrlKey, pMtrl);
+
+                    wstring strFilePath = CPathMgr::GetContentPath();
+                    strFilePath += strMtrlKey;
+                    pMtrl->Save(strFilePath);
+
+                    Inspector* pInspector = CImGuiMgr::GetInst()->FindEditorUI<Inspector>("Inspector");
+                    pInspector->SetTargetAsset(pMtrl.Get());
+                }
+
+                // 비우기 (연속 생성 편의)
+                buff[0] = '\0';
+
+                // Mtrl Assets 변경이 있었으니 ContentUI 갱신
+                ContentUI* pContent = CImGuiMgr::GetInst()->FindEditorUI<ContentUI>("Content");
+                pContent->UpdateContent();
+            }
+            ImGui::EndMenu();
+        }
+        else
+        {
+            // 비우기 (연속 생성 편의)
+            //buff[0] = '\0';
+        }
         ImGui::EndMenu();
     }
 }

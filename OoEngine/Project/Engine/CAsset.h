@@ -21,6 +21,10 @@ private:
     //! 그래서 Save/Load 순수가상함수를 만듦.
     virtual int Load(const wstring& _strFilePath) = 0;
     virtual int Save(const wstring& _strFilePath) = 0;
+
+protected:
+    void SetRelativePath(const wstring& _strPath) { m_RelativePath = _strPath; }
+
 public:
     const wstring& GetKey() { return m_Key; }
     const wstring& GetRelativePath() { return m_RelativePath; }
@@ -29,7 +33,6 @@ public:
 
 private:
     void SetKey(const wstring& _Key) { m_Key = _Key; }
-    void SetRelativePath(const wstring& _RelativePath) { m_RelativePath = _RelativePath; }
     
     int GetRefCount() { return m_RefCount; }
 

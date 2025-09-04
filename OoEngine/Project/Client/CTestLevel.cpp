@@ -18,6 +18,8 @@
 
 void CTestLevel::CreateTestLevel()
 {
+	//CAssetMgr::GetInst()->Load<CMaterial>(L"material\\qq.mtrl", L"material\\qq.mtrl");
+
 	//! Test Part
 	// Test Level
 	CLevel* pLevel = new CLevel;
@@ -250,7 +252,7 @@ void CTestLevel::CreateTestLevel()
 	//// 추후에 레벨에 추가되는?(레벨이 시작된 후에 생성되는) GO는 Begin()이 안 들어오기 때문에
 	//// 스폰될 때 begin()이 실행됨.
 	//pLevel->begin();
-	GamePlayStatic::ChangeLevel(pLevel, LEVEL_STATE::PLAY);
+	GamePlayStatic::ChangeLevel(pLevel, LEVEL_STATE::STOP);
 }
 
 void CTestLevel::CreatePrefab()

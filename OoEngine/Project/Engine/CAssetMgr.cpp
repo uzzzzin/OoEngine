@@ -9,6 +9,7 @@
 #include "CParticleUpdateShader.h"
 
 CAssetMgr::CAssetMgr()
+	: m_AssetChanged(false)
 {
 
 }

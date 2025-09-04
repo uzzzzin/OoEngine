@@ -1,10 +1,11 @@
 #include "pch.h"
 #include "ContentUI.h"
 
+#include <Engine/CAssetMgr.h>
+
 #include "TreeUI.h"
 #include "Inspector.h"
 
-#include <Engine/CAssetMgr.h>
 
 ContentUI::ContentUI()
 	: EditorUI("Content", "##Content")
@@ -31,6 +32,10 @@ ContentUI::~ContentUI()
 
 void ContentUI::render_tick()
 {
+	if (true == CAssetMgr::GetInst()->IsAssetChanged())
+	{
+		UpdateContent();
+	}
 }
 
 void ContentUI::UpdateContent()

@@ -3,26 +3,21 @@
   .\Project\Scripts\CPlayerScript.h
   3개 파일이 복사되었습니다.
   pch.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\func.h(29,13): error C2182: 'SaveAssetRef': 이 'void' 사용은 유효하지 않습니다.
-  (소스 파일 'pch.cpp'을(를) 컴파일하는 중)
+  CCameraMoveScript.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
+  (소스 파일 '/CCameraMoveScript.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\func.h(29,31): error C2065: 'Ptr': 선언되지 않은 식별자입니다.
-  (소스 파일 'pch.cpp'을(를) 컴파일하는 중)
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Scripts\CCameraMoveScript.cpp(49,13): warning C4305: '=': 'double'에서 'float'(으)로 잘립니다.
+  (소스 파일 '/CCameraMoveScript.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\func.h(29,38): error C2065: '_Asset': 선언되지 않은 식별자입니다.
-  (소스 파일 'pch.cpp'을(를) 컴파일하는 중)
+  CMissileScript.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
+  (소스 파일 '/CMissileScript.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\func.h(29,52): error C2065: '_File': 선언되지 않은 식별자입니다.
-  (소스 파일 'pch.cpp'을(를) 컴파일하는 중)
+  CPlayerScript.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
+  (소스 파일 '/CPlayerScript.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\func.h(29,46): error C2275: 'FILE': 형식 대신 식이 필요합니다.
-  (소스 파일 'pch.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\func.h(29,36): error C3878: 구문 오류: 예기치 않은 토큰 '>'이(가) 'simple-type-specifier' 다음에 있습니다.
-  (소스 파일 'pch.cpp'을(를) 컴파일하는 중)
-      C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\func.h(29,36):
-      다음 중 하나가 없습니다. '(' '{' ?
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\func.h(30,1): error C2447: '{': 함수 헤더가 없습니다. 이전 스타일의 형식 목록입니까?
-  (소스 파일 'pch.cpp'을(를) 컴파일하는 중)
-  
+  Scripts.cpp
+  코드를 생성하고 있습니다...
+  Scripts.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Scripts\Scripts_debug.lib

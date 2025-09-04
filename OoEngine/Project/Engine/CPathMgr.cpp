@@ -22,3 +22,10 @@ void CPathMgr::init()
 
 	wcscat_s(g_szContent, 255, L"content\\");
 }
+
+const wstring CPathMgr::GetRelativePath(const wstring& _Path)
+{
+	size_t len = wcslen(g_szContent);
+	wstring strRelativePath = _Path.substr(len, _Path.length() - len);
+	return strRelativePath;
+}

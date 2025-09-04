@@ -9,5 +9,6 @@ private:
 public:
 	static void init();
 	static const wchar_t* GetContentPath() { return g_szContent; }
+	static const wstring GetRelativePath(const wstring& _Path);
 };
 

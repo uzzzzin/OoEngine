@@ -12,16 +12,17 @@ class CAssetMgr :
 
 private:
     map<wstring, Ptr<CAsset>>   m_mapAssets[(UINT)ASSET_TYPE::END];
+    bool                        m_AssetChanged; // 애셋이 사라지거나 추가되거나 등 변경 사항을 감지
 
 public:
     void init();
+    void tick() { m_AssetChanged = false; }
 
 private:
     void CreateDefaultMesh();
     void CreateDefaultGraphicsShader();
     void CreateDefaultComputeShader();
     void CreateDefaultMaterial();
-
 
 public:
     template<typename T>
@@ -33,6 +34,7 @@ public:
     template<typename T>
     Ptr<T> Load(const wstring& _strKey, const wstring& _strRelativePath);
 
+    bool IsAssetChanged() { return m_AssetChanged; }
     void GetAssetNames(ASSET_TYPE _Type, vector<string>& _vec);
     const map<wstring, Ptr<CAsset>>& GetAssets(ASSET_TYPE _Type) { return m_mapAssets[(UINT)_Type]; }
 
@@ -83,6 +85,8 @@ inline void CAssetMgr::AddAsset(const wstring& _strKey, Ptr<T> _Asset)
 
     m_mapAssets[(UINT)type].insert(make_pair(_strKey, _Asset.Get()));
     _Asset->m_Key = _strKey;
+
+    m_AssetChanged = true;
 }
 
 // =======================================================================
@@ -135,6 +139,8 @@ Ptr<T> CAssetMgr::Load(const wstring& _strKey, const wstring& _strRelativePath)
     }
 
     AddAsset<T>(_strKey, (T*)pAsset.Get());
+
+    m_AssetChanged = true;
 
     return (T*)pAsset.Get();
 }

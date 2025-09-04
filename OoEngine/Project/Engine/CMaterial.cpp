@@ -4,6 +4,9 @@
 #include "CDevice.h"
 #include "CConstBuffer.h"
 
+#include "CLevelMgr.h"
+#include "CLevel.h"
+
 #include "CGraphicsShader.h"
 #include "CTexture.h"
 
@@ -97,6 +100,8 @@ int CMaterial::Save(const wstring& _strFilePath)
 	// 엔진 애셋도 아니어야 함. --> 저장/로드 가능
 	assert(false == m_bDynamic && false == IsEngineAsset());
 
+	SetRelativePath(CPathMgr::GetRelativePath(_strFilePath));
+
 	FILE* pFile = nullptr;
 	_wfopen_s(&pFile, _strFilePath.c_str(), L"wb");
 
@@ -142,4 +147,26 @@ int CMaterial::Load(const wstring& _strFilePath)
 
 	fclose(pFile);
 	return S_OK;
+}
+
+void CMaterial::SetShader(Ptr<CGraphicsShader> _Shader)
+{
+	bool bSave = false;
+
+	CLevel* pCurLevel = CUR_LEVEL;
+	if (m_Shader != _Shader
+			&& false == IsEngineAsset() 
+			&& false == m_bDynamic 
+			&& LEVEL_STATE::STOP == pCurLevel->GetState())
+	{
+		bSave = true;
+	}
+
+	m_Shader = _Shader;
+
+	if (bSave)
+	{
+		// TODO 다른 요소들도 변경되었을 때 Save할 수 있도록..... 
+		Save(CPathMgr::GetContentPath() + GetRelativePath());
+	}
 }

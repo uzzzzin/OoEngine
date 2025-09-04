@@ -17,7 +17,7 @@ public:
 	bool					m_bDynamic; // this가 Dynamic Mtrl(사본)인지 알 수 있는 값
 
 public:
-    void SetShader(Ptr<CGraphicsShader> _Shader) { m_Shader = _Shader; }
+	void SetShader(Ptr<CGraphicsShader> _Shader);
     void SetTexParam(TEX_PARAM _Param, Ptr<CTexture> _pTex) { m_arrTex[_Param] = _pTex; }
     template<typename T>
     void SetScalarParam(SCALAR_PARAM _ParamType, const T& _Value);
@@ -31,7 +31,7 @@ public:
 
     void UpdateData();
 
-private:
+public:
 	virtual int Save(const wstring& _strFilePath);
 	virtual int Load(const wstring& _strFilePath);
 

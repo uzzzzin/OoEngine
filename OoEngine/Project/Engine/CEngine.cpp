@@ -56,6 +56,7 @@ void CEngine::tick()
 	//! Manager Tick (Update)
 	CTimeMgr::GetInst()->tick();
 	CKeyMgr::GetInst()->tick();
+	CAssetMgr::GetInst()->tick();
 
 	//! Level Update
 	CLevelMgr::GetInst()->tick();
