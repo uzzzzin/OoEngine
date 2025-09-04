@@ -18,8 +18,6 @@
 
 void CTestLevel::CreateTestLevel()
 {
-	//CAssetMgr::GetInst()->Load<CMaterial>(L"material\\qq.mtrl", L"material\\qq.mtrl");
-
 	//! Test Part
 	// Test Level
 	CLevel* pLevel = new CLevel;
@@ -117,7 +115,7 @@ void CTestLevel::CreateTestLevel()
 	pObj->Collider2D()->SetOffsetScale(Vec2(1.f, 1.f));
 	pObj->Collider2D()->SetOffsetPos(Vec2(0.f, 0.f));
 
-	Ptr<CTexture> pAltasTex = CAssetMgr::GetInst()->Load<CTexture>(L"AnimAtlasTex", L"texture\\link.png");
+	Ptr<CTexture> pAltasTex = CAssetMgr::GetInst()->Load<CTexture>(L"texture\\link.png", L"texture\\link.png");
 	pObj->Animator2D()->Create(L"IDLE_FRONT", pAltasTex, Vec2(120.f, 130.f), Vec2(0.f, 0.f), Vec2(0.f, 0.f), 3, 10);
 	pObj->Animator2D()->Create(L"IDlE_RIGHT", pAltasTex, Vec2(120.f, 130.f), Vec2(0.f, 390.f), Vec2(0.f, 0.f), 3, 1);
 	pObj->Animator2D()->Play(L"IDLE_FRONT", true);
@@ -145,7 +143,7 @@ void CTestLevel::CreateTestLevel()
 	pMonsterObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DMtrl"));
 	////pMonsterObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DAlphaBlendMtrl"));
 
-	Ptr<CTexture> pTex = CAssetMgr::GetInst()->Load<CTexture>(L"monsterTex", L"texture\\Character.png");
+	Ptr<CTexture> pTex = CAssetMgr::GetInst()->Load<CTexture>(L"texture\\Character.png", L"texture\\Character.png");
 	pMonsterObj->MeshRender()->GetDynamicMaterial()->SetTexParam(TEX_0, pTex);
 
 	pMonsterObj->Collider2D()->SetAbsolute(false);
@@ -224,7 +222,7 @@ void CTestLevel::CreateTestLevel()
 	pTileMapObj->Transform()->SetRelativePos(Vec3(-500, 0.f, 500.f));
 	//pTileMapObj->Transform()->SetRelativeScale(Vec3(400.f, 300.f, 1.f));
 
-	pTileMapObj->TileMap()->SetAtlasTex(CAssetMgr::GetInst()->Load<CTexture>(L"tile.bmp", L"texture\\tile.bmp"));
+	pTileMapObj->TileMap()->SetAtlasTex(CAssetMgr::GetInst()->Load<CTexture>(L"texture\\tile.bmp", L"texture\\tile.bmp"));
 	pTileMapObj->TileMap()->SetAtlasTileSize(Vec2(64.f, 64.f));
 	pTileMapObj->TileMap()->SetTileSize(Vec2(64.f, 64.f));
 	pTileMapObj->TileMap()->SetGridCount(3, 3);
@@ -243,7 +241,7 @@ void CTestLevel::CreateTestLevel()
 	pPostProcessGO->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
 	pPostProcessGO->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"PP_DistortionMtrl"));
 	pPostProcessGO->MeshRender()->GetMaterial()->SetTexParam(TEX_0, CAssetMgr::GetInst()->FindAsset<CTexture>(L"RenderTargetCopyTex"));
-	pPostProcessGO->MeshRender()->GetMaterial()->SetTexParam(TEX_1, CAssetMgr::GetInst()->Load<CTexture>(L"noise\\noise_04.png", L"texture\\noise\\noise_04.png"));
+	pPostProcessGO->MeshRender()->GetMaterial()->SetTexParam(TEX_1, CAssetMgr::GetInst()->Load<CTexture>(L"texture\\noise\\noise_04.png", L"texture\\noise\\noise_04.png"));
 	pLevel->AddObject(pPostProcessGO, 0);
 
 	//! Test Part End !
@@ -263,7 +261,7 @@ void CTestLevel::CreatePrefab()
 	pParticleObj->SetName(L"ParticleObj");
 	pParticleObj->AddComponent(new CTransform);
 	pParticleObj->AddComponent(new CParticleSystem);
-	pParticleObj->ParticleSystem()->SetParticleTexture(CAssetMgr::GetInst()->Load<CTexture>(L"alphaCircle.png", L"texture\\alphaCircle.png"));
+	pParticleObj->ParticleSystem()->SetParticleTexture(CAssetMgr::GetInst()->Load<CTexture>(L"texture\\alphaCircle.png", L"texture\\alphaCircle.png"));
 
 	// Prefab 애셋 생성
 	CAssetMgr::GetInst()->AddAsset<CPrefab>(L"ParticlePrefab", new CPrefab(pParticleObj));

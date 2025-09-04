@@ -129,17 +129,24 @@ int CTexture::Load(const wstring& _strFilePath)
 
 	if (FAILED(hr))
 	{
+		MessageBox(nullptr, L"텍스쳐 로딩 실패", L"텍스쳐 로딩 실패", MB_OK);
 		return E_FAIL;
 	}
 
 	// 1. ID3D11Texture2D 객체 생성
 	// ScratchImage 에 있는 데이터를 ID3D11Texture2D 객체로 전달
 	// 2. ID3D11Texture2D 를 이용한 ShaderResourceView 만들기
-	CreateShaderResourceView(DEVICE   // 위 과정을 한번에 하는 함수
+	hr = CreateShaderResourceView(DEVICE   // 위 과정을 한번에 하는 함수
 		, m_Image.GetImages()
 		, m_Image.GetImageCount()
 		, m_Image.GetMetadata()
 		, m_SRV.GetAddressOf());
+
+	if (FAILED(hr))
+	{
+		MessageBox(nullptr, L"ShaderResourceView 생성 실패", L"텍스쳐 로딩 실패", MB_OK);
+		return E_FAIL;
+	}
 
 	// CreateShaderResourceView() 로는 Texture2D를 뽑을 수 없음.
 	// 그래서 역으로 만들어진 ShaderResourceView 를 이용해서 생성된 ID3D11Texture2D 객체를 알아낸다.

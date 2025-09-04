@@ -2,6 +2,7 @@
 #include "ContentUI.h"
 
 #include <Engine/CAssetMgr.h>
+#include <Engine/CPathMgr.h>
 
 #include "TreeUI.h"
 #include "Inspector.h"
@@ -21,6 +22,9 @@ ContentUI::ContentUI()
 
 	// ContentUI Drag 기능 ON
 	m_Tree->SetUseDrag(true);
+
+	// 컨텐츠 폴더로 부터 컨텐츠 로딩
+	ReloadContent();
 
 	// TreeUI에 들어갈 Asset Contents 채우기
 	UpdateContent();
@@ -63,6 +67,45 @@ void ContentUI::UpdateContent()
 	}
 }
 
+void ContentUI::ReloadContent()
+{
+	// Content 폴더 하위에 존재하는 모든 파일명을 알아낸다.
+	FindFileName(CPathMgr::GetContentPath());
+
+	// 찾은 파일 상대 경로를 이용해 애셋 로드
+	for (size_t i = 0; i < m_vecContentName.size(); ++i)
+	{
+		ASSET_TYPE type = GetAssetTypeFromExt(m_vecContentName[i]);
+
+		switch (type)
+		{
+			case ASSET_TYPE::PREFAB:
+				CAssetMgr::GetInst()->Load<CPrefab>(m_vecContentName[i], m_vecContentName[i]);
+				break;
+			case ASSET_TYPE::MESH:
+				CAssetMgr::GetInst()->Load<CMesh>(m_vecContentName[i], m_vecContentName[i]);
+				break;
+			//case ASSET_TYPE::MESH_DATA:
+				//CAssetMgr::GetInst()->Load<CMeshData>(m_vecContentName[i], m_vecContentName[i]);
+				//break;
+			case ASSET_TYPE::MATERIAL:
+				CAssetMgr::GetInst()->Load<CMaterial>(m_vecContentName[i], m_vecContentName[i]);
+				break;
+			case ASSET_TYPE::TEXTURE:
+				CAssetMgr::GetInst()->Load<CTexture>(m_vecContentName[i], m_vecContentName[i]);
+				break;
+			case ASSET_TYPE::SOUND:
+				//CAssetMgr::GetInst()->Load<CSound>(m_vecContentName[i], m_vecContentName[i]);
+				break;
+			case ASSET_TYPE::END:
+				continue;
+				break;
+		}
+	}
+	// Content 폴더 내에 있는 에셋의 상대경로정보를 다시 삭제한다.
+	m_vecContentName.clear();
+}
+
 UINT ContentUI::SelectAsset(DWORD_PTR _Data)
 {
 	// 인자로 들어온 노드의 Data는 애셋임.
@@ -74,4 +117,85 @@ UINT ContentUI::SelectAsset(DWORD_PTR _Data)
 	pInspector->SetTargetAsset(pSelectedAsset);
 
 	return 0;
+}
+
+void ContentUI::FindFileName(const wstring& _strFolderPath)
+{
+	WIN32_FIND_DATA FindData = {};
+
+	wstring strFindPath = _strFolderPath + L"*.*";
+ 
+	// 파일을 탐색하는 탐색 핸들 생성
+	HANDLE hFindHnd = FindFirstFile(strFindPath.c_str(), &FindData);
+
+	if (hFindHnd == INVALID_HANDLE_VALUE)
+	{
+		MessageBox(nullptr, strFindPath.c_str(), L"파일 탐색 실패", MB_OK); 
+	}
+
+	// 해당 폴더에 더 이상 파일 및 폴더가 존재하지 않을 때 까지 탐색 진행
+	while (FindNextFile(hFindHnd, &FindData))
+	{
+		// 폴더였을 경우
+		if (FindData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)
+		{
+			if (!wcscmp(FindData.cFileName, L"..")) // 상위 폴더로 갈 수 없도록 continue
+				continue;
+
+			// 재귀로 해당 폴더를 탐색
+			FindFileName(_strFolderPath + FindData.cFileName + L"\\");
+		}
+		else // 폴더가 아니라 파일일 경우
+		{
+			// 디렉터리까지 붙여서 최종 경로를 만들고, 상대 경로만 추출
+			wstring RelativePath = CPathMgr::GetRelativePath(_strFolderPath + FindData.cFileName);
+			m_vecContentName.push_back(RelativePath);
+		}
+	}
+
+	FindClose(hFindHnd);
+}
+
+ASSET_TYPE ContentUI::GetAssetTypeFromExt(const path& _AssetName)
+{
+	path ext = _AssetName.extension();
+
+	if (ext == L".pref" || ext == L".PREF")
+	{
+		return ASSET_TYPE::PREFAB;
+	}
+
+	else if (ext == L".png" || ext == L".PNG"
+		|| ext == L".jpg" || ext == L".JPG"
+		|| ext == L".jpeg" || ext == L".JPEG"
+		|| ext == L".bmp" || ext == L".BMP"
+		|| ext == L".tga" || ext == L".TGA"
+		|| ext == L".dds" || ext == L".DDS")
+	{
+		return ASSET_TYPE::TEXTURE;
+	}
+
+	else if (ext == L".mesh" || ext == L".MESH")
+	{
+		return ASSET_TYPE::MESH;
+	}
+
+	//else if (ext == L".mdat" || ext == L".MDAT")
+	//{
+	//	return ASSET_TYPE::MESH_DATA;
+	//}
+
+	else if (ext == L".mp3" || ext == L".MP3"
+		|| ext == L".wav" || ext == L".WAV"
+		|| ext == L".ogg" || ext == L".OGG")
+	{
+		return ASSET_TYPE::SOUND;
+	}
+
+	else if (ext == L".mtrl" || ext == L".MTRL")
+	{
+		return ASSET_TYPE::MATERIAL;
+	}
+
+	return ASSET_TYPE::END;
 }

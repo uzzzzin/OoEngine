@@ -10,7 +10,7 @@ CParticleUpdateShader::CParticleUpdateShader()
 	, m_SpawnCountBuffer(nullptr)
 {
 	//m_NoiseTexture = CAssetMgr::GetInst()->Load<CTexture>(L"noise\\noise_03.jpg",L"texture\\noise\\noise_03.jpg");
-	m_NoiseTexture = CAssetMgr::GetInst()->Load<CTexture>(L"noise\\noise_04.png",L"texture\\noise\\noise_04.png");
+	m_NoiseTexture = CAssetMgr::GetInst()->Load<CTexture>(L"texture\\noise\\noise_04.png",L"texture\\noise\\noise_04.png");
 }
 
 CParticleUpdateShader::~CParticleUpdateShader()
