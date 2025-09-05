@@ -30,11 +30,11 @@ public:
     const wstring& GetRelativePath() { return m_RelativePath; }
     ASSET_TYPE GetType() { return m_Type; }
     bool IsEngineAsset() { return m_bEngine; }
+    int GetRefCount() { return m_RefCount; }
 
 private:
     void SetKey(const wstring& _Key) { m_Key = _Key; }
     
-    int GetRefCount() { return m_RefCount; }
 
     void AddRef() { ++m_RefCount; }
     //void SubRef() { --m_RefCount; }

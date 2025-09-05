@@ -104,6 +104,38 @@ void ContentUI::ReloadContent()
 	}
 	// Content 폴더 내에 있는 에셋의 상대경로정보를 다시 삭제한다.
 	m_vecContentName.clear();
+
+
+	// Content 폴더에서 Reload를 통해 로딩한 실존 Asset들과, AssetMgr에서 참조하며 관리하고 있는 (기존)Asset들을 비교해
+	// Asset의 실제 존재 여부를 판단한다.
+	// (Content 폴더에서 Asset이 삭제되면 AssetMgr에서도 반영해주기 위함.)
+
+	wstring strContentPath = CPathMgr::GetContentPath();
+
+	for (UINT i = 0; i < (UINT)ASSET_TYPE::END; ++i)
+	{
+		if ((UINT)ASSET_TYPE::GRAPHICS_SHADER == i ||
+			(UINT)ASSET_TYPE::COMPUTE_SHADER == i)
+		{
+			continue; // 실존 여부 판단 제외
+		}
+
+		const map<wstring, Ptr<CAsset>>& mapAssets = CAssetMgr::GetInst()->GetAssets((ASSET_TYPE)i);
+		
+		for (const auto& pair : mapAssets)
+		{
+			// 엔진 제작 애셋이었다면, 실존 여부 판단 제외
+			if (true == pair.second->IsEngineAsset())
+				continue;
+
+			wstring fullPath = strContentPath + pair.second->GetRelativePath();
+			// AssetMgr이 관리하는 Asset인데.. 실제로 Content폴더에 존재하지 않는다면? AssetMgr 참조 해제 후 삭제
+			if(false == exists(fullPath))
+			{
+				GamePlayStatic::DeleteAsset(pair.second);
+			}
+		}
+	}
 }
 
 UINT ContentUI::SelectAsset(DWORD_PTR _Data)

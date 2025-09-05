@@ -19,6 +19,7 @@
 CImGuiMgr::CImGuiMgr()
     : m_hMainWnd(nullptr)
     , m_bDemo(false)
+    , m_hndNotify(nullptr)
 {
 
 }
@@ -90,6 +91,12 @@ int CImGuiMgr::init(HWND _hWnd)
 
     CreateEditorUI();
 
+    // Contents 폴더 감시 등록
+    wstring strContentPath = CPathMgr::GetContentPath();
+    m_hndNotify = FindFirstChangeNotification(strContentPath.c_str(), true, 
+                   FILE_NOTIFY_CHANGE_FILE_NAME | FILE_NOTIFY_CHANGE_DIR_NAME
+                   | FILE_ACTION_ADDED | FILE_ACTION_REMOVED);
+
     return S_OK;
 }
 
@@ -127,6 +134,9 @@ void CImGuiMgr::tick()
         ImGui::UpdatePlatformWindows();
         ImGui::RenderPlatformWindowsDefault();
     }
+
+    // Contents 폴더 Notify 확인
+    ObserveContentFolder();
 }
 
 void CImGuiMgr::CreateEditorUI()
@@ -152,4 +162,19 @@ void CImGuiMgr::CreateEditorUI()
     pUI = new MenuUI;
     pUI->SetActive(true);
     m_MapEditorUI.insert(make_pair(pUI->GetTitle(), pUI));
+}
+
+void CImGuiMgr::ObserveContentFolder()
+{
+    DWORD dwWaitStatus = WaitForSingleObject(m_hndNotify, 0);
+
+    // 변경점이 있을 때
+    if (WAIT_OBJECT_0 == dwWaitStatus)
+    {
+        ContentUI* pContentUI = FindEditorUI<ContentUI>("Content");
+        pContentUI->ReloadContent();
+        pContentUI->UpdateContent();
+
+        FindNextChangeNotification(m_hndNotify); // 다시 일하라고 시키기
+    }
 }

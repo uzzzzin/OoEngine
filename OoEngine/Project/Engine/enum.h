@@ -68,6 +68,9 @@ enum class TASK_TYPE
 	LEVEL_CHANGE,		// Param1 : Next Level Address, Param2 : Next LEVEL_STATE
 	ADD_CHILD,			// Param1 : Parent Object, Param2 : Child Object
 	DISCONNECT_PARENT,	// Param1 : Parent Object, Param2 : Child Object
+
+	// 애셋이 메모리에서 해제됨 (삭제!)
+	DELETE_ASSET,      // Param 1 : Asset Address
 };
 
 enum class LEVEL_STATE

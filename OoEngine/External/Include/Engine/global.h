@@ -56,4 +56,5 @@ typedef Vector4 Vec4;
 #include "enum.h"
 #include "define.h"
 #include "struct.h"
+#include "Ptr.h"
 #include "func.h"

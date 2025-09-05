@@ -1,8 +1,6 @@
+c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\engine_debug.pch
 c:\users\woo06\desktop\oo\ooengine\external\library\engine\engine_debug.pdb
 c:\users\woo06\desktop\oo\ooengine\external\library\engine\engine_debug.idb
-c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cmaterial.obj
-c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\casset.obj
-c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\engine_debug.pch
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\pch.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\clevelmgr.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\clevel.obj
@@ -21,6 +19,7 @@ c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\ccollisionmgr.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\ccollider2d.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\ccamera.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cassetmgr.obj
+c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\casset.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\canimator2d.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\canim.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\engine.obj
@@ -41,6 +40,7 @@ c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cparticleupdateshade
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cparticlesystem.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cmeshrender.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cmesh.obj
+c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cmaterial.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\clight2d.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\func.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\extern.obj

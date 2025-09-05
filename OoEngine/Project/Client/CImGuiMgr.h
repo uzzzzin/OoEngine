@@ -17,8 +17,11 @@ private:
 
 	bool					m_bDemo; // Demo ²°ÄÑ
 
+	HANDLE					m_hndNotify;
+
 private:
 	void CreateEditorUI();
+	void ObserveContentFolder();
 
 public:
 	//

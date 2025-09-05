@@ -51,6 +51,15 @@ void GamePlayStatic::DestroyGameObject(CGameObject* _Target)
 	CTaskMgr::GetInst()->AddTask(task);
 }
 
+void GamePlayStatic::DeleteAsset(Ptr<CAsset> _Asset)
+{
+	FTask task = {};
+	task.Type = TASK_TYPE::DELETE_ASSET;
+	task.Param_1 = (DWORD_PTR)_Asset.Get();
+
+	CTaskMgr::GetInst()->AddTask(task);
+}
+
 void GamePlayStatic::DrawDebugRect(const Matrix& _WorldMat, Vec3 _Color, bool _bDepthTest, float _LifeTime)
 {
 	tDebugShapeInfo info = {};

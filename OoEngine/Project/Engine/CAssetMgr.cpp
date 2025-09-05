@@ -442,3 +442,14 @@ Ptr<CTexture> CAssetMgr::CreateTexture(const wstring& _strKey, ComPtr<ID3D11Text
 	m_mapAssets[(UINT)ASSET_TYPE::TEXTURE].insert(make_pair(_strKey, pTex.Get()));
 	return pTex;
 }
+
+void CAssetMgr::ReleaseAsset(ASSET_TYPE _type, const wstring& _strKey)
+{
+	map<wstring, Ptr<CAsset>>::iterator iter = m_mapAssets[(UINT)_type].find(_strKey);
+
+	assert(iter != m_mapAssets[(UINT)_type].end());
+
+	m_mapAssets[(UINT)_type].erase(iter);
+
+	m_AssetChanged = true;
+}

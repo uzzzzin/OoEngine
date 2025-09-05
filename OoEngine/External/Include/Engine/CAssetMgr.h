@@ -24,6 +24,9 @@ private:
     void CreateDefaultComputeShader();
     void CreateDefaultMaterial();
 
+private:
+    void ReleaseAsset(ASSET_TYPE _type, const wstring& _strKey);
+
 public:
     template<typename T>
     void AddAsset(const wstring& _strKey, Ptr<T> _Asset);
@@ -43,6 +46,8 @@ public:
         DXGI_FORMAT _Format, UINT _BindFlag, D3D11_USAGE _Usage = D3D11_USAGE_DEFAULT);
 
     Ptr<CTexture> CreateTexture(const wstring& _strKey, ComPtr<ID3D11Texture2D> _Texture2D);
+
+    friend class CTaskMgr;
 };
 
 // ========================================================================

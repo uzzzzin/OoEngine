@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "CTaskMgr.h"
 
+#include "CAssetMgr.h"
 #include "CLevelMgr.h"
 #include "CLevel.h"
 #include "CGameObject.h"
@@ -108,6 +109,27 @@ void CTaskMgr::tick()
 			case TASK_TYPE::DISCONNECT_PARENT:
 			{
 
+			}
+			break;
+
+			case TASK_TYPE::DELETE_ASSET:
+			{
+				CAsset* pAsset = (CAsset*)m_vecTask[i].Param_1;
+				int refCount = pAsset->GetRefCount();
+
+				if (refCount > 1)
+				{
+					// Ref Count가 1보다 큰 상황이라면, AssetMgr외에 다른 곳에서 참조하고 있다는 것임.
+					// AssetMgr의 참조를 끊음 --> 다른 곳에서 참조가 해제되면 Ref가 0이 되어 알아서 삭제됨.
+					wstring msg = pAsset->GetKey() + L" : 애셋이 AssetMgr외에 다른 곳에서 참조하고 있습니다.AssetMgr 참조를 해제하시겠습니까?\r\n\n(AssetMgr 참조를 해제한다면 다른 곳에서의 참조가 해제되면 알아서 삭제됩니다.)";
+					int id = MessageBox(nullptr, msg.c_str(), L"Asset Release Warning!",  MB_YESNO);
+					
+					if (IDCANCEL == id)
+						break;
+				}
+
+				// AssetMgr의 참조를 끊어버리겠어요. (AssetMgr의 관리 포기)
+				CAssetMgr::GetInst()->ReleaseAsset(pAsset->GetType(), pAsset->GetKey());
 			}
 			break;
 		}

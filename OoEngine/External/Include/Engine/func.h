@@ -2,6 +2,7 @@
 
 class CGameObject;
 class CLevel;
+class CAsset;
 
 namespace GamePlayStatic
 {
@@ -9,6 +10,7 @@ namespace GamePlayStatic
 	void ChangeLevel(CLevel* _NextLevel, LEVEL_STATE _NextLevelState);
 	void SpawnGameObject(CGameObject* _Target, int _LayerNum);
 	void DestroyGameObject(CGameObject* _Target);
+	void DeleteAsset(Ptr<CAsset> _Asset);
 
 	void DrawDebugRect(const Matrix& _WorldMat, Vec3 _Color, bool _bDepthTest, float _LifeTime = 0.f);
 	void DrawDebugRect(Vec3 _vWorldPos, Vec3 _vWorldScale, Vec3 _vWorldRot, Vec3 _Color, bool _bDepthTest, float _LifeTime = 0.f);
@@ -25,8 +27,6 @@ wstring ToWString(const string& _str);
 void SaveWString(const wstring& _Str, FILE* _File);
 void LoadWString(wstring& _str, FILE* _File);
 
-template<typename T>
-class Ptr;
 
 template<typename T>
 inline void SaveAssetRef(_In_ Ptr<T> _Asset, FILE* _File)
