@@ -30,6 +30,9 @@
     <ClInclude Include="CScriptMgr.h">
       <Filter>Script Manager</Filter>
     </ClInclude>
+    <ClInclude Include="CNewScript.h">
+      <Filter>Scripts</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Scripts.cpp">
@@ -49,6 +52,9 @@
     </ClCompile>
     <ClCompile Include="CScriptMgr.cpp">
       <Filter>Script Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="CNewScript.cpp">
+      <Filter>Scripts</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

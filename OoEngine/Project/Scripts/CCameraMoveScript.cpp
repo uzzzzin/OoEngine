@@ -4,7 +4,7 @@
 //! Test Script
 
 CCameraMoveScript::CCameraMoveScript()
-	: CScript(SCRIPT_TYPE::CAMERAMOVE)
+	: CScript(SCRIPT_TYPE::CAMERAMOVESCRIPT)
 	, m_CamSpeed(500.f)
 {
 }

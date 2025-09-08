@@ -170,12 +170,13 @@ void MenuUI::Item_GameObject()
             
             ImGui::BeginDisabled(nullptr == pTargetGO);
             
-            vector<string> vecScriptName;
-            CScriptMgr::GetScriptsName(vecScriptName);
+            vector<wstring> vecScriptName;
+            CScriptMgr::GetScriptInfo(vecScriptName);
 
             for (UINT i = 0; i < vecScriptName.size(); ++i)
             {
-                if (ImGui::MenuItem(vecScriptName[i].c_str()))
+                string scriptName = ToString(vecScriptName[i]);
+                if (ImGui::MenuItem(scriptName.c_str()))
                 {
                     CScript* pNewScript = CScriptMgr::GetScript(vecScriptName[i]);
                     pTargetGO->AddComponent(pNewScript);

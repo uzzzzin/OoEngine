@@ -13,7 +13,7 @@ class CScript :
     public CComponent
 {
 private:
-    UINT        m_iScriptType; // Enum°ª
+    const int   m_iScriptType; // Enum°ª
 
 public:
     UINT        GetScriptType() { return m_iScriptType; } // Enum

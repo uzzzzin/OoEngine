@@ -3,42 +3,70 @@
 
 #include "CCameraMoveScript.h"
 #include "CMissileScript.h"
+#include "CNewScript.h"
 #include "CPlayerScript.h"
 
-void CScriptMgr::GetScriptsName(vector<string>& _vecClassName)
+void CScriptMgr::GetScriptInfo(vector<wstring>& _vec)
 {
-	_vecClassName.push_back("CCameraMoveScript");
-	_vecClassName.push_back("CMissileScript");
-	_vecClassName.push_back("CPlayerScript");
+	_vec.push_back(L"CCameraMoveScript");
+	_vec.push_back(L"CMissileScript");
+	_vec.push_back(L"CNewScript");
+	_vec.push_back(L"CPlayerScript");
 }
 
-string CScriptMgr::GetScriptName(CScript* _Script)
+CScript * CScriptMgr::GetScript(const wstring& _strScriptName)
 {
-	SCRIPT_TYPE type = (SCRIPT_TYPE)_Script->GetScriptType();
-
-	switch (type)
-	{
-	case CAMERAMOVE:
-		return "CCameraMoveScript";
-	case MISSILE:
-		return "CMissileScript";
-	case PLAYER:
-		return "CPlayerScript";
-	}
-
-	return string();
-}
-
-CScript* CScriptMgr::GetScript(const string& _scriptClassName)
-{
-	if (_scriptClassName == "CCameraMoveScript")
+	if (L"CCameraMoveScript" == _strScriptName)
 		return new CCameraMoveScript;
-
-	if (_scriptClassName == "CMissileScript")
+	if (L"CMissileScript" == _strScriptName)
 		return new CMissileScript;
-
-	if (_scriptClassName == "CPlayerScript")
+	if (L"CNewScript" == _strScriptName)
+		return new CNewScript;
+	if (L"CPlayerScript" == _strScriptName)
 		return new CPlayerScript;
+	return nullptr;
+}
 
+CScript * CScriptMgr::GetScript(UINT _iScriptType)
+{
+	switch (_iScriptType)
+	{
+	case (UINT)SCRIPT_TYPE::CAMERAMOVESCRIPT:
+		return new CCameraMoveScript;
+		break;
+	case (UINT)SCRIPT_TYPE::MISSILESCRIPT:
+		return new CMissileScript;
+		break;
+	case (UINT)SCRIPT_TYPE::NEWSCRIPT:
+		return new CNewScript;
+		break;
+	case (UINT)SCRIPT_TYPE::PLAYERSCRIPT:
+		return new CPlayerScript;
+		break;
+	}
+	return nullptr;
+}
+
+const wchar_t * CScriptMgr::GetScriptName(CScript * _pScript)
+{
+	switch ((SCRIPT_TYPE)_pScript->GetScriptType())
+	{
+	case SCRIPT_TYPE::CAMERAMOVESCRIPT:
+		return L"CCameraMoveScript";
+		break;
+
+	case SCRIPT_TYPE::MISSILESCRIPT:
+		return L"CMissileScript";
+		break;
+
+	case SCRIPT_TYPE::NEWSCRIPT:
+		return L"CNewScript";
+		break;
+
+	case SCRIPT_TYPE::PLAYERSCRIPT:
+		return L"CPlayerScript";
+		break;
+
+	}
 	return nullptr;
 }
