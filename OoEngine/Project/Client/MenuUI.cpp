@@ -7,6 +7,9 @@
 #include <Engine/CLayer.h>
 #include <Engine/CGameObject.h>
 #include <Engine/components.h>
+#include <Engine/CScript.h>
+
+#include <Scripts/CScriptMgr.h>
 
 #include "Inspector.h"
 #include "ContentUI.h"
@@ -108,57 +111,79 @@ void MenuUI::Item_GameObject()
         {
             CGameObject* pTargetGO = pInspector->GetTargetGO();
 
+            ImGui::BeginDisabled(nullptr == pTargetGO);
+            
             for (UINT i = 0; i < (UINT)COMPONENT_TYPE::END; ++i)
             {
                 if (ImGui::MenuItem(COMPONENT_TYPE_STRING[i]))
                 {
-                    if (nullptr != pTargetGO)
+                    switch (COMPONENT_TYPE(i))
                     {
-                        switch (COMPONENT_TYPE(i))
-                        {
-                        case COMPONENT_TYPE::TRANSFORM:
-                            pTargetGO->AddComponent(new CTransform);
-                            break;
-                        case COMPONENT_TYPE::CAMERA:
-                            pTargetGO->AddComponent(new CCamera);
-                            break;
-                        case COMPONENT_TYPE::COLLIDER2D:
-                            pTargetGO->AddComponent(new CCollider2D);
-                            break;
-                        case COMPONENT_TYPE::COLLIDER3D:
+                    case COMPONENT_TYPE::TRANSFORM:
+                        pTargetGO->AddComponent(new CTransform);
+                        break;
+                    case COMPONENT_TYPE::CAMERA:
+                        pTargetGO->AddComponent(new CCamera);
+                        break;
+                    case COMPONENT_TYPE::COLLIDER2D:
+                        pTargetGO->AddComponent(new CCollider2D);
+                        break;
+                    case COMPONENT_TYPE::COLLIDER3D:
 
-                            break;
-                        case COMPONENT_TYPE::ANIMATOR2D:
-                            pTargetGO->AddComponent(new CAnimator2D);
-                            break;
-                        case COMPONENT_TYPE::ANIMATOR3D:
+                        break;
+                    case COMPONENT_TYPE::ANIMATOR2D:
+                        pTargetGO->AddComponent(new CAnimator2D);
+                        break;
+                    case COMPONENT_TYPE::ANIMATOR3D:
 
-                            break;
-                        case COMPONENT_TYPE::LIGHT2D:
-                            pTargetGO->AddComponent(new CLight2D);
-                            break;
-                        case COMPONENT_TYPE::LIGHT3D:
-                            break;
-                        case COMPONENT_TYPE::MESHRENDER:
-                            pTargetGO->AddComponent(new CMeshRender);
-                            break;
-                        case COMPONENT_TYPE::DECAL:
-                            break;
-                        case COMPONENT_TYPE::PARTICLESYSTEM:
-                            pTargetGO->AddComponent(new CParticleSystem);
-                            break;
-                        case COMPONENT_TYPE::TILEMAP:
-                            pTargetGO->AddComponent(new CTileMap);
-                            break;
-                        case COMPONENT_TYPE::LANDSCAPE:
-                            break;
-                        }
+                        break;
+                    case COMPONENT_TYPE::LIGHT2D:
+                        pTargetGO->AddComponent(new CLight2D);
+                        break;
+                    case COMPONENT_TYPE::LIGHT3D:
+                        break;
+                    case COMPONENT_TYPE::MESHRENDER:
+                        pTargetGO->AddComponent(new CMeshRender);
+                        break;
+                    case COMPONENT_TYPE::DECAL:
+                        break;
+                    case COMPONENT_TYPE::PARTICLESYSTEM:
+                        pTargetGO->AddComponent(new CParticleSystem);
+                        break;
+                    case COMPONENT_TYPE::TILEMAP:
+                        pTargetGO->AddComponent(new CTileMap);
+                        break;
+                    case COMPONENT_TYPE::LANDSCAPE:
+                        break;
                     }
                 }
             }
 
+            ImGui::EndDisabled();
             pInspector->SetTargetGO(pTargetGO);
+            ImGui::EndMenu();
+        }
 
+        if (ImGui::BeginMenu(u8"Script Ãß°¡"))
+        {
+            CGameObject* pTargetGO = pInspector->GetTargetGO();
+            
+            ImGui::BeginDisabled(nullptr == pTargetGO);
+            
+            vector<string> vecScriptName;
+            CScriptMgr::GetScriptsName(vecScriptName);
+
+            for (UINT i = 0; i < vecScriptName.size(); ++i)
+            {
+                if (ImGui::MenuItem(vecScriptName[i].c_str()))
+                {
+                    CScript* pNewScript = CScriptMgr::GetScript(vecScriptName[i]);
+                    pTargetGO->AddComponent(pNewScript);
+                }
+            }
+
+            ImGui::EndDisabled();
+            pInspector->SetTargetGO(pTargetGO);
             ImGui::EndMenu();
         }
 

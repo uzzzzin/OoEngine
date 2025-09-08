@@ -157,16 +157,16 @@
     <Filter Include="06. Asset\Prefab">
       <UniqueIdentifier>{770e77ff-dab7-4cfd-8f17-9ca47e37cecc}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Scripts\Default">
+    <Filter Include="Default">
       <UniqueIdentifier>{2377bc20-4391-4a6e-ad40-18c672277ebe}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
-      <Filter>Scripts\Default</Filter>
+      <Filter>Default</Filter>
     </ClInclude>
     <ClInclude Include="framework.h">
-      <Filter>Scripts\Default</Filter>
+      <Filter>Default</Filter>
     </ClInclude>
     <ClInclude Include="CEngine.h">
       <Filter>02. Engine</Filter>
@@ -315,10 +315,10 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Engine.cpp">
-      <Filter>Scripts\Default</Filter>
+      <Filter>Default</Filter>
     </ClCompile>
     <ClCompile Include="pch.cpp">
-      <Filter>Scripts\Default</Filter>
+      <Filter>Default</Filter>
     </ClCompile>
     <ClCompile Include="CEngine.cpp">
       <Filter>02. Engine</Filter>

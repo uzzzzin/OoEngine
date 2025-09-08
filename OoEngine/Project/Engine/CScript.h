@@ -13,7 +13,10 @@ class CScript :
     public CComponent
 {
 private:
-    UINT        m_iScriptType;
+    UINT        m_iScriptType; // Enum°ª
+
+public:
+    UINT        GetScriptType() { return m_iScriptType; } // Enum
 
 public:
     CGameObject* Instantiate(Ptr<CPrefab> _Prefab, int _LayerIdx, const Vec3& _WorldPos);
@@ -32,7 +35,7 @@ public:
     virtual void EndOverlap(CCollider2D* _Collider, CGameObject* _OtherObj, CCollider2D* _OtherCollider) {}
 
 public:
-    CScript();
+    CScript(UINT _ScriptType);
     ~CScript();
 };
 

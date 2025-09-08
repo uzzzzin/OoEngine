@@ -4,7 +4,8 @@
 //! Test Script
 
 CMissileScript::CMissileScript()
-	: m_Speed(500.f)
+	: CScript(SCRIPT_TYPE::MISSILE)
+	, m_Speed(500.f)
 	, m_accTime(0.f)
 	, m_time(1.f)
 {

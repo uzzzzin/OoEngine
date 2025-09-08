@@ -7,6 +7,9 @@
     <Filter Include="Scripts">
       <UniqueIdentifier>{c8acc4c9-a5f3-408e-bb61-955b45f2a0b4}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Script Manager">
+      <UniqueIdentifier>{06cd904c-2d48-477f-ae21-6dec180068b2}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -24,6 +27,9 @@
     <ClInclude Include="CPlayerScript.h">
       <Filter>Scripts</Filter>
     </ClInclude>
+    <ClInclude Include="CScriptMgr.h">
+      <Filter>Script Manager</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Scripts.cpp">
@@ -40,6 +46,9 @@
     </ClCompile>
     <ClCompile Include="CPlayerScript.cpp">
       <Filter>Scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="CScriptMgr.cpp">
+      <Filter>Script Manager</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

@@ -2,7 +2,8 @@
 #include "CEditorCameraScript.h"
 
 CEditorCameraScript::CEditorCameraScript()
-	: m_CamSpeed(500.f)
+	: CScript(-1)
+	, m_CamSpeed(500.f)
 {
 }
 

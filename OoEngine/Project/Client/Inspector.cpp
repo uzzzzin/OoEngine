@@ -14,6 +14,7 @@
 #include "Light2DUI.h"
 #include "TileMapUI.h"
 #include "ParticleSystemUI.h"
+#include "ScriptUI.h"
 
 #include "MeshUI.h"
 #include "MeshDataUI.h"
@@ -51,6 +52,7 @@ void Inspector::SetTargetGO(CGameObject* _GO)
 
 	m_TargetGO = _GO;
 
+	// Component
 	for (UINT i = 0; i < (UINT)COMPONENT_TYPE::END; ++i)
 	{
 		// 해당 UI가 아직 생성되지 않았을 수도 있음.
@@ -59,6 +61,54 @@ void Inspector::SetTargetGO(CGameObject* _GO)
 
 		// 컴포넌트 UI에 TargetGO를 세팅해줌.
 		m_arrComUI[i]->SetTarget(m_TargetGO);
+	}
+
+	// Script
+	// 현재 타겟의 ScriptUI를 보여주어야 하기 때문에, 원래 켜져있던 ScriptUI들은 다 끔.
+	for (size_t i = 0; i < m_vecScriptUI.size(); ++i)
+	{
+		m_vecScriptUI[i]->SetActive(false);
+	}
+
+	if (nullptr != m_TargetGO)
+	{
+		// TargetGO에 맞춰 ScriptUI 생성
+		const vector<CScript*>& vecScripts = m_TargetGO->GetScripts();
+		int bResize = ResizeScriptUI(vecScripts.size());
+
+		// GO가 가진 스크립트로 세팅하고 활성화
+		for (size_t i = 0; i < vecScripts.size(); ++i)
+		{
+			m_vecScriptUI[i]->SetScript(vecScripts[i]);
+			m_vecScriptUI[i]->SetActive(true);
+		}
+	}
+}
+
+bool Inspector::ResizeScriptUI(int _Size)
+{
+	// 타겟의 Script 개수가 현재 Inspector가 가진 Script 개수보다 많을 때,
+	// Inspector의 ScriptUI를 더 늘려줘야 함.
+
+	if (_Size > m_vecScriptUI.size())
+	{
+		int AddSize = _Size - m_vecScriptUI.size();
+
+		for (int i = 0; i < AddSize; ++i)
+		{
+			ScriptUI* pScriptUI = new ScriptUI;
+			pScriptUI->SetActive(false);
+			AddChildUI(pScriptUI);
+			m_vecScriptUI.push_back(pScriptUI);
+		}
+
+		// Size 변경이 있었음.
+		return true;
+	}
+	else
+	{
+		// Size 변경이 없음.
+		return false;
 	}
 }
 
