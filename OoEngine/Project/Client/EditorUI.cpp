@@ -3,6 +3,7 @@
 
 #include "ComponentUI.h"
 #include "AssetUI.h"
+#include "ScriptUI.h"
 
 EditorUI::EditorUI(const string& _Title, const string& _ID)
 	: m_Title(_Title)
@@ -81,7 +82,8 @@ void EditorUI::tick()
 
 		// 만약 this가 ComponentUI로 캐스팅이 된다면 Component 관련 UI이기 때문에 
 		// BeginChild로 열 게 아니라 토글로 켜줘야 함.
-		if (nullptr != dynamic_cast<const ComponentUI*>(this) || nullptr != dynamic_cast<const AssetUI*>(this))
+		// AssetUI, ScriptUI 도!
+		if (nullptr != dynamic_cast<const ComponentUI*>(this) || nullptr != dynamic_cast<const AssetUI*>(this) || nullptr != dynamic_cast<const ScriptUI*>(this))
 		{
 			if(ImGui::CollapsingHeader(fullTitle.c_str(), ImGuiTreeNodeFlags_DefaultOpen))
 			//if(ImGui::CollapsingHeader(fullTitle.c_str()))

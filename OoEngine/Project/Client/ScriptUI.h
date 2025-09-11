@@ -10,7 +10,7 @@ private:
     CScript* m_TargetScript;
 
 public:
-    void SetScript(CScript* _Script) { m_TargetScript = _Script; }
+    void SetScript(CScript* _Script);
 
 public:
     void render_tick() override;
