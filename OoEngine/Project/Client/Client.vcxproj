@@ -167,6 +167,7 @@
     <ClInclude Include="CTestLevel.h" />
     <ClInclude Include="EditorUI.h" />
     <ClInclude Include="framework.h" />
+    <ClInclude Include="FSMUI.h" />
     <ClInclude Include="GraphicsShaderUI.h" />
     <ClInclude Include="ImGui\imconfig.h" />
     <ClInclude Include="ImGui\imgui.h" />
@@ -192,6 +193,7 @@
     <ClInclude Include="Resource.h" />
     <ClInclude Include="ScriptUI.h" />
     <ClInclude Include="SoundUI.h" />
+    <ClInclude Include="StateMachineUI.h" />
     <ClInclude Include="targetver.h" />
     <ClInclude Include="TextureUI.h" />
     <ClInclude Include="TileMapUI.h" />
@@ -212,6 +214,7 @@
     <ClCompile Include="ContentUI.cpp" />
     <ClCompile Include="CTestLevel.cpp" />
     <ClCompile Include="EditorUI.cpp" />
+    <ClCompile Include="FSMUI.cpp" />
     <ClCompile Include="GraphicsShaderUI.cpp" />
     <ClCompile Include="ImGui\imgui.cpp" />
     <ClCompile Include="ImGui\imgui_demo.cpp" />
@@ -239,6 +242,7 @@
     <ClCompile Include="PrefabUI.cpp" />
     <ClCompile Include="ScriptUI.cpp" />
     <ClCompile Include="SoundUI.cpp" />
+    <ClCompile Include="StateMachineUI.cpp" />
     <ClCompile Include="TextureUI.cpp" />
     <ClCompile Include="TileMapUI.cpp" />
     <ClCompile Include="TransformUI.cpp" />

@@ -15,6 +15,7 @@
 #include "TileMapUI.h"
 #include "ParticleSystemUI.h"
 #include "ScriptUI.h"
+#include "StateMachineUI.h"
 
 #include "MeshUI.h"
 #include "MeshDataUI.h"
@@ -24,7 +25,7 @@
 #include "SoundUI.h"
 #include "GraphicsShaderUI.h"
 #include "ComputerShaderUI.h"
-
+#include "FSMUI.h"
 
 Inspector::Inspector()
 	:EditorUI("Inspector", "##Inspector")
@@ -154,6 +155,7 @@ void Inspector::CreateComponentUI()
 	m_arrComUI[(UINT)COMPONENT_TYPE::MESHRENDER] = new MeshRenderUI;
 	m_arrComUI[(UINT)COMPONENT_TYPE::TILEMAP] = new TileMapUI;
 	m_arrComUI[(UINT)COMPONENT_TYPE::PARTICLESYSTEM] = new ParticleSystemUI;
+	m_arrComUI[(UINT)COMPONENT_TYPE::STATEMACHINE] = new StateMachineUI;
 
 
 	for (UINT i = 0; i < (UINT)COMPONENT_TYPE::END; ++i)
@@ -177,6 +179,7 @@ void Inspector::CreateAssetUI()
 	m_arrAssetUI[(UINT)ASSET_TYPE::SOUND] = new SoundUI;
 	m_arrAssetUI[(UINT)ASSET_TYPE::GRAPHICS_SHADER] = new GraphicsShaderUI;
 	m_arrAssetUI[(UINT)ASSET_TYPE::COMPUTE_SHADER] = new ComputerShaderUI;
+	m_arrAssetUI[(UINT)ASSET_TYPE::FSM] = new FSMUI;
 
 	for (UINT i = 0; i < (UINT)ASSET_TYPE::END; ++i)
 	{

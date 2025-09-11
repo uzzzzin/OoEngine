@@ -17,7 +17,7 @@ enum class ASSET_TYPE
 	COMPUTE_SHADER,
 	GRAPHICS_SHADER,
 	PREFAB,
-
+	FSM,
 	END,
 };
 
@@ -37,6 +37,8 @@ enum class COMPONENT_TYPE
 	LIGHT3D,	// 3차원 광원
 
 	CAMERA,		// 카메라 기능
+
+	STATEMACHINE, // 상태 머신
 
 	// Render Component
 	MESHRENDER,
@@ -58,7 +60,6 @@ enum class TASK_TYPE
 	SPAWN_OBJECT,		// Param1 : Layer Number, Param2 : Object Adress
 	DELETE_OBJECT,		// Param1 : Object Address
 
-
 	// 현재 : Collider2D->Deactive() --> 충돌체 비활성화 요청 TASK->WILL_DEACTIVE
 	// WILL_DEACTIVE : bWillDeactive == true --> 비활성화 될 예정입니다 (아직 활성화긴 함)
 	// DEACTIVE : ㄹㅇ 비활성화가 됩니다
@@ -71,6 +72,8 @@ enum class TASK_TYPE
 
 	// 애셋이 메모리에서 해제됨 (삭제!)
 	DELETE_ASSET,      // Param 1 : Asset Address
+
+	CHANGE_STATE,		// Param1: Parent Object, Param2: Next State
 };
 
 enum class LEVEL_STATE

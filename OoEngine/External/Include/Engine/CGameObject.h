@@ -51,6 +51,7 @@ public:
     GET_COMPONENT(Light2D, LIGHT2D);
     GET_COMPONENT(TileMap, TILEMAP);
     GET_COMPONENT(ParticleSystem, PARTICLESYSTEM);
+    GET_COMPONENT(StateMachine, STATEMACHINE);
 
     const vector<CGameObject*>& GetChildren() { return m_vecChild; }
     CGameObject* GetParent() { return m_Parent; }

@@ -3,6 +3,7 @@
   .\Project\Engine\CAnimator2D.h
   .\Project\Engine\CAsset.h
   .\Project\Engine\CAssetMgr.h
+  .\Project\Engine\CBlackboard.h
   .\Project\Engine\CCamera.h
   .\Project\Engine\CCollider2D.h
   .\Project\Engine\CCollisionMgr.h
@@ -12,6 +13,7 @@
   .\Project\Engine\CDevice.h
   .\Project\Engine\CEngine.h
   .\Project\Engine\CEntity.h
+  .\Project\Engine\CFSM.h
   .\Project\Engine\CGameObject.h
   .\Project\Engine\CGC.h
   .\Project\Engine\CGraphicsShader.h
@@ -33,6 +35,8 @@
   .\Project\Engine\CScript.h
   .\Project\Engine\CSetColorShader.h
   .\Project\Engine\CShader.h
+  .\Project\Engine\CState.h
+  .\Project\Engine\CStateMachine.h
   .\Project\Engine\CStructuredBuffer.h
   .\Project\Engine\CTaskMgr.h
   .\Project\Engine\CTexture.h
@@ -46,7 +50,7 @@
   .\Project\Engine\Ptr.h
   .\Project\Engine\singleton.h
   .\Project\Engine\struct.h
-  48개 파일이 복사되었습니다.
+  52개 파일이 복사되었습니다.
   .\Project\Engine\debug_PS.hlsl
   .\Project\Engine\debug_VS.hlsl
   .\Project\Engine\ParticleUpdate_CS.hlsl
@@ -145,6 +149,7 @@ C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.3520
               _SizeTy=unsigned __int64
           ]
   
+  CBlackboard.cpp
   CCamera.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CCamera.cpp'을(를) 컴파일하는 중)
@@ -178,6 +183,7 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(37,32): warning C
   (소스 파일 '/CEngine.cpp'을(를) 컴파일하는 중)
   
   CEntity.cpp
+  CFSM.cpp
   CGameObject.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CGameObject.cpp'을(를) 컴파일하는 중)
@@ -189,13 +195,13 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067
   
   CKeyMgr.cpp
   CLayer.cpp
+  코드를 생성하고 있습니다...
+  컴파일하고 있습니다...
   CLevel.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(37,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CLevel.cpp'을(를) 컴파일하는 중)
   
   CLevelMgr.cpp
-  코드를 생성하고 있습니다...
-  컴파일하고 있습니다...
   CLight2D.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(37,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CLight2D.cpp'을(를) 컴파일하는 중)
@@ -260,6 +266,8 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CSetColorShader.cpp(23,61): wa
   (소스 파일 '/CSetColorShader.cpp'을(를) 컴파일하는 중)
   
   CShader.cpp
+  CState.cpp
+  CStateMachine.cpp
   CStructuredBuffer.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CStructuredBuffer.cpp'을(를) 컴파일하는 중)
@@ -269,6 +277,8 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CTexture.cpp'을(를) 컴파일하는 중)
   
+  코드를 생성하고 있습니다...
+  컴파일하고 있습니다...
   CTileMap.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(37,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CTileMap.cpp'을(를) 컴파일하는 중)
@@ -309,8 +319,6 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067
   (소스 파일 '/CTransform.cpp'을(를) 컴파일하는 중)
   
   Engine.cpp
-  코드를 생성하고 있습니다...
-  컴파일하고 있습니다...
   extern.cpp
   func.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(37,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.

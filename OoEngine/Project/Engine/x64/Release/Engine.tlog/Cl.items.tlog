@@ -2,6 +2,7 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAnim.cpp;C:\Users\woo06\Deskt
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAnimator2D.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CAnimator2D.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAsset.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CAsset.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CAssetMgr.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CAssetMgr.obj
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CBlackboard.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CBlackboard.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CCamera.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CCamera.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CCollider2D.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CCollider2D.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CCollisionMgr.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CCollisionMgr.obj
@@ -11,6 +12,7 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CConstBuffer.cpp;C:\Users\woo0
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CDevice.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CEngine.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CEngine.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CEntity.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CEntity.obj
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CFSM.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CFSM.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CGameObject.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CGameObject.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CGC.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CGC.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CGraphicsShader.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CGraphicsShader.obj
@@ -31,6 +33,8 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.cpp;C:\Users\woo06\
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CScript.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CScript.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CSetColorShader.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CSetColorShader.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CShader.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CShader.obj
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CState.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CState.obj
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CStateMachine.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CStateMachine.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CStructuredBuffer.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CStructuredBuffer.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTaskMgr.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CTaskMgr.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTexture.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CTexture.obj

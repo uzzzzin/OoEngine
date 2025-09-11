@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Default">
+      <UniqueIdentifier>{848ede76-0a2a-41f0-b7d2-b2d0e301df74}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="States">
+      <UniqueIdentifier>{c4508a78-cb8b-4fba-bcab-c1d99511f39e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="StateMgr">
+      <UniqueIdentifier>{3fa89272-586b-44e5-8b7d-3938438ee6c8}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="framework.h">
+      <Filter>Default</Filter>
+    </ClInclude>
+    <ClInclude Include="pch.h">
+      <Filter>Default</Filter>
+    </ClInclude>
+    <ClInclude Include="CTestState.h" />
+    <ClInclude Include="CStateMgr.h">
+      <Filter>StateMgr</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="States.cpp">
+      <Filter>Default</Filter>
+    </ClCompile>
+    <ClCompile Include="pch.cpp">
+      <Filter>Default</Filter>
+    </ClCompile>
+    <ClCompile Include="CTestState.cpp" />
+    <ClCompile Include="CStateMgr.cpp">
+      <Filter>StateMgr</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

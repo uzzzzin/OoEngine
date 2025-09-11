@@ -155,6 +155,10 @@ void MenuUI::Item_GameObject()
                         break;
                     case COMPONENT_TYPE::LANDSCAPE:
                         break;
+                    case COMPONENT_TYPE::STATEMACHINE:
+                        pTargetGO->AddComponent(new CStateMachine);
+                        break;
+
                     }
                 }
             }

@@ -157,6 +157,12 @@
     <Filter Include="Default">
       <UniqueIdentifier>{2377bc20-4391-4a6e-ad40-18c672277ebe}</UniqueIdentifier>
     </Filter>
+    <Filter Include="08. Component\09. StateMachine">
+      <UniqueIdentifier>{65bb6035-7bf0-4604-b0f1-ccdc0b5ad332}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="06. Asset\FSM">
+      <UniqueIdentifier>{b0d2425d-93e4-4165-8b67-48895428bab9}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -309,6 +315,18 @@
     <ClInclude Include="CPrefab.h">
       <Filter>06. Asset\Prefab</Filter>
     </ClInclude>
+    <ClInclude Include="CStateMachine.h">
+      <Filter>08. Component\09. StateMachine</Filter>
+    </ClInclude>
+    <ClInclude Include="CFSM.h">
+      <Filter>06. Asset\FSM</Filter>
+    </ClInclude>
+    <ClInclude Include="CBlackboard.h">
+      <Filter>08. Component\09. StateMachine</Filter>
+    </ClInclude>
+    <ClInclude Include="CState.h">
+      <Filter>06. Asset\FSM</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Engine.cpp">
@@ -439,6 +457,18 @@
     </ClCompile>
     <ClCompile Include="CPrefab.cpp">
       <Filter>06. Asset\Prefab</Filter>
+    </ClCompile>
+    <ClCompile Include="CStateMachine.cpp">
+      <Filter>08. Component\09. StateMachine</Filter>
+    </ClCompile>
+    <ClCompile Include="CFSM.cpp">
+      <Filter>06. Asset\FSM</Filter>
+    </ClCompile>
+    <ClCompile Include="CBlackboard.cpp">
+      <Filter>08. Component\09. StateMachine</Filter>
+    </ClCompile>
+    <ClCompile Include="CState.cpp">
+      <Filter>06. Asset\FSM</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

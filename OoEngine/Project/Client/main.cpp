@@ -18,6 +18,12 @@
 #pragma comment(lib, "Scripts//Scripts.lib")
 #endif
 
+#ifdef _DEBUG
+#pragma comment(lib, "States//States_debug.lib")
+#else
+#pragma comment(lib, "States//States.lib")
+#endif
+
 #define MAX_LOADSTRING 100
 
 #include <Engine/CDevice.h>

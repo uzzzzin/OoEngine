@@ -6,6 +6,8 @@
 #include "CLevel.h"
 #include "CGameObject.h"
 #include "CCollider2D.h"
+#include "CStateMachine.h"
+#include "CState.h"
 
 CTaskMgr::CTaskMgr()
 	: m_ObjectEvent(false)
@@ -132,6 +134,15 @@ void CTaskMgr::tick()
 				CAssetMgr::GetInst()->ReleaseAsset(pAsset->GetType(), pAsset->GetKey());
 			}
 			break;
+
+			case TASK_TYPE::CHANGE_STATE:
+			{
+				CGameObject* pObj = (CGameObject*)m_vecTask[i].Param_1;
+				CState* pNextState = (CState*)m_vecTask[i].Param_2;
+				pObj->StateMachine()->GetDynamicFSM()->ChangeState_proc(pNextState);
+
+				break;
+			}
 		}
 	}
 	m_vecTask.clear();

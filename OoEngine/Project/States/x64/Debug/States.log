@@ -1,0 +1,9 @@
+﻿  .\Project\States\CStateMgr.h
+  .\Project\States\CTestState.h
+  2개 파일이 복사되었습니다.
+  pch.cpp
+  CStateMgr.cpp
+  CTestState.cpp
+  States.cpp
+  코드를 생성하고 있습니다...
+  States.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\States\States_debug.lib

@@ -17,6 +17,8 @@
 #include "CTileMap.h"
 #include "CParticleSystem.h"
 
+#include "CStateMachine.h"
+
 //#include "Skybox.h"
 //#include "Decal.h"
 //#include "Landscape.h"

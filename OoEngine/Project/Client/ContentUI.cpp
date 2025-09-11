@@ -82,6 +82,9 @@ void ContentUI::ReloadContent()
 			case ASSET_TYPE::PREFAB:
 				CAssetMgr::GetInst()->Load<CPrefab>(m_vecContentName[i], m_vecContentName[i]);
 				break;
+			case ASSET_TYPE::FSM:
+				CAssetMgr::GetInst()->Load<CFSM>(m_vecContentName[i], m_vecContentName[i]);
+				break;
 			case ASSET_TYPE::MESH:
 				CAssetMgr::GetInst()->Load<CMesh>(m_vecContentName[i], m_vecContentName[i]);
 				break;

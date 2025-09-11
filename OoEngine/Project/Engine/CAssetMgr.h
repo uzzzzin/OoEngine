@@ -73,7 +73,9 @@ ASSET_TYPE GetAssetType() // T 타입과 두번째 인자의 타입이 같다면 true 예요.
     else if constexpr (sameCheck<T, CMaterial>)
         return ASSET_TYPE::MATERIAL;
     else if constexpr (sameCheck<T, CPrefab>)
-        return ASSET_TYPE::PREFAB;
+        return ASSET_TYPE::PREFAB;    
+    else if constexpr (sameCheck<T, CFSM>)
+        return ASSET_TYPE::FSM;
     else
         return ASSET_TYPE::END;
 }
@@ -131,7 +133,11 @@ Ptr<T> CAssetMgr::Load(const wstring& _strKey, const wstring& _strRelativePath)
     wstring strFilePath = CPathMgr::GetContentPath();
     strFilePath += _strRelativePath;
 
-    pAsset = new T;
+
+    if constexpr (std::is_same_v<CFSM, T>)
+        pAsset = new CFSM(nullptr);
+    else
+        pAsset = new T;
 
     pAsset->SetKey(_strKey);
     pAsset->SetRelativePath(_strRelativePath);
