@@ -58,6 +58,21 @@ int ParamUI::Param_DragVec2(const string& _strName, Vec2* _pInOut, float _Speed)
 	return false;
 }
 
+int ParamUI::Param_DragVec3(const string& _strName, Vec3* _pInOut, float _Speed)
+{
+	ImGui::Text(_strName.c_str());
+	ImGui::SameLine(g_DescWidth);
+	ImGui::SetNextItemWidth(g_nextItemWidth);
+
+	char key[255] = {};
+	sprintf_s(key, 255, "##DragVec3_%d", g_ParamUI_ID++);
+
+	if (ImGui::DragFloat3(key, *_pInOut, _Speed))
+		return true;
+
+	return false;
+}
+
 int ParamUI::Param_DragVec4(const string& _strName, Vec4* _pInOut, float _Speed)
 {
 	ImGui::Text(_strName.c_str());

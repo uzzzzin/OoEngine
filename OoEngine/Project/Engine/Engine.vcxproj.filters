@@ -85,9 +85,6 @@
     <Filter Include="08. Component\Script">
       <UniqueIdentifier>{6b181904-3bf3-46ab-b61c-847b722712dc}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Scripts">
-      <UniqueIdentifier>{4abff54b-3199-4928-a0c1-0f869896d156}</UniqueIdentifier>
-    </Filter>
     <Filter Include="04. Manager\Asset Manager">
       <UniqueIdentifier>{20f33285-976d-4b03-ada8-898e97795eb6}</UniqueIdentifier>
     </Filter>

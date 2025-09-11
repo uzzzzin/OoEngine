@@ -4,7 +4,10 @@ class CPlayerScript :
     public CScript
 {
 private:
-    float       m_Speed;
+    float           m_Speed;
+    Vec3            m_TestParameter;
+    Ptr<CTexture>   m_TestTexture;
+
     CGameObject* target;
 
     Ptr<CPrefab>    m_ParticlePrefab;

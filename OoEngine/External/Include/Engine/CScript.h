@@ -9,16 +9,38 @@
 
 class CPrefab;
 
+enum class PROPERTY_TYPE
+{
+    INT,
+    FLOAT,
+    VEC2,
+    VEC3,
+    VEC4,
+    TEXTURE,
+};
+
+struct tScriptProperty
+{
+    PROPERTY_TYPE   Type;
+    string          Desc;
+    void*           pData; // 원본 변수의 주소
+};
+
 class CScript :
     public CComponent
 {
 private:
-    const int   m_iScriptType; // Enum값
+    const int                   m_iScriptType; // Enum값
+    vector<tScriptProperty>     m_vecProperty;
 
 public:
     UINT        GetScriptType() { return m_iScriptType; } // Enum
 
+protected:
+    void AddScriptProperty(PROPERTY_TYPE _Type, string _Desc, void* _pData) { m_vecProperty.push_back(tScriptProperty{_Type, _Desc, _pData}); }
+
 public:
+    const vector<tScriptProperty>& GetScriptProperty() { return m_vecProperty; }
     CGameObject* Instantiate(Ptr<CPrefab> _Prefab, int _LayerIdx, const Vec3& _WorldPos);
 
 public:

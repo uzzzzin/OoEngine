@@ -13,7 +13,6 @@ CPlayerScript::CPlayerScript()
 	: CScript(SCRIPT_TYPE::PLAYERSCRIPT)
 	, m_Speed(400.f)
 	, target(nullptr)
-	//, testBuffer(nullptr)
 {
 }
 
@@ -28,6 +27,11 @@ void CPlayerScript::begin()
 	// 시작 시 사용할 프리펩 지정
 	m_ParticlePrefab = CAssetMgr::GetInst()->FindAsset<CPrefab>(L"ParticlePrefab");
 	m_MissilePrefab = CAssetMgr::GetInst()->FindAsset<CPrefab>(L"MissilePrefab");
+
+	m_TestTexture = CAssetMgr::GetInst()->FindAsset<CTexture>(L"texture\\bubble.png");
+	AddScriptProperty(PROPERTY_TYPE::FLOAT, "Player Speed", &m_Speed);
+	AddScriptProperty(PROPERTY_TYPE::VEC3, "Test Parameter", &m_TestParameter);
+	AddScriptProperty(PROPERTY_TYPE::TEXTURE, "Test Texture", &m_TestTexture);
 }
 
 void CPlayerScript::tick()
