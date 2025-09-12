@@ -3,6 +3,14 @@
 class FSMUI :
     public AssetUI
 {
+private:
+	int startOffset;
+	int nextItemWidth;
+
+	string m_AddStateKey;
+	string m_ClickedKey;
+public:
+	UINT OnSelectedState(DWORD_PTR _Selected);
 public:
 	virtual void render_tick() override;
 

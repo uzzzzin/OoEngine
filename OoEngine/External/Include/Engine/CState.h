@@ -24,7 +24,7 @@ protected:
 
 public:
     UINT GetStateType() { return m_StateType; }
-    virtual void SaveToFile(FILE* _File) {} // 본인의 StateType을 명시해줘야 함
+    virtual void SaveToFile(FILE* _File) {}
     virtual void LoadFromFile(FILE* _File) {}
 
 public:
