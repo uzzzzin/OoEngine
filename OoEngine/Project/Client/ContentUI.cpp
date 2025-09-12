@@ -232,5 +232,10 @@ ASSET_TYPE ContentUI::GetAssetTypeFromExt(const path& _AssetName)
 		return ASSET_TYPE::MATERIAL;
 	}
 
+	else if (ext == L".fsm" || ext == L".FSM")
+	{
+		return ASSET_TYPE::FSM;
+	}
+
 	return ASSET_TYPE::END;
 }

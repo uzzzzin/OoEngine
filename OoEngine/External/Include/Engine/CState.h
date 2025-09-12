@@ -11,8 +11,6 @@ private:
     CFSM*       m_FSM;
     const UINT  m_StateType;
 
-    wstring     curStateName;
-
 public:
     virtual void finaltick() = 0;
     virtual void Enter() = 0;
@@ -26,7 +24,7 @@ protected:
 
 public:
     UINT GetStateType() { return m_StateType; }
-    virtual void SaveToFile(FILE* _File) {}
+    virtual void SaveToFile(FILE* _File) {} // 본인의 StateType을 명시해줘야 함
     virtual void LoadFromFile(FILE* _File) {}
 
 public:

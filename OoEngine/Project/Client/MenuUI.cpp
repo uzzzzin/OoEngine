@@ -248,6 +248,62 @@ void MenuUI::Item_Asset()
             // 비우기 (연속 생성 편의)
             //buff[0] = '\0';
         }
+
+        if (ImGui::BeginMenu(u8"FSM 생성"))
+        {
+            ImGui::Text("Name");
+            ImGui::SameLine();
+
+            ImGui::InputTextWithHint("##FSMName", u8"Name 미입력 시, FSM이 생성되지 않음.", buff, IM_ARRAYSIZE(buff));
+            ImGui::SameLine();
+
+            if (ImGui::Button("Create"))
+            {
+                // FSM 이름 지정 후 생성
+                string name(buff);
+                if ("" != name)
+                {
+                    wstring strFSMKey = L"FSM\\" + ToWString(name) + L".fsm";
+                    wstring strFilePath = CPathMgr::GetContentPath();
+                    Ptr <CFSM> pFSM = new CFSM(nullptr, false);
+
+                    if (nullptr != CAssetMgr::GetInst()->FindAsset<CFSM>(strFSMKey))
+                    {
+                        int value = MessageBoxA(nullptr, "해당 FSM이 이미 존재합니다. \n덮어쓰시겠습니까?", "FSM Already Exist!", MB_YESNO);
+                        if (value == IDYES)
+                        {
+                            pFSM->SetName(strFSMKey);
+                            CAssetMgr::GetInst()->AddAsset<CFSM>(strFSMKey, pFSM);
+
+                            strFilePath += strFSMKey;
+                            pFSM->Save(strFilePath);
+
+                            Inspector* pInspector = CImGuiMgr::GetInst()->FindEditorUI<Inspector>("Inspector");
+                            pInspector->SetTargetAsset(pFSM.Get());
+                        }
+                    }
+                    else
+                    {
+                        pFSM->SetName(strFSMKey);
+                        CAssetMgr::GetInst()->AddAsset<CFSM>(strFSMKey, pFSM);
+
+                        strFilePath += strFSMKey;
+                        pFSM->Save(strFilePath);
+
+                        Inspector* pInspector = CImGuiMgr::GetInst()->FindEditorUI<Inspector>("Inspector");
+                        pInspector->SetTargetAsset(pFSM.Get());
+                    }
+                }
+
+                // 비우기 (연속 생성 편의)
+                buff[0] = '\0';
+
+                // FSM Assets 변경이 있었으니 ContentUI 갱신
+                ContentUI* pContent = CImGuiMgr::GetInst()->FindEditorUI<ContentUI>("Content");
+                pContent->UpdateContent();
+            }
+            ImGui::EndMenu();
+        }
         ImGui::EndMenu();
     }
 }

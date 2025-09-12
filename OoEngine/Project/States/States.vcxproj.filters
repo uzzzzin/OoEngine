@@ -18,9 +18,11 @@
     <ClInclude Include="pch.h">
       <Filter>Default</Filter>
     </ClInclude>
-    <ClInclude Include="CTestState.h" />
     <ClInclude Include="CStateMgr.h">
       <Filter>StateMgr</Filter>
+    </ClInclude>
+    <ClInclude Include="CTestState.h">
+      <Filter>States</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -30,9 +32,11 @@
     <ClCompile Include="pch.cpp">
       <Filter>Default</Filter>
     </ClCompile>
-    <ClCompile Include="CTestState.cpp" />
     <ClCompile Include="CStateMgr.cpp">
       <Filter>StateMgr</Filter>
+    </ClCompile>
+    <ClCompile Include="CTestState.cpp">
+      <Filter>States</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

@@ -1,6 +1,8 @@
 #include "pch.h"
 #include "CFSM.h"
 
+#include <States/CStateMgr.h>
+
 #include "CTaskMgr.h"
 #include "CStateMachine.h"
 
@@ -12,7 +14,7 @@ CFSM::CFSM(CFSM* _Origin, bool _bEngine)
 	, m_CurState(nullptr)
 {
 	// case: original FSM
-	if (!m_Master)
+	if (nullptr == m_Master)
 		m_Blackboard = new CBlackboard();
 	else
 		m_Blackboard = _Origin->m_Blackboard;
@@ -112,14 +114,81 @@ void CFSM::ChangeState_proc(CState* _pNextState)
 }
 
 
-int CFSM::Save(const wstring& _strRelativePath)
+int CFSM::Save(const wstring& _strFilePath)
 {
-	//TODO 채우기
-	return 0;
+	SetRelativePath(CPathMgr::GetRelativePath(_strFilePath));
+
+	// 동적재질이 아니어야 함.
+	// 엔진 애셋도 아니어야 함. --> 저장/로드 가능
+	assert(false == IsEngineAsset()); // true면 엔진 애셋, FSM Instance
+
+	FILE* pFile = nullptr;
+	_wfopen_s(&pFile, _strFilePath.c_str(), L"wb");
+
+	// State의 개수 저장
+	size_t StateCount = m_mapState.size();
+	fwrite(&StateCount, sizeof(size_t), 1, pFile);
+
+	// State
+	map<wstring, CState*>::iterator iter = m_mapState.begin();
+
+	for (; iter != m_mapState.end(); ++iter)
+	{
+		// State Key 저장
+		SaveWString(iter->first, pFile);
+
+		//// State Name 저장
+		////wstring StrName = CStateMgr::GetStateName(iter->second);
+		//wstring StrName = 
+		//SaveWString(StrName, pFile);
+
+		// State Type 저장
+		UINT StateType = iter->second->GetStateType();
+		fwrite(&StateType, sizeof(UINT), 1, pFile);
+		
+		// State 저장
+		iter->second->SaveToFile(pFile);
+	}
+
+	fclose(pFile);
+	return S_OK;
 }
 
 int CFSM::Load(const wstring& _strFilePath)
 {
-	//TODO 채우기
-	return 0;
+	// 동적 재질이 아니어야 함. 엔진 애셋도 아니어야 함.
+	assert(false == IsEngineAsset()); // true면 엔진 애셋, FSM Instance
+
+	FILE* pFile = nullptr;
+	_wfopen_s(&pFile, _strFilePath.c_str(), L"rb");
+
+	if (nullptr == pFile)
+		return E_FAIL;
+
+	// State 개수 로드
+	size_t StateCount = 0;
+	fread(&StateCount, sizeof(size_t), 1, pFile);
+
+	// State
+	for (size_t i = 0; i < StateCount; ++i)
+	{
+		// State Key 로드
+		wstring StateKey;
+		LoadWString(StateKey, pFile);
+
+		// State Type 로드
+		UINT stateType;
+		fread(&stateType, sizeof(size_t), 1, pFile);
+
+		// State 생성
+		CState* pState = CStateMgr::GetState(stateType);
+		//CState* pState = new CState(stateType);
+		pState->LoadFromFile(pFile);
+
+		pState->m_FSM = this;
+		m_mapState.insert(make_pair(StateKey, pState));
+	}
+
+	fclose(pFile);
+	return S_OK;
 }

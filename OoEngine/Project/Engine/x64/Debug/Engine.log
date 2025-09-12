@@ -71,37 +71,6 @@
   .\Project\Engine\registerBinding.hlsli
   .\Project\Engine\struct.hlsli
   4개 파일이 복사되었습니다.
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\debug_PS.cso
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\debug_VS.cso
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\ParticleUpdate_CS.hlsl(22,9-41): warning X3203: signed/unsigned mismatch, unsigned assumed
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\ParticleUpdate_CS.hlsl(92,21-53): warning X3206: implicit truncation of vector type
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\ParticleUpdate_CS.hlsl(117,21-160): warning X3206: implicit truncation of vector type
-  
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\ParticleUpdate_CS.cso
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\particle_.hlsli(1,9-12): warning X3568: 'once' : unknown pragma ignored
-  
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\particle_GS.cso
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\particle_.hlsli(1,9-12): warning X3568: 'once' : unknown pragma ignored
-  
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\particle_PS.cso
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\particle_.hlsli(1,9-12): warning X3568: 'once' : unknown pragma ignored
-  
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\particle_VS.cso
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\PP_Distortion_PS.hlsl(33,13-56): warning X3206: implicit truncation of vector type
-  
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\PP_Distortion_PS.cso
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\PP_Distortion_VS.cso
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\std2d_AlphaBlend_PS.cso
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\std2d_PS.cso
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\std2d_VS.hlsl(30,5-64): warning X3206: implicit truncation of vector type
-  
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\std2d_VS.cso
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\SetColor_CS.cso
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\TileMap_PS.hlsl(65,22-44): warning X3556: integer divides may be much slower, try using uints if possible.
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\TileMap_PS.hlsl(66,25-47): warning X3556: integer modulus may be much slower, try using uints if possible.
-  
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\TileMap_PS.cso
-  compilation object save succeeded; see C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\TileMap_VS.cso
   pch.cpp
   CAnim.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.

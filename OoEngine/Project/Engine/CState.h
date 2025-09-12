@@ -11,8 +11,6 @@ private:
     CFSM*       m_FSM;
     const UINT  m_StateType;
 
-    wstring     curStateName;
-
 public:
     virtual void finaltick() = 0;
     virtual void Enter() = 0;
