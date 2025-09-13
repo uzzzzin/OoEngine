@@ -119,14 +119,17 @@
     <Filter Include="02. UI %28Editor%29\01. Inspector\02. AssetUI\09. FSMUI">
       <UniqueIdentifier>{36b1c860-323d-4726-8be7-8e322b9b96ed}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02. UI %28Editor%29\01. Inspector\01. ComponentUI\10. ScriptUI">
-      <UniqueIdentifier>{9e47a160-052d-4525-be3f-c1f67166b07d}</UniqueIdentifier>
-    </Filter>
     <Filter Include="02. UI %28Editor%29\01. Inspector\01. ComponentUI\09. StateMachineUI">
       <UniqueIdentifier>{82c47b84-b363-42ed-a847-fe23c10c6f40}</UniqueIdentifier>
     </Filter>
     <Filter Include="01. Manager\04. LevelSaveLoad">
       <UniqueIdentifier>{028fe823-3080-4fce-a76c-957a3b32b1ff}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. UI %28Editor%29\01. Inspector\01. ComponentUI\11. ScriptUI">
+      <UniqueIdentifier>{9e47a160-052d-4525-be3f-c1f67166b07d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. UI %28Editor%29\01. Inspector\01. ComponentUI\10. MovementUI">
+      <UniqueIdentifier>{b79ce7da-2213-4779-85b9-dde0bd4a007d}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -263,13 +266,16 @@
       <Filter>02. UI %28Editor%29\06. MenuUI</Filter>
     </ClInclude>
     <ClInclude Include="ScriptUI.h">
-      <Filter>02. UI %28Editor%29\01. Inspector\01. ComponentUI\10. ScriptUI</Filter>
+      <Filter>02. UI %28Editor%29\01. Inspector\01. ComponentUI\11. ScriptUI</Filter>
     </ClInclude>
     <ClInclude Include="FSMUI.h">
       <Filter>02. UI %28Editor%29\01. Inspector\02. AssetUI\09. FSMUI</Filter>
     </ClInclude>
     <ClInclude Include="StateMachineUI.h">
       <Filter>02. UI %28Editor%29\01. Inspector\01. ComponentUI\09. StateMachineUI</Filter>
+    </ClInclude>
+    <ClInclude Include="MovementUI.h">
+      <Filter>02. UI %28Editor%29\01. Inspector\01. ComponentUI\10. MovementUI</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -405,13 +411,16 @@
       <Filter>02. UI %28Editor%29\06. MenuUI</Filter>
     </ClCompile>
     <ClCompile Include="ScriptUI.cpp">
-      <Filter>02. UI %28Editor%29\01. Inspector\01. ComponentUI\10. ScriptUI</Filter>
+      <Filter>02. UI %28Editor%29\01. Inspector\01. ComponentUI\11. ScriptUI</Filter>
     </ClCompile>
     <ClCompile Include="FSMUI.cpp">
       <Filter>02. UI %28Editor%29\01. Inspector\02. AssetUI\09. FSMUI</Filter>
     </ClCompile>
     <ClCompile Include="StateMachineUI.cpp">
       <Filter>02. UI %28Editor%29\01. Inspector\01. ComponentUI\09. StateMachineUI</Filter>
+    </ClCompile>
+    <ClCompile Include="MovementUI.cpp">
+      <Filter>02. UI %28Editor%29\01. Inspector\01. ComponentUI\10. MovementUI</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

@@ -41,11 +41,12 @@ public:
     void SetMaxSpeed_InAir(float _Speed) { m_fMaxSpeed_InAir = _Speed; }
     void SetFrictionScale(float _F) { m_fFrictionScale = _F; }
     void SetGround(bool _Ground) { if (_Ground) { m_vVelocity.y = 0.f; } m_bGround = _Ground; }
-    void UseGravity(bool _Use) { m_bUseGravity = _Use; }
+    void SetUseGravity(bool _Use) { m_bUseGravity = _Use; }
     Vec3 MakeMoveToForce() { return m_vAccel * m_fMass; }
 
     Vec3 GetForce() { return m_vForce; }
     Vec3 GetVelocity() { return m_vVelocity; }
+    Vec3 GetAccel() { return m_vAccel; }
     Vec3 GetGravityDir() { return m_vGravityDir; }
     float GetGravityAccel() { return m_vGravityAccel; }
     float GetMass() { return m_fMass; }

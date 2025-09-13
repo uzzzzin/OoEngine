@@ -72,5 +72,8 @@
   .\Project\Engine\registerBinding.hlsli
   .\Project\Engine\struct.hlsli
   4개 파일이 복사되었습니다.
-  extern.cpp
+  CMovement.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CMovement.cpp(138,14): warning C4244: '=': 'float'에서 'MovementDir'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CMovement.cpp'을(를) 컴파일하는 중)
+  
   Engine.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\Engine_debug.lib

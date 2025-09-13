@@ -105,6 +105,7 @@ void CTestLevel::CreateTestLevel()
 	pObj->AddComponent(new CAnimator2D);
 	pObj->AddComponent(new CPlayerScript);
 	pObj->AddComponent(new CStateMachine);
+	pObj->AddComponent(new CMovement);
 
 	pObj->Transform()->SetRelativePos(Vec3(0.f, 0.f, 500.f));
 	pObj->Transform()->SetRelativeScale(Vec3(100.f, 100.f, 1.f));
@@ -123,6 +124,7 @@ void CTestLevel::CreateTestLevel()
 
 	pObj->StateMachine()->SetFSM(CAssetMgr::GetInst()->Load<CFSM>(L"fsm\\test.fsm", L"fsm\\test.fsm"));
 
+	pObj->Movement()->SetUseGravity(false);
 	//pLevel->AddObject(pObj, L"Player", false);
 
 	//! Clone Test - GameObject 외 여러 다수 컴포넌트

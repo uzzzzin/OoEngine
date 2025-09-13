@@ -16,6 +16,7 @@
 #include "ParticleSystemUI.h"
 #include "ScriptUI.h"
 #include "StateMachineUI.h"
+#include "MovementUI.h"
 
 #include "MeshUI.h"
 #include "MeshDataUI.h"
@@ -156,6 +157,7 @@ void Inspector::CreateComponentUI()
 	m_arrComUI[(UINT)COMPONENT_TYPE::TILEMAP] = new TileMapUI;
 	m_arrComUI[(UINT)COMPONENT_TYPE::PARTICLESYSTEM] = new ParticleSystemUI;
 	m_arrComUI[(UINT)COMPONENT_TYPE::STATEMACHINE] = new StateMachineUI;
+	m_arrComUI[(UINT)COMPONENT_TYPE::MOVEMENT] = new MovementUI;
 
 
 	for (UINT i = 0; i < (UINT)COMPONENT_TYPE::END; ++i)

@@ -6,9 +6,9 @@
 
 CMovement::CMovement()
 	: CComponent(COMPONENT_TYPE::MOVEMENT)
+	, m_fMass(1.f)
 	, m_vGravityDir(Vec3(0.f, -1.f, 0.f))
 	, m_vGravityAccel(981.f)
-	, m_fMass(1.f)
 	, m_fInitSpeed(0.f)
 	, m_fMaxSpeed_Ground(100.f)
 	, m_fMaxSpeed_InAir(1000.f)
@@ -87,7 +87,7 @@ void CMovement::finaltick()
 	}
 
 	// ------------------------------
-	//! 2. 마찰력 계산
+	//! 2. 마찰력 계산 (X축)
 	// ------------------------------
 	// 물체에 적용되고 있는 힘이 없고,
 	// 땅 위에 있는 상태,
