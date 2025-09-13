@@ -39,6 +39,8 @@ enum class COMPONENT_TYPE
 	CAMERA,		// 카메라 기능
 
 	STATEMACHINE, // 상태 머신
+	
+	MOVEMENT,	// 2D 움직임
 
 	// Render Component
 	MESHRENDER,

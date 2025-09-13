@@ -83,6 +83,10 @@ void CTransform::finaltick()
 			m_arrWorldDir[i] = m_arrRelativeDir[i]; // 구해둔 Relative Dir이 World Dir
 		}
 	}
+
+	// PrevPos 저장
+	m_vPrevWorldPos = m_vCurWorldPos;
+	m_vCurWorldPos = GetWorldPos();
 }
 
 Vec3 CTransform::GetWorldScale()

@@ -158,7 +158,9 @@ void MenuUI::Item_GameObject()
                     case COMPONENT_TYPE::STATEMACHINE:
                         pTargetGO->AddComponent(new CStateMachine);
                         break;
-
+                    case COMPONENT_TYPE::MOVEMENT:
+                        pTargetGO->AddComponent(new CMovement);
+                        break;
                     }
                 }
             }

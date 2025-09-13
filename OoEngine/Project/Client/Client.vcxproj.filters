@@ -125,6 +125,9 @@
     <Filter Include="02. UI %28Editor%29\01. Inspector\01. ComponentUI\09. StateMachineUI">
       <UniqueIdentifier>{82c47b84-b363-42ed-a847-fe23c10c6f40}</UniqueIdentifier>
     </Filter>
+    <Filter Include="01. Manager\04. LevelSaveLoad">
+      <UniqueIdentifier>{028fe823-3080-4fce-a76c-957a3b32b1ff}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Resource.h">

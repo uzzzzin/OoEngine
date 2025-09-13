@@ -154,7 +154,9 @@ call CodeGen_State.exe</Command>
     </Link>
     <PreBuildEvent>
       <Command>cd $(SolutionDir)
-call StatesCopy.bat</Command>
+call StatesCopy.bat
+cd $(SolutionDir)CodeGen_State\
+call CodeGen_State.exe</Command>
     </PreBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>

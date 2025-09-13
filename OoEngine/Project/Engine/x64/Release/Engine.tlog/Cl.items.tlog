@@ -24,6 +24,7 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CLight2D.cpp;C:\Users\woo06\De
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CMaterial.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CMaterial.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CMesh.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CMesh.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CMeshRender.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CMeshRender.obj
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CMovement.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CMovement.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CParticleSystem.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CParticleSystem.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CParticleUpdateShader.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CParticleUpdateShader.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CPathMgr.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CPathMgr.obj

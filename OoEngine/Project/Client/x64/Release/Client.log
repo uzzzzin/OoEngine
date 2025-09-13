@@ -4,15 +4,6 @@
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\AssetUI.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/AssetUI.cpp'을(를) 컴파일하는 중)
   
-  CameraUI.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CRenderMgr.h(37,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
-  (소스 파일 '/CameraUI.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\CameraUI.cpp(132,32): warning C4477: 'sprintf_s' : 서식 문자열 '%d'에 'int' 형식의 인수가 필요하지만 variadic 인수 1의 형식이 'size_t'입니다.
-  (소스 파일 '/CameraUI.cpp'을(를) 컴파일하는 중)
-      C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\CameraUI.cpp(132,32):
-      서식 문자열에서 '%zd'을(를) 사용하는 것이 좋습니다.
-  
   CEditorCameraScript.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CEditorCameraScript.cpp'을(를) 컴파일하는 중)
@@ -31,6 +22,19 @@ C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CParticleSystem.h(4,1
   CImGuiMgr.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CImGuiMgr.cpp'을(를) 컴파일하는 중)
+  
+  CTestLevel.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
+  (소스 파일 '/CTestLevel.cpp'을(를) 컴파일하는 중)
+  
+  CameraUI.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CRenderMgr.h(37,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CameraUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\CameraUI.cpp(132,32): warning C4477: 'sprintf_s' : 서식 문자열 '%d'에 'int' 형식의 인수가 필요하지만 variadic 인수 1의 형식이 'size_t'입니다.
+  (소스 파일 '/CameraUI.cpp'을(를) 컴파일하는 중)
+      C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\CameraUI.cpp(132,32):
+      서식 문자열에서 '%zd'을(를) 사용하는 것이 좋습니다.
   
   Collider2DUI.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\Collider2DUI.cpp(38,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
@@ -60,16 +64,18 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\ComputerShaderUI.cpp(25,26): w
   (소스 파일 '/ComputerShaderUI.cpp'을(를) 컴파일하는 중)
   
   ContentUI.cpp
-  CTestLevel.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
-  (소스 파일 '/CTestLevel.cpp'을(를) 컴파일하는 중)
-  
   EditorUI.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\AssetUI.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/EditorUI.cpp'을(를) 컴파일하는 중)
   
   FSMUI.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\AssetUI.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
+  (소스 파일 '/FSMUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\FSMUI.cpp(26,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/FSMUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\FSMUI.cpp(27,26): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/FSMUI.cpp'을(를) 컴파일하는 중)
   
   GraphicsShaderUI.cpp
@@ -105,10 +111,6 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\Inspector.cpp(96,15): warning 
   
   Light2DUI.cpp
   ListUI.cpp
-  main.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
-  (소스 파일 '/main.cpp'을(를) 컴파일하는 중)
-  
   MaterialUI.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\AssetUI.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/MaterialUI.cpp'을(를) 컴파일하는 중)
@@ -265,6 +267,18 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\AssetUI.h(4,10): warning C4067
   (소스 파일 '/SoundUI.cpp'을(를) 컴파일하는 중)
   
   StateMachineUI.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\StateMachineUI.cpp(22,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/StateMachineUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\StateMachineUI.cpp(23,26): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/StateMachineUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\StateMachineUI.cpp(57,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/StateMachineUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\StateMachineUI.cpp(58,26): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/StateMachineUI.cpp'을(를) 컴파일하는 중)
+  
   TextureUI.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\AssetUI.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/TextureUI.cpp'을(를) 컴파일하는 중)
@@ -288,7 +302,6 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TextureUI.cpp(37,29): warning 
   (소스 파일 '/TextureUI.cpp'을(를) 컴파일하는 중)
   
   TileMapUI.cpp
-  컴파일하고 있습니다...
   TransformUI.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TransformUI.cpp(20,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/TransformUI.cpp'을(를) 컴파일하는 중)
@@ -305,11 +318,16 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TransformUI.cpp(40,18): warnin
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TransformUI.cpp(52,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/TransformUI.cpp'을(를) 컴파일하는 중)
   
+  컴파일하고 있습니다...
   TreeUI.cpp
+  main.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
+  (소스 파일 '/main.cpp'을(를) 컴파일하는 중)
+  
   코드를 생성하고 있습니다.
-  301 of 6502 functions ( 4.6%) were compiled, the rest were copied from previous compilation.
-    167 functions were new in current compilation
-    625 functions had inline decision re-evaluated but remain unchanged
+  115 of 6621 functions ( 1.7%) were compiled, the rest were copied from previous compilation.
+    16 functions were new in current compilation
+    228 functions had inline decision re-evaluated but remain unchanged
   코드를 생성했습니다.
   Client.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\OutputFile\bin\Client.exe
   'pwsh.exe'은(는) 내부 또는 외부 명령, 실행할 수 있는 프로그램, 또는

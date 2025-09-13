@@ -163,6 +163,9 @@
     <Filter Include="06. Asset\FSM">
       <UniqueIdentifier>{b0d2425d-93e4-4165-8b67-48895428bab9}</UniqueIdentifier>
     </Filter>
+    <Filter Include="08. Component\10. Movement">
+      <UniqueIdentifier>{a38d3963-cf00-4f29-a942-276ad200a5ac}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -327,6 +330,9 @@
     <ClInclude Include="CState.h">
       <Filter>06. Asset\FSM</Filter>
     </ClInclude>
+    <ClInclude Include="CMovement.h">
+      <Filter>08. Component\10. Movement</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Engine.cpp">
@@ -469,6 +475,9 @@
     </ClCompile>
     <ClCompile Include="CState.cpp">
       <Filter>06. Asset\FSM</Filter>
+    </ClCompile>
+    <ClCompile Include="CMovement.cpp">
+      <Filter>08. Component\10. Movement</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -1,13 +1,11 @@
-c:\users\woo06\desktop\oo\ooengine\project\engine\x64\release\engine.pch
 c:\users\woo06\desktop\oo\ooengine\external\library\engine\engine.pdb
-c:\users\woo06\desktop\oo\ooengine\project\engine\x64\release\pch.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\release\clevelmgr.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\release\clevel.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\release\clayer.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\release\ckeymgr.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\release\cgraphicsshader.obj
-c:\users\woo06\desktop\oo\ooengine\project\engine\x64\release\cgc.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\release\cgameobject.obj
+c:\users\woo06\desktop\oo\ooengine\project\engine\x64\release\cgc.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\release\centity.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\release\cengine.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\release\cdevice.obj
@@ -43,6 +41,11 @@ c:\users\woo06\desktop\oo\ooengine\project\engine\x64\release\cmaterial.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\release\clight2d.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\release\func.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\release\extern.obj
+c:\users\woo06\desktop\oo\ooengine\project\engine\x64\release\engine.pch
+c:\users\woo06\desktop\oo\ooengine\project\engine\x64\release\pch.obj
+c:\users\woo06\desktop\oo\ooengine\project\engine\x64\release\cblackboard.obj
+c:\users\woo06\desktop\oo\ooengine\project\engine\x64\release\cstatemachine.obj
+c:\users\woo06\desktop\oo\ooengine\project\engine\x64\release\cstate.obj
 c:\users\woo06\desktop\oo\ooengine\external\library\engine\debug_ps.cso
 c:\users\woo06\desktop\oo\ooengine\external\library\engine\debug_vs.cso
 c:\users\woo06\desktop\oo\ooengine\external\library\engine\particleupdate_cs.cso

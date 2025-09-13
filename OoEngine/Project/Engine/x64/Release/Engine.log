@@ -25,6 +25,7 @@
   .\Project\Engine\CMaterial.h
   .\Project\Engine\CMesh.h
   .\Project\Engine\CMeshRender.h
+  .\Project\Engine\CMovement.h
   .\Project\Engine\components.h
   .\Project\Engine\CParticleSystem.h
   .\Project\Engine\CParticleUpdateShader.h
@@ -50,7 +51,7 @@
   .\Project\Engine\Ptr.h
   .\Project\Engine\singleton.h
   .\Project\Engine\struct.h
-  52개 파일이 복사되었습니다.
+  53개 파일이 복사되었습니다.
   .\Project\Engine\debug_PS.hlsl
   .\Project\Engine\debug_VS.hlsl
   .\Project\Engine\ParticleUpdate_CS.hlsl
@@ -186,6 +187,10 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(37,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CMeshRender.cpp'을(를) 컴파일하는 중)
   
+  CMovement.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CMovement.cpp(138,14): warning C4244: '=': 'float'에서 'MovementDir'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CMovement.cpp'을(를) 컴파일하는 중)
+  
   CParticleSystem.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CParticleSystem.cpp'을(를) 컴파일하는 중)
@@ -241,11 +246,11 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067
   (소스 파일 '/CStructuredBuffer.cpp'을(를) 컴파일하는 중)
   
   CTaskMgr.cpp
+  컴파일하고 있습니다...
   CTexture.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CTexture.cpp'을(를) 컴파일하는 중)
   
-  컴파일하고 있습니다...
   CTileMap.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(37,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CTileMap.cpp'을(를) 컴파일하는 중)

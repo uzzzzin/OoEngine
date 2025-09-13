@@ -15,6 +15,9 @@ private:
     Matrix  m_matWorld;
     bool    m_bAbsolute; // 절대적인 scale 인지 (this GO가 부모 GO의 스케일(scale) 영향을 받으면 false)
 
+    Vec3    m_vPrevWorldPos;
+    Vec3    m_vCurWorldPos;
+
 public:
     virtual void UpdateData() override;
     virtual void finaltick() override;
@@ -30,6 +33,8 @@ public:
     Vec3 GetWorldScale();
     Vec3 GetWorldRot();
     bool IsAbsolute() { return m_bAbsolute; }
+    Vec3 GetPrevWorldPos() { return m_vPrevWorldPos; }
+    Vec3 GetCurWorldPos() { return m_vCurWorldPos; }
 
     void SetRelativePos(Vec3 _Pos) { m_vRelativePos = _Pos; }
     void SetRelativeScale(Vec3 _Scale) { m_vRelativeScale = _Scale; }

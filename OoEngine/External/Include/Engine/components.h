@@ -19,6 +19,8 @@
 
 #include "CStateMachine.h"
 
+#include "CMovement.h"
+
 //#include "Skybox.h"
 //#include "Decal.h"
 //#include "Landscape.h"
