@@ -28,14 +28,34 @@ void CPlayerScript::begin()
 	m_ParticlePrefab = CAssetMgr::GetInst()->FindAsset<CPrefab>(L"ParticlePrefab");
 	m_MissilePrefab = CAssetMgr::GetInst()->FindAsset<CPrefab>(L"MissilePrefab");
 
+	// (UI) Script Property ÁöÁ¤
 	m_TestTexture = CAssetMgr::GetInst()->FindAsset<CTexture>(L"texture\\bubble.png");
 	AddScriptProperty(PROPERTY_TYPE::FLOAT, "Player Speed", &m_Speed);
 	AddScriptProperty(PROPERTY_TYPE::VEC3, "Test Parameter", &m_TestParameter);
 	AddScriptProperty(PROPERTY_TYPE::TEXTURE, "Test Texture", &m_TestTexture);
+
+	if (nullptr != StateMachine()->GetFSM())
+	{
+		StateMachine()->GetDynamicFSM()->ChangeState(L"test0");
+	}
 }
 
 void CPlayerScript::tick()
 {
+	// ChangeState Test
+	if (KEY_RELEASED(KEY::T))
+	{
+		if (L"test0" == StateMachine()->GetDynamicFSM()->GetCurStateKey())
+		{
+			StateMachine()->GetDynamicFSM()->ChangeState(L"test1");
+		}
+
+		if (L"test1" == StateMachine()->GetDynamicFSM()->GetCurStateKey())
+		{
+			StateMachine()->GetDynamicFSM()->ChangeState(L"test0");
+		}
+	}
+
 	if (KEY_TAP(KEY::Q))
 	{
 		GetRenderComponent()->GetDynamicMaterial()->SetScalarParam(SCALAR_PARAM::INT_0, 1);
