@@ -24,6 +24,9 @@
     <ClInclude Include="CTestState.h">
       <Filter>States</Filter>
     </ClInclude>
+    <ClInclude Include="CTestNextState.h">
+      <Filter>States</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="States.cpp">
@@ -36,6 +39,9 @@
       <Filter>StateMgr</Filter>
     </ClCompile>
     <ClCompile Include="CTestState.cpp">
+      <Filter>States</Filter>
+    </ClCompile>
+    <ClCompile Include="CTestNextState.cpp">
       <Filter>States</Filter>
     </ClCompile>
   </ItemGroup>

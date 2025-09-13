@@ -21,6 +21,8 @@ public:
     CStateMachine* GetStateMachine() { return m_StateMachine; }
     void SetState(const wstring& _strState) { m_CurState = FindState(_strState); }
     void SetStateMachine(CStateMachine* _SM) { if (m_Master) { m_StateMachine = _SM; } }
+    CState* GetCurState() { return m_CurState; }
+    wstring GetCurStateKey();
 
 public:
     CState* FindState(const wstring& _StateName);

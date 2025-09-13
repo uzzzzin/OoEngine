@@ -66,6 +66,16 @@ void CFSM::DeleteState(const wstring& _StateKey)
 	m_mapState.erase(_StateKey);
 }
 
+wstring CFSM::GetCurStateKey()
+{
+	for (const auto& [key, value] : m_mapState)
+	{
+		if (value == m_CurState)
+			return key;
+	}
+	return L"";
+}
+
 CState* CFSM::FindState(const wstring& _StateName)
 {
 	map<wstring, CState*>::iterator iter = m_mapState.find(_StateName);
@@ -125,7 +135,7 @@ int CFSM::Save(const wstring& _strFilePath)
 	FILE* pFile = nullptr;
 	_wfopen_s(&pFile, _strFilePath.c_str(), L"wb");
 
-	// State의 개수 저장
+	// 1. State의 개수 저장
 	size_t StateCount = m_mapState.size();
 	fwrite(&StateCount, sizeof(size_t), 1, pFile);
 
@@ -134,19 +144,18 @@ int CFSM::Save(const wstring& _strFilePath)
 
 	for (; iter != m_mapState.end(); ++iter)
 	{
-		// State Key 저장
+		// 2. State Key 저장
 		SaveWString(iter->first, pFile);
 
-		//// State Name 저장
-		////wstring StrName = CStateMgr::GetStateName(iter->second);
-		//wstring StrName = 
-		//SaveWString(StrName, pFile);
+		// 3. State Class Name 저장
+		wstring StrClassName = CStateMgr::GetStateClassName(iter->second);
+		SaveWString(StrClassName, pFile);
 
-		// State Type 저장
-		UINT StateType = iter->second->GetStateType();
-		fwrite(&StateType, sizeof(UINT), 1, pFile);
+		// 4. State Type 저장
+		//UINT StateType = iter->second->GetStateType();
+		//fwrite(&StateType, sizeof(UINT), 1, pFile);
 		
-		// State 저장
+		// 4. State 저장
 		iter->second->SaveToFile(pFile);
 	}
 
@@ -165,24 +174,27 @@ int CFSM::Load(const wstring& _strFilePath)
 	if (nullptr == pFile)
 		return E_FAIL;
 
-	// State 개수 로드
+	// 1. State 개수 로드
 	size_t StateCount = 0;
 	fread(&StateCount, sizeof(size_t), 1, pFile);
 
 	// State
 	for (size_t i = 0; i < StateCount; ++i)
 	{
-		// State Key 로드
+		// 2. State Key 로드
 		wstring StateKey;
 		LoadWString(StateKey, pFile);
 
-		// State Type 로드
-		UINT stateType;
-		fread(&stateType, sizeof(size_t), 1, pFile);
+		// 3. State Class Name 로드
+		wstring StateClassName;
+		LoadWString(StateClassName, pFile);
 
-		// State 생성
-		CState* pState = CStateMgr::GetState(stateType);
-		//CState* pState = new CState(stateType);
+		// State Type 로드
+		//UINT stateType;
+		//fread(&stateType, sizeof(size_t), 1, pFile);
+
+		// 4. State 생성
+		CState* pState = CStateMgr::GetState(StateClassName);
 		pState->LoadFromFile(pFile);
 
 		pState->m_FSM = this;

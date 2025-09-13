@@ -1,8 +1,10 @@
 ﻿  .\Project\States\CStateMgr.h
+  .\Project\States\CTestNextState.h
   .\Project\States\CTestState.h
-  2개 파일이 복사되었습니다.
+  3개 파일이 복사되었습니다.
   pch.cpp
   CStateMgr.cpp
+  CTestNextState.cpp
   CTestState.cpp
   States.cpp
   코드를 생성하고 있습니다...

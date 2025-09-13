@@ -136,9 +136,9 @@ int main()
 
 	fwprintf_s(pFile, L"class CStateMgr\n{\n");
 	fwprintf_s(pFile, L"public:\n\tstatic void GetStateInfo(vector<wstring>& _vec);\n");
-	fwprintf_s(pFile, L"\tstatic CState * GetState(const wstring& _strStateName);\n");
+	fwprintf_s(pFile, L"\tstatic CState * GetState(const wstring& _strStateClassName);\n");
 	fwprintf_s(pFile, L"\tstatic CState * GetState(UINT _iStateType);\n");
-	fwprintf_s(pFile, L"\tstatic const wchar_t * GetStateName(CState * _pState);\n};\n");
+	fwprintf_s(pFile, L"\tstatic const wchar_t * GetStateClassName(CState * _pState);\n};\n");
 
 
 	fclose(pFile);
@@ -172,13 +172,13 @@ int main()
 
 
 	// 두번째 함수 작성
-	fwprintf_s(pFile, L"CState * CStateMgr::GetState(const wstring& _strStateName)\n{\n");
+	fwprintf_s(pFile, L"CState * CStateMgr::GetState(const wstring& _strStateClassName)\n{\n");
 
 	for (UINT i = 0; i < g_vecName.size(); ++i)
 	{
 		fwprintf_s(pFile, L"\tif (L\"");
 		fwprintf_s(pFile, g_vecName[i].c_str());
-		fwprintf_s(pFile, L"\" == _strStateName)\n");
+		fwprintf_s(pFile, L"\" == _strStateClassName)\n");
 		fwprintf_s(pFile, L"\t\treturn new ");
 		fwprintf_s(pFile, g_vecName[i].c_str());
 		fwprintf_s(pFile, L";\n");
@@ -212,7 +212,7 @@ int main()
 	fwprintf_s(pFile, L"\t}\n\treturn nullptr;\n}\n\n");
 
 	// 네번째 함수
-	fwprintf_s(pFile, L"const wchar_t * CStateMgr::GetStateName(CState * _pState)\n{\n");
+	fwprintf_s(pFile, L"const wchar_t * CStateMgr::GetStateClassName(CState * _pState)\n{\n");
 	fwprintf_s(pFile, L"\tswitch ((STATE_TYPE)_pState->GetStateType())\n\t{\n");
 	for (UINT i = 0; i < g_vecName.size(); ++i)
 	{

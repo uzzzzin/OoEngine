@@ -5,9 +5,8 @@ c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\pch.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\clayer.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\ckeymgr.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cgraphicsshader.obj
-c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cgameobject.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cgc.obj
-c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cfsm.obj
+c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cgameobject.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\centity.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cengine.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cdevice.obj
@@ -48,6 +47,7 @@ c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\engine.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\ctransform.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\ctimemgr.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\ctilemap.obj
+c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cfsm.obj
 c:\users\woo06\desktop\oo\ooengine\external\library\engine\debug_ps.cso
 c:\users\woo06\desktop\oo\ooengine\external\library\engine\debug_vs.cso
 c:\users\woo06\desktop\oo\ooengine\external\library\engine\particleupdate_cs.cso

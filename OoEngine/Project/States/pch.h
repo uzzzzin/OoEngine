@@ -18,4 +18,6 @@
 #pragma comment(lib, "Engine//Engine.lib")
 #endif
 
+#include "CStateMgr.h"
+
 #endif //PCH_H

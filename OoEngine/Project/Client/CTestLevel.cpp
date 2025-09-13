@@ -104,6 +104,7 @@ void CTestLevel::CreateTestLevel()
 	pObj->AddComponent(new CCollider2D);
 	pObj->AddComponent(new CAnimator2D);
 	pObj->AddComponent(new CPlayerScript);
+	pObj->AddComponent(new CStateMachine);
 
 	pObj->Transform()->SetRelativePos(Vec3(0.f, 0.f, 500.f));
 	pObj->Transform()->SetRelativeScale(Vec3(100.f, 100.f, 1.f));
@@ -119,6 +120,8 @@ void CTestLevel::CreateTestLevel()
 	pObj->Animator2D()->Create(L"IDLE_FRONT", pAltasTex, Vec2(120.f, 130.f), Vec2(0.f, 0.f), Vec2(0.f, 0.f), 3, 10);
 	pObj->Animator2D()->Create(L"IDlE_RIGHT", pAltasTex, Vec2(120.f, 130.f), Vec2(0.f, 390.f), Vec2(0.f, 0.f), 3, 1);
 	pObj->Animator2D()->Play(L"IDLE_FRONT", true);
+
+	pObj->StateMachine()->SetFSM(CAssetMgr::GetInst()->Load<CFSM>(L"fsm\\test.fsm", L"fsm\\test.fsm"));
 
 	//pLevel->AddObject(pObj, L"Player", false);
 

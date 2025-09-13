@@ -1,6 +1,4 @@
 #include "pch.h"
-#include "CStateMgr.h"
-
 #include "CTestState.h"
 
 CTestState::CTestState()
