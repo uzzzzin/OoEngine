@@ -97,6 +97,50 @@ int CImGuiMgr::init(HWND _hWnd)
                    FILE_NOTIFY_CHANGE_FILE_NAME | FILE_NOTIFY_CHANGE_DIR_NAME
                    | FILE_ACTION_ADDED | FILE_ACTION_REMOVED);
 
+
+    // ImGui Color 변경
+    ImVec4* colors = style.Colors;
+    ImVec4 redd = ImVec4(1.f, 0.f, 0.f, 1.f);
+   
+    // 배경
+    colors[ImGuiCol_WindowBg] = ImVec4(0.00f, 0.02f, 0.00f, 1.0f);
+    colors[ImGuiCol_PopupBg] = ImVec4(0.05f, 0.1f, 0.05f, 1.0f);
+
+    // 헤더
+    colors[ImGuiCol_Header] = ImVec4(0.15f, 0.27f, 0.15f, 1.0f);
+    colors[ImGuiCol_HeaderHovered] = ImVec4(0.35f, 0.50f, 0.35f, 1.0f);
+    colors[ImGuiCol_HeaderActive] = ImVec4(0.45f, 0.6f, 0.45f, 1.0f);
+
+    // 메뉴바
+    colors[ImGuiCol_MenuBarBg] = ImVec4(0.05f, 0.1f, 0.05f, 1.0f);//ImVec4(0.10f, 0.18f, 0.10f, 1.0f);
+
+    // 탭
+    colors[ImGuiCol_TabSelectedOverline] = ImVec4(0.35f, 0.50f, 0.35f, 1.0f);
+    colors[ImGuiCol_TabHovered] = ImVec4(0.45f, 0.60f, 0.45f, 1.0f);
+    colors[ImGuiCol_TabActive] = ImVec4(0.25f, 0.40f, 0.25f, 1.0f);
+    colors[ImGuiCol_TabUnfocusedActive] = ImVec4(0.25f, 0.40f, 0.25f, 1.0f);
+    colors[ImGuiCol_TabUnfocused] = ImVec4(0.10f, 0.18f, 0.10f, 1.0f);
+    colors[ImGuiCol_TitleBgActive] = ImVec4(0.35f, 0.50f, 0.35f, 1.0f);
+
+    // 요소 배경
+    colors[ImGuiCol_FrameBg] = ImVec4(0.08f, 0.20f, 0.08f, 1.0f);
+    colors[ImGuiCol_FrameBgHovered] = ImVec4(0.15f, 0.30f, 0.15f, 1.0f);
+    colors[ImGuiCol_FrameBgActive] = ImVec4(0.25f, 0.40f, 0.25f, 1.0f);
+
+    // 버튼류
+    colors[ImGuiCol_Button] = ImVec4(0.15f, 0.30f, 0.15f, 1.0f);
+    colors[ImGuiCol_ButtonHovered] = ImVec4(0.20f, 0.40f, 0.20f, 1.0f);
+    colors[ImGuiCol_ButtonActive] = ImVec4(0.25f, 0.40f, 0.25f, 1.0f);
+
+    // 체크박스/라디오
+    colors[ImGuiCol_CheckMark] = ImVec4(0.50f, 0.75f, 0.50f, 1.0f);
+
+    // 텍스트
+    colors[ImGuiCol_TextSelectedBg] = ImVec4(0.30f, 0.6f, 0.30f, 0.6f);
+
+    // Drag/Drop
+    colors[ImGuiCol_DragDropTarget] = ImVec4(0.75f, 0.95f, 0.75f, 1.0f);ImVec4(0.30f, 0.6f, 0.30f, 0.6f);
+
     return S_OK;
 }
 
