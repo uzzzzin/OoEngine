@@ -70,22 +70,28 @@ void CPlayerScript::tick()
 
 	if (KEY_PRESSED(KEY::UP))
 	{
-		vPos.y += DT * m_Speed;
+		//if(false == Movement()->IsGround())
+			Movement()->SetVelocity(Vec3(0.f, 200.f, 0.f));
+		//vPos.y += DT * m_Speed;
 	}
 
 	if (KEY_PRESSED(KEY::DOWN))
 	{
-		vPos.y -= DT * m_Speed;
+		//if (false == Movement()->IsGround())
+			Movement()->SetVelocity(Vec3(0.f, -200.f, 0.f));
+		//vPos.y -= DT * m_Speed;
 	}
 
 	if (KEY_PRESSED(KEY::LEFT))
 	{
-		vPos.x -= DT * m_Speed;
+		//vPos.x -= DT * m_Speed;
+		Movement()->SetVelocity(Vec3(-200.f, 0.f, 0.f));
 	}
 
 	if (KEY_PRESSED(KEY::RIGHT))
 	{
-		vPos.x += DT * m_Speed;
+		//vPos.x += DT * m_Speed;
+		Movement()->SetVelocity(Vec3(200.f, 0.f, 0.f));
 	}
 
 	if (KEY_PRESSED(KEY::X))
