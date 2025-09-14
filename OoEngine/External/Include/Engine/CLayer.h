@@ -23,6 +23,8 @@ public:
     // 해당 레이어의 GO 관리를 위해 매 finaltick마다 GO들은 레이어에 본인을 등록한다.
     void RegisterGameObject(CGameObject* _Object) { m_vecLayerGO.push_back(_Object); }
 
+    void AddObject_Load(CGameObject* _Object, bool _bMove);
+
 private:
     void AddObject(CGameObject* _Object, bool _bChildLayerMove = false);
 

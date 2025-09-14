@@ -51,6 +51,20 @@ void CLayer::finaltick()
 	}
 }
 
+void CLayer::AddObject_Load(CGameObject* _Object, bool _bMove)
+{
+	assert(!(m_iLayerNum != _Object->m_iLayerNum));
+
+	// 최상위 부모 오브젝트인 경우.
+	if (nullptr == _Object->GetParent())
+	{
+		// 최상위 부모 오브젝트는 m_vecParent 에서 가리키도록 한다.
+		m_vecParentGO.push_back(_Object);
+	}
+
+	// 자식 오브젝트는 부모 오브젝트가 관련 Load 진행
+}
+
 void CLayer::AddObject(CGameObject* _Object, bool _bChildLayerMove)
 {
 	// 최상위 부모GO인 경우 (부모GO가 없어요)
