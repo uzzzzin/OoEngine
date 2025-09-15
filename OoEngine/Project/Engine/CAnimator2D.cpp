@@ -55,14 +55,6 @@ void CAnimator2D::UpdateData()
 	m_CurAnim->UpdateData();
 }
 
-void CAnimator2D::SaveToFile(FILE* _File)
-{
-}
-
-void CAnimator2D::LoadFromFile(FILE* _File)
-{
-}
-
 void CAnimator2D::Clear()
 {
 	CAnim::Clear();
@@ -98,4 +90,58 @@ CAnim* CAnimator2D::FindAnim(const wstring& _strKey)
 		return nullptr;
 
 	return iter->second;
+}
+
+void CAnimator2D::SaveToFile(FILE* _File)
+{
+	// 1. 애니메이션 개수 저장
+	size_t AnimCount = m_mapAnim.size();
+	fwrite(&AnimCount, sizeof(size_t), 1, _File);
+
+	// 2. 애님 저장
+	for (const auto& pair : m_mapAnim)
+	{
+		pair.second->SaveToFile(_File);
+	}
+
+	// 3. 플레이 중이던 애니메이션의 키 저장
+	wstring PlayAnimName;
+	if (nullptr != m_CurAnim)
+	{
+		PlayAnimName = m_CurAnim->GetName();
+	}
+	SaveWString(PlayAnimName, _File);
+
+	// 4. 반복 상태 저장
+	fwrite(&m_bRepeat, sizeof(bool), 1, _File);
+}
+
+void CAnimator2D::LoadFromFile(FILE* _File)
+{
+	// 1. 애니메이션 개수 로드
+	size_t AnimCount = 0;
+	fread(&AnimCount, sizeof(size_t), 1, _File);
+
+	// 2. 애님 로드
+	for (size_t i = 0; i < AnimCount; ++i)
+	{
+		CAnim* pAnim = new CAnim;
+		pAnim->LoadFromFile(_File);
+
+		//pAnim->m_Animator = this;
+		pAnim->setAnimator(this);
+		m_mapAnim.insert(make_pair(pAnim->GetName(), pAnim));
+	}
+
+	// 3. 플레이 중이던 애니메이션의 키 로드
+	wstring PlayAnimName;
+	LoadWString(PlayAnimName, _File);
+
+	if (!PlayAnimName.empty())
+	{
+		m_CurAnim = FindAnim(PlayAnimName);
+	}
+
+	// 4. 반복 상태 로드
+	fread(&m_bRepeat, sizeof(bool), 1, _File);
 }

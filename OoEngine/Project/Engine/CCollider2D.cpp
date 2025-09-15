@@ -142,8 +142,20 @@ void CCollider2D::finaltick()
 
 void CCollider2D::SaveToFile(FILE* _File)
 {
+	fwrite(&m_vOffsetPos, sizeof(Vec3), 1, _File);
+	fwrite(&m_vOffsetScale, sizeof(Vec3), 1, _File);
+	fwrite(&m_vOffsetRotate, sizeof(Vec3), 1, _File);
+	fwrite(&m_bAbsolute, sizeof(bool), 1, _File);
+	fwrite(&m_bActive, sizeof(bool), 1, _File);
+	fwrite(&m_bWillDeactive, sizeof(bool), 1, _File);
 }
 
 void CCollider2D::LoadFromFile(FILE* _File)
 {
+	fread(&m_vOffsetPos, sizeof(Vec3), 1, _File);
+	fread(&m_vOffsetScale, sizeof(Vec3), 1, _File);
+	fread(&m_vOffsetRotate, sizeof(Vec3), 1, _File);
+	fread(&m_bAbsolute, sizeof(bool), 1, _File);
+	fread(&m_bActive, sizeof(bool), 1, _File);
+	fread(&m_bWillDeactive, sizeof(bool), 1, _File);
 }

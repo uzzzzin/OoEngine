@@ -108,3 +108,34 @@ void CAnim::Create(CAnimator2D* _Animator, Ptr<CTexture> _Atlas,Vec2 _vSliceSize
 		m_vecFrm.push_back(frm);
 	}
 }
+
+void CAnim::SaveToFile(FILE* _File)
+{
+	// 1. Anim Name 저장
+	SaveWString(GetName(), _File);
+
+	// 2. 모든 프레임 정보 저장 (프레임 개수, 프레임 데이터)
+	size_t FrmSize = m_vecFrm.size();
+	fwrite(&FrmSize, sizeof(size_t), 1, _File);
+	fwrite(m_vecFrm.data(), sizeof(tAnimFrm), m_vecFrm.size(), _File);
+
+	// 3. 애니메이션이 참조하던 텍스쳐 정보 저장
+	SaveAssetRef(m_AtlasTex, _File);
+}
+
+void CAnim::LoadFromFile(FILE* _File)
+{
+	// 1. Anim Name 로드
+	wstring strName;
+	LoadWString(strName, _File);
+	SetName(strName);
+
+	// 2. 모든 프레임 정보 로드 (프레임 개수, 프레임 데이터)
+	size_t FrmSize = 0;
+	fread(&FrmSize, sizeof(size_t), 1, _File);
+	m_vecFrm.resize(FrmSize);
+	fread(m_vecFrm.data(), sizeof(tAnimFrm), m_vecFrm.size(), _File);
+
+	// 3. 애니메이션이 참조하던 텍스쳐 정보 로드
+	LoadAssetRef(m_AtlasTex, _File);
+}

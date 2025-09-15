@@ -80,6 +80,11 @@ void CLevelSaveLoad::SaveGameObject(CGameObject* _GO, FILE* _File)
 	// (Script ¿˙¿Â)
 	const vector<CScript*>& vecScripts = _GO->GetScripts();
 
+
+
+
+
+
 }
 
 CLevel* CLevelSaveLoad::LoadLevel(const wstring& _FilePath)

@@ -218,14 +218,6 @@ void CCamera::SortGOByShaderDomain()
 	}
 }
 
-void CCamera::SaveToFile(FILE* _File)
-{
-}
-
-void CCamera::LoadFromFile(FILE* _File)
-{
-}
-
 void CCamera::begin()
 {
 }
@@ -264,4 +256,31 @@ void CCamera::LayerRenderActive(const wstring& _strLayerName, bool _bCheck)
 	int LayerNum = pLayer->GetLayerNum();
 	LayerRenderActive(LayerNum, _bCheck);
 
+}
+
+
+void CCamera::SaveToFile(FILE* _File)
+{
+	fwrite(&m_ProjType, sizeof(PROJ_TYPE), 1, _File);
+	fwrite(&m_CameraPriority, sizeof(int), 1, _File);
+	fwrite(&m_FOV, sizeof(float), 1, _File);
+	fwrite(&m_Far, sizeof(float), 1, _File);
+	fwrite(&m_Width, sizeof(float), 1, _File);
+	fwrite(&m_AspectRatio, sizeof(float), 1, _File);
+	fwrite(&m_Scale, sizeof(float), 1, _File);
+	fwrite(&m_bLayerRenderActive, sizeof(UINT), 1, _File);
+}
+
+void CCamera::LoadFromFile(FILE* _File)
+{
+	fread(&m_ProjType, sizeof(PROJ_TYPE), 1, _File);
+	fread(&m_CameraPriority, sizeof(int), 1, _File);
+	fread(&m_FOV, sizeof(float), 1, _File);
+	fread(&m_Far, sizeof(float), 1, _File);
+	fread(&m_Width, sizeof(float), 1, _File);
+	fread(&m_AspectRatio, sizeof(float), 1, _File);
+	fread(&m_Scale, sizeof(float), 1, _File);
+	fread(&m_bLayerRenderActive, sizeof(UINT), 1, _File);
+
+	SetCameraPriority(m_CameraPriority);
 }
