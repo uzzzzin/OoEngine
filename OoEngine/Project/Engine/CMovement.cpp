@@ -162,3 +162,11 @@ void CMovement::UpdateMoveDir()
 		m_MoveDir |= MOVE_DOWN;
 	}
 }
+
+void CMovement::SaveToFile(FILE* _File)
+{
+}
+
+void CMovement::LoadFromFile(FILE* _File)
+{
+}

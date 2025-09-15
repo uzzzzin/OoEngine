@@ -154,6 +154,14 @@ void CParticleSystem::UpdateData()
 {
 }
 
+void CParticleSystem::SaveToFile(FILE* _File)
+{
+}
+
+void CParticleSystem::LoadFromFile(FILE* _File)
+{
+}
+
 void CParticleSystem::CalculateSpawnCount()
 {
 	m_AccTime += DT;

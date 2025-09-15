@@ -2,6 +2,14 @@
 #include "CRenderComponent.h"
 
 
+void CRenderComponent::SaveToFile(FILE* _File)
+{
+}
+
+void CRenderComponent::LoadFromFile(FILE* _File)
+{
+}
+
 CRenderComponent::CRenderComponent(COMPONENT_TYPE _Type)
 	: CComponent(_Type)
 {

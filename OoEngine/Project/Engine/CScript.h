@@ -56,6 +56,10 @@ public:
     virtual void Overlap(CCollider2D* _Collider, CGameObject* _OtherObj, CCollider2D* _OtherCollider) {}
     virtual void EndOverlap(CCollider2D* _Collider, CGameObject* _OtherObj, CCollider2D* _OtherCollider) {}
 
+    //TODO 임시로 풀어놓은 것
+    //TODO 나중에 다 막고 개별 Script에서 무조건 구현하는 식으로
+    virtual void SaveToFile(FILE* _File) {}
+    virtual void LoadFromFile(FILE* _File) {}
 public:
     CScript(UINT _ScriptType);
     ~CScript();

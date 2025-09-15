@@ -12,6 +12,9 @@ private:
 public:
     virtual void finaltick() override;
 
+    virtual void SaveToFile(FILE* _File) override;
+    virtual void LoadFromFile(FILE* _File) override;
+
 public:
     const tLightInfo& GetLightInfo() { return m_Info; }
 

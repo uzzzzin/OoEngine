@@ -25,3 +25,11 @@ void CLight2D::finaltick()
 	// 구조화 버퍼를 통해 GPU로 광원 값들을 전달해 광원 렌더링 함.
 	m_LightIdx = CRenderMgr::GetInst()->RegisterLight2D(this);
 }
+
+void CLight2D::SaveToFile(FILE* _File)
+{
+}
+
+void CLight2D::LoadFromFile(FILE* _File)
+{
+}

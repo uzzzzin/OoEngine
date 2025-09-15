@@ -25,9 +25,8 @@ public:
     virtual void begin() override;
     virtual void finaltick() override;
 
-    //TODO Ã¤¿ì±â
-    //virtual void SaveToFile(FILE* _File) override;
-    //virtual void LoadFromFile(FILE* _File) override;
+    virtual void SaveToFile(FILE* _File) override;
+    virtual void LoadFromFile(FILE* _File) override;
 
     CLONE(CStateMachine);
 public:

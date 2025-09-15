@@ -28,6 +28,8 @@ public:
     GET_OTHER_COMPONENT(StateMachine);
     GET_OTHER_COMPONENT(Movement);
 
+    virtual void SaveToFile(FILE* _File) = 0;
+    virtual void LoadFromFile(FILE* _File) = 0;
 
 public:
     virtual void begin() {}

@@ -218,6 +218,14 @@ void CCamera::SortGOByShaderDomain()
 	}
 }
 
+void CCamera::SaveToFile(FILE* _File)
+{
+}
+
+void CCamera::LoadFromFile(FILE* _File)
+{
+}
+
 void CCamera::begin()
 {
 }

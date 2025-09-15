@@ -139,3 +139,11 @@ void CCollider2D::finaltick()
 		GamePlayStatic::DrawDebugRect(m_matColWorld, Vec3(1.f, 0.f, 0.f), false);
 	}
 }
+
+void CCollider2D::SaveToFile(FILE* _File)
+{
+}
+
+void CCollider2D::LoadFromFile(FILE* _File)
+{
+}

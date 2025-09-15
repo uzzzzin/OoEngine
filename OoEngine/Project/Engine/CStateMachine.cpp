@@ -27,6 +27,14 @@ void CStateMachine::finaltick()
 		m_FSM_Inst->finaltick();
 }
 
+void CStateMachine::SaveToFile(FILE* _File)
+{
+}
+
+void CStateMachine::LoadFromFile(FILE* _File)
+{
+}
+
 void CStateMachine::SetFSM(Ptr<CFSM> _FSM)
 {
 	m_FSM = _FSM;

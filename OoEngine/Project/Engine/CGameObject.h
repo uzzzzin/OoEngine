@@ -57,6 +57,7 @@ public:
     const vector<CGameObject*>& GetChildren() { return m_vecChild; }
     CGameObject* GetParent() { return m_Parent; }
     int GetLayerIdx() { return m_iLayerNum; }
+    void SetLayerIdx(int _LayerIdx) { m_iLayerNum = _LayerIdx; }
 
     void AddChild(CGameObject* _Child);
     void AddChild(CGameObject* _Child, int _ChildIdx);

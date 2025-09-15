@@ -55,6 +55,14 @@ void CAnimator2D::UpdateData()
 	m_CurAnim->UpdateData();
 }
 
+void CAnimator2D::SaveToFile(FILE* _File)
+{
+}
+
+void CAnimator2D::LoadFromFile(FILE* _File)
+{
+}
+
 void CAnimator2D::Clear()
 {
 	CAnim::Clear();

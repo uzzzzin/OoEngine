@@ -139,3 +139,19 @@ void CTransform::UpdateData()
 	pCB->SetData(&g_Transform);
 	pCB->UpdateData(); // B0 레지스터 바인딩.
 }
+
+void CTransform::SaveToFile(FILE* _File)
+{
+	fwrite(&m_vRelativePos, sizeof(Vec3), 1, _File);
+	fwrite(&m_vRelativeScale, sizeof(Vec3), 1, _File);
+	fwrite(&m_vRelativeRotation, sizeof(Vec3), 1, _File);
+	fwrite(&m_bAbsolute, sizeof(bool), 1, _File);
+}
+
+void CTransform::LoadFromFile(FILE* _File)
+{
+	fread(&m_vRelativePos, sizeof(Vec3), 1, _File);
+	fread(&m_vRelativeScale, sizeof(Vec3), 1, _File);
+	fread(&m_vRelativeRotation, sizeof(Vec3), 1, _File);
+	fread(&m_bAbsolute, sizeof(bool), 1, _File);
+}

@@ -126,3 +126,11 @@ void CTileMap::render()
 
 	GetMesh()->render();
 }
+
+void CTileMap::SaveToFile(FILE* _File)
+{
+}
+
+void CTileMap::LoadFromFile(FILE* _File)
+{
+}

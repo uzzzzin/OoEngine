@@ -13,9 +13,6 @@ private:
     bool                    m_bRepeat;
 
 public:
-    virtual void finaltick() override;
-    void UpdateData();
-
     static void Clear();
 
     void Play(const wstring& _strAnimName, bool _repeat = true);
@@ -25,6 +22,12 @@ public:
 
     CAnim* FindAnim(const wstring& _strAnimName);
 
+public:
+    virtual void finaltick() override;
+    void UpdateData();
+
+    virtual void SaveToFile(FILE* _File) override;
+    virtual void LoadFromFile(FILE* _File) override;
 
 public:
     CLONE(CAnimator2D)

@@ -42,6 +42,9 @@ public:
     void SetWorldMat(const Matrix _matWorld) { m_matWorld = _matWorld; }
     void SetAbsolute(bool _bAbsolute) { m_bAbsolute = _bAbsolute; }
 
+    virtual void SaveToFile(FILE* _File) override;
+    virtual void LoadFromFile(FILE* _File) override;
+
 public:
     CLONE(CTransform) // 딱히 복사 생성 구현 필요 없음
     CTransform();

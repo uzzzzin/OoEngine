@@ -4,6 +4,8 @@
 #include <Engine/CLevel.h>
 #include <Engine/CLayer.h>
 #include <Engine/CGameObject.h>
+#include <Engine/CComponent.h>
+#include <Engine/components.h>
 
 void CLevelSaveLoad::SaveLevel(CLevel* _Level, const wstring& _FilePath)
 {
@@ -50,12 +52,33 @@ void CLevelSaveLoad::SaveLayer(CLayer* _Layer, FILE* _File)
 
 void CLevelSaveLoad::SaveGameObject(CGameObject* _GO, FILE* _File)
 {
-	//// 6. GO Name 저장
-	//SaveWString(_GO->GetName(), _File);
+	// 6. GO Name 저장
+	SaveWString(_GO->GetName(), _File);
 
-	//// 7. GO LayerIdx 저장
-	//int LayerIdx = _GO->GetLayerIdx();
-	//fwrite(&LayerIdx, sizeof(int), 1, _File);
+	// 7. GO LayerIdx 저장
+	int LayerIdx = _GO->GetLayerIdx();
+	fwrite(&LayerIdx, sizeof(int), 1, _File);
+
+	// (Component 저장)
+	UINT i = 0;
+	for (; i < (UINT)COMPONENT_TYPE::END; ++i)
+	{
+		CComponent* pCom = _GO->GetComponent((COMPONENT_TYPE)i);
+		if (nullptr == pCom)
+			continue;
+
+		// 8. Component Type 저장
+		fwrite(&i, sizeof(UINT), 1, _File);
+		 
+		// 9. 해당 Component Save
+		pCom->SaveToFile(_File);
+	}
+
+	// 10. Load 때 필요한 컴포넌트 끝 지점 저장
+	fwrite(&i, sizeof(UINT), 1, _File);
+
+	// (Script 저장)
+	const vector<CScript*>& vecScripts = _GO->GetScripts();
 
 }
 
@@ -115,5 +138,76 @@ void CLevelSaveLoad::LoadLayer(CLayer* _Layer, FILE* _File)
 
 CGameObject* CLevelSaveLoad::LoadGameObject(FILE* _File)
 {
-	return nullptr;
+	CGameObject* pGO = new CGameObject;
+
+	// 6. GO Name 로드
+	wstring strName;
+	LoadWString(strName, _File);
+	pGO->SetName(strName);
+
+	// 7. GO LayerIdx 로드
+	int LayerIdx = -1;
+	fread(&LayerIdx, sizeof(int), 1, _File);
+	pGO->SetLayerIdx(LayerIdx);
+
+	// (Component 로드)
+	COMPONENT_TYPE type = COMPONENT_TYPE::END;
+	while (true)
+	{
+		// 8. Component Type 로드
+		fread(&type, sizeof(UINT), 1, _File);
+
+		if (COMPONENT_TYPE::END == type) // 10. Save한 컴포넌트 끝이 되면 while문 탈출.
+			break;
+
+		CComponent* pComponent = nullptr;
+		switch (type)
+		{
+			case COMPONENT_TYPE::TRANSFORM:
+				pComponent = new CTransform;
+				break;
+			case COMPONENT_TYPE::COLLIDER2D:
+				pComponent = new CCollider2D;
+				break;
+			case COMPONENT_TYPE::ANIMATOR2D:
+				pComponent = new CAnimator2D;
+				break;
+			case COMPONENT_TYPE::LIGHT2D:
+				pComponent = new CLight2D;
+				break;
+			case COMPONENT_TYPE::CAMERA:
+				pComponent = new CCamera;
+				break;
+			case COMPONENT_TYPE::MOVEMENT:
+				pComponent = new CMovement;
+				break;
+			case COMPONENT_TYPE::STATEMACHINE:
+				pComponent = new CStateMachine;
+				break;
+			case COMPONENT_TYPE::MESHRENDER:
+				pComponent = new CMeshRender;
+				break;
+			case COMPONENT_TYPE::TILEMAP:
+				pComponent = new CTileMap;
+				break;
+			case COMPONENT_TYPE::PARTICLESYSTEM:
+				pComponent = new CParticleSystem;
+				break;
+			default:
+				assert(nullptr);
+				break;
+		}
+
+		// 9. 해당 Component 로드
+		pGO->AddComponent(pComponent);
+		pComponent->LoadFromFile(_File);
+	}
+
+
+
+
+
+
+
+	return pGO;
 }
