@@ -69,7 +69,10 @@ void CLevelSaveLoad::SaveGameObject(CGameObject* _GO, FILE* _File)
 
 		// 8. Component Type 저장
 		fwrite(&i, sizeof(UINT), 1, _File);
-		 
+
+		//// 9. Component Name 저장
+		//SaveWString(pCom->GetName(), _File);
+
 		// 9. 해당 Component Save
 		pCom->SaveToFile(_File);
 	}
@@ -202,6 +205,10 @@ CGameObject* CLevelSaveLoad::LoadGameObject(FILE* _File)
 				assert(nullptr);
 				break;
 		}
+
+		//// 9. Component Name 로드
+		//LoadWString(strName, _File);
+		//pComponent->SetName(strName);
 
 		// 9. 해당 Component 로드
 		pGO->AddComponent(pComponent);

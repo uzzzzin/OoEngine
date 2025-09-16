@@ -1,15 +1,6 @@
 #include "pch.h"
 #include "CRenderComponent.h"
 
-
-void CRenderComponent::SaveToFile(FILE* _File)
-{
-}
-
-void CRenderComponent::LoadFromFile(FILE* _File)
-{
-}
-
 CRenderComponent::CRenderComponent(COMPONENT_TYPE _Type)
 	: CComponent(_Type)
 {
@@ -73,4 +64,18 @@ void CRenderComponent::RevertToSharedMaterial()
 {
 	m_CurMtrl = m_SharedMtrl;
 	//m_DynamicMtrl = nullptr; 굳이 없어도 될 것 같음 --> 동적 재질 재사용
+}
+
+void CRenderComponent::SaveToFile(FILE* _File)
+{
+	SaveAssetRef(m_Mesh, _File);
+	SaveAssetRef(m_SharedMtrl, _File);
+}
+
+void CRenderComponent::LoadFromFile(FILE* _File)
+{
+	LoadAssetRef(m_Mesh, _File);
+	LoadAssetRef(m_SharedMtrl, _File);
+
+	SetMaterial(m_SharedMtrl);
 }

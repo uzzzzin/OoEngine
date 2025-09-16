@@ -73,7 +73,11 @@ void CTileMap::SetTileSize(Vec2 _CellSize)
 void CTileMap::SetAtlasTex(Ptr<CTexture> _atlasTex)
 {
 	m_AtlasTex = _atlasTex;
-	m_AtlasResolution = Vec2(m_AtlasTex->GetWidth(), m_AtlasTex->GetHeight()); // 해상도 세팅
+
+	if(nullptr != m_AtlasTex)
+	{
+		m_AtlasResolution = Vec2(m_AtlasTex->GetWidth(), m_AtlasTex->GetHeight()); // 해상도 세팅
+	}
 }
 
 void CTileMap::SetAtlasTileSize(Vec2 _CellSize)
@@ -129,8 +133,55 @@ void CTileMap::render()
 
 void CTileMap::SaveToFile(FILE* _File)
 {
+	// 0. Mesh, Mtrl 저장
+	CRenderComponent::SaveToFile(_File);
+
+	// 1. 타일 개수, 타일 한 칸 크기 저장
+	fwrite(&m_Row, sizeof(UINT), 1, _File);
+	fwrite(&m_Column, sizeof(UINT), 1, _File);
+	fwrite(&m_TileSize, sizeof(Vec2), 1, _File);
+
+	// 2. Atlas 텍스쳐, Atlas에서의 타일 한 칸의 크기 저장
+	SaveAssetRef(m_AtlasTex, _File);
+	fwrite(&m_AtlasTileSize, sizeof(Vec2), 1, _File);
+
+	// 3. TileInfo 개수 저장
+	size_t size = m_vecTileInfo.size();
+	fwrite(&size, sizeof(size_t), 1, _File);
+
+	// 4. TileInfo 저장
+	for (size_t i = 0; i < m_vecTileInfo.size(); ++i)
+	{
+		fwrite(&m_vecTileInfo[i], sizeof(tTileInfo), 1, _File);
+	}
 }
 
 void CTileMap::LoadFromFile(FILE* _File)
 {
+	// 0. Mesh, Mtrl 로드
+	CRenderComponent::LoadFromFile(_File);
+
+	// 1. 타일 개수, 타일 한 칸 크기 로드
+	fread(&m_Row, sizeof(UINT), 1, _File);
+	fread(&m_Column, sizeof(UINT), 1, _File);
+	fread(&m_TileSize, sizeof(Vec2), 1, _File);
+	SetGridCount(m_Column, m_Row);
+
+	// 2. Atlas 텍스쳐, Atlas에서의 타일 한 칸의 크기 로드
+	LoadAssetRef(m_AtlasTex, _File);
+	SetAtlasTex(m_AtlasTex);
+	fread(&m_AtlasTileSize, sizeof(Vec2), 1, _File);
+	SetAtlasTileSize(m_AtlasTileSize);
+
+	// 3. TileInfo 개수 로드
+	size_t size = 0;
+	fread(&size, sizeof(size_t), 1, _File);
+
+	// 4. TileInfo 로드
+	for (size_t i = 0; i < size; ++i)
+	{
+		tTileInfo info = {};
+		fread(&info, sizeof(tTileInfo), 1, _File);
+		m_vecTileInfo.push_back(info);
+	}
 }
