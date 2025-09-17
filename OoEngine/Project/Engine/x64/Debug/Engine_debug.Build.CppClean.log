@@ -7,6 +7,7 @@ c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\ckeymgr.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cgraphicsshader.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cgc.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cgameobject.obj
+c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cfsm.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\centity.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cengine.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cdevice.obj
@@ -21,7 +22,6 @@ c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cassetmgr.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\casset.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\canimator2d.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\canim.obj
-c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\ctexture.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\ctaskmgr.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cstructuredbuffer.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cstatemachine.obj
@@ -35,6 +35,7 @@ c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cprefab.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cpathmgr.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cparticleupdateshader.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cparticlesystem.obj
+c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cmovement.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cmeshrender.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cmesh.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cmaterial.obj
@@ -47,7 +48,7 @@ c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\engine.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\ctransform.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\ctimemgr.obj
 c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\ctilemap.obj
-c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\cfsm.obj
+c:\users\woo06\desktop\oo\ooengine\project\engine\x64\debug\ctexture.obj
 c:\users\woo06\desktop\oo\ooengine\external\library\engine\debug_ps.cso
 c:\users\woo06\desktop\oo\ooengine\external\library\engine\debug_vs.cso
 c:\users\woo06\desktop\oo\ooengine\external\library\engine\particleupdate_cs.cso

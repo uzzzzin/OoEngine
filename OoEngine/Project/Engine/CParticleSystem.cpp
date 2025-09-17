@@ -154,12 +154,14 @@ void CParticleSystem::UpdateData()
 {
 }
 
-void CParticleSystem::SaveToFile(FILE* _File)
+void CParticleSystem::SetParticleCapacity(UINT _Capacity)
 {
-}
+	m_ParticleCapacity = _Capacity;
 
-void CParticleSystem::LoadFromFile(FILE* _File)
-{
+	if (m_ParticleBuffer->GetElementCount() < m_ParticleCapacity)
+	{
+		m_ParticleBuffer->Create(sizeof(tParticle), m_ParticleCapacity, SB_TYPE::READ_WRITE, false, nullptr);
+	}
 }
 
 void CParticleSystem::CalculateSpawnCount()
@@ -207,4 +209,46 @@ void CParticleSystem::CalculateSpawnCount()
 
 	// SpawnCount -> GPU로 전달
 	m_SpawnCountBuffer->SetData(&sc);
+}
+
+void CParticleSystem::SaveToFile(FILE* _File)
+{	
+	// 0. Mesh, Mtrl 저장
+	CRenderComponent::SaveToFile(_File);
+	
+	// 1. Particle Update Compute Shader 저장
+	Ptr<CComputeShader> pParticleUpdateCS = m_ParticleUpdateCS.Get();
+	SaveAssetRef(pParticleUpdateCS, _File);
+
+	// 2. Particle Texture 저장
+	SaveAssetRef(m_ParticleTexture, _File);
+
+	// 3. Particle Capacity 저장
+	fwrite(&m_ParticleCapacity, sizeof(UINT), 1, _File);
+
+	// 4. Particle Module 저장
+	fwrite(&m_Module, sizeof(tParticleModule), 1, _File);
+}
+
+void CParticleSystem::LoadFromFile(FILE* _File)
+{
+	// 0. Mesh, Mtrl 로드
+	CRenderComponent::LoadFromFile(_File);
+
+	// 1. Particle Update Compute Shader 로드
+	// TODO Save Load 코드 다름
+	//Ptr<CComputeShader> pParticleUpdateCS = m_ParticleUpdateCS.Get();
+	//LoadAssetRef(pParticleUpdateCS, _File);
+	//m_ParticleUpdateCS = (CParticleUpdateShader*)pParticleUpdateCS.Get();
+	LoadAssetRef(m_ParticleUpdateCS, _File);
+
+	// 2. Particle Texture 로드
+	LoadAssetRef(m_ParticleTexture, _File);
+
+	// 3. Particle Capacity 로드
+	fread(&m_ParticleCapacity, sizeof(UINT), 1, _File);
+	SetParticleCapacity(m_ParticleCapacity);
+
+	// 4. Particle Module 로드
+	fread(&m_Module, sizeof(tParticleModule), 1, _File);
 }

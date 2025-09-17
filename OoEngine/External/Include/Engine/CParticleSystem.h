@@ -30,7 +30,7 @@ private:
 
 public:
     void SetParticleTexture(Ptr<CTexture> _Texture) { m_ParticleTexture = _Texture; }
-
+    void SetParticleCapacity(UINT _Capacity);
     void CalculateSpawnCount();
 
 public:

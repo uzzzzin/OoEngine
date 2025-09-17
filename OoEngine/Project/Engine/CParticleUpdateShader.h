@@ -4,6 +4,9 @@
 class CStructuredBuffer;
 class CTexture;
 
+// Particle Update CS는 
+// Default Particle Update Compute Shader 임.
+// 만약 Particle Update 를 다르게 만들어가고 싶다면 이 클래스를 상속해 구현.
 class CParticleUpdateShader :
     public CComputeShader
 {
@@ -30,4 +33,3 @@ public:
     CParticleUpdateShader();
     ~CParticleUpdateShader();
 };
-
