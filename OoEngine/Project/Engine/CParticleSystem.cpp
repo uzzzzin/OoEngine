@@ -217,8 +217,8 @@ void CParticleSystem::SaveToFile(FILE* _File)
 	CRenderComponent::SaveToFile(_File);
 	
 	// 1. Particle Update Compute Shader 저장
-	Ptr<CComputeShader> pParticleUpdateCS = m_ParticleUpdateCS.Get();
-	SaveAssetRef(pParticleUpdateCS, _File);
+	SaveAssetRef<CComputeShader>((CComputeShader*)m_ParticleUpdateCS.Get(), _File);
+	//SaveAssetRef<CComputeShader>(m_ParticleUpdateCS.Get(), _File);
 
 	// 2. Particle Texture 저장
 	SaveAssetRef(m_ParticleTexture, _File);
@@ -236,11 +236,9 @@ void CParticleSystem::LoadFromFile(FILE* _File)
 	CRenderComponent::LoadFromFile(_File);
 
 	// 1. Particle Update Compute Shader 로드
-	// TODO Save Load 코드 다름
-	//Ptr<CComputeShader> pParticleUpdateCS = m_ParticleUpdateCS.Get();
-	//LoadAssetRef(pParticleUpdateCS, _File);
-	//m_ParticleUpdateCS = (CParticleUpdateShader*)pParticleUpdateCS.Get();
-	LoadAssetRef(m_ParticleUpdateCS, _File);
+	Ptr<CComputeShader> pParticleUpdateCS = m_ParticleUpdateCS.Get();
+	LoadAssetRef(pParticleUpdateCS, _File);
+	m_ParticleUpdateCS = (CParticleUpdateShader*)pParticleUpdateCS.Get();
 
 	// 2. Particle Texture 로드
 	LoadAssetRef(m_ParticleTexture, _File);

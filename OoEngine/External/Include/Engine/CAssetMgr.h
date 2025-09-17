@@ -133,25 +133,31 @@ Ptr<T> CAssetMgr::Load(const wstring& _strKey, const wstring& _strRelativePath)
     wstring strFilePath = CPathMgr::GetContentPath();
     strFilePath += _strRelativePath;
 
-
-    if constexpr (std::is_same_v<CFSM, T>)
-        pAsset = new CFSM(nullptr);
-    else
-        pAsset = new T;
-
-    pAsset->SetKey(_strKey);
-    pAsset->SetRelativePath(_strRelativePath);
-
-    if (FAILED(pAsset->Load(strFilePath))) // 각 Asset들의 Load함수는 private 선언되어있음.
+    if constexpr (std::is_same_v<CComputeShader, T> || std::is_same_v<CGraphicsShader, T>)
     {
-        MessageBox(nullptr, strFilePath.c_str(), L"Failed to load the Asset !!", MB_OK);
-        pAsset = nullptr;
         return nullptr;
     }
+    else
+    {
+        if constexpr (std::is_same_v<CFSM, T>)
+            pAsset = new CFSM(nullptr);
+        else
+            pAsset = new T;
 
-    AddAsset<T>(_strKey, (T*)pAsset.Get());
+        pAsset->SetKey(_strKey);
+        pAsset->SetRelativePath(_strRelativePath);
 
-    m_AssetChanged = true;
+        if (FAILED(pAsset->Load(strFilePath))) // 각 Asset들의 Load함수는 private 선언되어있음.
+        {
+            MessageBox(nullptr, strFilePath.c_str(), L"Failed to load the Asset !!", MB_OK);
+            pAsset = nullptr;
+            return nullptr;
+        }
 
-    return (T*)pAsset.Get();
+        AddAsset<T>(_strKey, (T*)pAsset.Get());
+
+        m_AssetChanged = true;
+
+        return (T*)pAsset.Get();
+    }
 }
