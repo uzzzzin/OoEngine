@@ -5,12 +5,22 @@
 #include <Engine/CLayer.h>
 #include <Engine/CGameObject.h>
 #include <Engine/CComponent.h>
+#include <Engine/CCollisionMgr.h>
 #include <Engine/components.h>
 #include <Engine/CScript.h>
 #include <Scripts/CScriptMgr.h>
 
 void CLevelSaveLoad::SaveLevel(CLevel* _Level, const wstring& _FilePath)
 {
+	assert(_Level);
+	// Level State 경고
+	if (LEVEL_STATE::STOP != _Level->GetState())
+	{
+		wstring msg = L"레벨을 STOP 상태로 변경 후, 레벨 세이브를 진행해주세요.";
+		MessageBox(nullptr, msg.c_str(), L"다시 시도 바람..", MB_OK);
+		return;
+	}
+
 	FILE* pFile = nullptr;
 
 	_wfopen_s(&pFile, _FilePath.c_str(), L"wb");
@@ -31,6 +41,9 @@ void CLevelSaveLoad::SaveLevel(CLevel* _Level, const wstring& _FilePath)
 	{
 		SaveLayer(_Level->GetLayer(i), pFile);
 	}
+
+	// 3. Layer Collision Check 저장
+	CCollisionMgr::GetInst()->SaveToFile(pFile);
 
 	fclose(pFile);
 }
@@ -140,6 +153,9 @@ CLevel* CLevelSaveLoad::LoadLevel(const wstring& _FilePath)
 	{
 		LoadLayer(pLevel->GetLayer(i), pFile);
 	}
+
+	// 3. Layer Collision Check 로드
+	CCollisionMgr::GetInst()->LoadFromFile(pFile);
 
 	fclose(pFile);
 

@@ -40,5 +40,9 @@ public:
 			m_LayerMatrix[i] = 0;
 		}
 	}
+
+public:
+	void SaveToFile(FILE* _File);
+	void LoadFromFile(FILE* _File);
 };
 

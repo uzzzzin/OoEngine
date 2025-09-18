@@ -244,3 +244,13 @@ void CCollisionMgr::LayerCollisionActiveToggle(const wstring& _LeftLayer, const 
 
 	LayerCollisionActiveToggle(pLeftLayer->GetLayerNum(), pRightLayer->GetLayerNum());
 }
+
+void CCollisionMgr::SaveToFile(FILE* _File)
+{
+	fwrite(m_LayerMatrix, sizeof(UINT), LAYER_MAX, _File);
+}
+
+void CCollisionMgr::LoadFromFile(FILE* _File)
+{
+	fread(m_LayerMatrix, sizeof(UINT), LAYER_MAX, _File);
+}
