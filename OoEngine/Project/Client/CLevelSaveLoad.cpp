@@ -6,6 +6,8 @@
 #include <Engine/CGameObject.h>
 #include <Engine/CComponent.h>
 #include <Engine/components.h>
+#include <Engine/CScript.h>
+#include <Scripts/CScriptMgr.h>
 
 void CLevelSaveLoad::SaveLevel(CLevel* _Level, const wstring& _FilePath)
 {
@@ -83,11 +85,30 @@ void CLevelSaveLoad::SaveGameObject(CGameObject* _GO, FILE* _File)
 	// (Script 저장)
 	const vector<CScript*>& vecScripts = _GO->GetScripts();
 
+	// 11. Script 개수 저장
+	size_t scriptCount = vecScripts.size();
+	fwrite(&scriptCount, sizeof(size_t), 1, _File);
 
+	// 12. Script Name, Script의 Save 할 것들 저장
+	for (size_t i = 0; i < vecScripts.size(); ++i)
+	{
+		wstring scriptName = CScriptMgr::GetScriptName(vecScripts[i]);
+		SaveWString(scriptName, _File);
+		vecScripts[i]->SaveToFile(_File);
+	}
 
+	// (자식 GO가 있다면 자식 GO 정보 저장 (재귀))
+	const vector<CGameObject*>& vecChildren = _GO->GetChildren();
 
+	// 13. 자식GO 개수 저장
+	size_t childCount = vecChildren.size();
+	fwrite(&childCount, sizeof(size_t), 1, _File);
 
-
+	// 14. 자식 GO 저장
+	for (size_t i = 0; i < childCount; ++i)
+	{
+		SaveGameObject(vecChildren[i], _File);
+	}
 }
 
 CLevel* CLevelSaveLoad::LoadLevel(const wstring& _FilePath)
@@ -215,11 +236,32 @@ CGameObject* CLevelSaveLoad::LoadGameObject(FILE* _File)
 		pComponent->LoadFromFile(_File);
 	}
 
+	// (Script 저장)
+	// 11. Script 개수 로드
+	size_t scriptCount = 0;
+	fread(&scriptCount, sizeof(size_t), 1, _File);
 
+	// 12. Script Name을 로드, 그걸 기반으로 Script 생성, Script의 Load 할 것들 로드
+	for (size_t i = 0; i < scriptCount; ++i)
+	{
+		wstring ScriptName;
+		LoadWString(ScriptName, _File);
+		CScript* pScript = CScriptMgr::GetScript(ScriptName);
+		pGO->AddComponent(pScript);
+		pScript->LoadFromFile(_File);
+	}
 
+	// (자식 GO 정보 로드 (재귀))
+	// 13. 자식GO 개수 저장
+	size_t childCount = 0;
+	fread(&childCount, sizeof(size_t), 1, _File);
 
-
-
+	// 14. 자식 GO 로드
+	for (size_t i = 0; i < childCount; ++i)
+	{
+		CGameObject* pChild = LoadGameObject(_File);
+		pGO->AddChild(pChild);
+	}
 
 	return pGO;
 }

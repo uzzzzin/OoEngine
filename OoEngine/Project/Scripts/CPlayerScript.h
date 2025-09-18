@@ -27,7 +27,8 @@ public:
     virtual void Overlap(CCollider2D* _Collider, CGameObject* _OtherObj, CCollider2D* _OtherCollider);
     virtual void EndOverlap(CCollider2D* _Collider, CGameObject* _OtherObj, CCollider2D* _OtherCollider);
 
-
+    virtual void SaveToFile(FILE* _File);
+    virtual void LoadFromFile(FILE* _File);
 public:
     CLONE(CPlayerScript)
     CPlayerScript();

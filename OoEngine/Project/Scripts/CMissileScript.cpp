@@ -37,3 +37,13 @@ void CMissileScript::begin()
 {
 	GetRenderComponent()->GetDynamicMaterial()->SetTexParam(TEX_0, CAssetMgr::GetInst()->Load<CTexture>(L"texture\\bubble.png", L"texture\\bubble.png"));
 }
+
+void CMissileScript::SaveToFile(FILE* _File)
+{
+
+}
+
+void CMissileScript::LoadFromFile(FILE* _File)
+{
+
+}

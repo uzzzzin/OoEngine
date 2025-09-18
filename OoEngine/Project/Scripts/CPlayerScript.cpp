@@ -147,3 +147,17 @@ void CPlayerScript::EndOverlap(CCollider2D* _Collider, CGameObject* _OtherObj, C
 {
 }
 
+void CPlayerScript::SaveToFile(FILE* _File)
+{
+	fwrite(&m_Speed, sizeof(float), 1, _File);
+	SaveAssetRef(m_ParticlePrefab, _File);
+	SaveAssetRef(m_MissilePrefab, _File);
+}
+
+void CPlayerScript::LoadFromFile(FILE* _File)
+{
+	//!? Script Test
+	fread(&m_Speed, sizeof(float), 1, _File);
+	LoadAssetRef(m_ParticlePrefab, _File);
+	LoadAssetRef(m_MissilePrefab, _File);
+}

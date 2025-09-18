@@ -128,3 +128,13 @@ void CCameraMoveScript::MovePerspective()
 		Transform()->SetRelativeRotation(vRot);
 	}
 }
+
+void CCameraMoveScript::SaveToFile(FILE* _File)
+{
+
+}
+
+void CCameraMoveScript::LoadFromFile(FILE* _File)
+{
+
+}

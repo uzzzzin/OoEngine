@@ -5,8 +5,10 @@ class CNewScript :
 {
 public:
     virtual void tick() override;
+    virtual void SaveToFile(FILE* _File);
+    virtual void LoadFromFile(FILE* _File);
 
-    CLONE(CNewScript);
+    CLONE(CNewScript)
 public:
     CNewScript();
     ~CNewScript();

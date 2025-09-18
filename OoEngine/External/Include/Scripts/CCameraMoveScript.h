@@ -12,8 +12,11 @@ private:
     void MoveOrthographic();
     void MovePerspective();
 
-public:
+    virtual void SaveToFile(FILE* _File);
+    virtual void LoadFromFile(FILE* _File);
+
     CLONE(CCameraMoveScript)
+public:
     CCameraMoveScript();
     ~CCameraMoveScript();
 };

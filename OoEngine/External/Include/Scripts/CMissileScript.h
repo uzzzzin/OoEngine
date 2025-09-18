@@ -13,8 +13,11 @@ public:
     virtual void tick() override;
     virtual void begin() override;
 
-public:
+    virtual void SaveToFile(FILE* _File);
+    virtual void LoadFromFile(FILE* _File);
+
     CLONE(CMissileScript)
+public:
     CMissileScript();
     ~CMissileScript();
 };

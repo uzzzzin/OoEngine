@@ -24,6 +24,9 @@ protected:
 
 public:
     UINT GetStateType() { return m_StateType; }
+
+    //TODO 임시로 풀어놓은 것
+    //TODO 나중에 다 막고 개별 State에서 무조건 구현하는 식으로
     virtual void SaveToFile(FILE* _File) {}
     virtual void LoadFromFile(FILE* _File) {}
 
