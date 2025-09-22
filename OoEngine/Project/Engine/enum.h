@@ -69,13 +69,15 @@ enum class TASK_TYPE
 	COLLIDER2D_DEACTIVE,		// Param1 : Collider2D Address 
 
 	LEVEL_CHANGE,		// Param1 : Next Level Address, Param2 : Next LEVEL_STATE
+	LEVEL_STATE_CHANGE,	// Param1 : Next LEVEL_STATE
+
 	ADD_CHILD,			// Param1 : Parent Object, Param2 : Child Object
 	DISCONNECT_PARENT,	// Param1 : Parent Object, Param2 : Child Object
 
 	// 애셋이 메모리에서 해제됨 (삭제!)
 	DELETE_ASSET,      // Param 1 : Asset Address
 
-	CHANGE_STATE,		// Param1: Parent Object, Param2: Next State
+	CHANGE_STATE,		// Param1: Parent Object, Param2: Next State (FSM)
 };
 
 enum class LEVEL_STATE

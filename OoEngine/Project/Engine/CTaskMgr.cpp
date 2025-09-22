@@ -102,6 +102,13 @@ void CTaskMgr::tick()
 			}
 			break;
 
+			case TASK_TYPE::LEVEL_STATE_CHANGE:
+			{
+				LEVEL_STATE pNextState = (LEVEL_STATE)m_vecTask[i].Param_1;
+				CUR_LEVEL->ChangeState(pNextState);
+			}
+			break;
+
 			case TASK_TYPE::ADD_CHILD:
 			{
 

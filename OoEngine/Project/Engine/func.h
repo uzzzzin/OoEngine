@@ -8,6 +8,7 @@ namespace GamePlayStatic
 {
 	bool IsValid(CGameObject*& _GO); // GO의 유효성 검사 func
 	void ChangeLevel(CLevel* _NextLevel, LEVEL_STATE _NextLevelState);
+	void ChangeLevelState(LEVEL_STATE _NextLevelState);
 	void SpawnGameObject(CGameObject* _Target, int _LayerNum);
 	void DestroyGameObject(CGameObject* _Target);
 	void DeleteAsset(Ptr<CAsset> _Asset);
