@@ -13,6 +13,7 @@
 
 #include "Inspector.h"
 #include "ContentUI.h"
+#include "CLevelSaveLoad.h"
 
 MenuUI::MenuUI()
 	: EditorUI("Menu", "##Menu")
@@ -37,6 +38,8 @@ void MenuUI::tick()
 
         Item_Asset();
 
+        Item_LevelState();
+
 		ImGui::EndMainMenuBar();
 	}
 }
@@ -60,34 +63,100 @@ void MenuUI::Item_Level()
 {
     if (ImGui::BeginMenu("Level"))
     {
-        /*if (ImGui::MenuItem("Save Level"))
+        if (ImGui::MenuItem("Save Level"))
         {
+            CLevel* pCurLevel = CUR_LEVEL;
+            if (nullptr != pCurLevel)
+            {
+                wstring strLevelPath = CPathMgr::GetContentPath();
+                strLevelPath += L"level\\test.lv";
+                CLevelSaveLoad::SaveLevel(pCurLevel, strLevelPath);
+            }
 
+            // MessageBox
+            if (ImGui::BeginPopupModal(u8"Level Save"))
+            {
+                 ImGui::Text(u8"Level이 저장되었습니다.");
+                 ImGui::Separator();
+
+                 if (ImGui::Button(u8"확인", ImVec2(ImGui::GetItemRectSize().x, 25)))
+                     ImGui::CloseCurrentPopup();
+                 ImGui::EndPopup();
+            }
         }
 
         if (ImGui::MenuItem("Load Level"))
         {
-
+            wstring strLevelPath = CPathMgr::GetContentPath();
+            strLevelPath += L"level\\test.lv";
+            CLevel* pLoadedLevel = CLevelSaveLoad::LoadLevel(strLevelPath);
+            GamePlayStatic::ChangeLevel(pLoadedLevel, LEVEL_STATE::STOP);
         }
-
-        ImGui::Separator();
-
-        if (ImGui::MenuItem("Play"))
-        {
-
-        }
-
-        if (ImGui::MenuItem("Pause"))
-        {
-
-        }
-
-        if (ImGui::MenuItem("Stop"))
-        {
-
-        }*/
 
         ImGui::EndMenu();
+    }
+}
+
+void MenuUI::Item_LevelState()
+{
+    ImVec2 barPos = ImGui::GetWindowPos(); // 메뉴바 좌상단 스크린 좌표
+    ImGui::SetCursorScreenPos(ImVec2(ImGui::GetWindowSize().x/2-100, barPos.y));
+
+    CLevel* pCurLevel = CUR_LEVEL;
+
+    LEVEL_STATE State = pCurLevel->GetState();
+
+    bool PlayEnable = false;
+    bool PauseEnable = false;
+    bool StopEnable = false;
+
+    if (LEVEL_STATE::STOP == State || LEVEL_STATE::PAUSE == State)
+        PlayEnable = true; // STOP/PAUSE -> PLAY 가능
+    else
+        PlayEnable = false;
+
+    if (LEVEL_STATE::PLAY == State) 
+        PauseEnable = true; // PLAY -> PAUSE 가능
+    else
+        PauseEnable = false;
+
+    if (LEVEL_STATE::PLAY == State || LEVEL_STATE::PAUSE == State)
+        StopEnable = true; // PLAY/PAUSE -> STOP 가능
+    else
+        StopEnable = false;
+
+    if (ImGui::Button("STOP"))
+    {
+        /*CLevel* pLoadedLevel = CLevelSaveLoad::LoadLevel(L"Level//temp.lv");
+        GamePlayStatic::ChangeLevel(pLoadedLevel, LEVEL_STATE::STOP);
+
+        Inspector* pInspector = CImGuiMgr::GetInst()->FindEditorUI<Inspector>("Inspector");
+        pInspector->SetTargetGO(nullptr);*/
+    }
+
+    ImGui::SameLine();
+    if (ImGui::Button(u8"PLAY"))
+    {
+        if (LEVEL_STATE::STOP == pCurLevel->GetState())
+        {
+            // MessageBox
+           /* if (ImGui::BeginPopupModal(u8"Level Save"))
+            {
+                ImGui::Text(u8"현재 작업중인 Level이 저장되었습니다.");
+                ImGui::Separator();
+
+                if (ImGui::Button(u8"확인", ImVec2(ImGui::GetItemRectSize().x, 25)))
+                    ImGui::CloseCurrentPopup();
+                ImGui::EndPopup();
+            }*/
+           // CLevelSaveLoad::SaveLevel(pCurLevel, L"Level//temp.lv");
+        }
+    }
+
+    ImGui::SameLine();
+    if (ImGui::Button(u8"PAUSE"))
+    {
+        //GamePlayStatic::ChangeLevel(LEVEL_STATE::PAUSE);
     }
 }
 

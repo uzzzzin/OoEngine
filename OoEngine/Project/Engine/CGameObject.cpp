@@ -219,6 +219,13 @@ void CGameObject::AddChild(CGameObject* _Child, int _ChildIdx)
 	m_vecChild.push_back(_Child);
 }
 
+void CGameObject::AddChild_Load(CGameObject* _Child)
+{
+	// 부모 자식 연결
+	_Child->m_Parent = this;
+	m_vecChild.push_back(_Child);
+}
+
 int CGameObject::DisconnectWithParent() // 내 윗층에 있는 GO와 관계를 끊겠어요
 {
 	if (nullptr == m_Parent)

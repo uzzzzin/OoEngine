@@ -61,6 +61,7 @@ public:
 
     void AddChild(CGameObject* _Child);
     void AddChild(CGameObject* _Child, int _ChildIdx);
+    void AddChild_Load(CGameObject* _Child);
     int DisconnectWithParent(); // 내 윗층에 있는 GO와 관계를 끊겠어요
     int DisconnectWithLayer(); // 내가 소속된 Layer를 탈퇴하겠어요
     bool IsAncestor(CGameObject* _GO); // 인자로 들어온 GO가 제 조상님인가요?

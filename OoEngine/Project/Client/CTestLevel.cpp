@@ -30,6 +30,11 @@ void CTestLevel::CreateTestLevel()
 	pLevel->GetLayer(6)->SetName(L"Light");
 	pLevel->GetLayer(31)->SetName(L"UI");
 
+	//! Level SaveLoad Test
+
+	GamePlayStatic::ChangeLevel(pLevel, LEVEL_STATE::STOP);
+	return;
+
 	// Collision 설정
 	//CCollisionMgr::GetInst()->LayerCollisionActiveToggle(L"Player", L"Monster");
 	//CCollisionMgr::GetInst()->LayerCollisionActiveToggle(L"Monster", L"Monster");
@@ -46,12 +51,12 @@ void CTestLevel::CreateTestLevel()
 	pLight->AddComponent(new CLight2D);
 
 	pLight->Transform()->SetRelativePos(Vec3(0.f, 0.f, 0.f));
-	pLight->Light2D()->SetLightType(LIGHT_TYPE::DIRECTIONAL);
+	//pLight->Light2D()->SetLightType(LIGHT_TYPE::DIRECTIONAL);
 	pLight->Light2D()->SetLightColor(Vec3(0.f, 0.f, 0.f));
 	pLight->Light2D()->SetAmbient(Vec3(1.f, 1.f, 1.f));
-	//pLight->Light2D()->SetLightType(LIGHT_TYPE::POINT);
+	pLight->Light2D()->SetLightType(LIGHT_TYPE::POINT);
 	pLight->Light2D()->SetRadius(500.f);
-	//pLight->Light2D()->SetLightColor(Vec3(1.f, 0.f, 0.f));
+	pLight->Light2D()->SetLightColor(Vec3(1.f, 0.f, 0.f));
 	pLevel->AddObject(pLight, L"Light");
 
 	//! Clone Test - Light2D
@@ -255,7 +260,7 @@ void CTestLevel::CreateTestLevel()
 	//// 추후에 레벨에 추가되는?(레벨이 시작된 후에 생성되는) GO는 Begin()이 안 들어오기 때문에
 	//// 스폰될 때 begin()이 실행됨.
 	//pLevel->begin();
-	GamePlayStatic::ChangeLevel(pLevel, LEVEL_STATE::PLAY);
+	GamePlayStatic::ChangeLevel(pLevel, LEVEL_STATE::STOP);
 }
 
 void CTestLevel::CreatePrefab()

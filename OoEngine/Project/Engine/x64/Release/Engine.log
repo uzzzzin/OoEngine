@@ -48,7 +48,10 @@
   .\Project\Engine\enum.h
   .\Project\Engine\func.h
   .\Project\Engine\global.h
-  공유 위반입니다.
+  .\Project\Engine\Ptr.h
+  .\Project\Engine\singleton.h
+  .\Project\Engine\struct.h
+  53개 파일이 복사되었습니다.
   .\Project\Engine\debug_PS.hlsl
   .\Project\Engine\debug_VS.hlsl
   .\Project\Engine\ParticleUpdate_CS.hlsl

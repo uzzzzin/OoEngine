@@ -277,7 +277,9 @@
     <ClInclude Include="MovementUI.h">
       <Filter>02. UI %28Editor%29\01. Inspector\01. ComponentUI\10. MovementUI</Filter>
     </ClInclude>
-    <ClInclude Include="CLevelSaveLoad.h" />
+    <ClInclude Include="CLevelSaveLoad.h">
+      <Filter>01. Manager\04. LevelSaveLoad</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">
@@ -423,6 +425,8 @@
     <ClCompile Include="MovementUI.cpp">
       <Filter>02. UI %28Editor%29\01. Inspector\01. ComponentUI\10. MovementUI</Filter>
     </ClCompile>
-    <ClCompile Include="CLevelSaveLoad.cpp" />
+    <ClCompile Include="CLevelSaveLoad.cpp">
+      <Filter>01. Manager\04. LevelSaveLoad</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>

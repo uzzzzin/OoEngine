@@ -165,13 +165,13 @@ void CTileMap::LoadFromFile(FILE* _File)
 	fread(&m_Row, sizeof(UINT), 1, _File);
 	fread(&m_Column, sizeof(UINT), 1, _File);
 	fread(&m_TileSize, sizeof(Vec2), 1, _File);
-	SetGridCount(m_Column, m_Row);
 
 	// 2. Atlas 텍스쳐, Atlas에서의 타일 한 칸의 크기 로드
 	LoadAssetRef(m_AtlasTex, _File);
 	SetAtlasTex(m_AtlasTex);
 	fread(&m_AtlasTileSize, sizeof(Vec2), 1, _File);
 	SetAtlasTileSize(m_AtlasTileSize);
+	SetGridCount(m_Column, m_Row);
 
 	// 3. TileInfo 개수 로드
 	size_t size = 0;

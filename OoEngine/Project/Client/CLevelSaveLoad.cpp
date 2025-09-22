@@ -276,7 +276,7 @@ CGameObject* CLevelSaveLoad::LoadGameObject(FILE* _File)
 	for (size_t i = 0; i < childCount; ++i)
 	{
 		CGameObject* pChild = LoadGameObject(_File);
-		pGO->AddChild(pChild);
+		pGO->AddChild_Load(pChild);
 	}
 
 	return pGO;
