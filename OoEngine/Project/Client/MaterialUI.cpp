@@ -24,7 +24,16 @@ void MaterialUI::render_tick()
 {
 	Ptr<CMaterial> pMtrl = dynamic_cast<CMaterial*>(GetTarget().Get());
 	assert(pMtrl.Get());
-	
+
+	// Material Save Button
+	ImGui::SetNextItemWidth(300);
+	if (ImGui::Button("Material Save"))
+	{
+		wstring strFilePath = CPathMgr::GetContentPath();
+		strFilePath += pMtrl->GetKey();
+		pMtrl->Save(strFilePath);
+	}
+
 	// 머터리얼 이름
 	string strName = ToString(pMtrl->GetKey());
 	ImGui::Text("Material Name");

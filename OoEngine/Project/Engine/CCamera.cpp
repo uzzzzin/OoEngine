@@ -220,6 +220,8 @@ void CCamera::SortGOByShaderDomain()
 
 void CCamera::begin()
 {
+	// 레벨이 시작될 때 카메라를 RenderMgr 에 등록
+	CRenderMgr::GetInst()->RegisterCamera(this, m_CameraPriority);
 }
 
 
@@ -227,9 +229,6 @@ void CCamera::SetCameraPriority(int _Priority)
 {
 	// 이 함수에서는 Priority 값	세팅하고 렌더매니저에 (this)카메라를 등록.
 	m_CameraPriority = _Priority;
-
-	assert(0 <= m_CameraPriority);
-	CRenderMgr::GetInst()->RegisterCamera(this, m_CameraPriority);
 }
 
 void CCamera::LayerRenderActive(UINT _LayerNum, bool _bCheck)
@@ -281,6 +280,4 @@ void CCamera::LoadFromFile(FILE* _File)
 	fread(&m_AspectRatio, sizeof(float), 1, _File);
 	fread(&m_Scale, sizeof(float), 1, _File);
 	fread(&m_bLayerRenderActive, sizeof(UINT), 1, _File);
-
-	SetCameraPriority(m_CameraPriority);
 }

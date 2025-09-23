@@ -3,6 +3,7 @@
 
 #include "CAssetMgr.h"
 #include "CLevelMgr.h"
+#include "CRenderMgr.h"
 #include "CLevel.h"
 #include "CGameObject.h"
 #include "CCollider2D.h"
@@ -95,6 +96,7 @@ void CTaskMgr::tick()
 				CLevel* pNextLevel = (CLevel*)m_vecTask[i].Param_1;
 				LEVEL_STATE pNextState = (LEVEL_STATE)m_vecTask[i].Param_2;
 
+				CRenderMgr::GetInst()->ClearRegisterCamera();
 				CLevelMgr::GetInst()->ChangeLevel(pNextLevel);
 				pNextLevel->ChangeState(pNextState);
 

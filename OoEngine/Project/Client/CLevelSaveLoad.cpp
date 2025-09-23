@@ -23,14 +23,17 @@ void CLevelSaveLoad::SaveLevel(CLevel* _Level, const wstring& _FilePath)
 
 	FILE* pFile = nullptr;
 
-	_wfopen_s(&pFile, _FilePath.c_str(), L"wb");
-
-	if (nullptr == pFile)
+	errno_t err = _wfopen_s(&pFile, _FilePath.c_str(), L"wb");
+	if (err != 0 || nullptr == pFile)
 	{
 		wstring msg = _FilePath;
 		msg += L"\n레벨 저장에 실패했습니다.";
 		MessageBox(nullptr, msg.c_str(), L"File Save Failed", MB_OK);
 		return;
+		//wchar_t buf[256];
+		//swprintf_s(buf, L"파일 열기 실패!\n경로: %s\nerrno: %d", _FilePath.c_str(), err);
+		//MessageBox(nullptr,buf, L"File Save Failed", MB_OK);
+		//return;
 	}
 
 	// 1. Level Name 저장
@@ -44,6 +47,10 @@ void CLevelSaveLoad::SaveLevel(CLevel* _Level, const wstring& _FilePath)
 
 	// 3. Layer Collision Check 저장
 	CCollisionMgr::GetInst()->SaveToFile(pFile);
+
+	wstring msg = _FilePath;
+	msg += L" 레벨이 정상적으로 저장되었습니다.";
+	MessageBox(nullptr, msg.c_str(), L"Level Save Succeed!!", MB_OK);
 
 	fclose(pFile);
 }
@@ -138,8 +145,6 @@ CLevel* CLevelSaveLoad::LoadLevel(const wstring& _FilePath)
 		MessageBox(nullptr, msg.c_str(), L"Level Load Failed..", MB_OK);
 		return nullptr;
 	}
-
-	_wfopen_s(&pFile, _FilePath.c_str(), L"rb");
 
 	CLevel* pLevel = new CLevel;
 

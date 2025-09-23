@@ -19,8 +19,8 @@ struct VS_OUT
 };
 
 float4 main(VS_OUT _input) : SV_Target
-{  
-    float4 vColor = float4(1.f, 1.f, 1.f, 1.f);    
+{   //? 텍스쳐가 바인딩 안 되면 마젠타 전체 출력
+    float4 vColor = float4(1.f, 0.f, 1.f, 1.f);    
       
     if (g_UseAnim2D)
     {

@@ -105,6 +105,9 @@ int CMaterial::Save(const wstring& _strFilePath)
 	FILE* pFile = nullptr;
 	_wfopen_s(&pFile, _strFilePath.c_str(), L"wb");
 
+	if (nullptr == pFile)
+		return E_FAIL;
+
 	// 머터리얼 상수 데이터 저장
 	fwrite(&m_MtrlConst, sizeof(tMaterialConstBuffer), 1, pFile);
 

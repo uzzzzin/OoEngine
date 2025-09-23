@@ -91,15 +91,15 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
     // Editor 초기화
     CEditorMgr::GetInst()->init();
 
-    // 임시 레벨 생성
-    CTestLevel::CreateTestLevel();
-
     //ImGui 초기화
     if (FAILED(CImGuiMgr::GetInst()->init(hWnd)))
     {
         MessageBox(nullptr, L"ImGui 초기화 실패....", L"ImGui 초기화 실패", MB_OK);
         return 0;
     }
+
+    // 임시 레벨 생성
+    CTestLevel::CreateTestLevel();
 #endif
 
     // 기본 메시지 루프입니다:

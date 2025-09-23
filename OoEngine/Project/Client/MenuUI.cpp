@@ -69,7 +69,7 @@ void MenuUI::Item_Level()
             if (nullptr != pCurLevel)
             {
                 wstring strLevelPath = CPathMgr::GetContentPath();
-                strLevelPath += L"level\\temp.lv";
+                strLevelPath += L"level\\test.lv";
                 CLevelSaveLoad::SaveLevel(pCurLevel, strLevelPath);
             }
 
@@ -88,7 +88,7 @@ void MenuUI::Item_Level()
         if (ImGui::MenuItem("Load Level"))
         {
             wstring strLevelPath = CPathMgr::GetContentPath();
-            strLevelPath += L"level\\temp.lv";
+            strLevelPath += L"level\\test.lv";
             CLevel* pLoadedLevel = CLevelSaveLoad::LoadLevel(strLevelPath);
             GamePlayStatic::ChangeLevel(pLoadedLevel, LEVEL_STATE::STOP);
         }

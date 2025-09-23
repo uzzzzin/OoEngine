@@ -32,8 +32,8 @@ void CTestLevel::CreateTestLevel()
 
 	//! Level SaveLoad Test
 
-	//GamePlayStatic::ChangeLevel(pLevel, LEVEL_STATE::STOP);
-	//return;
+	GamePlayStatic::ChangeLevel(pLevel, LEVEL_STATE::STOP);
+	return;
 
 	// Collision ¼³Á¤
 	//CCollisionMgr::GetInst()->LayerCollisionActiveToggle(L"Player", L"Monster");
@@ -51,12 +51,12 @@ void CTestLevel::CreateTestLevel()
 	pLight->AddComponent(new CLight2D);
 
 	pLight->Transform()->SetRelativePos(Vec3(0.f, 0.f, 0.f));
-	//pLight->Light2D()->SetLightType(LIGHT_TYPE::DIRECTIONAL);
+	pLight->Light2D()->SetLightType(LIGHT_TYPE::DIRECTIONAL);
 	pLight->Light2D()->SetLightColor(Vec3(0.f, 0.f, 0.f));
 	pLight->Light2D()->SetAmbient(Vec3(1.f, 1.f, 1.f));
-	pLight->Light2D()->SetLightType(LIGHT_TYPE::POINT);
+	//pLight->Light2D()->SetLightType(LIGHT_TYPE::POINT);
 	pLight->Light2D()->SetRadius(500.f);
-	pLight->Light2D()->SetLightColor(Vec3(1.f, 0.f, 0.f));
+	//pLight->Light2D()->SetLightColor(Vec3(1.f, 0.f, 0.f));
 	pLevel->AddObject(pLight, L"Light");
 
 	//! Clone Test - Light2D
