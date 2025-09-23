@@ -254,6 +254,16 @@ void CTestLevel::CreateTestLevel()
 	pPostProcessGO->MeshRender()->GetMaterial()->SetTexParam(TEX_1, CAssetMgr::GetInst()->Load<CTexture>(L"texture\\noise\\noise_04.png", L"texture\\noise\\noise_04.png"));
 	pLevel->AddObject(pPostProcessGO, 0);
 
+	// Test ParticleSystem GO 생성
+	CGameObject* pParticle = new CGameObject;
+	pParticle->SetName(L"Particle");
+	pParticle->AddComponent(new CTransform);
+	pParticle->AddComponent(new CParticleSystem);
+
+	pParticle->Transform()->SetRelativePos(Vec3(0.f, 0.f, 500.f));
+	pParticle->ParticleSystem()->SetParticleTexture(CAssetMgr::GetInst()->FindAsset<CTexture>(L"texture\\particle\\alphaCircle.png"));
+
+	pLevel->AddObject(pParticle, 0);
 	//! Test Part End !
 
 	//// Mgr Init 끝내고 -> Level Begin

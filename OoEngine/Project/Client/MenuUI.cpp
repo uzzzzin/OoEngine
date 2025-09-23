@@ -65,12 +65,31 @@ void MenuUI::Item_Level()
     {
         if (ImGui::MenuItem("Save Level"))
         {
-            CLevel* pCurLevel = CUR_LEVEL;
-            if (nullptr != pCurLevel)
+            wchar_t Buff[255] = {};
+
+            OPENFILENAME ofn = {};
+            ofn.lStructSize = sizeof(ofn);
+            ofn.hwndOwner = nullptr;
+            ofn.lpstrFile = Buff;
+            ofn.lpstrFile[0] = '\0';
+            ofn.nMaxFile = 255;
+            ofn.lpstrFilter = L"level\0*.lv\0All\0*.*";
+            ofn.nFilterIndex = 0;
+            ofn.lpstrFileTitle = NULL;
+            ofn.nMaxFileTitle = 0;
+
+            // 탐색창 초기 위치
+            wstring strInitPath = CPathMgr::GetContentPath();
+            strInitPath += L"level\\";
+            ofn.lpstrInitialDir = strInitPath.c_str();
+            ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST;
+
+            if (GetSaveFileName(&ofn))
             {
-                wstring strLevelPath = CPathMgr::GetContentPath();
-                strLevelPath += L"level\\test.lv";
-                CLevelSaveLoad::SaveLevel(pCurLevel, strLevelPath);
+                if (nullptr != CUR_LEVEL)
+                {
+                    CLevelSaveLoad::SaveLevel(CUR_LEVEL, Buff);
+                }
             }
 
             // MessageBox
@@ -87,10 +106,31 @@ void MenuUI::Item_Level()
 
         if (ImGui::MenuItem("Load Level"))
         {
-            wstring strLevelPath = CPathMgr::GetContentPath();
-            strLevelPath += L"level\\test.lv";
-            CLevel* pLoadedLevel = CLevelSaveLoad::LoadLevel(strLevelPath);
-            GamePlayStatic::ChangeLevel(pLoadedLevel, LEVEL_STATE::STOP);
+            wchar_t Buff[255] = {};
+
+            OPENFILENAME ofn = {};
+
+            ofn.lStructSize = sizeof(ofn);
+            ofn.hwndOwner = nullptr;
+            ofn.lpstrFile = Buff;
+            ofn.lpstrFile[0] = '\0';
+            ofn.nMaxFile = 255;
+            ofn.lpstrFilter = L"level\0*.lv\0All\0*.*";
+            ofn.nFilterIndex = 0;
+            ofn.lpstrFileTitle = NULL;
+            ofn.nMaxFileTitle = 0;
+
+            // 탐색창 초기 위치
+            wstring strInitPath = CPathMgr::GetContentPath();
+            strInitPath += L"level\\";
+            ofn.lpstrInitialDir = strInitPath.c_str();
+            ofn.Flags = OFN_PATHMUSTEXIST | OFN_FILEMUSTEXIST;
+
+            if (GetOpenFileName(&ofn))
+            {
+                CLevel* pLoadedLevel = CLevelSaveLoad::LoadLevel(Buff);
+                GamePlayStatic::ChangeLevel(pLoadedLevel, LEVEL_STATE::STOP);
+            }
         }
 
         ImGui::EndMenu();
