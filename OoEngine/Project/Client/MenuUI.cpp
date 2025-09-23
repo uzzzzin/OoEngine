@@ -69,7 +69,7 @@ void MenuUI::Item_Level()
             if (nullptr != pCurLevel)
             {
                 wstring strLevelPath = CPathMgr::GetContentPath();
-                strLevelPath += L"level\\test.lv";
+                strLevelPath += L"level\\temp.lv";
                 CLevelSaveLoad::SaveLevel(pCurLevel, strLevelPath);
             }
 
@@ -88,7 +88,7 @@ void MenuUI::Item_Level()
         if (ImGui::MenuItem("Load Level"))
         {
             wstring strLevelPath = CPathMgr::GetContentPath();
-            strLevelPath += L"level\\test.lv";
+            strLevelPath += L"level\\temp.lv";
             CLevel* pLoadedLevel = CLevelSaveLoad::LoadLevel(strLevelPath);
             GamePlayStatic::ChangeLevel(pLoadedLevel, LEVEL_STATE::STOP);
         }
@@ -103,61 +103,57 @@ void MenuUI::Item_LevelState()
     ImGui::SetCursorScreenPos(ImVec2(ImGui::GetWindowSize().x/2-100, barPos.y));
 
     CLevel* pCurLevel = CUR_LEVEL;
-
     LEVEL_STATE State = pCurLevel->GetState();
 
-    bool PlayEnable = false;
-    bool PauseEnable = false;
-    bool StopEnable = false;
+    bool IsPlayState = State == LEVEL_STATE::PLAY;
+    bool IsPauseState = State == LEVEL_STATE::PAUSE;
+    bool IsStopState = State == LEVEL_STATE::STOP;
 
-    if (LEVEL_STATE::STOP == State || LEVEL_STATE::PAUSE == State)
-        PlayEnable = true; // STOP/PAUSE -> PLAY 가능
-    else
-        PlayEnable = false;
-
-    if (LEVEL_STATE::PLAY == State) 
-        PauseEnable = true; // PLAY -> PAUSE 가능
-    else
-        PauseEnable = false;
-
-    if (LEVEL_STATE::PLAY == State || LEVEL_STATE::PAUSE == State)
-        StopEnable = true; // PLAY/PAUSE -> STOP 가능
-    else
-        StopEnable = false;
-
-    if (ImGui::Button("STOP"))
+    // STOP
+    ImGui::BeginDisabled(true == IsStopState);
     {
-        /*CLevel* pLoadedLevel = CLevelSaveLoad::LoadLevel(L"Level//temp.lv");
-        GamePlayStatic::ChangeLevel(pLoadedLevel, LEVEL_STATE::STOP);
-
-        Inspector* pInspector = CImGuiMgr::GetInst()->FindEditorUI<Inspector>("Inspector");
-        pInspector->SetTargetGO(nullptr);*/
-    }
-
-    ImGui::SameLine();
-    if (ImGui::Button(u8"PLAY"))
-    {
-        if (LEVEL_STATE::STOP == pCurLevel->GetState())
+        if (ImGui::Button("STOP"))
         {
-            // MessageBox
-           /* if (ImGui::BeginPopupModal(u8"Level Save"))
-            {
-                ImGui::Text(u8"현재 작업중인 Level이 저장되었습니다.");
-                ImGui::Separator();
+            wstring strLevelPath = CPathMgr::GetContentPath();
+            strLevelPath += L"level\\temp.lv";
+            CLevel* pLoadedLevel = CLevelSaveLoad::LoadLevel(strLevelPath);
+            GamePlayStatic::ChangeLevel(pLoadedLevel, LEVEL_STATE::STOP);
 
-                if (ImGui::Button(u8"확인", ImVec2(ImGui::GetItemRectSize().x, 25)))
-                    ImGui::CloseCurrentPopup();
-                ImGui::EndPopup();
-            }*/
-           // CLevelSaveLoad::SaveLevel(pCurLevel, L"Level//temp.lv");
+            Inspector* pInspector = CImGuiMgr::GetInst()->FindEditorUI<Inspector>("Inspector");
+            pInspector->SetTargetGO(nullptr);
         }
     }
-
+    ImGui::EndDisabled();
     ImGui::SameLine();
-    if (ImGui::Button(u8"PAUSE"))
+
+    // PLAY
+    ImGui::BeginDisabled(true == IsPlayState);
     {
-        //GamePlayStatic::ChangeLevel(LEVEL_STATE::PAUSE);
+        if (ImGui::Button(u8"PLAY"))
+        {
+            if (LEVEL_STATE::STOP == pCurLevel->GetState())
+            {
+                // 임시로 STOP 상태일 때의 레벨을 저장하고 PLAY 진행
+                wstring strLevelPath = CPathMgr::GetContentPath();
+                strLevelPath += L"level\\temp.lv";
+                CLevelSaveLoad::SaveLevel(pCurLevel, strLevelPath);
+            }
+
+            GamePlayStatic::ChangeLevelState(LEVEL_STATE::PLAY);
+        }
     }
+    ImGui::EndDisabled();
+    ImGui::SameLine();
+
+    // PAUSE
+    ImGui::BeginDisabled(false == IsPlayState);
+    {
+        if (ImGui::Button(u8"PAUSE"))
+        {
+            GamePlayStatic::ChangeLevelState(LEVEL_STATE::PAUSE);
+        }
+    }
+    ImGui::EndDisabled();
 }
 
 void MenuUI::Item_GameObject()

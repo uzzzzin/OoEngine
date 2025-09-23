@@ -32,8 +32,8 @@ void CTestLevel::CreateTestLevel()
 
 	//! Level SaveLoad Test
 
-	GamePlayStatic::ChangeLevel(pLevel, LEVEL_STATE::STOP);
-	return;
+	//GamePlayStatic::ChangeLevel(pLevel, LEVEL_STATE::STOP);
+	//return;
 
 	// Collision ¼³Á¤
 	//CCollisionMgr::GetInst()->LayerCollisionActiveToggle(L"Player", L"Monster");
