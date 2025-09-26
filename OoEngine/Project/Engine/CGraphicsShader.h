@@ -56,9 +56,10 @@ public:
 
 public:
     virtual int UpdateData();
-private:
-    virtual int Load(const wstring& _strFilePath) { return E_FAIL; }
-    virtual int Save(const wstring& _strFilePath) { return E_FAIL; }
+
+public:
+    virtual int Load(const wstring& _strFilePath) { CShader::Load(_strFilePath); return S_OK; }
+    virtual int Save(const wstring& _strFilePath) { CShader::Save(_strFilePath); return S_OK; }
 
 public:
     CGraphicsShader();

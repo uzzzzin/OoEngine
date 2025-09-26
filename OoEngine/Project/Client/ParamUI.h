@@ -32,12 +32,13 @@ public:
 	}
 
 public:
-	static int Param_DragInt(const string& _strName, int* _pInOut, int _Speed = 1);
-	static int Param_DragFloat(const string& _strName, float* _pInOut, float _Speed = 1.f);
-	static int Param_DragVec2(const string& _strName, Vec2* _pInOut, float _Speed = 1.f);
-	static int Param_DragVec3(const string& _strName, Vec3* _pInOut, float _Speed = 1.f);
-	static int Param_DragVec4(const string& _strName, Vec4* _pInOut, float _Speed = 1.f);
-	static int Param_DragMat(const string& _strName, Matrix* _pInOut, float _Speed = 1.f);
+	static int Param_Text(const string& _strName, string& _pInOut, bool _OnTitle = true, string _hint = "");
+	static int Param_DragInt(const string& _strName, int* _pInOut, bool _OnTitle = true, int _Speed = 1);
+	static int Param_DragFloat(const string& _strName, float* _pInOut, bool _OnTitle = true, float _Speed = 1.f);
+	static int Param_DragVec2(const string& _strName, Vec2* _pInOut, bool _OnTitle = true, float _Speed = 1.f);
+	static int Param_DragVec3(const string& _strName, Vec3* _pInOut, bool _OnTitle = true, float _Speed = 1.f);
+	static int Param_DragVec4(const string& _strName, Vec4* _pInOut, bool _OnTitle = true, float _Speed = 1.f);
+	static int Param_DragMat(const string& _strName, Matrix* _pInOut, bool _OnTitle = true, float _Speed = 1.f);
 
 	static int Param_Tex(const string& _strName, Ptr<CTexture>& _Tex);
 };

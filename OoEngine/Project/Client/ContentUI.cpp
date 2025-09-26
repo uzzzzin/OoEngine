@@ -28,6 +28,30 @@ ContentUI::ContentUI()
 
 	// TreeUI에 들어갈 Asset Contents 채우기
 	UpdateContent();
+
+	// Shader들의 ShaderData 로드
+	const map<wstring, Ptr<CAsset>>& pGShaders = CAssetMgr::GetInst()->GetAssets(ASSET_TYPE::GRAPHICS_SHADER);
+	const map<wstring, Ptr<CAsset>>& pCShaders = CAssetMgr::GetInst()->GetAssets(ASSET_TYPE::COMPUTE_SHADER);
+
+	for (const auto& pair : pGShaders)
+	{
+		wstring path = CPathMgr::GetContentPath();
+		path += L"shaderData\\" + pair.second->GetKey();
+		path += L".shaderdata";
+
+		Ptr<CGraphicsShader> pGS = (CGraphicsShader*)pair.second.Get();
+		pGS->Load(path);
+	}
+
+	for (const auto& pair : pCShaders)
+	{
+		wstring path = CPathMgr::GetContentPath();
+		path += L"shaderData\\" + pair.second->GetKey();
+		path += L".shaderdata";
+
+		Ptr<CGraphicsShader> pCS = (CGraphicsShader*)pair.second.Get();
+		pCS->Load(path);
+	}
 }
 
 ContentUI::~ContentUI()

@@ -29,12 +29,18 @@ public:
     const vector<tShaderScalarParam>& GetScalarParam() { return m_vecScalarParam; }
     const vector<tShaderTexParam>& GetTexParam() { return m_vecTexParam; }
 
+    // 세팅 리셋
+    void VecScalarParamReset() { m_vecScalarParam.clear(); }
+    void VecTexParamReset() { m_vecTexParam.clear(); }
+
+    bool ChangeScalarParamDesc(SCALAR_PARAM _Param, const string& _newDesc); // 인자로 들어온 ScalarParam의 Description을 변경하는 함수
+
 public:
     virtual int UpdateData() = 0;
 
-private:
-    virtual int Load(const wstring& _strFilePath) = 0;
-    virtual int Save(const wstring& _strFilePath) = 0;
+public:
+    virtual int Load(const wstring& _strFilePath);
+    virtual int Save(const wstring& _strFilePath);
 
     CLONE_DISABLE(CShader)
 public:

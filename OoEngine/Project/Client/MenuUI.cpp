@@ -38,6 +38,8 @@ void MenuUI::tick()
 
         Item_Asset();
 
+        Item_Editor();
+
         Item_LevelState();
 
 		ImGui::EndMainMenuBar();
@@ -411,6 +413,19 @@ void MenuUI::Item_Asset()
             }
             ImGui::EndMenu();
         }
+        ImGui::EndMenu();
+    }
+}
+
+void MenuUI::Item_Editor()
+{
+    if (ImGui::BeginMenu("Editor"))
+    {
+        //TODO TileMap Editor
+        if (ImGui::MenuItem("TileMap Editor"))
+        {
+        }
+
         ImGui::EndMenu();
     }
 }

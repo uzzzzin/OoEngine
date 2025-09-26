@@ -32,6 +32,7 @@ public:
     void UpdateData();
 
 public:
+	// FullPath·Î µé¾î¿È
 	virtual int Save(const wstring& _strFilePath);
 	virtual int Load(const wstring& _strFilePath);
 

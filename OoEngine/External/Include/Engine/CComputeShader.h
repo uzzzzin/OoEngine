@@ -31,9 +31,9 @@ public:
 public:
     int Execute();
 
-private:
-    virtual int Load(const wstring& _strFilePath) { return E_FAIL; }
-    virtual int Save(const wstring& _strFilePath) { return E_FAIL; }
+public:
+    virtual int Load(const wstring& _strFilePath) { CShader::Load(_strFilePath); return S_OK; }
+    virtual int Save(const wstring& _strFilePath) { CShader::Save(_strFilePath); return S_OK; }
 
 public:
     // 상속받은 클래스의 생성자 초기화 시 값 결정

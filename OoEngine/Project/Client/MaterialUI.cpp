@@ -25,23 +25,14 @@ void MaterialUI::render_tick()
 	Ptr<CMaterial> pMtrl = dynamic_cast<CMaterial*>(GetTarget().Get());
 	assert(pMtrl.Get());
 
-	// Material Save Button
-	ImGui::SetNextItemWidth(300);
-	if (ImGui::Button("Material Save"))
-	{
-		wstring strFilePath = CPathMgr::GetContentPath();
-		strFilePath += pMtrl->GetKey();
-		pMtrl->Save(strFilePath);
-	}
-
-	// 머터리얼 이름
+	//! 머터리얼 이름
 	string strName = ToString(pMtrl->GetKey());
 	ImGui::Text("Material Name");
 	ImGui::SameLine(startOffset);
 	ImGui::SetNextItemWidth(nextItemWidth);
 	ImGui::InputText("##MaterialNameMaterialUI", (char*)strName.c_str(), strName.capacity(), ImGuiInputTextFlags_ReadOnly);
 
-	// 연결된 쉐이더 정보
+	//! 연결된 쉐이더 정보
 	string strShaderName = (nullptr == pMtrl->GetShader()) ? "" : ToString(pMtrl->GetShader()->GetKey());
 	ImGui::Text("Shader Name");
 	ImGui::SameLine(startOffset);
@@ -69,10 +60,19 @@ void MaterialUI::render_tick()
 		ImGui::EndDragDropTarget();
 	}
 
+	//! Material Save Button
+	ImVec2 size = ImVec2(ImGui::GetWindowSize().x, 30.f);
+	if (ImGui::Button("Material Save", size))
+	{
+		wstring strFilePath = CPathMgr::GetContentPath();
+		strFilePath += pMtrl->GetKey();
+		pMtrl->Save(strFilePath);
+	}
+
 	if (nullptr == pMtrl->GetShader())
 		return;
 
-	// Shader Parameter 정보
+	//! Shader Parameter 정보
 	ImGui::SeparatorText("Shader Parameter");
 
 	if (nullptr == pMtrl->GetShader())
@@ -132,7 +132,8 @@ void MaterialUI::render_tick()
 		}
 	}
 
-	// TEX_PARAM
+	//! TEX_PARAM
+	ImGui::Separator();
 	vector<tShaderTexParam> TexParam = pShader->GetTexParam();
 	for (size_t i = 0; i < TexParam.size(); ++i)
 	{

@@ -13,10 +13,41 @@ int ParamUI::g_nextItemWidth = 0;
 EditorUI* ParamUI::g_Inst = nullptr;
 UI_DELEGATE_PARAM1 ParamUI::g_Delegate = nullptr;
 
-int ParamUI::Param_DragInt(const string& _strName, int* _pInOut, int _Speed)
+int ParamUI::Param_Text(const string& _strName, string& _pInOut, bool _OnTitle, string _hint)
 {
-	ImGui::Text(_strName.c_str());
-	ImGui::SameLine(g_DescWidth);
+	if(true == _OnTitle)
+	{
+		ImGui::Text(_strName.c_str());
+		ImGui::SameLine(g_DescWidth);
+	}
+	ImGui::SetNextItemWidth(g_nextItemWidth);
+
+	char key[255] = {};
+	sprintf_s(key, 255, "##InputText_%d", g_ParamUI_ID++);
+
+	// string -> 편집용 버퍼 
+	static std::vector<char> buf;
+	buf.assign(_pInOut.begin(), _pInOut.end());
+	buf.push_back('\0');
+	if (buf.size() < 256) buf.resize(256); // 최소 버퍼 크기 보장
+
+	//if (ImGui::InputTextWithHint(key, (char*)_hint.c_str(), (char*)_pInOut.c_str(), _pInOut.capacity()))
+	if (ImGui::InputTextWithHint(key, (char*)_hint.c_str(), buf.data(), buf.size()))
+	{
+		_pInOut = buf.data();
+		return true;
+	}
+
+	return false;
+}
+
+int ParamUI::Param_DragInt(const string& _strName, int* _pInOut, bool _OnTitle, int _Speed)
+{
+	if (true == _OnTitle)
+	{
+		ImGui::Text(_strName.c_str());
+		ImGui::SameLine(g_DescWidth);
+	}
 	ImGui::SetNextItemWidth(g_nextItemWidth);
 
 	char key[255] = {};
@@ -28,10 +59,13 @@ int ParamUI::Param_DragInt(const string& _strName, int* _pInOut, int _Speed)
 	return false;
 }
 
-int ParamUI::Param_DragFloat(const string& _strName, float* _pInOut, float _Speed)
+int ParamUI::Param_DragFloat(const string& _strName, float* _pInOut, bool _OnTitle, float _Speed)
 {
-	ImGui::Text(_strName.c_str());
-	ImGui::SameLine(g_DescWidth);
+	if (true == _OnTitle)
+	{
+		ImGui::Text(_strName.c_str());
+		ImGui::SameLine(g_DescWidth);
+	}
 	ImGui::SetNextItemWidth(g_nextItemWidth);
 
 	char key[255] = {};
@@ -43,10 +77,13 @@ int ParamUI::Param_DragFloat(const string& _strName, float* _pInOut, float _Spee
 	return false;
 }
 
-int ParamUI::Param_DragVec2(const string& _strName, Vec2* _pInOut, float _Speed)
+int ParamUI::Param_DragVec2(const string& _strName, Vec2* _pInOut, bool _OnTitle, float _Speed)
 {
-	ImGui::Text(_strName.c_str());
-	ImGui::SameLine(g_DescWidth);
+	if (true == _OnTitle)
+	{
+		ImGui::Text(_strName.c_str());
+		ImGui::SameLine(g_DescWidth);
+	}
 	ImGui::SetNextItemWidth(g_nextItemWidth);
 
 	char key[255] = {};
@@ -58,10 +95,13 @@ int ParamUI::Param_DragVec2(const string& _strName, Vec2* _pInOut, float _Speed)
 	return false;
 }
 
-int ParamUI::Param_DragVec3(const string& _strName, Vec3* _pInOut, float _Speed)
+int ParamUI::Param_DragVec3(const string& _strName, Vec3* _pInOut, bool _OnTitle, float _Speed)
 {
-	ImGui::Text(_strName.c_str());
-	ImGui::SameLine(g_DescWidth);
+	if (true == _OnTitle)
+	{
+		ImGui::Text(_strName.c_str());
+		ImGui::SameLine(g_DescWidth);
+	}
 	ImGui::SetNextItemWidth(g_nextItemWidth);
 
 	char key[255] = {};
@@ -73,10 +113,13 @@ int ParamUI::Param_DragVec3(const string& _strName, Vec3* _pInOut, float _Speed)
 	return false;
 }
 
-int ParamUI::Param_DragVec4(const string& _strName, Vec4* _pInOut, float _Speed)
+int ParamUI::Param_DragVec4(const string& _strName, Vec4* _pInOut, bool _OnTitle, float _Speed)
 {
-	ImGui::Text(_strName.c_str());
-	ImGui::SameLine(g_DescWidth);
+	if (true == _OnTitle)
+	{
+		ImGui::Text(_strName.c_str());
+		ImGui::SameLine(g_DescWidth);
+	}
 	ImGui::SetNextItemWidth(g_nextItemWidth);
 
 	char key[255] = {};
@@ -88,7 +131,7 @@ int ParamUI::Param_DragVec4(const string& _strName, Vec4* _pInOut, float _Speed)
 	return false;
 }
 
-int ParamUI::Param_DragMat(const string& _strName, Matrix* _pInOut, float _Speed)
+int ParamUI::Param_DragMat(const string& _strName, Matrix* _pInOut, bool _OnTitle, float _Speed)
 {
 	return false;
 }
