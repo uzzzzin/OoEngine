@@ -50,3 +50,5 @@ ipch/
 .vs
 /OoEngine/OutputFile/bin/*.pdb
 /OoEngine/External/Library/Engine/*.pdb
+/OoEngine/External/Library/Scripts/*.pdb
+/OoEngine/External/Library/States/*.pdb
