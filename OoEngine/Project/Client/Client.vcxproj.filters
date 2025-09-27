@@ -131,9 +131,6 @@
     <Filter Include="02. UI %28Editor%29\06. MenuUI">
       <UniqueIdentifier>{2362b62f-a27e-4890-87b9-579717bbbfb4}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02. UI %28Editor%29\08. Material Editor">
-      <UniqueIdentifier>{372c745b-35db-4296-82d0-76e67234a31c}</UniqueIdentifier>
-    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Resource.h">
@@ -283,9 +280,6 @@
     <ClInclude Include="CLevelSaveLoad.h">
       <Filter>01. Manager\04. LevelSaveLoad</Filter>
     </ClInclude>
-    <ClInclude Include="MaterialEditor.h">
-      <Filter>02. UI %28Editor%29\08. Material Editor</Filter>
-    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">
@@ -433,9 +427,6 @@
     </ClCompile>
     <ClCompile Include="CLevelSaveLoad.cpp">
       <Filter>01. Manager\04. LevelSaveLoad</Filter>
-    </ClCompile>
-    <ClCompile Include="MaterialEditor.cpp">
-      <Filter>02. UI %28Editor%29\08. Material Editor</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

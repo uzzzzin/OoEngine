@@ -22,7 +22,6 @@ c:\users\woo06\desktop\oo\ooengine\project\client\x64\debug\ceditorcamerascript.
 c:\users\woo06\desktop\oo\ooengine\project\client\x64\debug\cameraui.obj
 c:\users\woo06\desktop\oo\ooengine\project\client\x64\debug\assetui.obj
 c:\users\woo06\desktop\oo\ooengine\project\client\x64\debug\animator2dui.obj
-c:\users\woo06\desktop\oo\ooengine\project\client\x64\debug\statemachineui.obj
 c:\users\woo06\desktop\oo\ooengine\project\client\x64\debug\soundui.obj
 c:\users\woo06\desktop\oo\ooengine\project\client\x64\debug\scriptui.obj
 c:\users\woo06\desktop\oo\ooengine\project\client\x64\debug\prefabui.obj
@@ -35,6 +34,7 @@ c:\users\woo06\desktop\oo\ooengine\project\client\x64\debug\meshrenderui.obj
 c:\users\woo06\desktop\oo\ooengine\project\client\x64\debug\meshdataui.obj
 c:\users\woo06\desktop\oo\ooengine\project\client\x64\debug\menuui.obj
 c:\users\woo06\desktop\oo\ooengine\project\client\x64\debug\materialui.obj
+c:\users\woo06\desktop\oo\ooengine\project\client\x64\debug\materialeditor.obj
 c:\users\woo06\desktop\oo\ooengine\project\client\x64\debug\main.obj
 c:\users\woo06\desktop\oo\ooengine\project\client\x64\debug\listui.obj
 c:\users\woo06\desktop\oo\ooengine\project\client\x64\debug\light2dui.obj
@@ -46,6 +46,7 @@ c:\users\woo06\desktop\oo\ooengine\project\client\x64\debug\treeui.obj
 c:\users\woo06\desktop\oo\ooengine\project\client\x64\debug\transformui.obj
 c:\users\woo06\desktop\oo\ooengine\project\client\x64\debug\tilemapui.obj
 c:\users\woo06\desktop\oo\ooengine\project\client\x64\debug\textureui.obj
+c:\users\woo06\desktop\oo\ooengine\project\client\x64\debug\statemachineui.obj
 c:\users\woo06\desktop\oo\ooengine\project\client\x64\debug\client.res
 c:\users\woo06\desktop\oo\ooengine\outputfile\bin\client_debug.pdb
 c:\users\woo06\desktop\oo\ooengine\project\client\x64\debug\client.tlog\cl.command.1.tlog

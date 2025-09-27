@@ -3,13 +3,13 @@
 
 struct tShaderScalarParam
 {
-    string          strDesc;
+    wstring          strDesc;
     SCALAR_PARAM    Param;
 };
 
 struct tShaderTexParam
 {
-    string          strDesc;
+    wstring          strDesc;
     TEX_PARAM       Param;
 };
 
@@ -25,8 +25,8 @@ protected:
     wstring                     m_relativeShaderDataPath; // shaderData의 상대 경로
 
 public:
-    void AddScalarParam(const string& _strDesc, SCALAR_PARAM _Param) { m_vecScalarParam.push_back(tShaderScalarParam{_strDesc, _Param}); }
-    void AddTexParam(const string& _strDesc, TEX_PARAM _Param) { m_vecTexParam.push_back(tShaderTexParam{_strDesc, _Param}); }
+    void AddScalarParam(const wstring& _strDesc, SCALAR_PARAM _Param) { m_vecScalarParam.push_back(tShaderScalarParam{_strDesc, _Param}); }
+    void AddTexParam(const wstring& _strDesc, TEX_PARAM _Param) { m_vecTexParam.push_back(tShaderTexParam{_strDesc, _Param}); }
 
     const vector<tShaderScalarParam>& GetScalarParam() { return m_vecScalarParam; }
     const vector<tShaderTexParam>& GetTexParam() { return m_vecTexParam; }
@@ -39,7 +39,7 @@ public:
     void VecScalarParamReset() { m_vecScalarParam.clear(); }
     void VecTexParamReset() { m_vecTexParam.clear(); }
 
-    bool ChangeScalarParamDesc(SCALAR_PARAM _Param, const string& _newDesc); // 인자로 들어온 ScalarParam의 Description을 변경하는 함수
+    bool ChangeScalarParamDesc(SCALAR_PARAM _Param, const wstring& _newDesc); // 인자로 들어온 ScalarParam의 Description을 변경하는 함수
 
 public:
     virtual int UpdateData() = 0;

@@ -38,9 +38,7 @@ ContentUI::ContentUI()
 		wstring path = CPathMgr::GetContentPath();
 		path += L"shaderData\\" + pair.second->GetKey();
 		path += L".shaderdata";
-
-		Ptr<CGraphicsShader> pGS = (CGraphicsShader*)pair.second.Get();
-		pGS->Load(path);
+		pair.second->Load(path);
 	}
 
 	for (const auto& pair : pCShaders)
@@ -48,9 +46,7 @@ ContentUI::ContentUI()
 		wstring path = CPathMgr::GetContentPath();
 		path += L"shaderData\\" + pair.second->GetKey();
 		path += L".shaderdata";
-
-		Ptr<CGraphicsShader> pCS = (CGraphicsShader*)pair.second.Get();
-		pCS->Load(path);
+		pair.second->Load(path);
 	}
 }
 

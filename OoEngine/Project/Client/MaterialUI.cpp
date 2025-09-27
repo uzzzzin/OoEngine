@@ -91,7 +91,7 @@ void MaterialUI::render_tick()
 	for (size_t i = 0; i < ScalarParam.size(); ++i)
 	{
 		// Parameter의 텍스트 사이즈를 알아내고 Max와 비교한다.
-		ImVec2 vCurWidth = ImGui::CalcTextSize(ScalarParam[i].strDesc.c_str());
+		ImVec2 vCurWidth = ImGui::CalcTextSize(ToString(ScalarParam[i].strDesc).c_str());
 
 		if (maxParamItemWidth + widthOffset < vCurWidth.x)
 			maxParamItemWidth = vCurWidth.x;
@@ -103,31 +103,31 @@ void MaterialUI::render_tick()
 		case INT_1:
 		case INT_2:
 		case INT_3:
-			ParamUI::Param_DragInt(ScalarParam[i].strDesc, (int*)pMtrl->GetScalarParam(ScalarParam[i].Param));
+			ParamUI::Param_DragInt(ToString(ScalarParam[i].strDesc), (int*)pMtrl->GetScalarParam(ScalarParam[i].Param));
 			break;
 		case FLOAT_0:
 		case FLOAT_1:
 		case FLOAT_2:
 		case FLOAT_3:
-			ParamUI::Param_DragFloat(ScalarParam[i].strDesc, (float*)pMtrl->GetScalarParam(ScalarParam[i].Param), 0.01f);
+			ParamUI::Param_DragFloat(ToString(ScalarParam[i].strDesc), (float*)pMtrl->GetScalarParam(ScalarParam[i].Param), 0.01f);
 			break;
 		case VEC2_0:
 		case VEC2_1:
 		case VEC2_2:
 		case VEC2_3:
-			ParamUI::Param_DragVec2(ScalarParam[i].strDesc, (Vec2*)pMtrl->GetScalarParam(ScalarParam[i].Param));
+			ParamUI::Param_DragVec2(ToString(ScalarParam[i].strDesc), (Vec2*)pMtrl->GetScalarParam(ScalarParam[i].Param));
 			break;
 		case VEC4_0:
 		case VEC4_1:
 		case VEC4_2:
 		case VEC4_3:
-			ParamUI::Param_DragVec4(ScalarParam[i].strDesc, (Vec4*)pMtrl->GetScalarParam(ScalarParam[i].Param));
+			ParamUI::Param_DragVec4(ToString(ScalarParam[i].strDesc), (Vec4*)pMtrl->GetScalarParam(ScalarParam[i].Param));
 			break;
 		case MAT_0:
 		case MAT_1:
 		case MAT_2:
 		case MAT_3:
-			ParamUI::Param_DragMat(ScalarParam[i].strDesc, (Matrix*)pMtrl->GetScalarParam(ScalarParam[i].Param));
+			ParamUI::Param_DragMat(ToString(ScalarParam[i].strDesc), (Matrix*)pMtrl->GetScalarParam(ScalarParam[i].Param));
 			break;
 		}
 	}
@@ -137,7 +137,7 @@ void MaterialUI::render_tick()
 	vector<tShaderTexParam> TexParam = pShader->GetTexParam();
 	for (size_t i = 0; i < TexParam.size(); ++i)
 	{
-		ImVec2 vCurWidth = ImGui::CalcTextSize(TexParam[i].strDesc.c_str());
+		ImVec2 vCurWidth = ImGui::CalcTextSize(ToString(TexParam[i].strDesc).c_str());
 
 		if (maxParamItemWidth + widthOffset < vCurWidth.x)
 			maxParamItemWidth = vCurWidth.x;
@@ -145,7 +145,7 @@ void MaterialUI::render_tick()
 		// ListUI가 더블클릭 되었을 때 호출될 Delegate 등록(Inst, Func 넘겨주기)
 		ParamUI::RegisterTextureDelegate(this, (UI_DELEGATE_PARAM1)&MaterialUI::OnTextureSelected);
 		// 버튼이 눌림
-		if (true == ParamUI::Param_Tex(TexParam[i].strDesc, pMtrl->GetTexParam(TexParam[i].Param)))
+		if (true == ParamUI::Param_Tex(ToString(TexParam[i].strDesc), pMtrl->GetTexParam(TexParam[i].Param)))
 		{
 			curClickedTexParam = TexParam[i].Param;
 		}

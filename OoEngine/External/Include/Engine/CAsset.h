@@ -15,7 +15,7 @@ private:
     // 엔진에서 직접 생성시킨 애셋 <> 파일로 로딩된 애셋
     // 엔진 애셋은 저장하는 게 무의미함
 
-private:
+public:
     //! Asset은 AssetMgr를 통해서만 Load,Save 될 수 있도록 함. (private)
     //! Asset 클래스는 객체를 생성할 수 없도록 해야 함.
     //! 그래서 Save/Load 순수가상함수를 만듦.

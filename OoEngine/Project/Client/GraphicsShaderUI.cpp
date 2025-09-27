@@ -30,7 +30,7 @@ void GraphicsShaderUI::render_tick()
 
 	// 현재 ScalarParam 목록
 	ImGui::Spacing(); ImGui::SeparatorText("SCALAR_PARAMETER");
-	vector<tShaderScalarParam> ScalarParam = pShader->GetScalarParam();
+	const vector<tShaderScalarParam>& ScalarParam = pShader->GetScalarParam();
 	ImGui::Text(u8"Description을 클릭하면 수정할 수 있어요."); ImGui::Spacing();
 	static ImGuiTableFlags flags = ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg;
 
@@ -57,7 +57,8 @@ void GraphicsShaderUI::render_tick()
 					if (curChangeDescParam != ScalarParam[i].Param)
 						continue;
 
-					if (false == pShader->ChangeScalarParamDesc(curChangeDescParam, buf))
+					wstring desc = wstring(buf, buf + strlen(buf));
+					if (false == pShader->ChangeScalarParamDesc(curChangeDescParam, desc))
 						assert(true); // 있는 ScalarParam을 가져왔는데, 왜 못 찾아요?
 				}
 				ImGui::CloseCurrentPopup();
@@ -78,7 +79,7 @@ void GraphicsShaderUI::render_tick()
 			{
 			case INT_0: 
 				ImGui::TableSetColumnIndex(0); ImGui::Text("INT_0"); ImGui::TableSetColumnIndex(1); 
-				if(ImGui::Button(ScalarParam[i].strDesc.c_str())) 
+				if(ImGui::Button(ToString(ScalarParam[i].strDesc).c_str()))
 				{
 					curChangeDescParam = SCALAR_PARAM::INT_0;
 					ImGui::OpenPopup("DescInputPopup");
@@ -86,63 +87,126 @@ void GraphicsShaderUI::render_tick()
 				break;
 			case INT_1:
 				ImGui::TableSetColumnIndex(0); ImGui::Text("INT_1"); ImGui::TableSetColumnIndex(1);
-				if (ImGui::Button(ScalarParam[i].strDesc.c_str())) ImGui::OpenPopup("DescInputPopup"); 
+				if (ImGui::Button(ToString(ScalarParam[i].strDesc).c_str()))
+				{
+					curChangeDescParam = SCALAR_PARAM::INT_1;
+					ImGui::OpenPopup("DescInputPopup");
+				}
 				break;
 			case INT_2: 
 				ImGui::TableSetColumnIndex(0); ImGui::Text("INT_2"); ImGui::TableSetColumnIndex(1);
-				if (ImGui::Button(ScalarParam[i].strDesc.c_str())) ImGui::OpenPopup("DescInputPopup"); 
+				if (ImGui::Button(ToString(ScalarParam[i].strDesc).c_str()))
+				{
+					curChangeDescParam = SCALAR_PARAM::INT_2;
+					ImGui::OpenPopup("DescInputPopup");
+				}
 				break;
 			case INT_3: 
 				ImGui::TableSetColumnIndex(0); ImGui::Text("INT_3"); ImGui::TableSetColumnIndex(1);
-				if (ImGui::Button(ScalarParam[i].strDesc.c_str())) ImGui::OpenPopup("DescInputPopup"); 
+				if (ImGui::Button(ToString(ScalarParam[i].strDesc).c_str()))
+				{
+					curChangeDescParam = SCALAR_PARAM::INT_3;
+					ImGui::OpenPopup("DescInputPopup");
+				}
 				break;
+			// -----------
 			case FLOAT_0:
 				ImGui::TableSetColumnIndex(0); ImGui::Text("FLOAT_0"); ImGui::TableSetColumnIndex(1);
-				if (ImGui::Button(ScalarParam[i].strDesc.c_str())) ImGui::OpenPopup("DescInputPopup"); 
+				if (ImGui::Button(ToString(ScalarParam[i].strDesc).c_str()))
+				{
+					curChangeDescParam = SCALAR_PARAM::FLOAT_0;
+					ImGui::OpenPopup("DescInputPopup");
+				}
 				break;
 			case FLOAT_1:
 				ImGui::TableSetColumnIndex(0); ImGui::Text("FLOAT_1"); ImGui::TableSetColumnIndex(1);
-				if (ImGui::Button(ScalarParam[i].strDesc.c_str())) ImGui::OpenPopup("DescInputPopup"); 
+				if (ImGui::Button(ToString(ScalarParam[i].strDesc).c_str()))
+				{
+					curChangeDescParam = SCALAR_PARAM::FLOAT_1;
+					ImGui::OpenPopup("DescInputPopup");
+				}
 				break;
 			case FLOAT_2:
 				ImGui::TableSetColumnIndex(0); ImGui::Text("FLOAT_2"); ImGui::TableSetColumnIndex(1);
-				if (ImGui::Button(ScalarParam[i].strDesc.c_str())) ImGui::OpenPopup("DescInputPopup"); 
+				if (ImGui::Button(ToString(ScalarParam[i].strDesc).c_str()))
+				{
+					curChangeDescParam = SCALAR_PARAM::FLOAT_2;
+					ImGui::OpenPopup("DescInputPopup");
+				}
 				break;
 			case FLOAT_3:
 				ImGui::TableSetColumnIndex(0); ImGui::Text("FLOAT_3"); ImGui::TableSetColumnIndex(1);
-				if (ImGui::Button(ScalarParam[i].strDesc.c_str())) ImGui::OpenPopup("DescInputPopup"); 
+				if (ImGui::Button(ToString(ScalarParam[i].strDesc).c_str()))
+				{
+					curChangeDescParam = SCALAR_PARAM::FLOAT_3;
+					ImGui::OpenPopup("DescInputPopup");
+				}
 				break;
+			// -----------
 			case VEC2_0:
 				ImGui::TableSetColumnIndex(0); ImGui::Text("VEC2_0"); ImGui::TableSetColumnIndex(1);
-				if (ImGui::Button(ScalarParam[i].strDesc.c_str())) ImGui::OpenPopup("DescInputPopup"); 
+				if (ImGui::Button(ToString(ScalarParam[i].strDesc).c_str()))
+				{
+					curChangeDescParam = SCALAR_PARAM::VEC2_0;
+					ImGui::OpenPopup("DescInputPopup");
+				}
 				break;
 			case VEC2_1:
 				ImGui::TableSetColumnIndex(0); ImGui::Text("VEC2_1"); ImGui::TableSetColumnIndex(1);
-				if (ImGui::Button(ScalarParam[i].strDesc.c_str())) ImGui::OpenPopup("DescInputPopup"); 
+				if (ImGui::Button(ToString(ScalarParam[i].strDesc).c_str()))
+				{
+					curChangeDescParam = SCALAR_PARAM::VEC2_1;
+					ImGui::OpenPopup("DescInputPopup");
+				}
 				break;
 			case VEC2_2:
 				ImGui::TableSetColumnIndex(0); ImGui::Text("VEC2_2"); ImGui::TableSetColumnIndex(1);
-				if (ImGui::Button(ScalarParam[i].strDesc.c_str())) ImGui::OpenPopup("DescInputPopup"); 
+				if (ImGui::Button(ToString(ScalarParam[i].strDesc).c_str()))
+				{
+					curChangeDescParam = SCALAR_PARAM::VEC2_2;
+					ImGui::OpenPopup("DescInputPopup");
+				}
 				break;
 			case VEC2_3:
 				ImGui::TableSetColumnIndex(0); ImGui::Text("VEC2_3"); ImGui::TableSetColumnIndex(1);
-				if (ImGui::Button(ScalarParam[i].strDesc.c_str())) ImGui::OpenPopup("DescInputPopup"); 
+				if (ImGui::Button(ToString(ScalarParam[i].strDesc).c_str()))
+				{
+					curChangeDescParam = SCALAR_PARAM::VEC2_3;
+					ImGui::OpenPopup("DescInputPopup");
+				}
 				break;
+			// -----------
 			case VEC4_0:
 				ImGui::TableSetColumnIndex(0); ImGui::Text("VEC4_0"); ImGui::TableSetColumnIndex(1);
-				if (ImGui::Button(ScalarParam[i].strDesc.c_str())) ImGui::OpenPopup("DescInputPopup");
+				if (ImGui::Button(ToString(ScalarParam[i].strDesc).c_str()))
+				{
+					curChangeDescParam = SCALAR_PARAM::VEC4_0;
+					ImGui::OpenPopup("DescInputPopup");
+				}
 				break;
 			case VEC4_1:
 				ImGui::TableSetColumnIndex(0); ImGui::Text("VEC4_1"); ImGui::TableSetColumnIndex(1);
-				if (ImGui::Button(ScalarParam[i].strDesc.c_str())) ImGui::OpenPopup("DescInputPopup");
+				if (ImGui::Button(ToString(ScalarParam[i].strDesc).c_str()))
+				{
+					curChangeDescParam = SCALAR_PARAM::VEC4_1;
+					ImGui::OpenPopup("DescInputPopup");
+				}
 				break;
 			case VEC4_2:
 				ImGui::TableSetColumnIndex(0); ImGui::Text("VEC4_2"); ImGui::TableSetColumnIndex(1);
-				if (ImGui::Button(ScalarParam[i].strDesc.c_str())) ImGui::OpenPopup("DescInputPopup");
+				if (ImGui::Button(ToString(ScalarParam[i].strDesc).c_str()))
+				{
+					curChangeDescParam = SCALAR_PARAM::VEC4_2;
+					ImGui::OpenPopup("DescInputPopup");
+				}
 				break;
 			case VEC4_3:
 				ImGui::TableSetColumnIndex(0); ImGui::Text("VEC4_3"); ImGui::TableSetColumnIndex(1);
-				if (ImGui::Button(ScalarParam[i].strDesc.c_str())) ImGui::OpenPopup("DescInputPopup");
+				if (ImGui::Button(ToString(ScalarParam[i].strDesc).c_str()))
+				{
+					curChangeDescParam = SCALAR_PARAM::VEC4_3;
+					ImGui::OpenPopup("DescInputPopup");
+				}
 				break;
 
 			case MAT_0:
