@@ -93,6 +93,19 @@ inline void CAssetMgr::AddAsset(const wstring& _strKey, Ptr<T> _Asset)
     m_mapAssets[(UINT)type].insert(make_pair(_strKey, _Asset.Get()));
     _Asset->m_Key = _strKey;
 
+    // Shader들은 ShaderData 상대경로 지정.
+    if constexpr (std::is_same_v<CGraphicsShader, T>)
+    {
+        CGraphicsShader* tempAsset = dynamic_cast<CGraphicsShader*>(_Asset.Get());
+        Ptr<CGraphicsShader>(tempAsset)->SetRelativeShaderDataPath();
+
+    }
+    if constexpr (std::is_same_v<CComputeShader, T>)
+    {
+        CComputeShader* tempAsset = dynamic_cast<CComputeShader*>(_Asset.Get());
+        Ptr<CComputeShader>(tempAsset)->SetRelativeShaderDataPath();
+    }
+
     m_AssetChanged = true;
 }
 

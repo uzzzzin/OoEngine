@@ -22,12 +22,18 @@ protected:
     vector<tShaderScalarParam>  m_vecScalarParam;
     vector<tShaderTexParam>     m_vecTexParam;
 
+    wstring                     m_relativeShaderDataPath; // shaderData의 상대 경로
+
 public:
     void AddScalarParam(const string& _strDesc, SCALAR_PARAM _Param) { m_vecScalarParam.push_back(tShaderScalarParam{_strDesc, _Param}); }
     void AddTexParam(const string& _strDesc, TEX_PARAM _Param) { m_vecTexParam.push_back(tShaderTexParam{_strDesc, _Param}); }
 
     const vector<tShaderScalarParam>& GetScalarParam() { return m_vecScalarParam; }
     const vector<tShaderTexParam>& GetTexParam() { return m_vecTexParam; }
+
+    // 알아서 키값으로 shaderData 상대경로 지정
+    void SetRelativeShaderDataPath();
+    wstring GetRelativeShaderDataPath() { return m_relativeShaderDataPath; }
 
     // 세팅 리셋
     void VecScalarParamReset() { m_vecScalarParam.clear(); }

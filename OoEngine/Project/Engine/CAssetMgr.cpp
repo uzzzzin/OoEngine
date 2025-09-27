@@ -212,8 +212,7 @@ void CAssetMgr::CreateDefaultGraphicsShader()
 	pShader->AddScalarParam("Red Mtrl Scalar Param Test2", SCALAR_PARAM::VEC4_0);
 
 	AddAsset<CGraphicsShader>(pShader->GetName(), pShader);
-	wstring path = CPathMgr::GetContentPath();
-	path += L"shaderData\\Std2DShader.shaderdata";
+	wstring path = CPathMgr::GetContentPath() + pShader->GetRelativeShaderDataPath();
 	pShader->Save(path);
 
 	//SET_D3D_DEBUG_NAME(pShader->GetVS(), pShader->GetName().c_str());
@@ -232,8 +231,7 @@ void CAssetMgr::CreateDefaultGraphicsShader()
 	pShader->SetDomain(SHADER_DOMAIN::DOMAIN_TRANSPARENT);
 
 	AddAsset<CGraphicsShader>(pShader->GetName(), pShader);
-	path = CPathMgr::GetContentPath();
-	path += L"shaderData\\Std2DAlphaBlendShader.shaderdata";
+	path = CPathMgr::GetContentPath() + pShader->GetRelativeShaderDataPath();
 	pShader->Save(path);
 
 	// ==================
@@ -252,8 +250,7 @@ void CAssetMgr::CreateDefaultGraphicsShader()
 	pShader->SetDomain(SHADER_DOMAIN::DOMAIN_DEBUG);
 
 	AddAsset<CGraphicsShader>(pShader->GetName(), pShader);
-	path = CPathMgr::GetContentPath();
-	path += L"shaderData\\DebugShader.shaderdata";
+	path = CPathMgr::GetContentPath() + pShader->GetRelativeShaderDataPath();
 	pShader->Save(path);
 
 	// ===============
@@ -270,8 +267,7 @@ void CAssetMgr::CreateDefaultGraphicsShader()
 	pShader->SetDomain(SHADER_DOMAIN::DOMAIN_MASKED);
 
 	AddAsset<CGraphicsShader>(pShader->GetName(), pShader);
-	path = CPathMgr::GetContentPath();
-	path += L"shaderData\\TileMapShader.shaderdata";
+	path = CPathMgr::GetContentPath() + pShader->GetRelativeShaderDataPath();
 	pShader->Save(path);
 
 	// ======================
@@ -290,8 +286,7 @@ void CAssetMgr::CreateDefaultGraphicsShader()
 	pShader->SetTopology(D3D11_PRIMITIVE_TOPOLOGY_POINTLIST); // PointMesh¿Í °ü·Ã
 
 	AddAsset<CGraphicsShader>(pShader->GetName(), pShader);
-	path = CPathMgr::GetContentPath();
-	path += L"shaderData\\ParticleRenderShader.shaderdata";
+	path = CPathMgr::GetContentPath() + pShader->GetRelativeShaderDataPath();
 	pShader->Save(path);
 
 	// =========================================
@@ -310,8 +305,7 @@ void CAssetMgr::CreateDefaultGraphicsShader()
 	pShader->AddTexParam("Noise Texture", TEX_PARAM::TEX_1);
 
 	AddAsset<CGraphicsShader>(pShader->GetName(), pShader);
-	path = CPathMgr::GetContentPath();
-	path += L"shaderData\\PP_DistortionShader.shaderdata";
+	path = CPathMgr::GetContentPath() + pShader->GetRelativeShaderDataPath();
 	pShader->Save(path);
 }
 
@@ -327,8 +321,7 @@ void CAssetMgr::CreateDefaultComputeShader()
 	pShader->CreateComputeShader(L"SetColor_CS.hlsl", "main");
 
 	AddAsset<CComputeShader>(pShader->GetName(), pShader);
-	wstring path = CPathMgr::GetContentPath();
-	path += L"shaderData\\SetColorShader.shaderdata";
+	wstring path = CPathMgr::GetContentPath() + pShader->GetRelativeShaderDataPath();
 	pShader->Save(path);
 
 	// ====================================
@@ -339,8 +332,7 @@ void CAssetMgr::CreateDefaultComputeShader()
 	pShader->CreateComputeShader(L"ParticleUpdate_CS.hlsl", "main");
 
 	AddAsset<CComputeShader>(pShader->GetName(), pShader);
-	path = CPathMgr::GetContentPath();
-	path += L"shaderData\\ParticleUpdateShader.shaderdata";
+	path = CPathMgr::GetContentPath() + pShader->GetRelativeShaderDataPath();
 	pShader->Save(path);
 }
 

@@ -16,4 +16,3 @@ public:
 	GraphicsShaderUI();
 	~GraphicsShaderUI();
 };
-

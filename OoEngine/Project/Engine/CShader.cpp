@@ -11,6 +11,16 @@ CShader::~CShader()
 }
 
 
+void CShader::SetRelativeShaderDataPath()
+{
+	// ShaderData 상대경로 설정
+	wstring path = L"shaderData\\";
+	path += GetKey();
+	path += L".shaderdata";
+
+	m_relativeShaderDataPath = path;
+}
+
 bool CShader::ChangeScalarParamDesc(SCALAR_PARAM _Param, const string& _newDesc)
 {
 	for (int i = 0; i < m_vecScalarParam.size(); ++i)
@@ -20,6 +30,7 @@ bool CShader::ChangeScalarParamDesc(SCALAR_PARAM _Param, const string& _newDesc)
 
 		// 해당 Scalar Param이 있다면 변경.
 		m_vecScalarParam[i].strDesc = _newDesc;
+		this->Save(CPathMgr::GetContentPath() + m_relativeShaderDataPath);
 		return true;
 	}
 
