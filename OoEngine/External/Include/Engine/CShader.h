@@ -28,6 +28,8 @@ public:
     void AddScalarParam(const wstring& _strDesc, SCALAR_PARAM _Param) { m_vecScalarParam.push_back(tShaderScalarParam{_strDesc, _Param}); }
     void AddTexParam(const wstring& _strDesc, TEX_PARAM _Param) { m_vecTexParam.push_back(tShaderTexParam{_strDesc, _Param}); }
 
+    void DeleteScalarParam(SCALAR_PARAM _Param);
+    
     const vector<tShaderScalarParam>& GetScalarParam() { return m_vecScalarParam; }
     const vector<tShaderTexParam>& GetTexParam() { return m_vecTexParam; }
 

@@ -10,12 +10,51 @@ CShader::~CShader()
 {
 }
 
+void CShader::DeleteScalarParam(SCALAR_PARAM _Param)
+{
+	// 벡터를 카피한다.
+	vector<tShaderScalarParam> copyVec = m_vecScalarParam;
+
+	// 인자로 들어올 삭제할 Param을 찾아서 벡터에서 삭제한다.
+	for (auto iter = copyVec.begin(); iter != copyVec.end();)
+	{
+		if (_Param != iter->Param)
+		{
+			++iter;
+		}
+		else
+		{
+			iter = copyVec.erase(iter);
+			break;
+		}
+	}
+
+	// 멤버로 들고 있던 벡터를 클리어함.
+	VecScalarParamReset();
+
+	// 인자로 들어온 Param을 삭제하고 기존의 Scalar Param 값들을
+	// 다시 멤버로 들고 있는 벡터에 집어 넣는다
+	for (int i = 0; i < copyVec.size(); ++i)
+	{
+		AddScalarParam(copyVec[i].strDesc, copyVec[i].Param);
+	}
+
+
+	// 벡터가 변경되었으니 저장
+	wstring path = CPathMgr::GetContentPath();
+	path += m_relativeShaderDataPath;
+
+	this->Save(path);
+}
+
 void CShader::SetRelativeShaderDataPath()
 {
 	// ShaderData 상대경로 설정
 	wstring path = L"shaderData\\";
 	path += GetKey();
 	path += L".shaderdata";
+
+	m_relativeShaderDataPath = path;
 }
 
 bool CShader::ChangeScalarParamDesc(SCALAR_PARAM _Param, const wstring& _newDesc)
@@ -29,10 +68,10 @@ bool CShader::ChangeScalarParamDesc(SCALAR_PARAM _Param, const wstring& _newDesc
 		m_vecScalarParam[i].strDesc = _newDesc;
 
 		wstring path = CPathMgr::GetContentPath();
-		path += L"shaderData\\";
-		path += GetKey();
-		path += L".shaderdata";
+		path += m_relativeShaderDataPath;
+
 		this->Save(path);
+
 		return true;
 	}
 

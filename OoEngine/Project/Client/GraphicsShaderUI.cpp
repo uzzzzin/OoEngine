@@ -6,8 +6,9 @@
 
 GraphicsShaderUI::GraphicsShaderUI()
 	: AssetUI("GraphicsShader", "##GraphicsShader", ASSET_TYPE::GRAPHICS_SHADER)
-    , startOffset(80)
+    , startOffset(100)
     , nextItemWidth(200)
+	, WindowFullSizeX(0)
 {
 }
 
@@ -17,6 +18,7 @@ GraphicsShaderUI::~GraphicsShaderUI()
 
 void GraphicsShaderUI::render_tick()
 {
+	WindowFullSizeX = ImGui::GetWindowSize().x - 4; // (4는 오프셋)
 	Ptr<CGraphicsShader> pShader = dynamic_cast<CGraphicsShader*>(GetTarget().Get());
 	assert(pShader.Get());
 
@@ -24,25 +26,50 @@ void GraphicsShaderUI::render_tick()
 	ImGui::Text("Key");
 	ImGui::SameLine(startOffset);
 	//ImGui::SetNextItemWidth(nextItemWidth);
-	ImGui::SetNextItemWidth(ImGui::GetWindowSize().x - startOffset);
+	ImGui::SetNextItemWidth(WindowFullSizeX - startOffset);
 	string strKey = ToString(pShader->GetKey());
 	ImGui::InputText("##GraphicsShaderUIName", (char*)strKey.c_str(), strKey.capacity(), ImGuiInputTextFlags_ReadOnly);
 
-	// 현재 ScalarParam 목록
+	//! Shader Data Path
+	ImGui::Text("ShaderData");
+	ImGui::SameLine(startOffset);
+	//ImGui::SetNextItemWidth(nextItemWidth);
+	ImGui::SetNextItemWidth(WindowFullSizeX - startOffset);
+	string strShaderData = ToString(pShader->GetRelativeShaderDataPath());
+	ImGui::InputText("##GraphicsShaderUIShaderData", (char*)strShaderData.c_str(), strShaderData.capacity(), ImGuiInputTextFlags_ReadOnly);
+
+	//! SCALAR_PARAM 추가
 	ImGui::Spacing(); ImGui::SeparatorText("SCALAR_PARAMETER");
 	const vector<tShaderScalarParam>& ScalarParam = pShader->GetScalarParam();
-	ImGui::Text(u8"Description을 클릭하면 수정할 수 있어요."); ImGui::Spacing();
-	static ImGuiTableFlags flags = ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg;
+	ImGui::Text(u8"Description을 클릭하면 '수정/삭제'할 수 있어요.");
+
+	//! Popup - Scalar Param Desc 수정용
+	if (ImGui::BeginPopup("AddScalarParameter"))
+	{
+		ImGui::Text(u8"제가 보이세요?");
+
+		if (ImGui::Button(u8"닫기"))
+		{
+			ImGui::CloseCurrentPopup();
+		}
+
+		ImGui::EndPopup();
+	}
+
+	if (ImGui::Button(u8"SCALAR PARAMETER 추가", ImVec2(WindowFullSizeX, 30)))
+	{
+		ImGui::OpenPopup("AddScalarParameter");
+	}
 
 	//! SCALAR_PARAM TABLE
-	if (ImGui::BeginTable("##ScalarParameter", 2, flags))
+	if (ImGui::BeginTable("##ScalarParameter", 2, ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg))
 	{
 		ParamUI::SetDescWidth(100);
 		ImGui::TableSetupColumn("PARAMETER");
 		ImGui::TableSetupColumn(u8"DESCRIPTION(설명)");
 		ImGui::TableHeadersRow();
 
-		//! Scalar Param Desc 수정용 Popup
+		//! Popup - Scalar Param Desc 수정용
 		if (ImGui::BeginPopup("DescInputPopup"))
 		{
 			static char buf[256] = "";
@@ -66,6 +93,12 @@ void GraphicsShaderUI::render_tick()
 			ImGui::SameLine();
 			if (ImGui::Button(u8" 변경 취소"))
 			{
+				ImGui::CloseCurrentPopup();
+			}
+			ImGui::SameLine();
+			if (ImGui::Button(u8"삭제"))
+			{
+				pShader->DeleteScalarParam(curChangeDescParam);
 				ImGui::CloseCurrentPopup();
 			}
 
