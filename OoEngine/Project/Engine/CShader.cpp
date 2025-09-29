@@ -10,6 +10,17 @@ CShader::~CShader()
 {
 }
 
+void CShader::AddScalarParam(const wstring& _strDesc, SCALAR_PARAM _Param) 
+{ 
+	m_vecScalarParam.push_back(tShaderScalarParam{ _strDesc, _Param }); 
+
+	// 벡터가 변경되었으니 저장
+	wstring path = CPathMgr::GetContentPath();
+	path += m_relativeShaderDataPath;
+
+	this->Save(path);
+}
+
 void CShader::DeleteScalarParam(SCALAR_PARAM _Param)
 {
 	// 벡터를 카피한다.

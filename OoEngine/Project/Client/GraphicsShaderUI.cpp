@@ -41,24 +41,364 @@ void GraphicsShaderUI::render_tick()
 	//! SCALAR_PARAM 추가
 	ImGui::Spacing(); ImGui::SeparatorText("SCALAR_PARAMETER");
 	const vector<tShaderScalarParam>& ScalarParam = pShader->GetScalarParam();
-	ImGui::Text(u8"Description을 클릭하면 '수정/삭제'할 수 있어요.");
+	ImGui::Text(u8"Description 버튼을 클릭하면 '수정/삭제'할 수 있어요.");
 
 	//! Popup - Scalar Param Desc 수정용
-	if (ImGui::BeginPopup("AddScalarParameter"))
+	bool popupOpen = true;
+	ImGui::SetNextWindowSize(ImVec2(420, 400));
+	if (ImGui::BeginPopupModal("AddScalarParameter", &popupOpen))
 	{
-		ImGui::Text(u8"제가 보이세요?");
+		ImGui::Separator(); ImGui::Text(u8"현재 사용중인 Scalar Param은 색칠이 되어있습니다.");
+		ImGui::Separator(); ImGui::Text(u8"Description을 입력하고, Scalar Param을 클릭하면 추가됩니다."); ImGui::Separator();
 
-		if (ImGui::Button(u8"닫기"))
+		// Desc 세팅
+		static char buff[256] = "";
+		ImGui::Text("Desc"); ImGui::SameLine();
+		ImGui::InputTextWithHint("##Desc", u8"Desc 미입력 시, 생성되지 않음.", buff, IM_ARRAYSIZE(buff)); ImGui::Separator();
+
+		char params[5][4] = { { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0 }, { 0, 0, 0, 0} };
+
+		// Scalar Param 기존값 세팅
+		for (size_t i = 0; i < ScalarParam.size(); ++i)
 		{
-			ImGui::CloseCurrentPopup();
+			switch (ScalarParam[i].Param)
+			{
+					case INT_0:
+					case INT_1:
+					case INT_2:		
+					case INT_3:
+						params[0][ScalarParam[i].Param] = 1; break;
+
+					case FLOAT_0:
+					case FLOAT_1:
+					case FLOAT_2:
+					case FLOAT_3:
+						params[1][ScalarParam[i].Param - FLOAT_0] = 1; break;
+
+					case VEC2_0:
+					case VEC2_1:
+					case VEC2_2:
+					case VEC2_3:
+						params[2][ScalarParam[i].Param - VEC2_0] = 1; break;
+
+					case VEC4_0:
+					case VEC4_1:
+					case VEC4_2:
+					case VEC4_3:
+						params[3][ScalarParam[i].Param - VEC4_0] = 1; break;
+
+					case MAT_0:				
+					case MAT_1:
+					case MAT_2:
+					case MAT_3:
+						params[4][ScalarParam[i].Param - MAT_0] = 1; break;
+			}
 		}
 
-		ImGui::EndPopup();
-	}
+		// 그리드 값 세팅 및 Select 동작
+		if (ImGui::Selectable("INT_0", params[0][0] != 0, ImGuiSelectableFlags_DontClosePopups, ImVec2(60, 30)))
+		{
+			if (params[0][0] == 0)
+			{
+				string tmpStr = buff;
+				if ("" != tmpStr) // Desc 세팅이 되어있다면 Add Scalar Param
+				{
+					params[0][0] = 1;
+					wstring tmpDest = ToWString(tmpStr);
+					pShader->AddScalarParam(tmpDest, INT_0);
+					buff[0] = '\0'; // 비우기 (연속 생성 편의)
+				}
+			}
+		}
+		ImGui::SameLine();
+		if (ImGui::Selectable("INT_1", params[0][1] != 0, ImGuiSelectableFlags_DontClosePopups, ImVec2(60, 30)))
+		{
+			if (params[0][1] == 0)
+			{
+				string tmpStr = buff;
+				if ("" != tmpStr) // Desc 세팅이 되어있다면 Add Scalar Param
+				{
+					params[0][1] = 1;
+					wstring tmpDest = ToWString(tmpStr);
+					pShader->AddScalarParam(tmpDest, INT_1);
+					buff[0] = '\0'; // 비우기 (연속 생성 편의)
+				}
+			}
+		}
+		ImGui::SameLine();
+		if (ImGui::Selectable("INT_2", params[0][2] != 0, ImGuiSelectableFlags_DontClosePopups, ImVec2(60, 30)))
+		{
+			if (params[0][2] == 0)
+			{
+				string tmpStr = buff;
+				if ("" != tmpStr) // Desc 세팅이 되어있다면 Add Scalar Param
+				{
+					params[0][2] = 1;
+					wstring tmpDest = ToWString(tmpStr);
+					pShader->AddScalarParam(tmpDest, INT_2);
+					buff[0] = '\0'; // 비우기 (연속 생성 편의)
+				}
+			}
+		}
+		ImGui::SameLine();
+		if (ImGui::Selectable("INT_3", params[0][3] != 0, ImGuiSelectableFlags_DontClosePopups, ImVec2(60, 30)))
+		{
+			if (params[0][3] == 0)
+			{
+				string tmpStr = buff;
+				if ("" != tmpStr) // Desc 세팅이 되어있다면 Add Scalar Param
+				{
+					params[0][3] = 1;
+					wstring tmpDest = ToWString(tmpStr);
+					pShader->AddScalarParam(tmpDest, INT_3);
+					buff[0] = '\0'; // 비우기 (연속 생성 편의)
+				}
+			}
+		}
+		ImGui::Separator();
+		if (ImGui::Selectable("FLOAT_0", params[1][0] != 0, ImGuiSelectableFlags_DontClosePopups, ImVec2(60, 30)))
+		{
+			if (params[1][0] == 0)
+			{
+				string tmpStr = buff;
+				if ("" != tmpStr) // Desc 세팅이 되어있다면 Add Scalar Param
+				{
+					params[1][0] = 1;
+					wstring tmpDest = ToWString(tmpStr);
+					pShader->AddScalarParam(tmpDest, FLOAT_0);
+					buff[0] = '\0'; // 비우기 (연속 생성 편의)
+				}
+			}
+		}
+		ImGui::SameLine();
+		if (ImGui::Selectable("FLOAT_1", params[1][1] != 0, ImGuiSelectableFlags_DontClosePopups, ImVec2(60, 30)))
+		{
+			if (params[1][1] == 0)
+			{
+				string tmpStr = buff;
+				if ("" != tmpStr) // Desc 세팅이 되어있다면 Add Scalar Param
+				{
+					params[1][1] = 1;
+					wstring tmpDest = ToWString(tmpStr);
+					pShader->AddScalarParam(tmpDest, FLOAT_1);
+					buff[0] = '\0'; // 비우기 (연속 생성 편의)
+				}
+			}
+		}
+		ImGui::SameLine();
+		if (ImGui::Selectable("FLOAT_2", params[1][2] != 0, ImGuiSelectableFlags_DontClosePopups, ImVec2(60, 30)))
+		{
+			if (params[1][2] == 0)
+			{
+				string tmpStr = buff;
+				if ("" != tmpStr) // Desc 세팅이 되어있다면 Add Scalar Param
+				{
+					params[1][2] = 1;
+					wstring tmpDest = ToWString(tmpStr);
+					pShader->AddScalarParam(tmpDest, FLOAT_2);
+					buff[0] = '\0'; // 비우기 (연속 생성 편의)
+				}
+			}
+		}
+		ImGui::SameLine();
+		if (ImGui::Selectable("FLOAT_3", params[1][3] != 0, ImGuiSelectableFlags_DontClosePopups, ImVec2(60, 30))) 
+		{
+			if (params[1][3] == 0)
+			{
+				string tmpStr = buff;
+				if ("" != tmpStr) // Desc 세팅이 되어있다면 Add Scalar Param
+				{
+					params[1][3] = 1;
+					wstring tmpDest = ToWString(tmpStr);
+					pShader->AddScalarParam(tmpDest, FLOAT_3);
+					buff[0] = '\0'; // 비우기 (연속 생성 편의)
+				}
+			}
+		}
+		ImGui::Separator();
+		if (ImGui::Selectable("VEC2_0", params[2][0] != 0, ImGuiSelectableFlags_DontClosePopups, ImVec2(60, 30)))
+		{
+			if (params[2][0] == 0)
+			{
+				string tmpStr = buff;
+				if("" != tmpStr) // Desc 세팅이 되어있다면 Add Scalar Param
+				{
+					params[2][0] = 1;
+					wstring tmpDest = ToWString(tmpStr);
+					pShader->AddScalarParam(tmpDest, VEC2_0);
+					buff[0] = '\0'; // 비우기 (연속 생성 편의)
+				}
+			}
+		}
+		ImGui::SameLine();
+		if (ImGui::Selectable("VEC2_1", params[2][1] != 0, ImGuiSelectableFlags_DontClosePopups, ImVec2(60, 30))) 
+		{
+			if (params[2][1] == 0)
+			{
+				string tmpStr = buff;
+				if ("" != tmpStr)
+				{
+					params[2][1] = 1;
+					wstring tmpDest = ToWString(tmpStr);
+					pShader->AddScalarParam(tmpDest, VEC2_1);
+					buff[0] = '\0'; // 비우기 (연속 생성 편의)
+				}
+			}
+		}
+		ImGui::SameLine();
+		if (ImGui::Selectable("VEC2_2", params[2][2] != 0, ImGuiSelectableFlags_DontClosePopups, ImVec2(60, 30))) 
+		{
+			if (params[2][2] == 0)
+			{
+				string tmpStr = buff;
+				if ("" != tmpStr)
+				{
+					params[2][2] = 1;
+					wstring tmpDest = ToWString(tmpStr);
+					pShader->AddScalarParam(tmpDest, VEC2_2);
+					buff[0] = '\0'; // 비우기 (연속 생성 편의)
+				}
+			}
+		}
+		ImGui::SameLine();
+		if (ImGui::Selectable("VEC2_3", params[2][3] != 0, ImGuiSelectableFlags_DontClosePopups, ImVec2(60, 30))) 
+		{
+			if (params[2][3] == 0)
+			{
+				string tmpStr = buff;
+				if ("" != tmpStr)
+				{
+					params[2][3] = 1;
+					wstring tmpDest = ToWString(tmpStr);
+					pShader->AddScalarParam(tmpDest, VEC2_3);
+					buff[0] = '\0'; // 비우기 (연속 생성 편의)
+				}
+			}
+		}
+		ImGui::Separator();
+		if (ImGui::Selectable("VEC4_0", params[3][0] != 0, ImGuiSelectableFlags_DontClosePopups, ImVec2(60, 30)))
+		{
+			if (params[3][0] == 0)
+			{
+				string tmpStr = buff;
+				if ("" != tmpStr)
+				{
+					params[3][0] = 1;
+					wstring tmpDest = ToWString(tmpStr);
+					pShader->AddScalarParam(tmpDest, VEC4_0);
+					buff[0] = '\0'; // 비우기 (연속 생성 편의)
+				}
+			}
+		}
+		ImGui::SameLine();
+		if (ImGui::Selectable("VEC4_1", params[3][1] != 0, ImGuiSelectableFlags_DontClosePopups, ImVec2(60, 30)))
+		{
+			if (params[3][1] == 0)
+			{
+				string tmpStr = buff;
+				if ("" != tmpStr)
+				{
+					params[3][1] = 1;
+					wstring tmpDest = ToWString(tmpStr);
+					pShader->AddScalarParam(tmpDest, VEC4_1);
+					buff[0] = '\0'; // 비우기 (연속 생성 편의)
+				}
+			}
+		}
+		ImGui::SameLine();
+		if (ImGui::Selectable("VEC4_2", params[3][2] != 0, ImGuiSelectableFlags_DontClosePopups, ImVec2(60, 30)))
+		{
+			if (params[3][2] == 0)
+			{
+				string tmpStr = buff;
+				if ("" != tmpStr)
+				{
+					params[3][2] = 1;
+					wstring tmpDest = ToWString(tmpStr);
+					pShader->AddScalarParam(tmpDest, VEC4_2);
+					buff[0] = '\0'; // 비우기 (연속 생성 편의)
+				}
+			}
+		}
+		ImGui::SameLine();
+		if (ImGui::Selectable("VEC4_3", params[3][3] != 0, ImGuiSelectableFlags_DontClosePopups, ImVec2(60, 30)))
+		{
+			if (params[3][3] == 0)
+			{
+				string tmpStr = buff;
+				if ("" != tmpStr)
+				{
+					params[3][3] = 1;
+					wstring tmpDest = ToWString(tmpStr);
+					pShader->AddScalarParam(tmpDest, VEC4_3);
+					buff[0] = '\0'; // 비우기 (연속 생성 편의)
+				}
+			}
+		}
+		ImGui::Separator();
 
-	if (ImGui::Button(u8"SCALAR PARAMETER 추가", ImVec2(WindowFullSizeX, 30)))
-	{
-		ImGui::OpenPopup("AddScalarParameter");
+		if (ImGui::Selectable("MAT_0", params[4][0] != 0, ImGuiSelectableFlags_DontClosePopups, ImVec2(60, 30)))
+		{
+			if (params[4][0] == 0)
+			{
+				string tmpStr = buff;
+				if ("" != tmpStr)
+				{
+					params[4][0] = 1;
+					wstring tmpDest = ToWString(tmpStr);
+					pShader->AddScalarParam(tmpDest, MAT_0);
+					buff[0] = '\0'; // 비우기 (연속 생성 편의)
+				}
+			}
+		}
+		ImGui::SameLine();
+		if (ImGui::Selectable("MAT_1", params[4][1] != 0, ImGuiSelectableFlags_DontClosePopups, ImVec2(60, 30)))
+		{
+			if (params[4][1] == 0)
+			{
+				string tmpStr = buff;
+				if ("" != tmpStr)
+				{
+					params[4][1] = 1;
+					wstring tmpDest = ToWString(tmpStr);
+					pShader->AddScalarParam(tmpDest, MAT_1);
+					buff[0] = '\0'; // 비우기 (연속 생성 편의)
+				}
+			}
+		}
+		ImGui::SameLine();
+		if (ImGui::Selectable("MAT_2", params[4][2] != 0, ImGuiSelectableFlags_DontClosePopups, ImVec2(60, 30)))
+		{
+			if (params[4][2] == 0)
+			{
+				string tmpStr = buff;
+				if ("" != tmpStr)
+				{
+					params[4][2] = 1;
+					wstring tmpDest = ToWString(tmpStr);
+					pShader->AddScalarParam(tmpDest, MAT_2);
+					buff[0] = '\0'; // 비우기 (연속 생성 편의)
+				}
+			}
+		}
+		ImGui::SameLine();
+		if (ImGui::Selectable("MAT_3", params[4][3] != 0, ImGuiSelectableFlags_DontClosePopups, ImVec2(60, 30)))
+		{
+			if (params[4][3] == 0)
+			{
+				string tmpStr = buff;
+				if ("" != tmpStr)
+				{
+					params[4][3] = 1;
+					wstring tmpDest = ToWString(tmpStr);
+					pShader->AddScalarParam(tmpDest, MAT_3);
+					buff[0] = '\0'; // 비우기 (연속 생성 편의)
+				}
+			}
+		}
+		ImGui::Separator();
+
+		ImGui::EndPopup();
 	}
 
 	//! SCALAR_PARAM TABLE
@@ -251,6 +591,12 @@ void GraphicsShaderUI::render_tick()
 		}
 
 		ImGui::EndTable();
+	}
+
+	//! Button - Scalar Param 추가
+	if (ImGui::Button(u8"SCALAR PARAMETER 추가", ImVec2(WindowFullSizeX, 30)))
+	{
+		ImGui::OpenPopup("AddScalarParameter");
 	}
 
 	//! 현재 TextureParam 목록
