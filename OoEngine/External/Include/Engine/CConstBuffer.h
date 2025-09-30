@@ -17,6 +17,7 @@ public:
 
     void UpdateData();
     void UpdateData_CS();
+    void Clear();
 
     ID3D11Buffer* GetCB() { return m_CB.Get(); }
 

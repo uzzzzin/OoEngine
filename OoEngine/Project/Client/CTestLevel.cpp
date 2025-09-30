@@ -31,7 +31,6 @@ void CTestLevel::CreateTestLevel()
 	pLevel->GetLayer(31)->SetName(L"UI");
 
 	//! Level SaveLoad Test
-
 	GamePlayStatic::ChangeLevel(pLevel, LEVEL_STATE::STOP);
 	return;
 

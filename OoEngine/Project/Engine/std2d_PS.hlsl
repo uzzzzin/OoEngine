@@ -26,6 +26,8 @@ float4 main(VS_OUT _input) : SV_Target
     {
         float2 vUV = g_vLeftTop + (g_vSlizeSize * _input.vUV) - g_vOffset;
         vColor = g_anim2d_tex.Sample(g_sam_1, vUV);
+        
+        //vColor = float4(1.f, 1.f, 1.f, 1.f); // 애님있음 - 흰
     }
     else
     {
@@ -33,6 +35,7 @@ float4 main(VS_OUT _input) : SV_Target
         {
         // 원래 텍스쳐 샘플링 코드
             vColor = g_tex_0.Sample(g_sam_1, _input.vUV);
+            //vColor = float4(1.f, 1.f, 0.f, 1.f); //  텍스쳐는 있음 - 노랑
             ////saturate 0 ~ 1 을 넘지 않게 보정
             //float fAlpha = 1.f - saturate(dot(vColor.rb, vColor.rb) / 2.f);
         

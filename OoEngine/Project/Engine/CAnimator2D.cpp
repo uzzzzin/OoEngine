@@ -78,6 +78,7 @@ void CAnimator2D::Create(const wstring& _strKey, Ptr<CTexture> _AtlasTex, Vec2 _
 	assert(!pAnim);
 
 	pAnim = new CAnim;
+	pAnim->SetName(_strKey);
 	pAnim->Create(this, _AtlasTex, _vSliceSize, _LeftTop, _OffsetSize, _FrmCount, _FPS);
 	m_mapAnim.insert(make_pair(_strKey, pAnim));
 }

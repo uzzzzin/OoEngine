@@ -65,3 +65,12 @@ void CConstBuffer::UpdateData_CS()
 	CONTEXT->CSSetConstantBuffers((UINT)m_Type, 1, m_CB.GetAddressOf());
 }
 
+void CConstBuffer::Clear()
+{
+	ID3D11Buffer* pBuffer = nullptr;
+	CONTEXT->VSSetConstantBuffers((UINT)m_Type, 1, &pBuffer);
+	CONTEXT->DSSetConstantBuffers((UINT)m_Type, 1, &pBuffer);
+	CONTEXT->HSSetConstantBuffers((UINT)m_Type, 1, &pBuffer);
+	CONTEXT->GSSetConstantBuffers((UINT)m_Type, 1, &pBuffer);
+	CONTEXT->PSSetConstantBuffers((UINT)m_Type, 1, &pBuffer);
+}
