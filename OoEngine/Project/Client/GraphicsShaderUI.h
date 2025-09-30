@@ -11,6 +11,7 @@ private:
 
 	// 현재 변경할 Description의 Param Enum값
 	SCALAR_PARAM curChangeDescParam;
+	TEX_PARAM curChangeDescTexParam;
 
 public:
 	virtual void render_tick() override;

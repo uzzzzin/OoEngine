@@ -209,6 +209,7 @@ void CAssetMgr::CreateDefaultGraphicsShader()
 
 	//pShader->AddScalarParam(L"Red", SCALAR_PARAM::INT_0);
 	//pShader->AddScalarParam(L"Blue", SCALAR_PARAM::VEC2_0);
+	//pShader->AddTexParam(L"Test", TEX_PARAM::TEX_0);
 
 	AddAsset<CGraphicsShader>(pShader->GetName(), pShader);
 	wstring path = CPathMgr::GetContentPath() + pShader->GetRelativeShaderDataPath();
