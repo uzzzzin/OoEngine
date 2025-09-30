@@ -21,6 +21,17 @@ void CShader::AddScalarParam(const wstring& _strDesc, SCALAR_PARAM _Param)
 	this->Save(path);
 }
 
+void CShader::AddTexParam(const wstring& _strDesc, TEX_PARAM _Param)
+{
+	m_vecTexParam.push_back(tShaderTexParam{ _strDesc, _Param });
+
+	// 벡터가 변경되었으니 저장
+	wstring path = CPathMgr::GetContentPath();
+	path += m_relativeShaderDataPath;
+
+	this->Save(path);
+}
+
 void CShader::DeleteScalarParam(SCALAR_PARAM _Param)
 {
 	// 벡터를 카피한다.
@@ -58,6 +69,43 @@ void CShader::DeleteScalarParam(SCALAR_PARAM _Param)
 	this->Save(path);
 }
 
+void CShader::DeleteTexParam(TEX_PARAM _Param)
+{
+	// 벡터를 카피한다.
+	vector<tShaderTexParam> copyVec = m_vecTexParam;
+
+	// 인자로 들어올 삭제할 Param을 찾아서 벡터에서 삭제한다.
+	for (auto iter = copyVec.begin(); iter != copyVec.end();)
+	{
+		if (_Param != iter->Param)
+		{
+			++iter;
+		}
+		else
+		{
+			iter = copyVec.erase(iter);
+			break;
+		}
+	}
+
+	// 멤버로 들고 있던 벡터를 클리어함.
+	VecTexParamReset();
+
+	// 인자로 들어온 Param을 삭제하고 기존의 Scalar Param 값들을
+	// 다시 멤버로 들고 있는 벡터에 집어 넣는다
+	for (int i = 0; i < copyVec.size(); ++i)
+	{
+		AddTexParam(copyVec[i].strDesc, copyVec[i].Param);
+	}
+
+
+	// 벡터가 변경되었으니 저장
+	wstring path = CPathMgr::GetContentPath();
+	path += m_relativeShaderDataPath;
+
+	this->Save(path);
+}
+
 void CShader::SetRelativeShaderDataPath()
 {
 	// ShaderData 상대경로 설정
@@ -81,6 +129,27 @@ bool CShader::ChangeScalarParamDesc(SCALAR_PARAM _Param, const wstring& _newDesc
 		wstring path = CPathMgr::GetContentPath();
 		path += m_relativeShaderDataPath;
 
+		this->Save(path);
+
+		return true;
+	}
+
+	return false; // 해당 ScalarParam이 없어요. 실패.
+}
+
+bool CShader::ChangeTexParamDesc(TEX_PARAM _Param, const wstring& _newDesc)
+{
+	for (int i = 0; i < m_vecTexParam.size(); ++i)
+	{
+		if (_Param != m_vecTexParam[i].Param)
+			continue;
+
+		// 해당 Texture Param이 있다면 변경.
+		m_vecTexParam[i].strDesc = _newDesc;
+
+		// 벡터가 변경되었으니 Shader Save
+		wstring path = CPathMgr::GetContentPath();
+		path += m_relativeShaderDataPath;
 		this->Save(path);
 
 		return true;

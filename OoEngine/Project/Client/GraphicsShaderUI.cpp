@@ -594,11 +594,11 @@ void GraphicsShaderUI::render_tick()
 	}
 
 	//! Button - Scalar Param 추가
+	ImGui::Spacing();
 	if (ImGui::Button(u8"SCALAR PARAMETER 추가", ImVec2(WindowFullSizeX, 30)))
 	{
 		ImGui::OpenPopup("AddScalarParameter");
 	}
-
 	//! 현재 TextureParam 목록
-	ImGui::SeparatorText("TEXTURE_PARAMETER");
+	ImGui::Spacing(); ImGui::SeparatorText("TEXTURE_PARAMETER");
 }

@@ -24,11 +24,17 @@ protected:
 
     wstring                     m_relativeShaderDataPath; // shaderData의 상대 경로
 
+private:
+    // 세팅 리셋
+    void VecScalarParamReset() { m_vecScalarParam.clear(); }
+    void VecTexParamReset() { m_vecTexParam.clear(); }
+
 public:
     void AddScalarParam(const wstring& _strDesc, SCALAR_PARAM _Param);
-    void AddTexParam(const wstring& _strDesc, TEX_PARAM _Param) { m_vecTexParam.push_back(tShaderTexParam{_strDesc, _Param}); }
+    void AddTexParam(const wstring& _strDesc, TEX_PARAM _Param);
 
     void DeleteScalarParam(SCALAR_PARAM _Param);
+    void DeleteTexParam(TEX_PARAM _Param);
     
     const vector<tShaderScalarParam>& GetScalarParam() { return m_vecScalarParam; }
     const vector<tShaderTexParam>& GetTexParam() { return m_vecTexParam; }
@@ -37,11 +43,8 @@ public:
     void SetRelativeShaderDataPath();
     wstring GetRelativeShaderDataPath() { return m_relativeShaderDataPath; }
 
-    // 세팅 리셋
-    void VecScalarParamReset() { m_vecScalarParam.clear(); }
-    void VecTexParamReset() { m_vecTexParam.clear(); }
-
     bool ChangeScalarParamDesc(SCALAR_PARAM _Param, const wstring& _newDesc); // 인자로 들어온 ScalarParam의 Description을 변경하는 함수
+    bool ChangeTexParamDesc(TEX_PARAM _Param, const wstring& _newDesc); // 인자로 들어온 TexParam의 Description을 변경하는 함수
 
 public:
     virtual int UpdateData() = 0;
