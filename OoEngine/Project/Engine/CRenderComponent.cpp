@@ -66,10 +66,92 @@ void CRenderComponent::RevertToSharedMaterial()
 	//m_DynamicMtrl = nullptr; 굳이 없어도 될 것 같음 --> 동적 재질 재사용
 }
 
+void CRenderComponent::SetDefaultDynamicMtrlSetting()
+{
+	//TODO 맵 순회하면서 동적 머터리얼에 값 꽂아 넣기
+}
+
 void CRenderComponent::SaveToFile(FILE* _File)
 {
 	SaveAssetRef(m_Mesh, _File);
 	SaveAssetRef(m_SharedMtrl, _File);
+
+	//1.  Scalar Param 개수 저장
+	size_t scalarCount = m_mapDynamicMtrlSettingScalarParam.size();
+	fwrite(&scalarCount, sizeof(size_t), 1, _File);
+
+	//2.  Scalar Param Enum, 해당 값 저장
+	for (auto& [key, value] : m_mapDynamicMtrlSettingScalarParam)
+	{
+		fwrite(&key, sizeof(UINT), 1, _File);
+
+		switch (key)
+		{
+		case INT_0:
+		case INT_1:
+		case INT_2:
+		case INT_3:
+		{
+			int pValue = std::get<int>(value);
+			fwrite(&pValue, sizeof(int), 1, _File);
+		}
+			break;
+
+		case FLOAT_0:
+		case FLOAT_1:
+		case FLOAT_2:
+		case FLOAT_3:
+		{
+			float pValue = std::get<float>(value);
+			fwrite(&pValue, sizeof(float), 1, _File);
+		}
+			break;
+
+		case VEC2_0:
+		case VEC2_1:
+		case VEC2_2:
+		case VEC2_3:
+		{
+			Vec2 pValue = std::get<Vec2>(value);
+			fwrite(&pValue, sizeof(Vec2), 1, _File);
+		}
+			break;
+		case VEC4_0:
+		case VEC4_1:
+		case VEC4_2:
+		case VEC4_3:
+		{
+			Vec4 pValue = std::get<Vec4>(value);
+			fwrite(&pValue, sizeof(Vec4), 1, _File);
+		}
+			break;
+		case MAT_0:
+		case MAT_1:
+		case MAT_2:
+		case MAT_3:
+		{
+			Matrix pValue = std::get<Matrix>(value);
+			fwrite(&pValue, sizeof(Matrix), 1, _File);
+		}
+			break;
+		}
+	}
+
+	//3.  Texture Param 개수 저장
+	size_t texCount = m_mapDynamicMtrlSettingTexParam.size();
+	fwrite(&texCount, sizeof(size_t), 1, _File);
+
+	//4.  Tex Param Enum, 해당 텍스쳐 저장
+	for (auto& [key, value] : m_mapDynamicMtrlSettingTexParam)
+	{
+		fwrite(&key, sizeof(UINT), 1, _File);
+
+		if (nullptr == value)
+		{
+			assert(true);
+		}
+		SaveAssetRef(value, _File);
+	}
 }
 
 void CRenderComponent::LoadFromFile(FILE* _File)
@@ -78,4 +160,87 @@ void CRenderComponent::LoadFromFile(FILE* _File)
 	LoadAssetRef(m_SharedMtrl, _File);
 
 	SetMaterial(m_SharedMtrl);
+
+	//1.  Scalar Param 개수 로드
+	size_t scalarCount = 0;
+	fread(&scalarCount, sizeof(size_t), 1, _File);
+
+	//2.  Scalar Param Enum, 해당 값 로드, 맵에 넣기
+	for (size_t i = 0; i < scalarCount; ++i)
+	{
+		SCALAR_PARAM paramType;
+		fread(&paramType, sizeof(UINT), 1, _File);
+
+		switch (paramType)
+		{
+		case INT_0:
+		case INT_1:
+		case INT_2:
+		case INT_3:
+		{
+			int value;
+			fread(&value, sizeof(int), 1, _File);
+			SetDynamicMtrlScalarParam(paramType, value);
+		}
+		break;
+
+		case FLOAT_0:
+		case FLOAT_1:
+		case FLOAT_2:
+		case FLOAT_3:
+		{
+			float value;
+			fread(&value, sizeof(float), 1, _File);
+			SetDynamicMtrlScalarParam(paramType, value);
+		}
+		break;
+
+		case VEC2_0:
+		case VEC2_1:
+		case VEC2_2:
+		case VEC2_3:
+		{
+			Vec2 value;
+			fread(&value, sizeof(Vec2), 1, _File);
+			SetDynamicMtrlScalarParam(paramType, value);
+		}
+		break;
+		case VEC4_0:
+		case VEC4_1:
+		case VEC4_2:
+		case VEC4_3:
+		{
+			Vec4 value;
+			fread(&value, sizeof(Vec4), 1, _File);
+			SetDynamicMtrlScalarParam(paramType, value);
+		}
+		break;
+		case MAT_0:
+		case MAT_1:
+		case MAT_2:
+		case MAT_3:
+		{
+			Matrix value;
+			fread(&value, sizeof(Matrix), 1, _File);
+			SetDynamicMtrlScalarParam(paramType, value);
+		}
+		break;
+		}
+	}
+
+	//3.  Texture Param 개수 로드
+	size_t texCount = 0;
+	fread(&texCount, sizeof(size_t), 1, _File);
+
+	//4.  Tex Param Enum, 해당 텍스쳐 로드, 맵에 넣기
+	for(size_t i = 0; i < texCount; ++i)
+	{
+		TEX_PARAM paramType;
+		fread(&paramType, sizeof(UINT), 1, _File);
+		
+		Ptr<CTexture> pTex;
+		LoadAssetRef(pTex, _File);
+
+		SetDynamicMtrlTexParam(paramType, pTex);
+	}
 }

@@ -60,3 +60,13 @@ void CMeshRender::render()
 	UpdateData();
 	GetMesh()->render();
 }
+
+void CMeshRender::SaveToFile(FILE* _File)
+{
+	CRenderComponent::SaveToFile(_File);
+}
+
+void CMeshRender::LoadFromFile(FILE* _File)
+{
+	CRenderComponent::LoadFromFile(_File);
+}

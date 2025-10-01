@@ -11,6 +11,7 @@ MeshRenderUI::MeshRenderUI()
 	: ComponentUI("MeshRender", "##MeshRenderUI", COMPONENT_TYPE::MESHRENDER)
 	, startOffset(100)
 	, nextItemWidth(140)
+	, WindowFullSizeX(0)
 {
 }
 
@@ -20,6 +21,7 @@ MeshRenderUI::~MeshRenderUI()
 
 void MeshRenderUI::render_tick()
 {
+	WindowFullSizeX = ImGui::GetWindowSize().x - 4; // (4는 오프셋)
 	CMeshRender* pMeshRender = GetTarget()->MeshRender();
 
 	Ptr<CMesh> pMesh = pMeshRender->GetMesh();
@@ -32,7 +34,7 @@ void MeshRenderUI::render_tick()
 	}
 	ImGui::Text("Mesh");
 	ImGui::SameLine(startOffset);
-	ImGui::SetNextItemWidth(nextItemWidth);
+	ImGui::SetNextItemWidth(WindowFullSizeX - startOffset - 26);
 	ImGui::InputText("##MeshName", (char*)strMeshKey.c_str(), strMeshKey.capacity(), ImGuiInputTextFlags_ReadOnly); // InputTextFlag는 조합 가능
 	
 	// 무언가 Drag해서 들어온 항목이 this에 Drop되었을 때
@@ -60,11 +62,6 @@ void MeshRenderUI::render_tick()
 	if (ImGui::Button("##MeshButton", ImVec2(17, 17)))
 	{
 		ListUI* pListUI = CImGuiMgr::GetInst()->FindEditorUI<ListUI>("List");
-		//if (true == pListUI->IsActive()) // 버튼 또 누르면 꺼야지
-		//{
-		//	pListUI->SetActive(false);
-		//}
-
 
 		// 버튼이 눌렸을 때 -> ListUI 활성화
 		if (nullptr != pListUI)
@@ -94,7 +91,7 @@ void MeshRenderUI::render_tick()
 	}	
 	ImGui::Text("Material");
 	ImGui::SameLine(startOffset);
-	ImGui::SetNextItemWidth(nextItemWidth);
+	ImGui::SetNextItemWidth(WindowFullSizeX - startOffset - 26);
 	ImGui::InputText("##MaterialName", (char*)strMtrlKey.c_str(), strMtrlKey.capacity(), ImGuiInputTextFlags_ReadOnly);
 
 	// 무언가 Drag해서 들어온 항목이 this에 Drop되었을 때
@@ -142,6 +139,9 @@ void MeshRenderUI::render_tick()
 			}
 		}
 	}
+
+	//TODO Dynamic Mtrl Edit!!
+	// if(ImGui::Button(""))
 }
 
 UINT MeshRenderUI::OnMaterialSelected(DWORD_PTR _Selected)

@@ -11,6 +11,7 @@
 #include <list>
 #include <map>
 #include <algorithm>
+#include <variant>
 
 using std::vector;
 using std::list;

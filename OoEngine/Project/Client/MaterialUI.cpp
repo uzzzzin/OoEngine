@@ -25,6 +25,12 @@ void MaterialUI::render_tick()
 	Ptr<CMaterial> pMtrl = dynamic_cast<CMaterial*>(GetTarget().Get());
 	assert(pMtrl.Get());
 
+	ImGui::Text(u8"여기서는 기본값만 세팅하거나, 비워둡니다.");
+	ImGui::Text(u8"GameObject에 적용되는 Dynamic Material은");
+	ImGui::Text(u8"Inspector의 GameObject->MeshRender()에서 수정하세요.");
+
+	ImGui::Separator();
+
 	//! 머터리얼 이름
 	string strName = ToString(pMtrl->GetKey());
 	ImGui::Text("Material Name");

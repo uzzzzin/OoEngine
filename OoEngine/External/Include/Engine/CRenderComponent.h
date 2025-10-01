@@ -15,6 +15,12 @@ private:
     Ptr<CMaterial>  m_SharedMtrl;   // 공유된 Mtrl, AssetMgr가 알고 있는 Mtrl임
     Ptr<CMaterial>  m_DynamicMtrl;  // 원본 Mtrl의 사본Mtrl
 
+protected:
+	using ScalarValueType = std::variant<int, float, Vec2, Vec4, Matrix>;
+    map<SCALAR_PARAM, ScalarValueType> m_mapDynamicMtrlSettingScalarParam;
+    map<TEX_PARAM, Ptr<CTexture> >     m_mapDynamicMtrlSettingTexParam;
+
+
 public:
     void SetMesh(Ptr<CMesh> _Mesh) { m_Mesh = _Mesh; }
     void SetMaterial(Ptr<CMaterial> _Mtrl); // 세팅할 Mtrl은 Dynamic Mtrl이 아니라 AssetMgr가 알고 있는 Mtrl이어야 해요.
@@ -30,6 +36,10 @@ public:
     Ptr<CMaterial> GetSharedMaterial() { return m_SharedMtrl; }
     void RevertToSharedMaterial(); // Cur Mtrl : Dynamic -> Shared Mtrl
 
+    template<typename T>
+    void SetDynamicMtrlScalarParam(SCALAR_PARAM _ParamType, const T& _value);
+	void SetDynamicMtrlTexParam(TEX_PARAM _ParamType, Ptr<CTexture> _tex) { m_mapDynamicMtrlSettingTexParam.insert({ _ParamType, _tex }); }
+	void SetDefaultDynamicMtrlSetting(); // 기본 DynamicMtrl 세팅을 머터리얼에 넘기는 함수
 public:
     virtual void finaltick() {};
     virtual void UpdateData() = 0;
@@ -44,3 +54,45 @@ public:
     ~CRenderComponent();
 };
 
+template<typename T>
+void CRenderComponent::SetDynamicMtrlScalarParam(SCALAR_PARAM _ParamType, const T& _value)
+{
+	m_mapDynamicMtrlSettingScalarParam.insert({ _ParamType, _value });
+	//const T* pValue = &_value;
+
+	/*switch (_ParamType)
+	{
+	case INT_0:
+	case INT_1:
+	case INT_2:
+	case INT_3:
+		m_mapDynamicMtrlSettingScalarParam.insert({ _ParamType, _value });
+		break;
+
+	case FLOAT_0:
+	case FLOAT_1:
+	case FLOAT_2:
+	case FLOAT_3:
+		m_mapDynamicMtrlSettingScalarParam.insert({ _ParamType, _value });
+		break;
+
+	case VEC2_0:
+	case VEC2_1:
+	case VEC2_2:
+	case VEC2_3:
+		m_mapDynamicMtrlSettingScalarParam.insert({ _ParamType, _value });
+		break;
+	case VEC4_0:
+	case VEC4_1:
+	case VEC4_2:
+	case VEC4_3:
+		m_mapDynamicMtrlSettingScalarParam.insert({ _ParamType, _value });
+		break;
+	case MAT_0:
+	case MAT_1:
+	case MAT_2:
+	case MAT_3:
+		m_mapDynamicMtrlSettingScalarParam.insert({ _ParamType, _value });
+		break;
+	}*/
+}
