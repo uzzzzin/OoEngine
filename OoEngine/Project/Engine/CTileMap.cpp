@@ -92,10 +92,6 @@ void CTileMap::SetAtlasTileSize(Vec2 _CellSize)
 	m_AtlasMaxRow = m_AtlasTex->GetHeight() / m_AtlasTileSize.y;
 }
 
-void CTileMap::begin()
-{
-	//SetGridCount(1, 1);
-}
 
 void CTileMap::UpdateData()
 {

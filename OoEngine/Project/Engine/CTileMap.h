@@ -25,7 +25,6 @@ public:
 	void SetAtlasTileSize(Vec2 _CellSize); // (초기 세팅 필요함)
 
 public:
-	virtual void begin() override;
 	virtual void UpdateData() override;
 	virtual void finaltick() override;
 	virtual void render() override;

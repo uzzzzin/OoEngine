@@ -66,9 +66,27 @@ void CRenderComponent::RevertToSharedMaterial()
 	//m_DynamicMtrl = nullptr; 굳이 없어도 될 것 같음 --> 동적 재질 재사용
 }
 
+void CRenderComponent::begin()
+{
+	// Level Begin --> GameObject Begin 되면서
+	// 인게임 들어가면서 저장해둔 기본 머터리얼 값을 Dynamic Material에 세팅.
+	SetDefaultDynamicMtrlSetting();
+}
+
+
 void CRenderComponent::SetDefaultDynamicMtrlSetting()
 {
-	//TODO 맵 순회하면서 동적 머터리얼에 값 꽂아 넣기
+	// Dynamic Material에 Scalar Param을 세팅.
+	for (auto& [key, value] : m_mapDynamicMtrlSettingScalarParam)
+	{
+		GetDynamicMaterial()->SetScalarParam(key, value);
+	}
+
+	// Dynamic Material에 Texture Param을 세팅.
+	for (auto& [key, value] : m_mapDynamicMtrlSettingTexParam)
+	{
+		GetDynamicMaterial()->SetTexParam(key, value);
+	}
 }
 
 void CRenderComponent::SaveToFile(FILE* _File)

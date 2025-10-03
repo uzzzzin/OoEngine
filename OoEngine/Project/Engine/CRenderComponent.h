@@ -41,6 +41,7 @@ public:
 	void SetDynamicMtrlTexParam(TEX_PARAM _ParamType, Ptr<CTexture> _tex) { m_mapDynamicMtrlSettingTexParam.insert({ _ParamType, _tex }); }
 	void SetDefaultDynamicMtrlSetting(); // 기본 DynamicMtrl 세팅을 머터리얼에 넘기는 함수
 public:
+	virtual void begin() override; // 만약 자식 RenderComponent에서 오버라이딩한다면,, 꼭 해당(부모)함수를 실행해야 함.
     virtual void finaltick() {};
     virtual void UpdateData() = 0;
     virtual void render() = 0;
