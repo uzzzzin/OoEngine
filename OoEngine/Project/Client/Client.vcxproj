@@ -166,6 +166,7 @@
     <ClInclude Include="ComputerShaderUI.h" />
     <ClInclude Include="ContentUI.h" />
     <ClInclude Include="CTestLevel.h" />
+    <ClInclude Include="DynamicMtrlSetting.h" />
     <ClInclude Include="EditorUI.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="FSMUI.h" />
@@ -216,6 +217,7 @@
     <ClCompile Include="ComputerShaderUI.cpp" />
     <ClCompile Include="ContentUI.cpp" />
     <ClCompile Include="CTestLevel.cpp" />
+    <ClCompile Include="DynamicMtrlSetting.cpp" />
     <ClCompile Include="EditorUI.cpp" />
     <ClCompile Include="FSMUI.cpp" />
     <ClCompile Include="GraphicsShaderUI.cpp" />

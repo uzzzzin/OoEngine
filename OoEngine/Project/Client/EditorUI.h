@@ -18,6 +18,8 @@ private:
 	bool				m_ShowSeparator;// 구분선 여부
 	bool				m_Modal;		// 모달 여부
 
+	ImVec2				m_ModalSize;   // 모달 사이즈
+
 public:
 	// ParentUI == nullptr라면 RootUI
 	bool IsRootUI() { return !m_ParentUI; }
@@ -31,6 +33,8 @@ public:
 	bool SetActive(bool _Active); // 값 변경이 있으면 true
 	void SetShowSeparator(bool _Show) { m_ShowSeparator = _Show; }
 	void SetModal(bool _Modal) { m_Modal = _Modal; }
+
+	void SetModalSize(ImVec2 _size) { m_ModalSize = _size; }
 
 	EditorUI* GetParentUI() { return m_ParentUI; }
 	const vector<EditorUI*>& GetChildUI() { return m_vecChildUI; }

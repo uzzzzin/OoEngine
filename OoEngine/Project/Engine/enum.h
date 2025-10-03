@@ -182,6 +182,8 @@ enum SCALAR_PARAM
 	MAT_3,
 };
 
+using ScalarValueType = std::variant<std::monostate, int, float, Vec2, Vec4, Matrix>;
+
 enum TEX_PARAM
 {
 	TEX_0,

@@ -15,6 +15,7 @@
 #include "OutlinerUI.h"
 #include "MenuUI.h"
 #include "ParamUI.h"
+#include "DynamicMtrlSetting.h"
 
 CImGuiMgr::CImGuiMgr()
     : m_hMainWnd(nullptr)
@@ -218,6 +219,10 @@ void CImGuiMgr::CreateEditorUI()
 
     pUI = new MenuUI;
     pUI->SetActive(true);
+    m_MapEditorUI.insert(make_pair(pUI->GetTitle(), pUI));
+
+    pUI = new DynamicMtrlSetting;
+    pUI->SetActive(false);
     m_MapEditorUI.insert(make_pair(pUI->GetTitle(), pUI));
 }
 

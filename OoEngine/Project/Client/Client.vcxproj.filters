@@ -131,6 +131,12 @@
     <Filter Include="02. UI %28Editor%29\06. MenuUI">
       <UniqueIdentifier>{2362b62f-a27e-4890-87b9-579717bbbfb4}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02. UI %28Editor%29\EditorTools">
+      <UniqueIdentifier>{50d6fdf0-5157-4b2c-a231-a22f3f8d28a6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. UI %28Editor%29\EditorTools\01. DynamicMaterialSettingsPopup">
+      <UniqueIdentifier>{80c223ef-97ea-4d35-92f0-dee1b30d08b6}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Resource.h">
@@ -280,6 +286,9 @@
     <ClInclude Include="CLevelSaveLoad.h">
       <Filter>01. Manager\04. LevelSaveLoad</Filter>
     </ClInclude>
+    <ClInclude Include="DynamicMtrlSetting.h">
+      <Filter>02. UI %28Editor%29\EditorTools\01. DynamicMaterialSettingsPopup</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">
@@ -427,6 +436,9 @@
     </ClCompile>
     <ClCompile Include="CLevelSaveLoad.cpp">
       <Filter>01. Manager\04. LevelSaveLoad</Filter>
+    </ClCompile>
+    <ClCompile Include="DynamicMtrlSetting.cpp">
+      <Filter>02. UI %28Editor%29\EditorTools\01. DynamicMaterialSettingsPopup</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

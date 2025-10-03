@@ -6,6 +6,7 @@
 
 #include "CImGuiMgr.h"
 #include "ListUI.h"
+#include "DynamicMtrlSetting.h"
 
 MeshRenderUI::MeshRenderUI()
 	: ComponentUI("MeshRender", "##MeshRenderUI", COMPONENT_TYPE::MESHRENDER)
@@ -26,6 +27,8 @@ void MeshRenderUI::render_tick()
 
 	Ptr<CMesh> pMesh = pMeshRender->GetMesh();
 	Ptr<CMaterial> pMtrl = pMeshRender->GetMaterial();
+
+	// Mesh, Material 세팅 =============================================================================
 
 	string strMeshKey;
 	if (nullptr != pMesh)
@@ -58,6 +61,7 @@ void MeshRenderUI::render_tick()
 		ImGui::EndDragDropTarget();
 	}
 
+	//! Button - Mesh 리스트 열기
 	ImGui::SameLine();
 	if (ImGui::Button("##MeshButton", ImVec2(17, 17)))
 	{
@@ -115,6 +119,7 @@ void MeshRenderUI::render_tick()
 		ImGui::EndDragDropTarget();
 	}
 
+	//! Button - Material 리스트 열기
 	ImGui::SameLine();
 	if(ImGui::Button("##MaterialButton", ImVec2(17, 17)))
 	{
@@ -140,8 +145,15 @@ void MeshRenderUI::render_tick()
 		}
 	}
 
-	//TODO Dynamic Mtrl Edit!!
-	// if(ImGui::Button(""))
+	// Dynamic Material 기본값 세팅 =============================================================================
+	
+	DynamicMtrlSetting* pSettingPopup = CImGuiMgr::GetInst()->FindEditorUI<DynamicMtrlSetting>("DynamicMtrlSetting");
+	//! Button - Dynamic Material 기본값 세팅창 열기
+	if (ImGui::Button(u8"Dynamic Material 기본값 세팅창 열기", ImVec2(WindowFullSizeX - 8, 30)))
+	{
+		pSettingPopup->SetActive(true);
+		pSettingPopup->SetTargetGO(GetTarget());
+	}
 }
 
 UINT MeshRenderUI::OnMaterialSelected(DWORD_PTR _Selected)

@@ -106,6 +106,36 @@ void CShader::DeleteTexParam(TEX_PARAM _Param)
 	this->Save(path);
 }
 
+wstring CShader::FindScalarParamDesc(SCALAR_PARAM _paramType)
+{
+	for (int i = 0; i < m_vecScalarParam.size(); ++i)
+	{
+		if (_paramType != m_vecScalarParam[i].Param)
+			continue;
+
+		// 해당 Scalar Param이 있다면 Desc 반환
+		return m_vecScalarParam[i].strDesc;
+	}
+
+	// Scalar Param Desc가 없어서 반환할 것이 없음.
+	return L"";
+}
+
+wstring CShader::FindTexParamDesc(TEX_PARAM _paramType)
+{
+	for (int i = 0; i < m_vecTexParam.size(); ++i)
+	{
+		if (_paramType != m_vecTexParam[i].Param)
+			continue;
+
+		// 해당 Scalar Param이 있다면 Desc 반환
+		return m_vecTexParam[i].strDesc;
+	}
+
+	// Scalar Param Desc가 없어서 반환할 것이 없음.
+	return L"";
+}
+
 void CShader::SetRelativeShaderDataPath()
 {
 	// ShaderData 상대경로 설정

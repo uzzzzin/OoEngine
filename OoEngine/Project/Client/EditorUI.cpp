@@ -53,6 +53,7 @@ void EditorUI::tick()
 		else // Modal
 		{
 			ImGui::OpenPopup(fullTitle.c_str());
+			ImGui::SetNextWindowSize(m_ModalSize);
 			if (ImGui::BeginPopupModal(fullTitle.c_str(), &bActive))
 			{
 				SetActive(bActive);

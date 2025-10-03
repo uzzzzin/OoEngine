@@ -39,6 +39,10 @@ public:
     const vector<tShaderScalarParam>& GetScalarParam() { return m_vecScalarParam; }
     const vector<tShaderTexParam>& GetTexParam() { return m_vecTexParam; }
 
+    // 타입을 넣으면 디스크립션이 있는 지 확인하고 있으면 반환하는 함수
+    wstring FindScalarParamDesc(SCALAR_PARAM _paramType);
+    wstring FindTexParamDesc(TEX_PARAM _paramType);
+
     // 알아서 키값으로 shaderData 상대경로 지정
     void SetRelativeShaderDataPath();
     wstring GetRelativeShaderDataPath() { return m_relativeShaderDataPath; }

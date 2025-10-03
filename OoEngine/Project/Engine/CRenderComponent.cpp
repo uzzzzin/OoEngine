@@ -73,22 +73,6 @@ void CRenderComponent::begin()
 	SetDefaultDynamicMtrlSetting();
 }
 
-
-void CRenderComponent::SetDefaultDynamicMtrlSetting()
-{
-	// Dynamic Material에 Scalar Param을 세팅.
-	for (auto& [key, value] : m_mapDynamicMtrlSettingScalarParam)
-	{
-		GetDynamicMaterial()->SetScalarParam(key, value);
-	}
-
-	// Dynamic Material에 Texture Param을 세팅.
-	for (auto& [key, value] : m_mapDynamicMtrlSettingTexParam)
-	{
-		GetDynamicMaterial()->SetTexParam(key, value);
-	}
-}
-
 void CRenderComponent::SaveToFile(FILE* _File)
 {
 	SaveAssetRef(m_Mesh, _File);
@@ -260,5 +244,86 @@ void CRenderComponent::LoadFromFile(FILE* _File)
 		LoadAssetRef(pTex, _File);
 
 		SetDynamicMtrlTexParam(paramType, pTex);
+	}
+}
+
+void CRenderComponent::SetDefaultDynamicMtrlSetting()
+{
+	assert(nullptr != GetDynamicMaterial()); // DynamicMaterial이 없다뇨?
+
+	// Dynamic Material에 Scalar Param을 세팅.
+	for (auto& [key, value] : m_mapDynamicMtrlSettingScalarParam)
+	{
+		GetDynamicMaterial()->SetScalarParam(key, value);
+	}
+
+	// Dynamic Material에 Texture Param을 세팅.
+	for (auto& [key, value] : m_mapDynamicMtrlSettingTexParam)
+	{
+		GetDynamicMaterial()->SetTexParam(key, value);
+	}
+}
+
+void CRenderComponent::SetDynamicMtrlTexParam(TEX_PARAM _ParamType, Ptr<CTexture> _tex)
+{
+	if (false == HaveDynamicMtrlTexParam(_ParamType))
+	{
+		// 기존에 없었던 타입이 추가되면, 새로 맵에 삽입
+		m_mapDynamicMtrlSettingTexParam.insert({ _ParamType, _tex });
+	}
+	else
+	{
+		// 기존에 있던 타입이었다면, 해당 타입의 값을 변경
+		//iter->second = _value;
+		m_mapDynamicMtrlSettingTexParam[_ParamType] = _tex;
+	}
+}
+
+bool CRenderComponent::HaveDynamicMtrlScalarParam(SCALAR_PARAM _ParamType)
+{
+	// 맵 Find
+	auto iter = m_mapDynamicMtrlSettingScalarParam.find(_ParamType);
+
+	if (iter == m_mapDynamicMtrlSettingScalarParam.end())
+		return false; // 없음
+	else
+		return true; // 있음
+}
+
+bool CRenderComponent::HaveDynamicMtrlTexParam(TEX_PARAM _ParamType)
+{
+	// 맵 Find
+	auto iter = m_mapDynamicMtrlSettingTexParam.find(_ParamType);
+
+	if (iter == m_mapDynamicMtrlSettingTexParam.end())
+		return false; // 없음
+	else
+		return true; // 있음
+}
+
+ScalarValueType CRenderComponent::GetDynamicMtrlSettingScalarParam(SCALAR_PARAM _ParamType)
+{
+	if (true == HaveDynamicMtrlScalarParam(_ParamType))
+	{
+		// 값이 있으면 해당 값 반환
+		return m_mapDynamicMtrlSettingScalarParam[_ParamType];
+	}
+	else
+	{   // 없다면 빈값인 monostate 반환
+		return ScalarValueType();
+	}
+}
+
+Ptr<CTexture> CRenderComponent::GetDynamicMtrlSettingTexParam(TEX_PARAM _ParamType)
+{
+	if (true == HaveDynamicMtrlTexParam(_ParamType))
+	{
+		// 값이 있으면 해당 값 반환
+		return m_mapDynamicMtrlSettingTexParam[_ParamType];
+	}
+	else
+	{
+		// 없다면 nullptr 반환
+		return nullptr;
 	}
 }

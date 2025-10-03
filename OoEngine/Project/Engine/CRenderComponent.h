@@ -16,10 +16,9 @@ private:
     Ptr<CMaterial>  m_DynamicMtrl;  // 원본 Mtrl의 사본Mtrl
 
 protected:
-	using ScalarValueType = std::variant<int, float, Vec2, Vec4, Matrix>;
+	//using ScalarValueType = std::variant<int, float, Vec2, Vec4, Matrix>;
     map<SCALAR_PARAM, ScalarValueType> m_mapDynamicMtrlSettingScalarParam;
     map<TEX_PARAM, Ptr<CTexture> >     m_mapDynamicMtrlSettingTexParam;
-
 
 public:
     void SetMesh(Ptr<CMesh> _Mesh) { m_Mesh = _Mesh; }
@@ -36,10 +35,25 @@ public:
     Ptr<CMaterial> GetSharedMaterial() { return m_SharedMtrl; }
     void RevertToSharedMaterial(); // Cur Mtrl : Dynamic -> Shared Mtrl
 
+	//! Dynamic Mtrl Param Setting
     template<typename T>
     void SetDynamicMtrlScalarParam(SCALAR_PARAM _ParamType, const T& _value);
-	void SetDynamicMtrlTexParam(TEX_PARAM _ParamType, Ptr<CTexture> _tex) { m_mapDynamicMtrlSettingTexParam.insert({ _ParamType, _tex }); }
+    void SetDynamicMtrlTexParam(TEX_PARAM _ParamType, Ptr<CTexture> _tex); //{ m_mapDynamicMtrlSettingTexParam.insert({ _ParamType, _tex }); }
 	void SetDefaultDynamicMtrlSetting(); // 기본 DynamicMtrl 세팅을 머터리얼에 넘기는 함수
+
+    // 맵 자체를 반환
+	map<SCALAR_PARAM, ScalarValueType> GetMapDynamicMtrlSettingScalarParam() { return m_mapDynamicMtrlSettingScalarParam; }
+	map<TEX_PARAM, Ptr<CTexture>> GetMapDynamicMtrlSettingTexParam() { return m_mapDynamicMtrlSettingTexParam; }
+
+    // 값 하나를 반환
+    ScalarValueType GetDynamicMtrlSettingScalarParam(SCALAR_PARAM _ParamType); // 없으면 monostate 반환
+    Ptr<CTexture> GetDynamicMtrlSettingTexParam(TEX_PARAM _ParamType);
+
+    // 각각 Map에 Type에 해당하는 값이 있는가? 있으면 true, 없으면 false
+    bool HaveDynamicMtrlScalarParam(SCALAR_PARAM _ParamType);
+    bool HaveDynamicMtrlTexParam(TEX_PARAM _ParamType);
+    
+
 public:
 	virtual void begin() override; // 만약 자식 RenderComponent에서 오버라이딩한다면,, 꼭 해당(부모)함수를 실행해야 함.
     virtual void finaltick() {};
@@ -58,42 +72,15 @@ public:
 template<typename T>
 void CRenderComponent::SetDynamicMtrlScalarParam(SCALAR_PARAM _ParamType, const T& _value)
 {
-	m_mapDynamicMtrlSettingScalarParam.insert({ _ParamType, _value });
-	//const T* pValue = &_value;
-
-	/*switch (_ParamType)
-	{
-	case INT_0:
-	case INT_1:
-	case INT_2:
-	case INT_3:
-		m_mapDynamicMtrlSettingScalarParam.insert({ _ParamType, _value });
-		break;
-
-	case FLOAT_0:
-	case FLOAT_1:
-	case FLOAT_2:
-	case FLOAT_3:
-		m_mapDynamicMtrlSettingScalarParam.insert({ _ParamType, _value });
-		break;
-
-	case VEC2_0:
-	case VEC2_1:
-	case VEC2_2:
-	case VEC2_3:
-		m_mapDynamicMtrlSettingScalarParam.insert({ _ParamType, _value });
-		break;
-	case VEC4_0:
-	case VEC4_1:
-	case VEC4_2:
-	case VEC4_3:
-		m_mapDynamicMtrlSettingScalarParam.insert({ _ParamType, _value });
-		break;
-	case MAT_0:
-	case MAT_1:
-	case MAT_2:
-	case MAT_3:
-		m_mapDynamicMtrlSettingScalarParam.insert({ _ParamType, _value });
-		break;
-	}*/
+    if (false == HaveDynamicMtrlScalarParam(_ParamType))
+    {
+        // 기존에 없었던 타입이 추가되면, 새로 맵에 삽입
+	    m_mapDynamicMtrlSettingScalarParam.insert({ _ParamType, _value });
+    }
+    else
+    {
+        // 기존에 있던 타입이었다면, 해당 타입의 값을 변경
+        //iter->second = _value;
+        m_mapDynamicMtrlSettingScalarParam[_ParamType] = _value;
+    }
 }
