@@ -306,6 +306,7 @@ ScalarValueType CRenderComponent::GetDynamicMtrlSettingScalarParam(SCALAR_PARAM 
 	if (true == HaveDynamicMtrlScalarParam(_ParamType))
 	{
 		// 값이 있으면 해당 값 반환
+		// std::get함수는 값을 받아오는 쪽에서 쓰세요!!!
 		return m_mapDynamicMtrlSettingScalarParam[_ParamType];
 	}
 	else

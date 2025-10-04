@@ -116,6 +116,7 @@ void CTestLevel::CreateTestLevel()
 
 	pObj->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
 	pObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DMtrl"));
+	pObj->MeshRender()->SetDynamicMtrlScalarParam(INT_1, 5);
 
 	pObj->Collider2D()->SetAbsolute(false);
 	pObj->Collider2D()->SetOffsetScale(Vec2(1.f, 1.f));

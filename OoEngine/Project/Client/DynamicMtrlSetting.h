@@ -7,6 +7,11 @@ class DynamicMtrlSetting
 private:
 	CGameObject* m_TargetGO;
 
+	// UI Setting
+	int startOffset;
+	int nextItemWidth;
+	int WindowFullSizeX; // Full UI X ±Ê¿Ã
+
 public:
 	void SetTargetGO(CGameObject* _GO) { m_TargetGO = _GO; }
 
