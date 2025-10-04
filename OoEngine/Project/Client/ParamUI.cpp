@@ -136,12 +136,15 @@ int ParamUI::Param_DragMat(const string& _strName, Matrix* _pInOut, bool _OnTitl
 	return false;
 }
 
-int ParamUI::Param_Tex(const string& _strName, Ptr<CTexture>& _Tex)
+int ParamUI::Param_Tex(const string& _strName, Ptr<CTexture>& _Tex, bool _OnTitle)
 {
 	int bBtnClicked = false;
-
-	ImGui::Text(_strName.c_str());
-	ImGui::SameLine(g_DescWidth);
+	
+	if(true == _OnTitle)
+	{
+		ImGui::Text(_strName.c_str());
+		ImGui::SameLine(g_DescWidth);
+	}
 	ImGui::SetNextItemWidth(g_nextItemWidth);
 
 	char key[255] = {};
@@ -188,6 +191,7 @@ int ParamUI::Param_Tex(const string& _strName, Ptr<CTexture>& _Tex)
 			{
 				pListUI->SetFocus();
 				pListUI->SetModal(true);
+				pListUI->SetModalSize(ImVec2(400, 500));
 
 				vector<string> vecTitles;
 				CAssetMgr::GetInst()->GetAssetNames(ASSET_TYPE::TEXTURE, vecTitles);

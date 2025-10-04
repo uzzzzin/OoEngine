@@ -74,6 +74,7 @@ void MeshRenderUI::render_tick()
 			{
 				pListUI->SetFocus();
 				pListUI->SetModal(true);
+				pListUI->SetModalSize(ImVec2(400, 500));
 
 				vector<string> vecTitles;
 				CAssetMgr::GetInst()->GetAssetNames(ASSET_TYPE::MESH, vecTitles);
@@ -132,6 +133,7 @@ void MeshRenderUI::render_tick()
 			{
 				pListUI->SetFocus();
 				pListUI->SetModal(true);
+				pListUI->SetModalSize(ImVec2(400, 500));
 
 				vector<string> vecTitles;
 				CAssetMgr::GetInst()->GetAssetNames(ASSET_TYPE::MATERIAL, vecTitles);

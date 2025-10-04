@@ -6,15 +6,18 @@
 #include <Engine/CGameObject.h>
 #include <Engine/CRenderComponent.h>
 
+#include "ListUI.h"
+
 DynamicMtrlSetting::DynamicMtrlSetting()
 	: EditorUI("DynamicMtrlSetting", "##DynamicMtrlSetting")
 	, m_TargetGO(nullptr)
 	, startOffset(120)
 	, nextItemWidth(140)
 	, WindowFullSizeX(0)
+	, m_clickedTex(-1)
 {
 	SetModal(true);
-	SetModalSize(ImVec2(500.f, 500.f));
+	SetModalSize(ImVec2(600.f, 800.f));
 }
 
 DynamicMtrlSetting::~DynamicMtrlSetting()
@@ -194,9 +197,123 @@ void DynamicMtrlSetting::render_tick()
 		}
 	}
 
+	//! 일반Popup - Texture Select
+	if (ImGui::BeginPopup("TextureSelect"))
+	{
+		if (ImGui::BeginListBox("##TextureAssetList", ImVec2(350, 300)))
+		{
+			vector<string> vecTitles;
+			CAssetMgr::GetInst()->GetAssetNames(ASSET_TYPE::TEXTURE, vecTitles);
+			for (int i = 0; i < vecTitles.size(); ++i)
+			{
+				bool bSelected = (i == m_clickedTex);
+
+				if (ImGui::Selectable(vecTitles[i].c_str(), bSelected))
+				{
+					m_clickedTex = i;
+				}
+
+				// Item을 더블클릭 했을 때
+				if (ImGui::IsItemHovered() && ImGui::IsMouseDoubleClicked(ImGuiMouseButton_Left)) // == 더블클릭
+				{
+					(this->DynamicMtrlSetting::OnTextureSelected)((DWORD_PTR)&vecTitles[m_clickedTex]);
+				}
+			}
+
+			ImGui::EndListBox();
+		}
+		ImGui::EndPopup();
+	}
+
 	//! CollapsingHeader - Texture Parameter
-	
+	map<TEX_PARAM, Ptr<CTexture>> texParam = RenderCom->GetMapDynamicMtrlSettingTexParam();
+	const vector<tShaderTexParam>& texDesc = pShader->GetTexParam();
+
 	if (ImGui::CollapsingHeader("TEXTURE PARAMETER"))
 	{
+		for (UINT i = 0; i < TEX_PARAM::END; ++i)
+		{
+			// Description 로드
+			// Description이 쉐이더에 세팅되어 있으면 보여줌. 없으면 기본값 보여줌.
+			wstring inputTitle = pShader->FindTexParamDesc((TEX_PARAM)i);
+			switch ((SCALAR_PARAM)i)
+			{
+				case TEX_0 : if (L"" == inputTitle) inputTitle = L"TEX_0(Default)"; break;
+				case TEX_1 : if (L"" == inputTitle) inputTitle = L"TEX_1(Default)"; break;
+				case TEX_2 : if (L"" == inputTitle) inputTitle = L"TEX_2(Default)"; break;
+				case TEX_3 : if (L"" == inputTitle) inputTitle = L"TEX_3(Default)"; break;
+				case TEX_4 : if (L"" == inputTitle) inputTitle = L"TEX_4(Default)"; break;
+				case TEX_5 : if (L"" == inputTitle) inputTitle = L"TEX_5(Default)"; break;
+
+				case TEXCUBE_0 : if (L"" == inputTitle) inputTitle = L"TEXCUBE_0(Default)"; break;
+				case TEXCUBE_1 : if (L"" == inputTitle) inputTitle = L"TEXCUBE_1(Default)"; break;
+
+				case TEXARR_0 : if (L"" == inputTitle) inputTitle = L"TEXARR_0(Default)"; break;
+				case TEXARR_1 :	if (L"" == inputTitle) inputTitle = L"TEXARR_1(Default)"; break;
+			}
+
+			ImGui::Text(ToString(inputTitle).c_str());
+			ImGui::SameLine(startOffset);
+			ImGui::SetNextItemWidth(WindowFullSizeX - startOffset);
+			ImGui::Separator();
+
+			// Value 로드
+			// Value가 없으면 비워둠 // 모달창 띄워져 있어서 ParamUI 함수 사용 불가
+			Ptr<CTexture> pTexValue = RenderCom->GetDynamicMtrlSettingTexParam((TEX_PARAM)i);
+
+			//! InputText - Text + 텍스쳐 Key
+			ImGui::Text(u8"Texture Key");
+			ImGui::SameLine(startOffset);
+			ImGui::SetNextItemWidth(WindowFullSizeX - startOffset -40);
+
+			string strTexName;
+			if (nullptr != pTexValue)
+				strTexName = ToString(pTexValue->GetKey());
+			ImGui::InputText(ToString(L"##" +inputTitle).c_str(), (char*)strTexName.c_str(), strTexName.capacity(), ImGuiInputTextFlags_ReadOnly);
+
+			//! Button - 텍스쳐 선택
+			ImGui::SameLine();
+			if (ImGui::Button(ToString(L"##Btn" + inputTitle).c_str(), ImVec2(20, ImGui::GetFrameHeight())))
+			{
+				m_curClickedTexParam = (TEX_PARAM)i;
+				ImGui::OpenPopup("TextureSelect");
+			}
+
+			//! 텍스쳐 이미지 출력
+			if (nullptr == pTexValue)
+			{
+				// Texture가 없을 땐 테두리만 그릴 거라 Dummy를 냅둠.
+				ImGui::Dummy(ImVec2(250.f, 250.f));
+
+				ImVec2 min = ImGui::GetItemRectMin();
+				ImVec2 max = ImGui::GetItemRectMax();
+				ImGui::GetWindowDrawList()->AddRect(min, max, IM_COL32(100, 100, 100, 255), 0.f, 0, 1.8f);
+			}
+			else
+			{
+				// 원본 텍스쳐 사이즈
+				float tex_width = pTexValue->GetWidth();
+				float tex_height = pTexValue->GetHeight();
+				float ratio = tex_height / tex_width;
+
+				// UI에 보여질 텍스쳐 사이즈
+				float render_width = 200.f;
+				float render_height = render_width * ratio;
+
+				ImGui::Image(pTexValue->GetSRV().Get(), ImVec2(render_width, render_height), ImVec2(0.0f, 0.0f), ImVec2(1.0f, 1.0f));
+			}
+		}
 	}
+}
+
+UINT DynamicMtrlSetting::OnTextureSelected(DWORD_PTR _Selected)
+{
+	// 텍스쳐 받아와서 동적머터리얼 세팅값에 세팅
+	string* pStr = (string*)_Selected;
+	wstring strTexKey = ToWString(*pStr);
+	Ptr<CTexture> pSelectedTex = CAssetMgr::GetInst()->FindAsset<CTexture>(strTexKey);
+
+	m_TargetGO->GetRenderComponent()->SetDynamicMtrlTexParam(m_curClickedTexParam, pSelectedTex);
+
+	return 0;
 }
