@@ -5,7 +5,10 @@ class StateMachineUI :
 {
 private:
     int startOffset;
-    int nextItemWidth;
+    int nextItemWidth; // Full UI X 길이 - 엔진offset - startOffset
+
+    string curStateKey;
+    vector<string> stateLogs; // State 변화 기록
 
 public:
     UINT OnSelectedFSM(DWORD_PTR _selected);

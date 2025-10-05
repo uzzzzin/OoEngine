@@ -1,12 +1,15 @@
 #include "pch.h"
 #include "StateMachineUI.h"
-#include "ListUI.h"
+
+#include <Engine/CLevelMgr.h>
+#include <Engine/CLevel.h>
 #include <Engine/CStateMachine.h>
+#include "ListUI.h"
 
 StateMachineUI::StateMachineUI()
 	: ComponentUI("StateMachine", "##StateMachineUI", COMPONENT_TYPE::STATEMACHINE)
 	, startOffset(120)
-	, nextItemWidth(200)
+	, nextItemWidth(0)
 {
 }
 
@@ -16,13 +19,14 @@ StateMachineUI::~StateMachineUI()
 
 void StateMachineUI::render_tick()
 {
+	nextItemWidth = ImGui::GetWindowSize().x - 12 - startOffset; // (4는 오프셋)
 	CStateMachine* pStateMachine = GetTarget()->StateMachine();
 
 	ImGui::Text("FSM");
 	ImGui::SameLine(startOffset);
 	ImGui::SetNextItemWidth(nextItemWidth);
 
-	//! Cur FSM Key
+	//! InputText - Cur FSM Key
 	string strCurFSMKey;
 	if (nullptr != pStateMachine->GetFSM())
 	{
@@ -52,7 +56,7 @@ void StateMachineUI::render_tick()
 		ImGui::EndDragDropTarget();
 	}
 
-	//! Cur FSM -> Cur State
+	//! InputText - Cur FSM -> Cur State
 	ImGui::Text(u8"현재 State");
 	ImGui::SameLine(startOffset);
 	ImGui::SetNextItemWidth(nextItemWidth);
@@ -65,8 +69,8 @@ void StateMachineUI::render_tick()
 	}
 	ImGui::InputText("##CurStateName", (char*)strCurStateKey.c_str(), strCurStateKey.capacity(), ImGuiInputTextFlags_ReadOnly);
 
-	//! Cur FSM -> States List
-	//! State List
+	//! ListBox - State List
+	ImGui::SeparatorText(u8"보유한 State 목록");
 	if(nullptr != pStateMachine->GetFSM())
 	{
 		const map<wstring, CState*>& states = pStateMachine->GetFSM()->GetStates();
@@ -76,7 +80,7 @@ void StateMachineUI::render_tick()
 			vStates.push_back(ToString(iter.first).c_str());
 		}
 
-		if (ImGui::BeginListBox("##StateList", ImVec2(313, 200)))
+		if (ImGui::BeginListBox("##StateList", ImVec2(313, 100)))
 		{
 			for (int i = 0; i < vStates.size(); ++i)
 			{
@@ -84,5 +88,37 @@ void StateMachineUI::render_tick()
 			}
 			ImGui::EndListBox();
 		}
+	}
+
+	//! ListBox - State Change Log
+	ImGui::SeparatorText(u8"State LogSystem");
+	if (nullptr != pStateMachine->GetFSM())
+	{
+		if(curStateKey != strCurStateKey) // 현재 받아온 StateKey와 저장해둔 Key가 다르면 ChangeState 된 상태라는 거 
+		{
+			stateLogs.push_back(strCurStateKey);
+			curStateKey = strCurStateKey;
+		}
+
+		if (ImGui::BeginListBox("##StateLog", ImVec2(313, 200)))
+		{
+			for (int i = 0; i < stateLogs.size(); ++i)
+			{
+				ImGui::PushID(i);
+				ImGui::Selectable(stateLogs[i].c_str());
+				ImGui::Separator();
+				ImGui::PopID();
+			}
+
+			ImGui::SetScrollHereY(1.0f); // 스크롤을 무조건 아래로 내려서 최신 state를 보이게 함.
+			ImGui::EndListBox();
+		}
+	}
+
+	// 게임 플레이 중일 때만 StateLog를 기록
+	if (LEVEL_STATE::STOP == CUR_LEVEL->GetState())
+	{
+		if(0 != stateLogs.size())
+			stateLogs.clear();
 	}
 }
