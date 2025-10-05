@@ -154,7 +154,8 @@ void CTestLevel::CreateTestLevel()
 	////pMonsterObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DAlphaBlendMtrl"));
 
 	Ptr<CTexture> pTex = CAssetMgr::GetInst()->Load<CTexture>(L"texture\\Character.png", L"texture\\Character.png");
-	pMonsterObj->MeshRender()->GetDynamicMaterial()->SetTexParam(TEX_0, pTex);
+	pMonsterObj->MeshRender()->SetDynamicMtrlTexParam(TEX_0, pTex);
+	//pMonsterObj->MeshRender()->GetDynamicMaterial()->SetTexParam(TEX_0, pTex);
 
 	pMonsterObj->Collider2D()->SetAbsolute(false);
 	pMonsterObj->Collider2D()->SetOffsetScale(Vec2(1.f, 1.f));

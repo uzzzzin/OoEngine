@@ -29,10 +29,12 @@ void CStateMachine::finaltick()
 
 void CStateMachine::SaveToFile(FILE* _File)
 {
+	SaveAssetRef(m_FSM, _File);
 }
 
 void CStateMachine::LoadFromFile(FILE* _File)
 {
+	LoadAssetRef(m_FSM, _File);
 }
 
 void CStateMachine::SetFSM(Ptr<CFSM> _FSM)
