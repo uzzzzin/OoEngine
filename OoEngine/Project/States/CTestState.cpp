@@ -3,6 +3,7 @@
 
 CTestState::CTestState()
 	:CState(STATE_TYPE::TESTSTATE)
+	, test(1)
 {
 }
 
@@ -20,4 +21,14 @@ void CTestState::Enter()
 
 void CTestState::Exit()
 {
+}
+
+void CTestState::SaveToFile(FILE* _File)
+{
+	fwrite(&test, sizeof(int), 1, _File);
+}
+
+void CTestState::LoadFromFile(FILE* _File)
+{
+	fread(&test, sizeof(int), 1, _File);
 }

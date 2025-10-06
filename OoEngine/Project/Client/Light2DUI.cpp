@@ -6,7 +6,7 @@
 Light2DUI::Light2DUI()
 	: ComponentUI("Light2D", "##Light2DUI", COMPONENT_TYPE::LIGHT2D)
 	, startOffset(125)
-	, nextWidth(185)
+	, windowFullSizeX(0)
 {
 }
 
@@ -16,15 +16,17 @@ Light2DUI::~Light2DUI()
 
 void Light2DUI::render_tick()
 {
+	windowFullSizeX = ImGui::GetWindowSize().x - 4; // (4는 오프셋)
+
 	CLight2D* pLight2D = GetTarget()->Light2D();
 	const tLightInfo& Info = pLight2D->GetLightInfo();
 
 	//! Light Type
 	ImGui::Text("Light Type");
 	ImGui::SameLine(startOffset);
+	ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
 
 	const char* arrLightType[] = { "Directional Light", "Point Light", "Spot Light" };
-	ImGui::SetNextItemWidth(nextWidth);
 	if (ImGui::BeginCombo("##Light2DType", arrLightType[Info.LightType], 0))
 	{
 		for (int i = 0; i < 3; ++i)
@@ -45,7 +47,8 @@ void Light2DUI::render_tick()
 	{
 		ImGui::Text("Range");
 		ImGui::SameLine(startOffset);
-		ImGui::SetNextItemWidth(nextWidth);
+		ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
+
 		if (ImGui::DragFloat("##Light Radius", &radius))
 		{
 			if (radius <= 0)
@@ -63,7 +66,8 @@ void Light2DUI::render_tick()
 	{
 		ImGui::Text("SpotLight Angle");
 		ImGui::SameLine(startOffset);
-		ImGui::SetNextItemWidth(nextWidth);
+		ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
+
 		if (ImGui::DragFloat("##SpotLightAngle", &angle))
 		{
 			pLight2D->SetAngle(angle);
@@ -74,11 +78,13 @@ void Light2DUI::render_tick()
 	//! Light Color - Diffuse Color
 	ImGui::Text("Light Color");
 	ImGui::SameLine(startOffset);
+	ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
 	ImGui::ColorEdit3("##Lighr2DColor", Info.vColor);
 
 	//! Light Ambient
 	ImGui::Text("Light Ambient");
 	ImGui::SameLine(startOffset);
+	ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
 	ImGui::ColorEdit3("##Light2DAmbient", Info.vAmbient);
 
 }

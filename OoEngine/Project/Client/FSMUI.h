@@ -5,7 +5,7 @@ class FSMUI :
 {
 private:
 	int startOffset;
-	int nextItemWidth;
+	int windowFullSizeX; // Full UI X ±Ê¿Ã
 
 	string m_AddStateKey;
 	string m_ClickedKey;

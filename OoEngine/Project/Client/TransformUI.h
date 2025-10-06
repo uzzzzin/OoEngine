@@ -5,6 +5,7 @@ class TransformUI :
 {
 private:
     int startOffset;
+    int windowFullSizeX; // Full UI X ±Ê¿Ã
 
 public:
     void render_tick() override;

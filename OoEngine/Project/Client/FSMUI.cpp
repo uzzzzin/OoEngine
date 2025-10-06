@@ -8,7 +8,7 @@
 FSMUI::FSMUI()
 	: AssetUI("FSMUI", "##FSMUI", ASSET_TYPE::FSM)
 	, startOffset(120)
-	, nextItemWidth(200)
+	, windowFullSizeX(0)
 {
 }
 
@@ -18,13 +18,15 @@ FSMUI::~FSMUI()
 
 void FSMUI::render_tick()
 {
+	windowFullSizeX = ImGui::GetWindowSize().x - 4; // (4는 오프셋)
+
 	Ptr<CFSM> pFSM = dynamic_cast<CFSM*>(GetTarget().Get());
 	assert(pFSM.Get());
 
 	//! Name
 	ImGui::Text("FSM Key");
 	ImGui::SameLine(startOffset);
-	ImGui::SetNextItemWidth(nextItemWidth);
+	ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
 	string strKey = ToString(pFSM->GetKey());
 	ImGui::InputText("##FSMUIName", (char*)strKey.c_str(), strKey.capacity(), ImGuiInputTextFlags_ReadOnly);
 
@@ -43,12 +45,11 @@ void FSMUI::render_tick()
 	}
 
 	static int curIdx = 0;
-	if (ImGui::BeginListBox("##StateList", ImVec2(313, 200)))
+	if (ImGui::BeginListBox("##StateList", ImVec2(windowFullSizeX-8, 200)))
 	{
 		for (int i = 0; i < vStates.size(); ++i)
 		{
 			bool bSelected = (curIdx == i);
-
 			if (ImGui::Selectable(vStates[i].c_str(), bSelected))
 			{
 				curIdx = i;
@@ -62,9 +63,10 @@ void FSMUI::render_tick()
 	}
 
 	//! Button - State Delete
+	ImGui::SetNextItemWidth(250);
 	ImGui::InputTextWithHint("##ClickedState",u8"삭제할 State를 클릭 후, 버튼을 눌러야 삭제됨.", (char*)m_ClickedKey.c_str(), m_ClickedKey.capacity(), ImGuiInputTextFlags_ReadOnly);
 	ImGui::SameLine();
-	if (ImGui::Button(u8"STATE 삭제", ImVec2(85, 25)))
+	if (ImGui::Button(u8"STATE 삭제", ImVec2(windowFullSizeX - 250 -16, ImGui::GetFrameHeight())))
 	{
 		if("" != m_ClickedKey)
 			ImGui::OpenPopup(u8"STATE 삭제");
@@ -92,9 +94,10 @@ void FSMUI::render_tick()
 
 	//! Button - State Add
 	static char key[256] = "";
+	ImGui::SetNextItemWidth(250);
 	ImGui::InputTextWithHint("##StateKey", u8"State Key 입력 후 버튼을 눌러야 생성됨.(Ex.Idle)", key, IM_ARRAYSIZE(key));
 	ImGui::SameLine();
-	if (ImGui::Button(u8"STATE 추가", ImVec2(85, 25)))
+	if (ImGui::Button(u8"STATE 추가", ImVec2(windowFullSizeX - 250 - 16, ImGui::GetFrameHeight())))
 	{
 		m_AddStateKey = key;
 
@@ -108,6 +111,7 @@ void FSMUI::render_tick()
 			{
 				pListUI->SetFocus();
 				pListUI->SetModal(true);
+				pListUI->SetModalSize(ImVec2(300, 500));
 
 				vector<wstring> vecStateNames;
 				CStateMgr::GetStateInfo(vecStateNames);
@@ -126,7 +130,7 @@ void FSMUI::render_tick()
 		key[0] = '\0';
 	}
 	//! Button - Save
-	if (ImGui::Button(u8"FSM 저장", ImVec2(313, 40)))
+	if (ImGui::Button(u8"FSM 저장", ImVec2(windowFullSizeX - 8, 40)))
 	{
 		pFSM->Save(strPath);
 		ImGui::OpenPopup(u8"FSM 저장");

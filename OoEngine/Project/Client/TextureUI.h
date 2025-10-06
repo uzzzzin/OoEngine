@@ -5,7 +5,7 @@ class TextureUI :
 {
 private:
 	int startOffset;
-	int nextItemWidth;
+	int windowFullSizeX; // Full UI X ±Ê¿Ã
 
 public:
 	virtual void render_tick() override;

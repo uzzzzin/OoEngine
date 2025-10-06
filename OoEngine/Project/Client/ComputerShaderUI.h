@@ -5,7 +5,7 @@ class ComputerShaderUI :
 {
 private:
 	int startOffset;
-	int nextItemWidth;
+	int windowFullSizeX;
 
 public:
 	virtual void render_tick() override;

@@ -6,7 +6,7 @@
 TextureUI::TextureUI()
 	: AssetUI("TextureUI", "##TextureUI", ASSET_TYPE::TEXTURE)
     , startOffset(120)
-    , nextItemWidth(188)
+    , windowFullSizeX(0)
 {
 }
 
@@ -16,6 +16,8 @@ TextureUI::~TextureUI()
 
 void TextureUI::render_tick()
 {
+    windowFullSizeX = ImGui::GetWindowSize().x - 4; // (4는 오프셋)
+
     Ptr<CTexture> pTexture = dynamic_cast<CTexture*>(GetTarget().Get());
     assert(pTexture.Get());
 
@@ -27,14 +29,14 @@ void TextureUI::render_tick()
     // Texture Name
     ImGui::Text("Name");
     ImGui::SameLine(startOffset);
-    ImGui::SetNextItemWidth(nextItemWidth);
+    ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
     string strTexKey = ToString(pTexture->GetKey());
     ImGui::InputText("##TextureUIName", (char*)strTexKey.c_str(), strTexKey.capacity(), ImGuiInputTextFlags_ReadOnly);
 
     // Resolution
     ImGui::Text("Resolution");
     ImGui::SameLine(startOffset);
-    ImGui::SetNextItemWidth(nextItemWidth);
+    ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
 
     char buffer[256] = {};
     sprintf_s(buffer, 256, "%.0f X %.0f", tex_width, tex_height);

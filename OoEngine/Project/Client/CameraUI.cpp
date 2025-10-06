@@ -10,6 +10,7 @@
 CameraUI::CameraUI()
 	: ComponentUI("Camera", "##CameraUI", COMPONENT_TYPE::CAMERA)
     , startOffset(130.f)
+    , windowFullSizeX(0)
 {
 }
 
@@ -19,6 +20,8 @@ CameraUI::~CameraUI()
 
 void CameraUI::render_tick()
 {
+    windowFullSizeX = ImGui::GetWindowSize().x - 4; // (4는 오프셋)
+
 	CCamera* pCamera = GetTarget()->Camera();
 
 	PROJ_TYPE ProjType = pCamera->GetProjType();
@@ -44,7 +47,7 @@ void CameraUI::render_tick()
     {
         ImGui::Text("FOV"); ImGui::SameLine(startOffset);
         float FOV = TO_DEG(pCamera->GetFOV());
-        ImGui::SetNextItemWidth(160);
+        ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
         ImGui::DragFloat("##CameraFOV", &FOV, 0.1f);
         pCamera->SetFOV(TO_RAD(FOV));
     }
@@ -55,7 +58,7 @@ void CameraUI::render_tick()
     {
         ImGui::Text("Scale"); ImGui::SameLine(startOffset);
         float Scale = pCamera->GetScale();
-        ImGui::SetNextItemWidth(160);
+        ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
         ImGui::DragFloat("##CameraScale", &Scale, 0.005f);
         
         if (Scale < 0.1f)
@@ -70,7 +73,7 @@ void CameraUI::render_tick()
         ImGui::Text("Width");
         ImGui::SameLine(startOffset);
         float Width = pCamera->GetWidth();
-        ImGui::SetNextItemWidth(160);
+        ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
         if (ImGui::DragFloat("##CameraWidth", &Width, 1.f))
         {
             if (Width < 1.f)
@@ -84,7 +87,7 @@ void CameraUI::render_tick()
     ImGui::Text("Aspect Ratio");
     ImGui::SameLine(startOffset);
     float ratio = pCamera->GetAspectRatio();
-    ImGui::SetNextItemWidth(160);
+    ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
     ImGui::InputFloat("##CameraAspectRatio", &ratio, 0, ImGuiInputTextFlags_ReadOnly);
 
     //! Near
@@ -93,7 +96,7 @@ void CameraUI::render_tick()
 
     ImGui::Text("Near");
     ImGui::SameLine(startOffset);
-    ImGui::SetNextItemWidth(160);
+    ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
     if (ImGui::DragFloat("##CameraNear", &Near, 1.f))
     {
         if (Near >= Far)
@@ -108,7 +111,7 @@ void CameraUI::render_tick()
     //! Far
     ImGui::Text("Far");
     ImGui::SameLine(startOffset);
-    ImGui::SetNextItemWidth(160);
+    ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
     if (ImGui::DragFloat("##CameraFar", &Far, 1.f))
     {
         if (Far <= Near)
@@ -123,6 +126,7 @@ void CameraUI::render_tick()
 	//! Camera Priority
 	ImGui::Text("Camera Priority");
     ImGui::SameLine(startOffset);
+    ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
 
     // Camera Priority 리스트 이름 보여주기
     vector<string> vecCamName; // 이름 담는 곳.
@@ -139,10 +143,12 @@ void CameraUI::render_tick()
     }
 
     ImGui::SameLine(startOffset);
+    ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
 
     // Priority 세팅
     int iPriority = pCamera->GetCameraPriority();
-    ImGui::SetNextItemWidth(160);
+    ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
+
     if (ImGui::InputScalar("##CameraPriority", ImGuiDataType_S64, &iPriority, NULL, NULL, "%d"))
     {
         if (iPriority >= vecCam.size()) // 새로운 인덱스 지정
@@ -177,7 +183,8 @@ void CameraUI::render_tick()
     // Combo 세팅
     ImGui::Text("");
     ImGui::SameLine(startOffset);
-    ImGui::SetNextItemWidth(160);
+    ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
+
     if (ImGui::BeginCombo("##RegisteredCamera", strCurCamName.c_str()))
     {
         for (size_t i = 0; i < vecCamName.size(); ++i)

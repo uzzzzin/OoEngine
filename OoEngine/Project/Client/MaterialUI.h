@@ -7,6 +7,7 @@ class MaterialUI :
 private:
     int         startOffset;
     int         nextItemWidth;
+    int         windowFullSizeX;
 
     int         maxParamItemWidth;
     int         widthOffset;

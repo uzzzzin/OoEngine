@@ -5,6 +5,7 @@ class Collider2DUI :
 {
 private:
     int startOffset;
+    int windowFullSizeX; // Full UI X ±Ê¿Ã
 
 public:
     void render_tick() override;

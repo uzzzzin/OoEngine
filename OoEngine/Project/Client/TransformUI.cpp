@@ -6,6 +6,7 @@
 TransformUI::TransformUI()
 	: ComponentUI("Transform", "##TransformUI", COMPONENT_TYPE::TRANSFORM)
 	, startOffset(100)
+	, windowFullSizeX(0)
 {
 }
 
@@ -15,9 +16,12 @@ TransformUI::~TransformUI()
 
 void TransformUI::render_tick()
 {
+	windowFullSizeX = ImGui::GetWindowSize().x - 4; // (4는 오프셋)
+
 	int idx = GetTarget()->GetLayerIdx();
 	ImGui::Text("LayerIdx");
 	ImGui::SameLine(startOffset);
+	ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
 	ImGui::InputInt("##GoLayerIdx", &idx, 0, ImGuiInputTextFlags_ReadOnly);
 
 	Vec3 vPos = GetTarget()->Transform()->GetRelativePos();
@@ -26,18 +30,21 @@ void TransformUI::render_tick()
 
 	ImGui::Text("Position");
 	ImGui::SameLine(startOffset);
+	ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
 
 	if (ImGui::DragFloat3("##Position", vPos))
 		GetTarget()->Transform()->SetRelativePos(vPos);
 
 	ImGui::Text("Scale");
 	ImGui::SameLine(startOffset);
+	ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
 
 	if (ImGui::DragFloat3("##Scale", vScale))
 		GetTarget()->Transform()->SetRelativeScale(vScale);
 
 	ImGui::Text("Rotation");
 	ImGui::SameLine(startOffset);
+	ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
 
 	vRotation = (vRotation / XM_PI) * 180.f;
 	if (ImGui::DragFloat3("##Rotation", vRotation))

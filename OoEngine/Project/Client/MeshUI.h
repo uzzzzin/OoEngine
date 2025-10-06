@@ -5,6 +5,8 @@ class MeshUI :
 {
 private:
     int startOffset;
+    int windowFullSizeX; // Full UI X ±Ê¿Ã
+
 public:
     virtual void render_tick() override;
 

@@ -9,7 +9,8 @@
 StateMachineUI::StateMachineUI()
 	: ComponentUI("StateMachine", "##StateMachineUI", COMPONENT_TYPE::STATEMACHINE)
 	, startOffset(120)
-	, nextItemWidth(0)
+	//, nextItemWidth(0)
+	, windowFullSizeX(0)
 {
 }
 
@@ -19,12 +20,13 @@ StateMachineUI::~StateMachineUI()
 
 void StateMachineUI::render_tick()
 {
-	nextItemWidth = ImGui::GetWindowSize().x - 12 - startOffset; // (4는 오프셋)
+	windowFullSizeX = ImGui::GetWindowSize().x - 4;
+	//nextItemWidth = ImGui::GetWindowSize().x - 12 - startOffset; // (4 + 8은 오프셋)
 	CStateMachine* pStateMachine = GetTarget()->StateMachine();
 
 	ImGui::Text("FSM");
 	ImGui::SameLine(startOffset);
-	ImGui::SetNextItemWidth(nextItemWidth);
+	ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
 
 	//! InputText - Cur FSM Key
 	string strCurFSMKey;
@@ -59,7 +61,7 @@ void StateMachineUI::render_tick()
 	//! InputText - Cur FSM -> Cur State
 	ImGui::Text(u8"현재 State");
 	ImGui::SameLine(startOffset);
-	ImGui::SetNextItemWidth(nextItemWidth);
+	ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
 
 	string strCurStateKey;
 	if (nullptr != pStateMachine->GetDynamicFSM())
@@ -80,7 +82,7 @@ void StateMachineUI::render_tick()
 			vStates.push_back(ToString(iter.first).c_str());
 		}
 
-		if (ImGui::BeginListBox("##StateList", ImVec2(313, 100)))
+		if (ImGui::BeginListBox("##StateList", ImVec2(windowFullSizeX -16, 100)))
 		{
 			for (int i = 0; i < vStates.size(); ++i)
 			{
@@ -100,7 +102,7 @@ void StateMachineUI::render_tick()
 			curStateKey = strCurStateKey;
 		}
 
-		if (ImGui::BeginListBox("##StateLog", ImVec2(313, 200)))
+		if (ImGui::BeginListBox("##StateLog", ImVec2(windowFullSizeX - 16, 200)))
 		{
 			for (int i = 0; i < stateLogs.size(); ++i)
 			{

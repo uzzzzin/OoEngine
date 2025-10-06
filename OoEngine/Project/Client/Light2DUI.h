@@ -5,7 +5,7 @@ class Light2DUI :
 {
 private:
     float startOffset;
-    float nextWidth;
+    int   windowFullSizeX; // Full UI X ±Ê¿Ã
 
 public:
     void render_tick() override;

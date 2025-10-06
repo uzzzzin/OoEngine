@@ -7,6 +7,7 @@
 Collider2DUI::Collider2DUI()
 	: ComponentUI("Collider2D", "##Collider2DUI", COMPONENT_TYPE::COLLIDER2D)
 	, startOffset(120)
+	, windowFullSizeX(0)
 {
 }
 
@@ -16,6 +17,8 @@ Collider2DUI::~Collider2DUI()
 
 void Collider2DUI::render_tick()
 {
+	windowFullSizeX = ImGui::GetWindowSize().x - 4; // (4는 오프셋)
+
 	CCollider2D* pCollider = GetTarget()->Collider2D();
 	assert(pCollider);
 
@@ -36,17 +39,20 @@ void Collider2DUI::render_tick()
 
 	ImGui::Text("Offset Position");
 	ImGui::SameLine(startOffset);
+	ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
 	if (ImGui::DragFloat2("##Collider2DOffsetPos", vOffsetPos, ScaleDragSpeed))
 		pCollider->SetOffsetPos(vOffsetPos);
 
 
 	ImGui::Text("Offset Scale");
 	ImGui::SameLine(startOffset);
+	ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
 	if (ImGui::DragFloat2("##Collider2DOffsetScale", vOffsetScale, ScaleDragSpeed))
 		pCollider->SetOffsetScale(vOffsetScale);
 
 	ImGui::Text("Offset Rotate(Z)");
 	ImGui::SameLine(startOffset);
+	ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
 	if (ImGui::DragFloat("##Collider2DOffsetRotateZ", &vOffsetRotate, ScaleDragSpeed))
 		pCollider->SetOffsetRotationZ(vOffsetRotate);
 
@@ -57,6 +63,7 @@ void Collider2DUI::render_tick()
 
 	ImGui::Text("FinalPos");
 	ImGui::SameLine(startOffset);
+	ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
 	ImGui::InputFloat3("##Collider2DFinalPos", vFinalPos, 0, ImGuiInputTextFlags_ReadOnly);
 
 }

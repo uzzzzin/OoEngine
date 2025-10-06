@@ -13,6 +13,7 @@ MaterialUI::MaterialUI()
 	, nextItemWidth(200)
 	, maxParamItemWidth(0)
 	, widthOffset(15)
+	, windowFullSizeX(0)
 {
 }
 
@@ -22,6 +23,8 @@ MaterialUI::~MaterialUI()
 
 void MaterialUI::render_tick()
 {
+	windowFullSizeX = ImGui::GetWindowSize().x - 4; // (4는 오프셋)
+
 	Ptr<CMaterial> pMtrl = dynamic_cast<CMaterial*>(GetTarget().Get());
 	assert(pMtrl.Get());
 
@@ -35,14 +38,14 @@ void MaterialUI::render_tick()
 	string strName = ToString(pMtrl->GetKey());
 	ImGui::Text("Material Name");
 	ImGui::SameLine(startOffset);
-	ImGui::SetNextItemWidth(nextItemWidth);
+	ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
 	ImGui::InputText("##MaterialNameMaterialUI", (char*)strName.c_str(), strName.capacity(), ImGuiInputTextFlags_ReadOnly);
 
 	//! 연결된 쉐이더 정보
 	string strShaderName = (nullptr == pMtrl->GetShader()) ? "" : ToString(pMtrl->GetShader()->GetKey());
 	ImGui::Text("Shader Name");
 	ImGui::SameLine(startOffset);
-	ImGui::SetNextItemWidth(nextItemWidth);
+	ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
 	ImGui::InputText("##MaterialShaderNameMaterialUI", (char*)strShaderName.c_str(), strShaderName.capacity(), ImGuiInputTextFlags_ReadOnly);
 
 	// 쉐이더 DragDrop 받기
@@ -67,8 +70,7 @@ void MaterialUI::render_tick()
 	}
 
 	//! Material Save Button
-	ImVec2 size = ImVec2(ImGui::GetWindowSize().x, 30.f);
-	if (ImGui::Button("Material Save", size))
+	if (ImGui::Button("Material Save", ImVec2(windowFullSizeX - 8, 30)))
 	{
 		wstring strFilePath = CPathMgr::GetContentPath();
 		strFilePath += pMtrl->GetKey();
