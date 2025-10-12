@@ -1,17 +1,11 @@
 ﻿  pch.cpp
   Animator2DUI.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\Animator2DUI.cpp(17,45): warning C4244: '=': 'float'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/Animator2DUI.cpp'을(를) 컴파일하는 중)
+  
   AssetUI.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\AssetUI.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/AssetUI.cpp'을(를) 컴파일하는 중)
-  
-  CameraUI.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CRenderMgr.h(38,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
-  (소스 파일 '/CameraUI.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\CameraUI.cpp(132,32): warning C4477: 'sprintf_s' : 서식 문자열 '%d'에 'int' 형식의 인수가 필요하지만 variadic 인수 1의 형식이 'size_t'입니다.
-  (소스 파일 '/CameraUI.cpp'을(를) 컴파일하는 중)
-      C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\CameraUI.cpp(132,32):
-      서식 문자열에서 '%zd'을(를) 사용하는 것이 좋습니다.
   
   CEditorCameraScript.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
@@ -36,20 +30,51 @@ C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CDevice.h(3,10): warn
 C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CLevelSaveLoad.cpp'을(를) 컴파일하는 중)
   
+  CTestLevel.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
+  (소스 파일 '/CTestLevel.cpp'을(를) 컴파일하는 중)
+  
+  CameraUI.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CRenderMgr.h(38,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CameraUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\CameraUI.cpp(23,48): warning C4244: '=': 'float'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CameraUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\CameraUI.cpp(136,32): warning C4477: 'sprintf_s' : 서식 문자열 '%d'에 'int' 형식의 인수가 필요하지만 variadic 인수 1의 형식이 'size_t'입니다.
+  (소스 파일 '/CameraUI.cpp'을(를) 컴파일하는 중)
+      C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\CameraUI.cpp(136,32):
+      서식 문자열에서 '%zd'을(를) 사용하는 것이 좋습니다.
+  
   Collider2DUI.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\Collider2DUI.cpp(38,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\Collider2DUI.cpp(20,45): warning C4244: '=': 'float'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/Collider2DUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\Collider2DUI.cpp(44,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\Collider2DUI.cpp(41,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/Collider2DUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\Collider2DUI.cpp(49,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\Collider2DUI.cpp(42,42): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/Collider2DUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\Collider2DUI.cpp(48,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/Collider2DUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\Collider2DUI.cpp(49,42): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/Collider2DUI.cpp'을(를) 컴파일하는 중)
   
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\Collider2DUI.cpp(54,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/Collider2DUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\Collider2DUI.cpp(59,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\Collider2DUI.cpp(55,42): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/Collider2DUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\Collider2DUI.cpp(60,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/Collider2DUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\Collider2DUI.cpp(65,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/Collider2DUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\Collider2DUI.cpp(66,42): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/Collider2DUI.cpp'을(를) 컴파일하는 중)
   
   ComponentUI.cpp
@@ -57,17 +82,16 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\Collider2DUI.cpp(59,18): warni
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\AssetUI.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/ComputerShaderUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\ComputerShaderUI.cpp(24,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\ComputerShaderUI.cpp(19,45): warning C4244: '=': 'float'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/ComputerShaderUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\ComputerShaderUI.cpp(25,26): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\ComputerShaderUI.cpp(26,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/ComputerShaderUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\ComputerShaderUI.cpp(27,42): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/ComputerShaderUI.cpp'을(를) 컴파일하는 중)
   
   ContentUI.cpp
-  CTestLevel.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
-  (소스 파일 '/CTestLevel.cpp'을(를) 컴파일하는 중)
-  
   DynamicMtrlSetting.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\DynamicMtrlSetting.cpp(35,45): warning C4244: '=': 'float'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/DynamicMtrlSetting.cpp'을(를) 컴파일하는 중)
@@ -122,10 +146,25 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\AssetUI.h(4,10): warning C4067
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\AssetUI.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/FSMUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\FSMUI.cpp(26,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\FSMUI.cpp(21,45): warning C4244: '=': 'float'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/FSMUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\FSMUI.cpp(27,26): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\FSMUI.cpp(28,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/FSMUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\FSMUI.cpp(29,42): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/FSMUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\FSMUI.cpp(48,63): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/FSMUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\FSMUI.cpp(69,67): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/FSMUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\FSMUI.cpp(100,67): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/FSMUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\FSMUI.cpp(133,59): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/FSMUI.cpp'을(를) 컴파일하는 중)
   
   GraphicsShaderUI.cpp
@@ -175,37 +214,42 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\Inspector.cpp(97,15): warning 
   (소스 파일 '/Inspector.cpp'을(를) 컴파일하는 중)
   
   Light2DUI.cpp
-  ListUI.cpp
-  main.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
-  (소스 파일 '/main.cpp'을(를) 컴파일하는 중)
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\Light2DUI.cpp(19,45): warning C4244: '=': 'float'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/Light2DUI.cpp'을(를) 컴파일하는 중)
   
+  ListUI.cpp
   MaterialUI.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\AssetUI.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/MaterialUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MaterialUI.cpp(37,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MaterialUI.cpp(26,45): warning C4244: '=': 'float'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MaterialUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MaterialUI.cpp(38,26): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MaterialUI.cpp(40,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MaterialUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MaterialUI.cpp(44,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MaterialUI.cpp(41,42): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MaterialUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MaterialUI.cpp(45,26): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MaterialUI.cpp(47,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MaterialUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MaterialUI.cpp(103,33): warning C4244: '=': 'float'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MaterialUI.cpp(48,42): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MaterialUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MaterialUI.cpp(118,116): warning C4305: '인수': 'float'에서 'bool'(으)로 잘립니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MaterialUI.cpp(73,60): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MaterialUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MaterialUI.cpp(149,33): warning C4244: '=': 'float'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MaterialUI.cpp(105,33): warning C4244: '=': 'float'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MaterialUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MaterialUI.cpp(154,33): warning C4805: '==': 연산에 'bool' 형식과 'int' 형식을 함께 사용하는 것은 안전하지 않습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MaterialUI.cpp(120,116): warning C4305: '인수': 'float'에서 'bool'(으)로 잘립니다.
+  (소스 파일 '/MaterialUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MaterialUI.cpp(151,33): warning C4244: '=': 'float'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/MaterialUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MaterialUI.cpp(156,33): warning C4805: '==': 연산에 'bool' 형식과 'int' 형식을 함께 사용하는 것은 안전하지 않습니다.
   (소스 파일 '/MaterialUI.cpp'을(를) 컴파일하는 중)
   
   MenuUI.cpp
@@ -272,83 +316,107 @@ C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.3520
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\AssetUI.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/MeshUI.cpp'을(를) 컴파일하는 중)
   
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MeshUI.cpp(19,45): warning C4244: '=': 'float'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/MeshUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MeshUI.cpp(26,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/MeshUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MeshUI.cpp(27,42): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/MeshUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MeshUI.cpp(32,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/MeshUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MeshUI.cpp(33,42): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/MeshUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MeshUI.cpp(38,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/MeshUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MeshUI.cpp(39,42): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/MeshUI.cpp'을(를) 컴파일하는 중)
+  
   MovementUI.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(23,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(19,45): warning C4244: '=': 'float'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MovementUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(24,26): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(25,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MovementUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(30,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(26,42): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MovementUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(31,26): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(32,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MovementUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(37,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(33,42): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MovementUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(38,26): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(39,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MovementUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(46,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(40,42): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MovementUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(47,26): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(48,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MovementUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(56,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(49,42): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MovementUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(57,26): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(58,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MovementUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(66,19): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(59,42): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MovementUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(67,27): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(68,19): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MovementUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(74,19): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(69,43): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MovementUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(75,27): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(76,19): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MovementUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(82,19): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(77,43): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MovementUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(83,27): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(84,19): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MovementUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(93,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(85,43): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MovementUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(94,26): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(95,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MovementUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(101,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(96,42): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MovementUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(102,26): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(103,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MovementUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(111,19): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(104,42): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MovementUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(112,27): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(113,19): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MovementUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(124,19): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(114,43): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MovementUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(125,27): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(126,19): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MovementUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(136,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(127,43): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MovementUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(137,26): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(138,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/MovementUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\MovementUI.cpp(139,42): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/MovementUI.cpp'을(를) 컴파일하는 중)
   
   OutlinerUI.cpp
@@ -405,14 +473,20 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\ParamUI.cpp(232,20): warning C
   (소스 파일 '/ParamUI.cpp'을(를) 컴파일하는 중)
   
   ParticleSystemUI.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\ParticleSystemUI.cpp(17,45): warning C4244: '=': 'float'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/ParticleSystemUI.cpp'을(를) 컴파일하는 중)
+  
   PrefabUI.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\AssetUI.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/PrefabUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\PrefabUI.cpp(24,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\PrefabUI.cpp(19,45): warning C4244: '=': 'float'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/PrefabUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\PrefabUI.cpp(25,26): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\PrefabUI.cpp(26,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/PrefabUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\PrefabUI.cpp(27,42): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/PrefabUI.cpp'을(를) 컴파일하는 중)
   
   ScriptUI.cpp
@@ -429,120 +503,151 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\ScriptUI.cpp(65,31): warning C
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\AssetUI.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/SoundUI.cpp'을(를) 컴파일하는 중)
   
-  컴파일하고 있습니다...
   StateMachineUI.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\StateMachineUI.cpp(22,48): warning C4244: '=': 'float'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\StateMachineUI.cpp(23,45): warning C4244: '=': 'float'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/StateMachineUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\StateMachineUI.cpp(26,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\StateMachineUI.cpp(28,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/StateMachineUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\StateMachineUI.cpp(27,26): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\StateMachineUI.cpp(29,42): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/StateMachineUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\StateMachineUI.cpp(61,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\StateMachineUI.cpp(63,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/StateMachineUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\StateMachineUI.cpp(62,26): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\StateMachineUI.cpp(64,42): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/StateMachineUI.cpp'을(를) 컴파일하는 중)
   
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\StateMachineUI.cpp(85,65): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/StateMachineUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\StateMachineUI.cpp(105,64): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/StateMachineUI.cpp'을(를) 컴파일하는 중)
+  
+  컴파일하고 있습니다...
   TextureUI.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\AssetUI.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/TextureUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TextureUI.cpp(23,21): warning C4244: '초기화 중': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TextureUI.cpp(19,48): warning C4244: '=': 'float'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/TextureUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TextureUI.cpp(24,22): warning C4244: '초기화 중': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TextureUI.cpp(25,21): warning C4244: '초기화 중': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/TextureUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TextureUI.cpp(29,21): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TextureUI.cpp(26,22): warning C4244: '초기화 중': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/TextureUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TextureUI.cpp(30,29): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TextureUI.cpp(31,21): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/TextureUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TextureUI.cpp(36,21): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TextureUI.cpp(32,45): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/TextureUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TextureUI.cpp(37,29): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TextureUI.cpp(38,21): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TextureUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TextureUI.cpp(39,45): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/TextureUI.cpp'을(를) 컴파일하는 중)
   
   TileMapUI.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TileMapUI.cpp(18,45): warning C4244: '=': 'float'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TileMapUI.cpp'을(를) 컴파일하는 중)
+  
   TransformUI.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TransformUI.cpp(20,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TransformUI.cpp(19,45): warning C4244: '=': 'float'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/TransformUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TransformUI.cpp(28,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TransformUI.cpp(23,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/TransformUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TransformUI.cpp(34,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TransformUI.cpp(24,42): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/TransformUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TransformUI.cpp(40,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TransformUI.cpp(32,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/TransformUI.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TransformUI.cpp(52,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TransformUI.cpp(33,42): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TransformUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TransformUI.cpp(39,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TransformUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TransformUI.cpp(40,42): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TransformUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TransformUI.cpp(46,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TransformUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TransformUI.cpp(47,42): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TransformUI.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TransformUI.cpp(59,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/TransformUI.cpp'을(를) 컴파일하는 중)
   
   TreeUI.cpp
+  main.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
+  (소스 파일 '/main.cpp'을(를) 컴파일하는 중)
+  
   코드를 생성하고 있습니다.
-  753 of 7231 functions (10.4%) were compiled, the rest were copied from previous compilation.
-    425 functions were new in current compilation
-    716 functions had inline decision re-evaluated but remain unchanged
+  69 of 7233 functions ( 1.0%) were compiled, the rest were copied from previous compilation.
+    4 functions were new in current compilation
+    190 functions had inline decision re-evaluated but remain unchanged
   코드를 생성했습니다.
+Engine.lib(CKeyMgr.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CPathMgr.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CCamera.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CLight2D.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CComponent.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CCollisionMgr.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CPrefab.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CConstBuffer.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Scripts.lib(CMissileScript.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\scripts\Scripts.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CAssetMgr.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CTransform.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CAsset.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+States.lib(CTestNextState.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\states\States.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CGameObject.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
 Engine.lib(CLevelMgr.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
 Engine.lib(func.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
 Engine.lib(CGC.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
 Engine.lib(CTimeMgr.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CTransform.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CGameObject.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CScript.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CKeyMgr.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CComponent.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CPathMgr.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CLevel.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CCamera.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CDevice.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CCollisionMgr.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CCollider2D.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CLight2D.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CAnimator2D.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CMovement.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CStateMachine.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
 Engine.lib(CMeshRender.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CTileMap.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(extern.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CParticleSystem.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CPrefab.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CFSM.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CMaterial.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CTexture.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CRenderComponent.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CAssetMgr.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CCollider2D.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
 Engine.lib(CEngine.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(pch.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CTaskMgr.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CShader.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CConstBuffer.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CEntity.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CStructuredBuffer.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CBlackboard.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CComputeShader.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CAsset.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CSetColorShader.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CMaterial.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
 Engine.lib(CParticleUpdateShader.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CGraphicsShader.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Scripts.lib(CScriptMgr.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\scripts\Scripts.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Scripts.lib(CCameraMoveScript.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\scripts\Scripts.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Scripts.lib(CPlayerScript.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\scripts\Scripts.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CScript.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CTileMap.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CBlackboard.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CMovement.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CTaskMgr.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
 States.lib(CStateMgr.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\states\States.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Scripts.lib(pch.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\scripts\Scripts.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-States.lib(pch.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\states\States.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-States.lib(CTestNextState.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\states\States.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-States.lib(CTestState.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\states\States.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CParticleSystem.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(pch.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CStateMachine.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Scripts.lib(CCameraMoveScript.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\scripts\Scripts.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CRenderComponent.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CAnimator2D.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CShader.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CDevice.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(extern.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CSetColorShader.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CTexture.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
 Engine.lib(CState.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Scripts.lib(CMissileScript.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\scripts\Scripts.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Scripts.lib(CScriptMgr.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\scripts\Scripts.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CStructuredBuffer.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CGraphicsShader.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CComputeShader.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+States.lib(CTestState.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\states\States.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CLevel.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+States.lib(pch.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\states\States.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Scripts.lib(CPlayerScript.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\scripts\Scripts.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CFSM.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Engine.lib(CEntity.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
+Scripts.lib(pch.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\scripts\Scripts.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
 Engine.lib(CRenderMgr.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
 Engine.lib(CLayer.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
 Engine.lib(CMesh.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.

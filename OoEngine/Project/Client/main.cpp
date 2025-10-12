@@ -32,6 +32,7 @@
 #include "CTestLevel.h"
 #include "CImGuiMgr.h"
 #include <ImGui/imgui.h>
+#include "CLevelSaveLoad.h"
 
 // 전역 변수:
 HINSTANCE hInst;
@@ -73,7 +74,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
     // 애플리케이션 초기화를 수행합니다:
     if (!InitInstance (hInstance, nCmdShow))
     {
-        return FALSE;
+        return FALSE; 
     }
 
     HACCEL hAccelTable = LoadAccelerators(hInstance, MAKEINTRESOURCE(IDC_CLIENT));
@@ -86,6 +87,10 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
         MessageBox(nullptr, L"Engine 초기화 실패....", L"Engine 초기화 실패", MB_OK);
         return 0;
     }
+
+    // Prefab SaveLoad를 위한 GO SaveLoad 함수 델리게이트 등록
+    CPrefab::SetPrefabSaveFunc(CLevelSaveLoad::SaveGameObject);
+    CPrefab::SetPrefabLoadFunc(CLevelSaveLoad::LoadGameObject);
 
 #ifndef GAME_RELEASE
     // Editor 초기화

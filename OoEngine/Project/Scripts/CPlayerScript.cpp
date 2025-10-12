@@ -25,8 +25,9 @@ CPlayerScript::~CPlayerScript()
 void CPlayerScript::begin()
 {
 	// 시작 시 사용할 프리펩 지정
-	m_ParticlePrefab = CAssetMgr::GetInst()->FindAsset<CPrefab>(L"ParticlePrefab");
-	m_MissilePrefab = CAssetMgr::GetInst()->FindAsset<CPrefab>(L"MissilePrefab");
+	//m_ParticlePrefab = CAssetMgr::GetInst()->FindAsset<CPrefab>(L"ParticlePrefab");
+	//m_MissilePrefab = CAssetMgr::GetInst()->FindAsset<CPrefab>(L"MissilePrefab");
+	m_MissilePrefab = CAssetMgr::GetInst()->FindAsset<CPrefab>(L"prefab\\missile.pref");
 
 	// (UI) Script Property 지정
 	m_TestTexture = CAssetMgr::GetInst()->FindAsset<CTexture>(L"texture\\bubble.png");
@@ -150,7 +151,7 @@ void CPlayerScript::EndOverlap(CCollider2D* _Collider, CGameObject* _OtherObj, C
 void CPlayerScript::SaveToFile(FILE* _File)
 {
 	fwrite(&m_Speed, sizeof(float), 1, _File);
-	SaveAssetRef(m_ParticlePrefab, _File);
+	//SaveAssetRef(m_ParticlePrefab, _File);
 	SaveAssetRef(m_MissilePrefab, _File);
 }
 
@@ -158,6 +159,6 @@ void CPlayerScript::LoadFromFile(FILE* _File)
 {
 	//!? Script Test
 	fread(&m_Speed, sizeof(float), 1, _File);
-	LoadAssetRef(m_ParticlePrefab, _File);
+	//LoadAssetRef(m_ParticlePrefab, _File);
 	LoadAssetRef(m_MissilePrefab, _File);
 }

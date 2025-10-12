@@ -30,6 +30,9 @@ void CTestLevel::CreateTestLevel()
 	pLevel->GetLayer(6)->SetName(L"Light");
 	pLevel->GetLayer(31)->SetName(L"UI");
 
+	//! Prefab Test
+	//CreatePrefab();
+
 	//! Level SaveLoad Test
 	GamePlayStatic::ChangeLevel(pLevel, LEVEL_STATE::STOP);
 	return;
@@ -39,9 +42,6 @@ void CTestLevel::CreateTestLevel()
 	//CCollisionMgr::GetInst()->LayerCollisionActiveToggle(L"Monster", L"Monster");
 	CCollisionMgr::GetInst()->LayerCollisionActiveToggle(3,4);
 	CCollisionMgr::GetInst()->LayerCollisionActiveToggle(4,4);
-
-	//! Prefab Test
-	CreatePrefab();
 
 	// Test Light2D GO 积己
 	CGameObject* pLight = new CGameObject;
@@ -285,7 +285,12 @@ void CTestLevel::CreatePrefab()
 	pParticleObj->ParticleSystem()->SetParticleTexture(CAssetMgr::GetInst()->Load<CTexture>(L"texture\\alphaCircle.png", L"texture\\alphaCircle.png"));
 
 	// Prefab 局悸 积己
-	CAssetMgr::GetInst()->AddAsset<CPrefab>(L"ParticlePrefab", new CPrefab(pParticleObj));
+	Ptr<CPrefab> pTestPrefab = new CPrefab(pParticleObj);
+	CAssetMgr::GetInst()->AddAsset<CPrefab>(L"ParticlePrefab", pTestPrefab);
+
+	// Prefab SaveLoad Test
+	wstring path = CPathMgr::GetContentPath();
+	pTestPrefab->Save(path + L"prefab\\particle.pref");
 
 	// Prefab栏肺 父甸 Missile GO
 	CGameObject* pObj = nullptr;
@@ -301,5 +306,8 @@ void CTestLevel::CreatePrefab()
 	pObj->MeshRender()->SetMesh(CAssetMgr::GetInst()->FindAsset<CMesh>(L"RectMesh"));
 	pObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DAlphaBlendMtrl"));
 
-	CAssetMgr::GetInst()->AddAsset<CPrefab>(L"MissilePrefab", new CPrefab(pObj));
+	pTestPrefab = new CPrefab(pObj);
+	CAssetMgr::GetInst()->AddAsset<CPrefab>(L"MissilePrefab", pTestPrefab);
+
+	pTestPrefab->Save(path + L"prefab\\missile.pref");
 }

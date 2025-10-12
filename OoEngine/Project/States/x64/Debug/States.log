@@ -2,5 +2,10 @@
   .\Project\States\CTestNextState.h
   .\Project\States\CTestState.h
   3개 파일이 복사되었습니다.
+  pch.cpp
+  CStateMgr.cpp
+  CTestNextState.cpp
   CTestState.cpp
+  States.cpp
+  코드를 생성하고 있습니다...
   States.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\States\States_debug.lib
