@@ -30,7 +30,15 @@ public:
 
 	LEVEL_STATE GetState() { return m_State; }
 
+	// Name으로 레벨에 있는 GameObject를 찾아 반환하는 함수 - 제일 먼저 찾은 하나의 GO만 반환
 	CGameObject* FindGOByName(const wstring& _Name);
+
+	// Name으로 레벨에 있는 GameObject를 찾아 인자로 들어온 벡터에 반환하는 함수 - 동일 이름의 GO 모두 반환
+	void FindGOByName(const wstring& _Name, vector<CGameObject*>& _vecObj);
+
+	//CGameObject* FindGOByComponent(COMPONENT_TYPE _Type, const wstring& _Name);
+	// 해당 컴포넌트가 있는 GO를 찾아 인자로 들어온 벡터에 반환하는 함수
+	void FindGOByComponent(COMPONENT_TYPE _Type, vector<CGameObject*>& _vecObj);
 
 	CLONE_DISABLE(CLevel)
 public:

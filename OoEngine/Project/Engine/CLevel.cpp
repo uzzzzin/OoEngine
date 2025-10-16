@@ -99,6 +99,38 @@ CGameObject* CLevel::FindGOByName(const wstring& _Name)
 	return nullptr;
 }
 
+void CLevel::FindGOByName(const wstring& _Name, vector<CGameObject*>& _vecObj)
+{
+	for (int i = 0; i < LAYER_MAX; ++i)
+	{
+		const vector<CGameObject*>& vecGOs = m_arrLayers[i]->GetLayerObjects();
+
+		for (int j = 0; j < vecGOs.size(); ++j)
+		{
+			if (_Name == vecGOs[j]->GetName())
+			{
+				_vecObj.push_back(vecGOs[j]);
+			}
+		}
+	}
+}
+
+void CLevel::FindGOByComponent(COMPONENT_TYPE _Type, vector<CGameObject*>& _vecObj)
+{
+	for (int i = 0; i < LAYER_MAX; ++i)
+	{
+		const vector<CGameObject*>& vecGOs = m_arrLayers[i]->GetLayerObjects();
+
+		for (int j = 0; j < vecGOs.size(); ++j)
+		{
+			if (vecGOs[j]->GetComponent(_Type))
+			{
+				_vecObj.push_back(vecGOs[j]);
+			}
+		}
+	}
+}
+
 void CLevel::ChangeState(LEVEL_STATE _NextState)
 {
 	// STOP, PAUSE 로 State가 변경됨. => 렌더 모드는 EDITOR MODE로 변경

@@ -4,8 +4,30 @@
   .\Project\Scripts\CPlayerScript.h
   .\Project\Scripts\CScriptMgr.h
   5개 파일이 복사되었습니다.
+  pch.cpp
+  CCameraMoveScript.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
+  (소스 파일 '/CCameraMoveScript.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Scripts\CCameraMoveScript.cpp(50,13): warning C4305: '=': 'double'에서 'float'(으)로 잘립니다.
+  (소스 파일 '/CCameraMoveScript.cpp'을(를) 컴파일하는 중)
+  
+  CMissileScript.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
+  (소스 파일 '/CMissileScript.cpp'을(를) 컴파일하는 중)
+  
+  CNewScript.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
+  (소스 파일 '/CNewScript.cpp'을(를) 컴파일하는 중)
+  
   CPlayerScript.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CPlayerScript.cpp'을(를) 컴파일하는 중)
   
+  CScriptMgr.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
+  (소스 파일 '/CScriptMgr.cpp'을(를) 컴파일하는 중)
+  
+  Scripts.cpp
+  코드를 생성하고 있습니다...
   Scripts.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Scripts\Scripts_debug.lib
