@@ -151,51 +151,27 @@ void CameraUI::render_tick()
 
     if (ImGui::InputScalar("##CameraPriority", ImGuiDataType_S64, &iPriority, NULL, NULL, "%d"))
     {
-        if (iPriority >= vecCam.size()) // 새로운 인덱스 지정
-        {
-            int CurPriority = pCamera->GetCameraPriority();
-            vecCam[CurPriority] = nullptr;
-            pCamera->SetCameraPriority(iPriority);
-        }
-        else
-        {
-            // 원래 마련된 인덱스에 지정
-            if (nullptr != vecCam[iPriority]) // 이미 값이 있음.
-            {
-                ImGui::SetTooltip("해당 인덱스에 이미 지정된 카메라가 있습니다. 세팅 실패");
-            }
-            else
-            {
-                int CurPriority = pCamera->GetCameraPriority();
-                vecCam[CurPriority] = nullptr;
-                pCamera->SetCameraPriority(iPriority);
-            }
-        }
-    }
+        int prevPriority = pCamera->GetCameraPriority(); // 기존Priority값
 
-    // Combo Prev Value 세팅
-    string strCurCamName;
-    char buffer[256] = {};
-    sprintf_s(buffer, 256, "%d : ", pCamera->GetCameraPriority());
-    strCurCamName = buffer;
-    strCurCamName += ToString(pCamera->GetOwner()->GetName());
+        // 변경하려는 카메라 우선순위 값이
+        // 이미 다른 카메라의 우선순위 값인지
+        // 카메라 GO들을 찾아 확인
+        vector<CGameObject*> vecCamGOs;
+        CUR_LEVEL->FindGOByComponent(COMPONENT_TYPE::CAMERA, vecCamGOs);
 
-    // Combo 세팅
-    ImGui::Text("");
-    ImGui::SameLine(startOffset);
-    ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
-
-    if (ImGui::BeginCombo("##RegisteredCamera", strCurCamName.c_str()))
-    {
-        for (size_t i = 0; i < vecCamName.size(); ++i)
+        // 이미 바꿀 값을 우선순위로 들고 있는 카메라 GO가 있었다면?
+        // 내 기존값을 그 카메라에게 세팅
+        // this는 바꿀 값으로 세팅
+        // == 스왑
+        for (size_t i = 0; i < vecCamGOs.size(); ++i)
         {
-            const bool is_selected = strCurCamName == vecCamName[i];
-            if (ImGui::Selectable(vecCamName[i].c_str(), is_selected))
+            if (iPriority == vecCamGOs[i]->Camera()->GetCameraPriority())
             {
-                int a = 0;
+                vecCamGOs[i]->Camera()->SetCameraPriority(prevPriority);
+                break;
             }
         }
-        ImGui::EndCombo();
+        pCamera->SetCameraPriority(iPriority);
     }
 
     //! Layer Render Active Check
@@ -235,3 +211,33 @@ void CameraUI::render_tick()
         ImGui::TreePop();
     }
 }
+
+
+
+// ========================================================
+// Level의 Camera Priority를 모두 보여주는 콤보 박스였음.
+// ========================================================
+//// Combo Prev Value 세팅
+//string strCurCamName;
+//char buffer[256] = {};
+//sprintf_s(buffer, 256, "%d : ", pCamera->GetCameraPriority());
+//strCurCamName = buffer;
+//strCurCamName += ToString(pCamera->GetOwner()->GetName());
+
+//// Combo 세팅
+//ImGui::Text("");
+//ImGui::SameLine(startOffset);
+//ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
+
+//if (ImGui::BeginCombo("##RegisteredCamera", strCurCamName.c_str()))
+//{
+//    for (size_t i = 0; i < vecCamName.size(); ++i)
+//    {
+//        const bool is_selected = strCurCamName == vecCamName[i];
+//        if (ImGui::Selectable(vecCamName[i].c_str(), is_selected))
+//        {
+//            int a = 0;
+//        }
+//    }
+//    ImGui::EndCombo();
+//}
