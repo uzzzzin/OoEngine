@@ -262,7 +262,7 @@ void CTestLevel::CreateTestLevel()
 	pParticle->AddComponent(new CParticleSystem);
 
 	pParticle->Transform()->SetRelativePos(Vec3(0.f, 0.f, 500.f));
-	pParticle->ParticleSystem()->SetParticleTexture(CAssetMgr::GetInst()->FindAsset<CTexture>(L"texture\\particle\\alphaCircle.png"));
+	pParticle->ParticleSystem()->SetParticleTexture(CAssetMgr::GetInst()->FindAsset<CTexture>(L"texture\\alphaCircle.png"));
 
 	pLevel->AddObject(pParticle, 0);
 	//! Test Part End !

@@ -7,6 +7,9 @@ class TreeUI;
 class TreeNode
 {
 private:
+    static UINT         g_ID; // 중복 키 값을 막기 위한 고유 ID
+
+    string              m_ID; // 키
     TreeUI*             m_Owner;
     string              m_Title;
     TreeNode*           m_Parent;

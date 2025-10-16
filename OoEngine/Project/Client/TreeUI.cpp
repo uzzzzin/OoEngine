@@ -4,6 +4,9 @@
 // ======================
 //!  TreeNode Class Func
 // ======================
+
+UINT TreeNode::g_ID = 0;
+
 TreeNode::TreeNode()
 	: m_Owner(nullptr)
 	, m_Parent(nullptr)
@@ -11,6 +14,9 @@ TreeNode::TreeNode()
 	, m_bFrame(false)
 	, m_bClicked(false)
 {
+	char buff[50] = {};
+	_itoa_s(g_ID++, buff, 10);
+	m_ID = buff;
 }
 
 TreeNode::TreeNode(const string& _Title, DWORD_PTR _Data)
@@ -21,6 +27,9 @@ TreeNode::TreeNode(const string& _Title, DWORD_PTR _Data)
 	, m_bFrame(false)
 	, m_bClicked(false)
 {
+	char buff[50] = {};
+	_itoa_s(g_ID++, buff, 10);
+	m_ID = buff;
 }
 
 TreeNode::~TreeNode()
@@ -50,7 +59,19 @@ void TreeNode::render_tick()
 		Flags |= ImGuiTreeNodeFlags_Selected;
 	}
 
+	// Title에 ID를 붙임
+	// - 같은 Title이라도 상관없음.
+	// - Title이 없어도 상관없음. --> NONE이라 표시
 	string pTitle = m_Title;
+	if (m_Title.empty())
+	{
+		pTitle = string("(No Setting Title)") + "##" + m_ID; // 세팅된 이름이 없을 때
+	}
+	else
+	{
+		pTitle = m_Title + "##" + m_ID;
+	}
+
 	// 담는 게 파일이었을 때
 	// 앞에 키값이나 경로가 붙어있다면 떼어주는 작업(파일명만 보이도록)
 	if(true == m_Owner->m_ShowFileName)
