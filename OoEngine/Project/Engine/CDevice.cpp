@@ -229,7 +229,8 @@ int CDevice::CreateTargetView()
 						DXGI_FORMAT_D24_UNORM_S8_UINT, D3D11_BIND_DEPTH_STENCIL, D3D11_USAGE_DEFAULT);
 
 	// OM(Output Merge State) 에 RenderTargetView, DepthStencilView을 전달
-	m_Context->OMSetRenderTargets(1, m_RTTex->GetRTV().GetAddressOf(), m_DSTex->GetDSV().Get());
+	//m_Context->OMSetRenderTargets(1, m_RTTex->GetRTV().GetAddressOf(), m_DSTex->GetDSV().Get());
+	// RenderMgr에서 렌더 시작할 때 매번 지정하는 구조로 변경되어있음. (ImGui의 출력타겟 변경을 되돌려놓기 위함)
 
 	return S_OK;
 }
