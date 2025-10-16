@@ -63,11 +63,7 @@ void CKeyMgr::tick()
 	{
 		for (size_t i = 0; i < m_vecKeyData.size(); ++i)
 		{
-			if (TAP == m_vecKeyData[i].eState)
-			{
-				m_vecKeyData[i].eState = PRESSED;
-			}
-			else if (PRESSED == m_vecKeyData[i].eState)
+			if (TAP == m_vecKeyData[i].eState || PRESSED == m_vecKeyData[i].eState)
 			{
 				m_vecKeyData[i].eState = RELEASED;
 			}
@@ -75,6 +71,9 @@ void CKeyMgr::tick()
 			{
 				m_vecKeyData[i].eState = NONE;
 			}
+
+			// 포커싱이 나갔으니까 눌려있는 상태가 아닌거임
+			m_vecKeyData[i].bPressed = false;
 		}
 	}
 	else

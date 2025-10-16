@@ -72,8 +72,5 @@
   .\Project\Engine\registerBinding.hlsli
   .\Project\Engine\struct.hlsli
   4개 파일이 복사되었습니다.
-  CDevice.cpp
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
-  (소스 파일 '/CDevice.cpp'을(를) 컴파일하는 중)
-  
+  CKeyMgr.cpp
   Engine.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\Engine_debug.lib
