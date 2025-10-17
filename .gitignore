@@ -52,3 +52,5 @@ ipch/
 /OoEngine/External/Library/Engine/*.pdb
 /OoEngine/External/Library/Scripts/*.pdb
 /OoEngine/External/Library/States/*.pdb
+/OoEngine/External/Library/FMOD/*.lib
+/OoEngine/External/Include/FMOD/

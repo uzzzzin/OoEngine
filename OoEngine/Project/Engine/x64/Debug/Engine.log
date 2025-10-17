@@ -36,6 +36,7 @@
   .\Project\Engine\CScript.h
   .\Project\Engine\CSetColorShader.h
   .\Project\Engine\CShader.h
+  .\Project\Engine\CSoundMgr.h
   .\Project\Engine\CState.h
   .\Project\Engine\CStateMachine.h
   .\Project\Engine\CStructuredBuffer.h
@@ -51,7 +52,7 @@
   .\Project\Engine\Ptr.h
   .\Project\Engine\singleton.h
   .\Project\Engine\struct.h
-  53개 파일이 복사되었습니다.
+  54개 파일이 복사되었습니다.
   .\Project\Engine\debug_PS.hlsl
   .\Project\Engine\debug_VS.hlsl
   .\Project\Engine\ParticleUpdate_CS.hlsl
@@ -72,5 +73,5 @@
   .\Project\Engine\registerBinding.hlsli
   .\Project\Engine\struct.hlsli
   4개 파일이 복사되었습니다.
-  CKeyMgr.cpp
+  CSoundMgr.cpp
   Engine.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\External\Library\Engine\Engine_debug.lib

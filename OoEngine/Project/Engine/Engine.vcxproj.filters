@@ -166,6 +166,9 @@
     <Filter Include="08. Component\10. Movement">
       <UniqueIdentifier>{a38d3963-cf00-4f29-a942-276ad200a5ac}</UniqueIdentifier>
     </Filter>
+    <Filter Include="04. Manager\Sound Manager">
+      <UniqueIdentifier>{14f0a9ad-54a6-473b-85f8-99cb53c8209c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -333,6 +336,9 @@
     <ClInclude Include="CMovement.h">
       <Filter>08. Component\10. Movement</Filter>
     </ClInclude>
+    <ClInclude Include="CSoundMgr.h">
+      <Filter>04. Manager\Sound Manager</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Engine.cpp">
@@ -478,6 +484,9 @@
     </ClCompile>
     <ClCompile Include="CMovement.cpp">
       <Filter>08. Component\10. Movement</Filter>
+    </ClCompile>
+    <ClCompile Include="CSoundMgr.cpp">
+      <Filter>04. Manager\Sound Manager</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
