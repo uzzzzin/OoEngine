@@ -34,6 +34,7 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.cpp;C:\Users\woo06\
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CScript.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CScript.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CSetColorShader.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CSetColorShader.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CShader.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CShader.obj
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CSoundMgr.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CSoundMgr.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CState.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CState.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CStateMachine.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CStateMachine.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CStructuredBuffer.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\x64\Release\CStructuredBuffer.obj

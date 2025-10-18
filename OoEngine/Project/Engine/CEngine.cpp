@@ -12,6 +12,7 @@
 #include "CGC.h"
 #include "CRenderMgr.h"
 #include "CCollisionMgr.h"
+#include "CSoundMgr.h"
 
 CEngine::CEngine()
 	: m_hMainWnd(nullptr)
@@ -34,6 +35,9 @@ int CEngine::init(HWND _hWnd, Vec2 _Resolution)
 	AdjustWindowRect(&rt, WS_OVERLAPPEDWINDOW, false);
 	SetWindowPos(m_hMainWnd, nullptr,0, 0, rt.right - rt.left, rt.bottom - rt.top, 0); // 두번째 인자 : 윈도우 창 시작 위치
 	
+	// SoundMgr 초기화
+	CSoundMgr::GetInst()->init();
+
 	if (FAILED(CDevice::GetInst()->init(m_hMainWnd, m_Resolution)))
 	{
 		MessageBox(nullptr, L"Device 초기화 실패", L"초기화 실패", MB_OK);
@@ -56,6 +60,7 @@ void CEngine::tick()
 	//! Manager Tick (Update)
 	CTimeMgr::GetInst()->tick();
 	CKeyMgr::GetInst()->tick();
+	CSoundMgr::GetInst()->tick();
 	CAssetMgr::GetInst()->tick();
 
 	//! Level Update
@@ -65,7 +70,6 @@ void CEngine::tick()
 
 	// GC
 	CGC::GetInst()->tick();
-
 
 	CTaskMgr::GetInst()->tick(); // Tick 마지막에서 동기화 작업
 

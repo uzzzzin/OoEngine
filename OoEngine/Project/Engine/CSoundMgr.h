@@ -15,5 +15,13 @@ class CSoundMgr :
 	public CSingleton<CSoundMgr>
 {
 	SINGLETON(CSoundMgr)
-};
 
+private:
+	FMOD::System* m_FMODSystem; // FMOD °ü¸®ÀÚ
+
+public:
+	FMOD::System* GetFMODSystem() { return m_FMODSystem; }
+public:
+	void init();
+	void tick();
+};
