@@ -592,67 +592,9 @@ C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CDevice.h(3,10): warn
   (소스 파일 '/main.cpp'을(를) 컴파일하는 중)
   
   코드를 생성하고 있습니다.
-  0 of 7236 functions ( 0.0%) were compiled, the rest were copied from previous compilation.
-    0 functions were new in current compilation
-    0 functions had inline decision re-evaluated but remain unchanged
+  Previous IPDB and IOBJ mismatch, fall back to full compilation.
+  All 7335 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
   코드를 생성했습니다.
-Engine.lib(CCamera.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CLevel.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(func.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CComponent.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CRenderMgr.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CScript.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CKeyMgr.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CTimeMgr.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CGC.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CPathMgr.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CGameObject.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CTransform.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CCollisionMgr.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CDevice.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CCollider2D.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CMovement.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CAnimator2D.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CStateMachine.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CLight2D.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CMeshRender.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(extern.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CPrefab.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CTileMap.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CParticleSystem.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CMaterial.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CFSM.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CTexture.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CAssetMgr.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CRenderComponent.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CShader.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CTaskMgr.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(pch.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CConstBuffer.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CEngine.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CStructuredBuffer.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CBlackboard.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CEntity.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CComputeShader.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CAsset.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CSetColorShader.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CParticleUpdateShader.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CGraphicsShader.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Scripts.lib(CScriptMgr.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\scripts\Scripts.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Scripts.lib(CCameraMoveScript.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\scripts\Scripts.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Scripts.lib(CMissileScript.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\scripts\Scripts.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-States.lib(CStateMgr.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\states\States.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Scripts.lib(CPlayerScript.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\scripts\Scripts.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-States.lib(pch.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\states\States.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CState.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-States.lib(CTestState.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\states\States.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-States.lib(CTestNextState.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\states\States.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Scripts.lib(pch.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\scripts\Scripts.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CLevelMgr.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CLayer.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CMesh.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Engine.lib(CAnim.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\engine\Engine.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
-Scripts.lib(CNewScript.obj) : warning LNK4020: 'c:\users\woo06\desktop\oo\ooengine\external\library\scripts\Scripts.pdb'의 형식 레코드가 손상되었습니다. 디버거에서 일부 기호와 형식에 액세스할 수 없습니다.
   Client.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\OutputFile\bin\Client.exe
   'pwsh.exe'은(는) 내부 또는 외부 명령, 실행할 수 있는 프로그램, 또는
   배치 파일이 아닙니다.

@@ -36,6 +36,7 @@
   .\Project\Engine\CScript.h
   .\Project\Engine\CSetColorShader.h
   .\Project\Engine\CShader.h
+  .\Project\Engine\CSound.h
   .\Project\Engine\CSoundMgr.h
   .\Project\Engine\CState.h
   .\Project\Engine\CStateMachine.h
@@ -52,7 +53,7 @@
   .\Project\Engine\Ptr.h
   .\Project\Engine\singleton.h
   .\Project\Engine\struct.h
-  54개 파일이 복사되었습니다.
+  55개 파일이 복사되었습니다.
   .\Project\Engine\debug_PS.hlsl
   .\Project\Engine\debug_VS.hlsl
   .\Project\Engine\ParticleUpdate_CS.hlsl
@@ -155,11 +156,11 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(38,32): warning C
   
   CEntity.cpp
   CFSM.cpp
-  CGC.cpp
   CGameObject.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CGameObject.cpp'을(를) 컴파일하는 중)
   
+  CGC.cpp
   CGraphicsShader.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CGraphicsShader.cpp'을(를) 컴파일하는 중)
@@ -240,14 +241,15 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CSetColorShader.cpp(23,61): wa
   (소스 파일 '/CSetColorShader.cpp'을(를) 컴파일하는 중)
   
   CShader.cpp
+  CSound.cpp
   CSoundMgr.cpp
   CState.cpp
   CStateMachine.cpp
+  컴파일하고 있습니다...
   CStructuredBuffer.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CStructuredBuffer.cpp'을(를) 컴파일하는 중)
   
-  컴파일하고 있습니다...
   CTaskMgr.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(38,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CTaskMgr.cpp'을(를) 컴파일하는 중)

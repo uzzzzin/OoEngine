@@ -118,7 +118,7 @@ void ContentUI::ReloadContent()
 				CAssetMgr::GetInst()->Load<CTexture>(m_vecContentName[i], m_vecContentName[i]);
 				break;
 			case ASSET_TYPE::SOUND:
-				//CAssetMgr::GetInst()->Load<CSound>(m_vecContentName[i], m_vecContentName[i]);
+				CAssetMgr::GetInst()->Load<CSound>(m_vecContentName[i], m_vecContentName[i]);
 				break;
 			case ASSET_TYPE::END:
 				continue;

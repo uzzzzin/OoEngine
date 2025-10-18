@@ -169,6 +169,9 @@
     <Filter Include="04. Manager\Sound Manager">
       <UniqueIdentifier>{14f0a9ad-54a6-473b-85f8-99cb53c8209c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="06. Asset\Sound">
+      <UniqueIdentifier>{d05701ef-ee26-40f2-beed-51ce5e09783e}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -339,6 +342,9 @@
     <ClInclude Include="CSoundMgr.h">
       <Filter>04. Manager\Sound Manager</Filter>
     </ClInclude>
+    <ClInclude Include="CSound.h">
+      <Filter>06. Asset\Sound</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Engine.cpp">
@@ -487,6 +493,9 @@
     </ClCompile>
     <ClCompile Include="CSoundMgr.cpp">
       <Filter>04. Manager\Sound Manager</Filter>
+    </ClCompile>
+    <ClCompile Include="CSound.cpp">
+      <Filter>06. Asset\Sound</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

@@ -7,3 +7,4 @@
 #include "CMaterial.h"
 #include "CPrefab.h"
 #include "CFSM.h"
+#include "CSound.h"

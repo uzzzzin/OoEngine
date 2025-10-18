@@ -74,6 +74,8 @@ ASSET_TYPE GetAssetType() // T 타입과 두번째 인자의 타입이 같다면 true 예요.
         return ASSET_TYPE::MATERIAL;
     else if constexpr (sameCheck<T, CPrefab>)
         return ASSET_TYPE::PREFAB;    
+    else if constexpr (sameCheck<T, CSound>)
+        return ASSET_TYPE::SOUND;    
     else if constexpr (sameCheck<T, CFSM>)
         return ASSET_TYPE::FSM;
     else
