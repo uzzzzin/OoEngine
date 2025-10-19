@@ -24,7 +24,7 @@ public:
 private:
     void RemoveChannel(FMOD::Channel* _pTargetChannel);
 
-    // 사운드 재생 중일 때 사운드 관련 이벤트가 발생하면 FMOD가 콜백을 호출할 수 있도록
+    // 사운드 재생 중일 때 사운드 관련 이벤트가 발생하면 FMOD가 콜백 함수를 호출함.
     friend FMOD_RESULT CHANNEL_CALLBACK(FMOD_CHANNELCONTROL* channelcontrol, FMOD_CHANNELCONTROL_TYPE controltype,
         FMOD_CHANNELCONTROL_CALLBACK_TYPE callbacktype, void* commanddata1, void* commanddata2);
 

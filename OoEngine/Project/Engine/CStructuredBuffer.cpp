@@ -85,8 +85,15 @@ int CStructuredBuffer::Create(UINT _ElementSize, UINT _ElementCount, SB_TYPE _Ty
 		hr = DEVICE->CreateBuffer(&tDesc, &tSub, m_SB.GetAddressOf());
 	}
 
-	if (FAILED(hr)) 
+	//if (FAILED(hr)) 
+	//	return E_FAIL;
+
+	if (FAILED(hr))
+	{
+		//MessageBox(nullptr, _strKey.c_str(), L" : Failed to Create Texture.", MB_OK);
+		MessageBox(nullptr, L"구조화 버퍼 생성(리사이즈) 실패", L"Failed to Create Structured Buffer", MB_OK);
 		return E_FAIL;
+	}
 
 	SET_D3D_DEBUG_NAME(m_SB, GetName());
 
@@ -208,6 +215,15 @@ void CStructuredBuffer::SetData(void* _SysMem, UINT _ElementCount)
 	}
 
 	// 쓰기 전용 버퍼에 cpu데이터를 쓰기.
+
+	// 구조체 사이즈, 개수가 0이라면 세팅이 되지 않았거나 데이터가 없는 상태임
+	// 버퍼에 뭔가 쓰고 옮길 필요 없음
+	if (0 == m_ElementSize || 0 == _ElementCount)
+		return;
+
+	// m_SB_Write가 nullptr이라는 건
+	// ElementSize, ElementCount가 0일 확률이 높음
+	// 체크하시오
 	D3D11_MAPPED_SUBRESOURCE tSub = {};
 	CONTEXT->Map(m_SB_Write.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &tSub);
 	memcpy(tSub.pData, _SysMem, m_ElementSize * _ElementCount); // tSub.pData가 Write버퍼(GPU)에 담기는 임시 주소, 

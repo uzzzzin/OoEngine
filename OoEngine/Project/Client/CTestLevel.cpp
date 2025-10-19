@@ -19,8 +19,8 @@
 void CTestLevel::CreateTestLevel()
 {
 	//! Sound Test
-	Ptr<CSound> pSound = CAssetMgr::GetInst()->FindAsset<CSound>(L"sound\\testBGM.wav");
-	pSound->play(1, 0.5f);
+	/*Ptr<CSound> pSound = CAssetMgr::GetInst()->FindAsset<CSound>(L"sound\\testBGM.wav");
+	pSound->play(1, 0.5f);*/
 
 	//! Test Part
 	// Test Level

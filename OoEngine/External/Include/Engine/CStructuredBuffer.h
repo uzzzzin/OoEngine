@@ -30,7 +30,9 @@ private:
 
 public:
     int Create(UINT _ElementSize, UINT _ElementCount, SB_TYPE _Type, bool _bAllowCPUAccess = false, void* _pSysMem = nullptr);
-    
+    void SetAllowCPUAccess(bool _b) { m_bAllowCPUAccess = _b; }
+
+
     void UpdateData(UINT _RegisterNum);
     void UpdateData_CS_SRV(UINT _RegisterNum);
     void UpdateData_CS_UAV(UINT _RegisterNum);

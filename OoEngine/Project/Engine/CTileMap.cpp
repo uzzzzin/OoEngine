@@ -15,8 +15,7 @@ CTileMap::CTileMap()
 	SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"TileMapMtrl"));
 
 	m_TileMapBuffer = new CStructuredBuffer;
-	//m_TileMapBuffer->SetName(L"m_TileMapBuffer");
-	m_TileMapBuffer->Create(sizeof(tTileInfo), m_vecTileInfo.size(), SB_TYPE::READ_ONLY, true, nullptr);
+	m_TileMapBuffer->SetAllowCPUAccess(true);
 }
 
 CTileMap::CTileMap(const CTileMap& _Other)
@@ -107,7 +106,13 @@ void CTileMap::UpdateData()
 	GetMaterial()->SetScalarParam(INT_0, m_AtlasMaxColumn);
 	GetMaterial()->SetScalarParam(INT_1, m_AtlasMaxRow);
 
-	m_TileMapBuffer->SetData(m_vecTileInfo.data(), m_vecTileInfo.size());
+
+	// 초기 세팅을 위한 Create
+	// 초기에는 ElementSize가 세팅이 안 되어 있기 때문에 직접 Create 필요
+	if (m_TileMapBuffer->GetElementCount() < m_vecTileInfo.size())
+		m_TileMapBuffer->Create(sizeof(tTileInfo), m_vecTileInfo.size(), SB_TYPE::READ_ONLY, true, m_vecTileInfo.data());
+	else
+		m_TileMapBuffer->SetData(m_vecTileInfo.data(), m_vecTileInfo.size());
 	m_TileMapBuffer->UpdateData(15);
 }
 
