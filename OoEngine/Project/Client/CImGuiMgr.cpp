@@ -16,6 +16,7 @@
 #include "MenuUI.h"
 #include "ParamUI.h"
 #include "DynamicMtrlSetting.h"
+#include "TileMapEditor.h"
 
 CImGuiMgr::CImGuiMgr()
     : m_hMainWnd(nullptr)
@@ -222,6 +223,10 @@ void CImGuiMgr::CreateEditorUI()
     m_MapEditorUI.insert(make_pair(pUI->GetTitle(), pUI));
 
     pUI = new DynamicMtrlSetting;
+    pUI->SetActive(false);
+    m_MapEditorUI.insert(make_pair(pUI->GetTitle(), pUI));
+
+    pUI = new TileMapEditor;
     pUI->SetActive(false);
     m_MapEditorUI.insert(make_pair(pUI->GetTitle(), pUI));
 }

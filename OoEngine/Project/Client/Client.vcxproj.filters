@@ -134,7 +134,10 @@
     <Filter Include="02. UI %28Editor%29\EditorTools">
       <UniqueIdentifier>{50d6fdf0-5157-4b2c-a231-a22f3f8d28a6}</UniqueIdentifier>
     </Filter>
-    <Filter Include="02. UI %28Editor%29\EditorTools\01. DynamicMaterialSettingsPopup">
+    <Filter Include="02. UI %28Editor%29\EditorTools\02. TileMap Editor">
+      <UniqueIdentifier>{e289f2a0-df90-4df5-8da2-d43871146f0a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. UI %28Editor%29\EditorTools\01. DynamicMaterial Settings Popup">
       <UniqueIdentifier>{80c223ef-97ea-4d35-92f0-dee1b30d08b6}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
@@ -287,7 +290,10 @@
       <Filter>01. Manager\04. LevelSaveLoad</Filter>
     </ClInclude>
     <ClInclude Include="DynamicMtrlSetting.h">
-      <Filter>02. UI %28Editor%29\EditorTools\01. DynamicMaterialSettingsPopup</Filter>
+      <Filter>02. UI %28Editor%29\EditorTools\01. DynamicMaterial Settings Popup</Filter>
+    </ClInclude>
+    <ClInclude Include="TileMapEditor.h">
+      <Filter>02. UI %28Editor%29\EditorTools\02. TileMap Editor</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -438,7 +444,10 @@
       <Filter>01. Manager\04. LevelSaveLoad</Filter>
     </ClCompile>
     <ClCompile Include="DynamicMtrlSetting.cpp">
-      <Filter>02. UI %28Editor%29\EditorTools\01. DynamicMaterialSettingsPopup</Filter>
+      <Filter>02. UI %28Editor%29\EditorTools\01. DynamicMaterial Settings Popup</Filter>
+    </ClCompile>
+    <ClCompile Include="TileMapEditor.cpp">
+      <Filter>02. UI %28Editor%29\EditorTools\02. TileMap Editor</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

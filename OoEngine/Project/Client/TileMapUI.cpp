@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "TileMapUI.h"
 
+#include "TileMapEditor.h"
 
 TileMapUI::TileMapUI()
 	: ComponentUI("TileMap", "##TileMapUI", COMPONENT_TYPE::TILEMAP)
@@ -20,6 +21,7 @@ void TileMapUI::render_tick()
 
 	if (ImGui::Button(u8"TileMap Editor Open"))
 	{
-		int a = 0;
+		TileMapEditor* pTileMapEditor = CImGuiMgr::GetInst()->FindEditorUI<TileMapEditor>("TileMapEditor");
+		pTileMapEditor->SetActive(true);
 	}
 }

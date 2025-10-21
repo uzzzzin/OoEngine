@@ -13,7 +13,7 @@ class CImGuiMgr
 
 private:
 	HWND					m_hMainWnd;
-	map<string, EditorUI*>	m_MapEditorUI;
+	map<string, EditorUI*>	m_MapEditorUI; // key는 ##ID가 붙지 않은 Title
 
 	bool					m_bDemo; // Demo 껐켜
 

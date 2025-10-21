@@ -14,7 +14,7 @@
 #include "Inspector.h"
 #include "ContentUI.h"
 #include "CLevelSaveLoad.h"
-
+#include "TileMapEditor.h"
 MenuUI::MenuUI()
 	: EditorUI("Menu", "##Menu")
 {
@@ -422,8 +422,10 @@ void MenuUI::Item_Editor()
     if (ImGui::BeginMenu("Editor"))
     {
         //TODO TileMap Editor
-        if (ImGui::MenuItem("TileMap Editor"))
+        if (ImGui::MenuItem("TileMapEditor"))
         {
+            TileMapEditor* pTileMapEditor = CImGuiMgr::GetInst()->FindEditorUI<TileMapEditor>("TileMapEditor"); 
+            pTileMapEditor->SetActive(true);
         }
 
         ImGui::EndMenu();
