@@ -154,6 +154,7 @@
   <ItemGroup>
     <ClInclude Include="Animator2DUI.h" />
     <ClInclude Include="AssetUI.h" />
+    <ClInclude Include="AtlasView.h" />
     <ClInclude Include="CameraUI.h" />
     <ClInclude Include="CEditorCameraScript.h" />
     <ClInclude Include="CEditorMgr.h" />
@@ -199,14 +200,17 @@
     <ClInclude Include="StateMachineUI.h" />
     <ClInclude Include="targetver.h" />
     <ClInclude Include="TextureUI.h" />
+    <ClInclude Include="TileMapDetail.h" />
     <ClInclude Include="TileMapEditor.h" />
     <ClInclude Include="TileMapUI.h" />
+    <ClInclude Include="TileView.h" />
     <ClInclude Include="TransformUI.h" />
     <ClInclude Include="TreeUI.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Animator2DUI.cpp" />
     <ClCompile Include="AssetUI.cpp" />
+    <ClCompile Include="AtlasView.cpp" />
     <ClCompile Include="CameraUI.cpp" />
     <ClCompile Include="CEditorCameraScript.cpp" />
     <ClCompile Include="CEditorMgr.cpp" />
@@ -251,8 +255,10 @@
     <ClCompile Include="SoundUI.cpp" />
     <ClCompile Include="StateMachineUI.cpp" />
     <ClCompile Include="TextureUI.cpp" />
+    <ClCompile Include="TileMapDetail.cpp" />
     <ClCompile Include="TileMapEditor.cpp" />
     <ClCompile Include="TileMapUI.cpp" />
+    <ClCompile Include="TileView.cpp" />
     <ClCompile Include="TransformUI.cpp" />
     <ClCompile Include="TreeUI.cpp" />
   </ItemGroup>

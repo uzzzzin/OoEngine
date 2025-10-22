@@ -140,6 +140,15 @@
     <Filter Include="02. UI %28Editor%29\EditorTools\01. DynamicMaterial Settings Popup">
       <UniqueIdentifier>{80c223ef-97ea-4d35-92f0-dee1b30d08b6}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02. UI %28Editor%29\EditorTools\02. TileMap Editor\01. Tile View">
+      <UniqueIdentifier>{5e3a01d2-a943-416e-a6a2-513ee50c51ab}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. UI %28Editor%29\EditorTools\02. TileMap Editor\02. Atlas View">
+      <UniqueIdentifier>{0cb58341-6c3f-40c3-8db9-95a4658590b7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. UI %28Editor%29\EditorTools\02. TileMap Editor\03. Detail">
+      <UniqueIdentifier>{6757da65-4d64-4101-b6b5-3cd509691ee3}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Resource.h">
@@ -295,6 +304,15 @@
     <ClInclude Include="TileMapEditor.h">
       <Filter>02. UI %28Editor%29\EditorTools\02. TileMap Editor</Filter>
     </ClInclude>
+    <ClInclude Include="TileView.h">
+      <Filter>02. UI %28Editor%29\EditorTools\02. TileMap Editor\01. Tile View</Filter>
+    </ClInclude>
+    <ClInclude Include="AtlasView.h">
+      <Filter>02. UI %28Editor%29\EditorTools\02. TileMap Editor\02. Atlas View</Filter>
+    </ClInclude>
+    <ClInclude Include="TileMapDetail.h">
+      <Filter>02. UI %28Editor%29\EditorTools\02. TileMap Editor\03. Detail</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">
@@ -448,6 +466,15 @@
     </ClCompile>
     <ClCompile Include="TileMapEditor.cpp">
       <Filter>02. UI %28Editor%29\EditorTools\02. TileMap Editor</Filter>
+    </ClCompile>
+    <ClCompile Include="TileView.cpp">
+      <Filter>02. UI %28Editor%29\EditorTools\02. TileMap Editor\01. Tile View</Filter>
+    </ClCompile>
+    <ClCompile Include="AtlasView.cpp">
+      <Filter>02. UI %28Editor%29\EditorTools\02. TileMap Editor\02. Atlas View</Filter>
+    </ClCompile>
+    <ClCompile Include="TileMapDetail.cpp">
+      <Filter>02. UI %28Editor%29\EditorTools\02. TileMap Editor\03. Detail</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

@@ -1,5 +1,6 @@
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\Animator2DUI.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\Animator2DUI.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\AssetUI.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\AssetUI.obj
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\AtlasView.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\AtlasView.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\CameraUI.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\CameraUI.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\CEditorCameraScript.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\CEditorCameraScript.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\CEditorMgr.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\CEditorMgr.obj
@@ -41,7 +42,9 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\ScriptUI.cpp;C:\Users\woo06\De
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\SoundUI.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\SoundUI.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\StateMachineUI.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\StateMachineUI.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TextureUI.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\TextureUI.obj
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TileMapDetail.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\TileMapDetail.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TileMapEditor.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\TileMapEditor.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TileMapUI.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\TileMapUI.obj
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TileView.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\TileView.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TransformUI.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\TransformUI.obj
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TreeUI.cpp;C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\x64\Debug\TreeUI.obj
