@@ -18,6 +18,9 @@ private:
 	bool				m_ShowSeparator;// 구분선 여부
 	bool				m_Modal;		// 모달 여부
 
+	bool				m_Menu;			// 메뉴바 여부, // 쓰는 쪽에서 BeginMenuBar를 추가해 메뉴 바를 추가해줘야 함
+	bool				m_Move;			// 창 움직임 여부. true 일 때 움직임
+
 	ImVec2				m_ModalSize;   // 모달 사이즈
 
 public:
@@ -33,6 +36,8 @@ public:
 	bool SetActive(bool _Active); // 값 변경이 있으면 true
 	void SetShowSeparator(bool _Show) { m_ShowSeparator = _Show; }
 	void SetModal(bool _Modal) { m_Modal = _Modal; }
+	void SetMenu(bool _Menu) { m_Menu = _Menu; }
+	void SetMove(bool _Move) { m_Move = _Move; }
 
 	void SetModalSize(ImVec2 _size) { m_ModalSize = _size; }
 

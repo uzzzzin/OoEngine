@@ -228,6 +228,8 @@ void CImGuiMgr::CreateEditorUI()
 
     pUI = new TileMapEditor;
     pUI->SetActive(false);
+    pUI->SetMenu(true);
+    //pUI->SetMove(false);
     m_MapEditorUI.insert(make_pair(pUI->GetTitle(), pUI));
 }
 

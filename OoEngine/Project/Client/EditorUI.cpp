@@ -12,6 +12,8 @@ EditorUI::EditorUI(const string& _Title, const string& _ID)
 	, m_Active(true)
 	, m_ShowSeparator(false)
 	, m_Modal(false)
+	, m_Menu(false)
+	, m_Move(true)
 {
 }
 
@@ -28,6 +30,14 @@ void EditorUI::tick()
 
 	string fullTitle = m_Title + m_ID;
 
+	// 옵션 별 플래그
+	UINT Flag = 0;
+	if (true == m_Menu)
+		Flag |= ImGuiWindowFlags_::ImGuiWindowFlags_MenuBar;
+	if (false == m_Move)
+		Flag |= ImGuiWindowFlags_::ImGuiWindowFlags_NoMove;
+
+
 	// 본인이 최상단 부모일 때
 	if (true == IsRootUI())
 	{
@@ -37,7 +47,7 @@ void EditorUI::tick()
 		if(false == m_Modal)
 		{
 			// Active 변수와 ImGui 연동
-			ImGui::Begin(fullTitle.c_str(), &bActive);
+			ImGui::Begin(fullTitle.c_str(), &bActive, Flag);
 
 			SetActive(bActive); // Begin()이 되었을 때 정상작동
 
@@ -54,7 +64,7 @@ void EditorUI::tick()
 		{
 			ImGui::OpenPopup(fullTitle.c_str());
 			ImGui::SetNextWindowSize(m_ModalSize);
-			if (ImGui::BeginPopupModal(fullTitle.c_str(), &bActive))
+			if (ImGui::BeginPopupModal(fullTitle.c_str(), &bActive, Flag))
 			{
 				SetActive(bActive);
 

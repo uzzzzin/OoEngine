@@ -12,4 +12,8 @@ TileMapEditor::~TileMapEditor()
 
 void TileMapEditor::render_tick()
 {
+	if (ImGui::BeginMenuBar())
+	{
+		ImGui::EndMenuBar();
+	}
 }
