@@ -2,7 +2,7 @@
 #include "AtlasView.h"
 
 AtlasView::AtlasView()
-	: EditorUI("AtlasView", "##TileMapEditorAtlasView")
+	: TileMapEditorPanel("AtlasView", "##TileMapEditorAtlasView")
 {
 }
 

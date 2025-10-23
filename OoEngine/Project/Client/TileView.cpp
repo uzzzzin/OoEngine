@@ -2,7 +2,7 @@
 #include "TileView.h"
 
 TileView::TileView()
-	: EditorUI("TileView","##TileMapEditorTileView")
+	: TileMapEditorPanel("TileView","##TileMapEditorTileView")
 {
 }
 

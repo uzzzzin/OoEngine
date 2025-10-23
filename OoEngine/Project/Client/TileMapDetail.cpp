@@ -2,7 +2,7 @@
 #include "TileMapDetail.h"
 
 TileMapDetail::TileMapDetail()
-	: EditorUI("TileMapDetail", "##TileMapEditorTileMapDetail")
+	: TileMapEditorPanel("TileMapDetail", "##TileMapEditorTileMapDetail")
 {
 }
 

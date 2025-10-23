@@ -149,6 +149,9 @@
     <Filter Include="02. UI %28Editor%29\EditorTools\02. TileMap Editor\03. Detail">
       <UniqueIdentifier>{6757da65-4d64-4101-b6b5-3cd509691ee3}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02. UI %28Editor%29\EditorTools\02. TileMap Editor\00. TileMapEditorPanel">
+      <UniqueIdentifier>{9f4f2e64-6664-4809-af99-701d5df206c4}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Resource.h">
@@ -313,6 +316,9 @@
     <ClInclude Include="TileMapDetail.h">
       <Filter>02. UI %28Editor%29\EditorTools\02. TileMap Editor\03. Detail</Filter>
     </ClInclude>
+    <ClInclude Include="TileMapEditorPanel.h">
+      <Filter>02. UI %28Editor%29\EditorTools\02. TileMap Editor\00. TileMapEditorPanel</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">
@@ -475,6 +481,9 @@
     </ClCompile>
     <ClCompile Include="TileMapDetail.cpp">
       <Filter>02. UI %28Editor%29\EditorTools\02. TileMap Editor\03. Detail</Filter>
+    </ClCompile>
+    <ClCompile Include="TileMapEditorPanel.cpp">
+      <Filter>02. UI %28Editor%29\EditorTools\02. TileMap Editor\00. TileMapEditorPanel</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

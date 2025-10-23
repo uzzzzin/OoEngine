@@ -1,7 +1,7 @@
 #pragma once
-#include "EditorUI.h"
+#include "TileMapEditorPanel.h"
 class TileView :
-    public EditorUI
+    public TileMapEditorPanel
 {
 private:
 public:

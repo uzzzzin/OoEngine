@@ -202,6 +202,7 @@
     <ClInclude Include="TextureUI.h" />
     <ClInclude Include="TileMapDetail.h" />
     <ClInclude Include="TileMapEditor.h" />
+    <ClInclude Include="TileMapEditorPanel.h" />
     <ClInclude Include="TileMapUI.h" />
     <ClInclude Include="TileView.h" />
     <ClInclude Include="TransformUI.h" />
@@ -257,6 +258,7 @@
     <ClCompile Include="TextureUI.cpp" />
     <ClCompile Include="TileMapDetail.cpp" />
     <ClCompile Include="TileMapEditor.cpp" />
+    <ClCompile Include="TileMapEditorPanel.cpp" />
     <ClCompile Include="TileMapUI.cpp" />
     <ClCompile Include="TileView.cpp" />
     <ClCompile Include="TransformUI.cpp" />

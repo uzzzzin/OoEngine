@@ -9,10 +9,17 @@
 
 TileMapEditor::TileMapEditor()
 	: EditorUI("TileMapEditor", "##TileMapEditor")
+	, m_Panel{}
+	, m_PrevActive{}
 {
-	m_TileView = CImGuiMgr::GetInst()->FindEditorUI<TileView>("TileView");
-	m_AtlasView = CImGuiMgr::GetInst()->FindEditorUI<AtlasView>("AtlasView");
-	m_TileMapDetail = CImGuiMgr::GetInst()->FindEditorUI<TileMapDetail>("TileMapDetail");
+	m_Panel[TILEVIEW] = CImGuiMgr::GetInst()->FindEditorUI<TileView>("TileView");
+	m_Panel[ATLASVIEW] = CImGuiMgr::GetInst()->FindEditorUI<AtlasView>("AtlasView");
+	m_Panel[TILEMAPDETAIL] = CImGuiMgr::GetInst()->FindEditorUI<TileMapDetail>("TileMapDetail");
+
+	for (UINT i = 0; i < 3; ++i)
+	{
+		m_Panel[i]->SetActive(true);
+	}
 }
 
 TileMapEditor::~TileMapEditor()
@@ -21,27 +28,25 @@ TileMapEditor::~TileMapEditor()
 
 void TileMapEditor::render_tick()
 {
-	bool IsTileViewAcitve = m_TileView->IsActive();
-	bool IsAtlasViewAcitve = m_AtlasView->IsActive();
-	bool IsTileMapDetialAcitve = m_TileMapDetail->IsActive();
+	bool IsActive[3] = { m_Panel[TILEVIEW]->IsActive(), m_Panel[ATLASVIEW]->IsActive(), m_Panel[TILEMAPDETAIL]->IsActive()};
 
 	if (ImGui::BeginMenuBar())
 	{
 		if (ImGui::BeginMenu("View##TileMapEditor"))
 		{
-			if (ImGui::MenuItem("TileMap##TileMapEditor", nullptr, &IsTileViewAcitve))
+			if (ImGui::MenuItem("TileMap##TileMapEditor", nullptr, &IsActive[TILEVIEW]))
 			{
-				m_TileView->SetActive(IsTileViewAcitve);
+				m_Panel[TILEVIEW]->SetActive(IsActive[TILEVIEW]);
 			}
 
-			if (ImGui::MenuItem("AtlasView##TileMapEditor", nullptr, &IsAtlasViewAcitve))
+			if (ImGui::MenuItem("AtlasView##TileMapEditor", nullptr, &IsActive[ATLASVIEW]))
 			{
-				m_AtlasView->SetActive(IsAtlasViewAcitve);
+				m_Panel[ATLASVIEW]->SetActive(IsActive[ATLASVIEW]);
 			}
 
-			if (ImGui::MenuItem("TileDetail##TileMapEditor", nullptr, &IsTileMapDetialAcitve))
+			if (ImGui::MenuItem("TileDetail##TileMapEditor", nullptr, &IsActive[TILEMAPDETAIL]))
 			{
-				m_TileMapDetail->SetActive(IsTileMapDetialAcitve);
+				m_Panel[TILEMAPDETAIL]->SetActive(IsActive[TILEMAPDETAIL]);
 			}
 			ImGui::EndMenu();
 		}
@@ -58,26 +63,21 @@ void TileMapEditor::render_tick()
 void TileMapEditor::Activate()
 {
 	// 이전에 켜져있던 창만, 활성화
-	if (true == m_PrevActiveTileView)
-		m_TileView->SetActive(true);
-
-	if (true == m_PrevActiveAtlasView)
-		m_AtlasView->SetActive(true);
-
-	if (true == m_PrevActiveTileMapDetail)
-		m_TileMapDetail->SetActive(true);
+	for (int i = 0; i < 3; ++i)
+	{
+		if (true == m_PrevActive[i])
+			m_Panel[i]->SetActive(true);
+	}
 }
 
 void TileMapEditor::DeActivate()
 {
-	// Editor 창이 비활성화 될 때
-	// 켜져있던 창들을 기록해둠.
-	m_PrevActiveTileView = m_TileView->IsActive();
-	m_PrevActiveAtlasView = m_AtlasView->IsActive();
-	m_PrevActiveTileMapDetail = m_TileMapDetail->IsActive();
-
-	// Editor 창이 꺼졌으니, 자식 창들도 모두 비활성화
-	m_TileView->SetActive(false);
-	m_AtlasView->SetActive(false);
-	m_TileMapDetail->SetActive(false);
+	for (int i = 0; i < 3; ++i)
+	{
+		// Editor 창이 비활성화 될 때
+		// 켜져있던 창들을 기록해둠.
+		m_PrevActive[i] = m_Panel[i]->IsActive();
+		// Editor 창이 꺼졌으니, 자식 창들도 모두 비활성화
+		m_Panel[i]->SetActive(false);
+	}	
 }
