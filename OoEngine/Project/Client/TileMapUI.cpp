@@ -23,5 +23,6 @@ void TileMapUI::render_tick()
 	{
 		TileMapEditor* pTileMapEditor = CImGuiMgr::GetInst()->FindEditorUI<TileMapEditor>("TileMapEditor");
 		pTileMapEditor->SetActive(true);
+		pTileMapEditor->SetTarget(GetTarget());
 	}
 }

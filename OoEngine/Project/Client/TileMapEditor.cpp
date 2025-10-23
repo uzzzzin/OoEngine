@@ -19,6 +19,7 @@ TileMapEditor::TileMapEditor()
 	for (UINT i = 0; i < 3; ++i)
 	{
 		m_Panel[i]->SetActive(true);
+		m_Panel[i]->SetOwner(this);
 	}
 }
 
@@ -58,6 +59,13 @@ void TileMapEditor::render_tick()
 
 		ImGui::EndMenuBar();
 	}
+
+	if (nullptr == m_Target || nullptr == m_Target->GetComponent(COMPONENT_TYPE::TILEMAP))
+		return;
+	
+	//! Test용 타겟 이름 확인
+	ImGui::Text(ToString(m_Target->GetName()).c_str());
+
 }
 
 void TileMapEditor::Activate()
@@ -80,4 +88,15 @@ void TileMapEditor::DeActivate()
 		// Editor 창이 꺼졌으니, 자식 창들도 모두 비활성화
 		m_Panel[i]->SetActive(false);
 	}	
+}
+
+void TileMapEditor::SetTarget(CGameObject* _Target)
+{
+	m_Target = _Target;
+
+	// Panel들에게도 세팅해줘야 해요
+	for (int i = 0; i < 3; ++i)
+	{
+		m_Panel[i]->SetTarget(m_Target);
+	}
 }
