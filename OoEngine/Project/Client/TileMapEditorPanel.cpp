@@ -15,12 +15,14 @@ TileMapEditorPanel::~TileMapEditorPanel()
 
 void TileMapEditorPanel::render_tick()
 {
-	// Target GO Drag/Drop 받을 수 있도록 함.
+	// Target GO Drag/Drop 받기 =======
 
+	ImVec2 firstPos = ImGui::GetCursorScreenPos(); // 현재 윈도우의 첫 커서 위치
+	
 	// 보이지 않는 버튼으로 드롭 영역 생성
 	ImVec2 drop_size = ImGui::GetContentRegionAvail(); // 창 전체 크기
-	ImGui::InvisibleButton("##drop_full", drop_size);
 	ImGui::SetNextItemAllowOverlap();  // 다른 요소들에 겹칠 수 있음.
+	ImGui::InvisibleButton("##drop_full", drop_size);
 
 	// 무언가 Drag해서 들어온 항목이 this에 Drop되었을 때
 	if (ImGui::BeginDragDropTarget())
@@ -46,6 +48,8 @@ void TileMapEditorPanel::render_tick()
 		ImGui::EndDragDropTarget();
 	}
 
+	// 드롭 영역 버튼으로 변경된 커서를 맨 첨 원위치로 복구 후, 이 위에 실제 UI를 그려요..
+	ImGui::SetCursorScreenPos(firstPos);
 
 	if (nullptr == m_Target || nullptr == m_Target->GetComponent(COMPONENT_TYPE::TILEMAP))
 		return;
