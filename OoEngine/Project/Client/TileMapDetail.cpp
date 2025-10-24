@@ -1,6 +1,10 @@
 #include "pch.h"
 #include "TileMapDetail.h"
 
+#include "TileView.h"
+#include "AtlasView.h"
+#include "TileMapDetail.h"
+
 TileMapDetail::TileMapDetail()
 	: TileMapEditorPanel("TileMapDetail", "##TileMapEditorTileMapDetail")
 {

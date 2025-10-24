@@ -25,6 +25,8 @@ public:
     void SetTarget(CGameObject* _Target);
     CGameObject* GetTarget() { return m_Target; }
 
+    TileMapEditorPanel* GetPanel(TME_PANEL _panel) { return m_Panel[_panel]; }
+
 public:
     virtual void render_tick() override;
 

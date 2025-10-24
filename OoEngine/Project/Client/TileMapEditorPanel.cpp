@@ -13,6 +13,21 @@ TileMapEditorPanel::~TileMapEditorPanel()
 {
 }
 
+TileView* TileMapEditorPanel::GetTileView()
+{
+	return (class TileView*)GetOwner()->GetPanel(TILEVIEW);
+}
+
+AtlasView* TileMapEditorPanel::GetAtlasView()
+{
+	return (class AtlasView*)GetOwner()->GetPanel(ATLASVIEW);
+}
+
+TileMapDetail* TileMapEditorPanel::GetDetail()
+{
+	return (class TileMapDetail*)GetOwner()->GetPanel(TILEMAPDETAIL);
+}
+
 void TileMapEditorPanel::render_tick()
 {
 	// Target GO Drag/Drop ¹Þ±â =======
