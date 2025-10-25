@@ -70,5 +70,5 @@ void TileMapEditorPanel::render_tick()
 		return;
 
 	//! Test용 타겟 이름 확인
-	ImGui::Text(ToString(m_Target->GetName()).c_str());
+	//ImGui::Text(ToString(m_Target->GetName()).c_str());
 }

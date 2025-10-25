@@ -52,11 +52,11 @@ void CTileMap::SetGridCount(UINT _Column, UINT _Row)
 	m_vecTileInfo.clear();
 	m_vecTileInfo.resize(m_Column * m_Row);
 
-	//! TileMap StructuredBuffer Test
-	for (int i = 0; i < m_vecTileInfo.size(); ++i)
-	{
-		m_vecTileInfo[i].renderTileIdx = i % (m_AtlasMaxRow * m_AtlasMaxColumn);
-	}
+	////! TileMap StructuredBuffer Test
+	//for (int i = 0; i < m_vecTileInfo.size(); ++i)
+	//{
+	//	m_vecTileInfo[i].renderTileIdx = i % (m_AtlasMaxRow * m_AtlasMaxColumn);
+	//}
 
 	GetMaterial()->SetScalarParam(VEC2_2, Vec2(m_Column, m_Row));
 }

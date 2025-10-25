@@ -24,6 +24,13 @@ public:
 	void SetAtlasTex(Ptr<CTexture> _atlasTex); // (초기 세팅 필요함)
 	void SetAtlasTileSize(Vec2 _CellSize); // (초기 세팅 필요함)
 
+	Vec2 GetGridCount() { return Vec2(m_Column, m_Row); } // 몇 칸의 그리드..?
+	Vec2 GetTileSize() { return m_TileSize; } // 그리드 한 칸의 크기
+
+	Ptr<CTexture> GetAtlasTex() { return m_AtlasTex; }
+	Vec2 GetAtlasGridCount() { return Vec2(m_AtlasMaxColumn, m_AtlasMaxRow); } // 아틀라스에서의 칸 그리드 개수
+	Vec2 GetAtlasTileSize() { return m_AtlasTileSize; } // 아틀라스에서 한 칸에 사이즈를 얼마나 잡아 쓸건지
+
 public:
 	virtual void UpdateData() override;
 	virtual void finaltick() override;

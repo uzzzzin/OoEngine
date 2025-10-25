@@ -34,6 +34,22 @@ void CTestLevel::CreateTestLevel()
 	pLevel->GetLayer(6)->SetName(L"Light");
 	pLevel->GetLayer(31)->SetName(L"UI");
 
+	//! TileMapEditor Test!!!! 烙矫
+	// Test TileMap GO 积己
+	CGameObject* pTileMapObj = new CGameObject;
+	pTileMapObj->SetName(L"TileMap");
+
+	pTileMapObj->AddComponent(new CTransform);
+	pTileMapObj->AddComponent(new CTileMap);
+
+	pTileMapObj->Transform()->SetRelativePos(Vec3(0.f, 0.f, 500.f));
+
+	/*pTileMapObj->TileMap()->SetAtlasTex(CAssetMgr::GetInst()->Load<CTexture>(L"texture\\tile.bmp", L"texture\\tile.bmp"));
+	pTileMapObj->TileMap()->SetAtlasTileSize(Vec2(64.f, 64.f));
+	pTileMapObj->TileMap()->SetTileSize(Vec2(64.f, 64.f));
+	pTileMapObj->TileMap()->SetGridCount(3, 3);*/
+	pLevel->AddObject(pTileMapObj, 2);
+
 	//! Prefab Test
 	//CreatePrefab();
 
@@ -228,7 +244,7 @@ void CTestLevel::CreateTestLevel()
 	//m_CurLevel->AddObject(CloneGO, L"Background", false);
 
 	// Test TileMap GO 积己
-	CGameObject* pTileMapObj = new CGameObject;
+	pTileMapObj = new CGameObject;
 	pTileMapObj->SetName(L"TileMap");
 
 	pTileMapObj->AddComponent(new CTransform);
