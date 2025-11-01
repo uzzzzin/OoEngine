@@ -103,29 +103,30 @@ void TileMapDetail::render_tick()
 		pAtlasResol = Vec2(pAtlasTex->GetWidth(), pAtlasTex->GetHeight());
 	ImGui::InputFloat2("##TileMapDetailAtlasTextureResolution", pAtlasResol, 0, ImGuiInputTextFlags_ReadOnly);
 	
-	//! Atlas Texture Image
-	if (nullptr == pAtlasTex)
-	{
-		// Texture가 없을 땐 테두리만 그릴 거라 Dummy를 냅둠.
-		ImGui::Dummy(ImVec2(120.f, 120.f));
+	////! Atlas Texture Image
+	// 차피 AtlasView 에서 보여줄 것이기 때문에 지움
+	//if (nullptr == pAtlasTex)
+	//{
+	//	// Texture가 없을 땐 테두리만 그릴 거라 Dummy를 냅둠.
+	//	ImGui::Dummy(ImVec2(120.f, 120.f));
 
-		ImVec2 min = ImGui::GetItemRectMin();
-		ImVec2 max = ImGui::GetItemRectMax();
-		ImGui::GetWindowDrawList()->AddRect(min, max, IM_COL32(100, 100, 100, 255), 0.f, 0, 1.8f);
-	}
-	else
-	{
-		// 원본 텍스쳐 사이즈
-		float tex_width = pAtlasTex->GetWidth();
-		float tex_height = pAtlasTex->GetHeight();
-		float ratio = tex_height / tex_width;
+	//	ImVec2 min = ImGui::GetItemRectMin();
+	//	ImVec2 max = ImGui::GetItemRectMax();
+	//	ImGui::GetWindowDrawList()->AddRect(min, max, IM_COL32(100, 100, 100, 255), 0.f, 0, 1.8f);
+	//}
+	//else
+	//{
+	//	// 원본 텍스쳐 사이즈
+	//	float tex_width = pAtlasTex->GetWidth();
+	//	float tex_height = pAtlasTex->GetHeight();
+	//	float ratio = tex_height / tex_width;
 
-		// UI에 보여질 텍스쳐 사이즈
-		float render_width = 120.f;
-		float render_height = render_width * ratio;
+	//	// UI에 보여질 텍스쳐 사이즈
+	//	float render_width = 120.f;
+	//	float render_height = render_width * ratio;
 
-		ImGui::Image(pAtlasTex->GetSRV().Get(), ImVec2(render_width, render_height), ImVec2(0.0f, 0.0f), ImVec2(1.0f, 1.0f));
-	}
+	//	ImGui::Image(pAtlasTex->GetSRV().Get(), ImVec2(render_width, render_height), ImVec2(0.0f, 0.0f), ImVec2(1.0f, 1.0f));
+	//}
 
 	ImGui::Spacing();
 	ImGui::SeparatorText("< Atlas Texture Grid >"); // =============================================

@@ -43,7 +43,7 @@ void CTestLevel::CreateTestLevel()
 	pTileMapObj->AddComponent(new CTileMap);
 
 	pTileMapObj->Transform()->SetRelativePos(Vec3(0.f, 0.f, 500.f));
-
+	pTileMapObj->TileMap()->SetAtlasTex(CAssetMgr::GetInst()->Load<CTexture>(L"texture\\tile.bmp", L"texture\\tile.bmp"));
 	/*pTileMapObj->TileMap()->SetAtlasTex(CAssetMgr::GetInst()->Load<CTexture>(L"texture\\tile.bmp", L"texture\\tile.bmp"));
 	pTileMapObj->TileMap()->SetAtlasTileSize(Vec2(64.f, 64.f));
 	pTileMapObj->TileMap()->SetTileSize(Vec2(64.f, 64.f));
