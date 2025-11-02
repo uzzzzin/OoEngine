@@ -76,6 +76,7 @@ void CTileMap::SetAtlasTex(Ptr<CTexture> _atlasTex)
 	if(nullptr != m_AtlasTex)
 	{
 		m_AtlasResolution = Vec2(m_AtlasTex->GetWidth(), m_AtlasTex->GetHeight()); // 해상도 세팅
+		m_AtlasTileSize = m_AtlasResolution; // 기본으로 Max Column, Row를 ( 1,1 ) 로 세팅하기 위함
 	}
 }
 

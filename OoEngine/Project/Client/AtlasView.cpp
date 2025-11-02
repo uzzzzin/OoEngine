@@ -74,7 +74,7 @@ void AtlasView::render_tick()
 	ImGui::SetNextItemWidth(300);
 	ImGui::InputFloat2("##AtlasView_CurMousePos", pMousePos, "%.f", ImGuiInputTextFlags_ReadOnly);
 
-	ImGui::Text("Clickede Tile Idx");
+	ImGui::Text("Clicked Tile Idx");
 	ImGui::SameLine(140);
 	ImGui::SetNextItemWidth(300);
 	ImGui::InputInt("##AtlasView_ClickedTileIdx", &m_ClickedTileIdx, 0, 0, ImGuiInputTextFlags_ReadOnly);

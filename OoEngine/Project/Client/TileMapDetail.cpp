@@ -10,7 +10,7 @@
 
 TileMapDetail::TileMapDetail()
 	: TileMapEditorPanel("TileMapDetail", "##TileMapEditorTileMapDetail")
-	, startOffset(100)
+	, startOffset(110)
 	, windowFullSizeX(0)
 {
 }
@@ -29,7 +29,7 @@ void TileMapDetail::render_tick()
 
 	CTileMap* pTileMap = GetTarget()->TileMap();
 
-	windowFullSizeX = ImGui::GetWindowSize().x - 4; // (4는 오프셋)
+	windowFullSizeX = ImGui::GetWindowSize().x - 4 - 200; // (4는 오프셋)
 
 	ImGui::SeparatorText("< Grid >"); // =============================================
 
