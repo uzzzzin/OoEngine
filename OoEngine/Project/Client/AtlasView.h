@@ -8,6 +8,7 @@ private:
     float m_ZoomScale; // 아틀라스 줌 스케일
 
     Vec2 m_AtlasTopLeft; // 아틀라스 좌상단 좌표
+    Vec2 m_AtlasDownRight; // 아틀라스 우하단 좌표
 
     int  m_ClickedTileIdx; // 아틀라스 텍스쳐에서 클릭한 타일의 텍스쳐
 

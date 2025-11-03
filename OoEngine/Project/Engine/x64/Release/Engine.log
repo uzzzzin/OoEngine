@@ -130,6 +130,18 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(38,32): warning C
   (소스 파일 '/CCamera.cpp'을(를) 컴파일하는 중)
   
   CCollider2D.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.h(27,46): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CCollider2D.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.h(27,36): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CCollider2D.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.h(31,59): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CCollider2D.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.h(31,41): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CCollider2D.cpp'을(를) 컴파일하는 중)
+  
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CCollider2D.cpp'을(를) 컴파일하는 중)
   
@@ -156,11 +168,23 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(38,32): warning C
   
   CEntity.cpp
   CFSM.cpp
+  CGC.cpp
   CGameObject.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.h(27,46): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CGameObject.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.h(27,36): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CGameObject.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.h(31,59): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CGameObject.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.h(31,41): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CGameObject.cpp'을(를) 컴파일하는 중)
+  
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CGameObject.cpp'을(를) 컴파일하는 중)
   
-  CGC.cpp
   CGraphicsShader.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CGraphicsShader.cpp'을(를) 컴파일하는 중)
@@ -203,6 +227,18 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(38,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CParticleSystem.cpp'을(를) 컴파일하는 중)
   
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.h(27,46): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CParticleSystem.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.h(27,36): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CParticleSystem.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.h(31,59): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CParticleSystem.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.h(31,41): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CParticleSystem.cpp'을(를) 컴파일하는 중)
+  
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CParticleSystem.cpp(172,59): warning C4805: '==': 연산에 'bool' 형식과 'int' 형식을 함께 사용하는 것은 안전하지 않습니다.
   (소스 파일 '/CParticleSystem.cpp'을(를) 컴파일하는 중)
   
@@ -230,6 +266,18 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.cpp(233,60): warnin
   (소스 파일 '/CRenderMgr.cpp'을(를) 컴파일하는 중)
   
   CScript.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.h(27,46): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CScript.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.h(27,36): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CScript.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.h(31,59): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CScript.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.h(31,41): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CScript.cpp'을(를) 컴파일하는 중)
+  
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CScript.cpp'을(를) 컴파일하는 중)
   
@@ -259,28 +307,37 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CDevice.h(3,10): warning C4067
   (소스 파일 '/CTexture.cpp'을(를) 컴파일하는 중)
   
   CTileMap.cpp
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.h(27,46): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CTileMap.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.h(27,36): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CTileMap.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.h(31,59): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CTileMap.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.h(31,41): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CTileMap.cpp'을(를) 컴파일하는 중)
+  
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CRenderMgr.h(38,32): warning C4267: 'return': 'size_t'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CTileMap.cpp'을(를) 컴파일하는 중)
   
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CParticleSystem.h(4,10): warning C4067: 전처리기 지시문 다음에 예기치 않은 토큰이 있습니다. 줄 바꿈 문자가 필요합니다.
   (소스 파일 '/CTileMap.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.cpp(19,63): warning C4267: '인수': 'size_t'에서 'UINT'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.cpp(36,63): warning C4267: '인수': 'size_t'에서 'UINT'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CTileMap.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.cpp(37,63): warning C4267: '인수': 'size_t'에서 'UINT'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.cpp(61,55): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CTileMap.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.cpp(62,55): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.cpp(61,45): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CTileMap.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.cpp(62,45): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.cpp(78,73): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CTileMap.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.cpp(79,73): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
-  (소스 파일 '/CTileMap.cpp'을(를) 컴파일하는 중)
-  
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.cpp(79,48): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.cpp(78,48): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CTileMap.cpp'을(를) 컴파일하는 중)
   
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.cpp(91,44): warning C4244: '=': 'float'에서 'UINT'(으)로 변환하면서 데이터가 손실될 수 있습니다.
@@ -289,7 +346,10 @@ C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.cpp(91,44): warning C
 C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.cpp(92,42): warning C4244: '=': 'float'에서 'UINT'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CTileMap.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.cpp(110,67): warning C4267: '인수': 'size_t'에서 'UINT'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.cpp(114,64): warning C4267: '인수': 'size_t'에서 'UINT'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/CTileMap.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Engine\CTileMap.cpp(116,68): warning C4267: '인수': 'size_t'에서 'UINT'(으)로 변환하면서 데이터가 손실될 수 있습니다.
   (소스 파일 '/CTileMap.cpp'을(를) 컴파일하는 중)
   
   CTimeMgr.cpp

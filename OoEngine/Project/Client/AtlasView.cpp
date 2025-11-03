@@ -60,12 +60,19 @@ void AtlasView::render_tick()
 	ImGui::Image(pAtlasTex->GetSRV().Get(), ImVec2(render_width, render_height), ImVec2(0.0f, 0.0f), ImVec2(1.0f, 1.0f));
 
 	// GetItemRectMin() 함수는 가장 최근에 추가된 ImGui 아이템의 좌상단 좌표를 반환하는 함수.
+	// GetItemRectMax() 함수는 가장 최근에 추가된 ImGui 아이템의 우하단 좌표를 반환하는 함수.
 	// ( 현재 활성화된 윈도우 기준이 아니라 화면 전체 기준! == MousePos 기준과 동일)
 	m_AtlasTopLeft = Vec2(ImGui::GetItemRectMin().x, ImGui::GetItemRectMin().y);
+	m_AtlasDownRight = Vec2(ImGui::GetItemRectMax().x, ImGui::GetItemRectMax().y);
 	ImGui::Text("Atlas Top Left");
 	ImGui::SameLine(140);
 	ImGui::SetNextItemWidth(300);
 	ImGui::InputFloat2("##AtlasView_AtlasTopLeft", m_AtlasTopLeft, "%.f", ImGuiInputTextFlags_ReadOnly);
+
+	ImGui::Text("Atlas Down Right");
+	ImGui::SameLine(140);
+	ImGui::SetNextItemWidth(300);
+	ImGui::InputFloat2("##AtlasView_AtlasDownRight", m_AtlasDownRight, "%.f", ImGuiInputTextFlags_ReadOnly);
 
 	// GetMousePos() 함수는 화면 전체 기준 마우스 좌표를 반환하는 함수.
 	Vec2 pMousePos = Vec2(ImGui::GetMousePos().x, ImGui::GetMousePos().y);
@@ -78,6 +85,25 @@ void AtlasView::render_tick()
 	ImGui::SameLine(140);
 	ImGui::SetNextItemWidth(300);
 	ImGui::InputInt("##AtlasView_ClickedTileIdx", &m_ClickedTileIdx, 0, 0, ImGuiInputTextFlags_ReadOnly);
+
+	//! Atlas Tile Size에 맞춰 Grid 그리기
+	ImDrawList* draw_list = ImGui::GetWindowDrawList();
+
+	// Grid 가로 줄 그리기
+	for (int i = 0; i <= pTileMap->GetAtlasGridCount().y; ++i)
+	{
+		ImVec2 start = ImVec2(m_AtlasTopLeft.x, m_AtlasTopLeft.y + i * (render_height / pTileMap->GetAtlasGridCount().y));
+		ImVec2 end = ImVec2(m_AtlasDownRight.x, m_AtlasTopLeft.y + i * (render_height / pTileMap->GetAtlasGridCount().y));
+		draw_list->AddLine(start, end, IM_COL32(255, 50, 50, 150), 2.5f);
+	}
+
+	// Grid 세로 줄 그리기
+	for (int i = 0; i <= pTileMap->GetAtlasGridCount().x; ++i)
+	{
+		ImVec2 start = ImVec2(m_AtlasTopLeft.x + i * (render_width / pTileMap->GetAtlasGridCount().x), m_AtlasTopLeft.y);
+		ImVec2 end = ImVec2(m_AtlasTopLeft.x + i * (render_width / pTileMap->GetAtlasGridCount().x), m_AtlasDownRight.y);
+		draw_list->AddLine(start, end, IM_COL32(255, 50, 50, 150), 2.5f);
+	}
 
 	//! 마우스 휠에 따라 Texture 확대/축소 하기
 	if (0.f < ImGui::GetIO().MouseWheel && ImGui::IsKeyDown(ImGuiKey_LeftCtrl)) // == KEY_PRESSED(KEY::LCTRL)
