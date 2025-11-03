@@ -39,8 +39,8 @@ void TileMapDetail::render_tick()
 	ImGui::SameLine(startOffset);
 	ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
 	int arr[2] = { pTileMap->GetGridCount().x, pTileMap->GetGridCount().y };
-	ImGui::InputInt2("##TileMapDetailTileGrid", arr);
-	pTileMap->SetGridCount(arr[0], arr[1]);
+	if(ImGui::InputInt2("##TileMapDetailTileGrid", arr))
+		pTileMap->SetGridCount(arr[0], arr[1]);
 
 	//! Tile Size
 	ImGui::Text(u8"Tile Size");
@@ -48,8 +48,8 @@ void TileMapDetail::render_tick()
 	ImGui::SameLine(startOffset);
 	ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
 	Vec2 pTileSize = pTileMap->GetTileSize();
-	ImGui::InputFloat2("##TileMapDetailTileSize", pTileSize);
-	pTileMap->SetTileSize(pTileSize);
+	if(ImGui::InputFloat2("##TileMapDetailTileSize", pTileSize))
+		pTileMap->SetTileSize(pTileSize);
 
 	ImGui::Spacing();
 	ImGui::Spacing();
@@ -144,8 +144,8 @@ void TileMapDetail::render_tick()
 		ImGui::SameLine(startOffset);
 		ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
 		Vec2 pAtlasTileSize = pTileMap->GetAtlasTileSize();
-		ImGui::InputFloat2("##TileMapDetailAtlasTileSize",pAtlasTileSize, "%.f");
-		pTileMap->SetAtlasTileSize(pAtlasTileSize);
+		if(ImGui::InputFloat2("##TileMapDetailAtlasTileSize",pAtlasTileSize, "%.f"))
+			pTileMap->SetAtlasTileSize(pAtlasTileSize);
 
 		//! Read-Only / Atlas Grid Count
 		ImGui::Text(u8"Atlas Grid");

@@ -1,24 +1,72 @@
-﻿  AtlasView.cpp
+﻿  TileMapDetail.cpp
 C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CTileMap.h(27,46): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
-  (소스 파일 '/AtlasView.cpp'을(를) 컴파일하는 중)
+  (소스 파일 '/TileMapDetail.cpp'을(를) 컴파일하는 중)
   
 C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CTileMap.h(27,36): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
-  (소스 파일 '/AtlasView.cpp'을(를) 컴파일하는 중)
+  (소스 파일 '/TileMapDetail.cpp'을(를) 컴파일하는 중)
   
 C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CTileMap.h(31,59): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
-  (소스 파일 '/AtlasView.cpp'을(를) 컴파일하는 중)
+  (소스 파일 '/TileMapDetail.cpp'을(를) 컴파일하는 중)
   
 C:\Users\woo06\Desktop\Oo\OoEngine\External\Include\Engine\CTileMap.h(31,41): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
-  (소스 파일 '/AtlasView.cpp'을(를) 컴파일하는 중)
+  (소스 파일 '/TileMapDetail.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\AtlasView.cpp(51,18): warning C4244: '초기화 중': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
-  (소스 파일 '/AtlasView.cpp'을(를) 컴파일하는 중)
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TileMapDetail.cpp(32,49): warning C4244: '=': 'float'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TileMapDetail.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\AtlasView.cpp(52,19): warning C4244: '초기화 중': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
-  (소스 파일 '/AtlasView.cpp'을(를) 컴파일하는 중)
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TileMapDetail.cpp(39,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TileMapDetail.cpp'을(를) 컴파일하는 중)
   
-C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\AtlasView.cpp(166,59): warning C4244: '=': 'float'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
-  (소스 파일 '/AtlasView.cpp'을(를) 컴파일하는 중)
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TileMapDetail.cpp(40,42): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TileMapDetail.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TileMapDetail.cpp(41,41): warning C4838: 'float'에서 'int'(으)로의 변환에는 축소 변환이 필요합니다.
+  (소스 파일 '/TileMapDetail.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TileMapDetail.cpp(41,41): warning C4244: '초기화 중': 'float'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TileMapDetail.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TileMapDetail.cpp(41,69): warning C4838: 'float'에서 'int'(으)로의 변환에는 축소 변환이 필요합니다.
+  (소스 파일 '/TileMapDetail.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TileMapDetail.cpp(41,69): warning C4244: '초기화 중': 'float'에서 'int'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TileMapDetail.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TileMapDetail.cpp(48,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TileMapDetail.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TileMapDetail.cpp(49,42): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TileMapDetail.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TileMapDetail.cpp(66,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TileMapDetail.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TileMapDetail.cpp(67,56): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TileMapDetail.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TileMapDetail.cpp(99,18): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TileMapDetail.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TileMapDetail.cpp(100,42): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TileMapDetail.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TileMapDetail.cpp(103,65): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TileMapDetail.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TileMapDetail.cpp(103,41): warning C4244: '인수': 'UINT'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TileMapDetail.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TileMapDetail.cpp(144,19): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TileMapDetail.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TileMapDetail.cpp(145,43): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TileMapDetail.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TileMapDetail.cpp(153,19): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TileMapDetail.cpp'을(를) 컴파일하는 중)
+  
+C:\Users\woo06\Desktop\Oo\OoEngine\Project\Client\TileMapDetail.cpp(154,43): warning C4244: '인수': 'int'에서 'float'(으)로 변환하면서 데이터가 손실될 수 있습니다.
+  (소스 파일 '/TileMapDetail.cpp'을(를) 컴파일하는 중)
   
   Client.vcxproj -> C:\Users\woo06\Desktop\Oo\OoEngine\OutputFile\bin\Client_debug.exe
   'pwsh.exe'은(는) 내부 또는 외부 명령, 실행할 수 있는 프로그램, 또는

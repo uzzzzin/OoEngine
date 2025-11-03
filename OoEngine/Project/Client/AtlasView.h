@@ -12,8 +12,13 @@ private:
 
     int  m_ClickedTileIdx; // 아틀라스 텍스쳐에서 클릭한 타일의 텍스쳐
 
+    float m_AtlasRenderWidth; // 아틀라스 텍스쳐가 AtlasView에서 렌더되는 크기 width
+    float m_AtlasRenderHeight; // 아틀라스 텍스쳐가 AtlasView에서 렌더되는 크기 Height
+
 public:
     void GetClickedTileIndex(); // 아틀라스 텍스쳐 클릭했을 때의 타일 인덱스 계산하는 함수
+
+    void DrawClickedTileRect(); // 클릭한 타일을 강조하고자 Rect 색칠하는 함수
 
 public:
     virtual void render_tick() override;
