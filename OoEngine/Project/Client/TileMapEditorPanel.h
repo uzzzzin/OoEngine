@@ -23,7 +23,7 @@ public:
     class TileMapDetail* GetDetail(); // 이 함수만 TileMapDetail 풀 명칭을 안 쓰고 Detail이라고만 함
 
     void SetOwner(TileMapEditor* _Owner) { m_Owner = _Owner; }
-    void SetTarget(CGameObject* _Target) { m_Target = _Target; }
+    void SetTarget(CGameObject* _Target);
 
     TileMapEditor* GetOwner() { return m_Owner; }
     CGameObject* GetTarget() { return m_Target; }

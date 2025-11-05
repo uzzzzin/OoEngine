@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "TileMapEditorPanel.h"
 
+#include <Engine/CTileMap.h>
 #include "TileMapEditor.h"
 
 TileMapEditorPanel::TileMapEditorPanel(const string& _Name, const string& _ID)
@@ -71,4 +72,38 @@ void TileMapEditorPanel::render_tick()
 
 	//! Test용 타겟 이름 확인
 	//ImGui::Text(ToString(m_Target->GetName()).c_str());
+}
+
+void TileMapEditorPanel::SetTarget(CGameObject* _Target)
+{
+
+	/*if (nullptr == m_Target || nullptr == m_Target->GetComponent(COMPONENT_TYPE::TILEMAP))
+		return;*/
+
+	// 초기에 타겟이 세팅 되어 있지 않을 때 예외처리
+	if (nullptr == m_Target)
+	{
+		m_Target = _Target;
+
+		if (nullptr != m_Target->TileMap())
+		{
+			m_Target->TileMap()->SetTileMapCapture(true);
+		}
+	}
+	else
+	{
+		// 변경 전 타겟의 상태를 false 로 바꾸고
+		// 타겟 변경 후 해당 타겟을 계속 캡쳐하도록 함
+		if (nullptr != m_Target->TileMap())
+		{
+			m_Target->TileMap()->SetTileMapCapture(false);
+		}
+
+		m_Target = _Target;
+
+		if (nullptr != m_Target->TileMap())
+		{
+			m_Target->TileMap()->SetTileMapCapture(true);
+		}
+	}
 }

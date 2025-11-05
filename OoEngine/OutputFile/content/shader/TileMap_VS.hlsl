@@ -14,6 +14,7 @@
 #define AtlasMaxColumn  g_int_0
 #define AtlasMaxRow     g_int_1
 #define TileIdx         g_int_2
+#define IsCaptureMode   g_int_3
 #define TileColRow      g_vec2_2
 // -----------------------------------------
 
@@ -33,10 +34,16 @@ VS_OUT main(VS_IN _input)
 {
     VS_OUT output = (VS_OUT)0.f;
     
-    _input.vPos.xy += float2(0.5f, -0.5f); // 오브젝트의 렌더 시작을 오브젝트의 중심이 아닌 좌상단으로 변경
+    if (IsCaptureMode)
+    {
+        output.vPosition = float4(float3(_input.vPos * 2.f), 1.f);
+    }
+    else
+    {
+        _input.vPos.xy += float2(0.5f, -0.5f); // 오브젝트의 렌더 시작을 오브젝트의 중심이 아닌 좌상단으로 변경
+        output.vPosition = mul(float4(_input.vPos, 1.f), g_matWVP);
+    }
     
-    output.vPosition = mul(float4(_input.vPos, 1.f), g_matWVP);
-    output.vUV = _input.vUV;
-    
+    output.vUV = _input.vUV;  
     return output;
 }

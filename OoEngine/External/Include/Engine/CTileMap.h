@@ -14,6 +14,11 @@ private:
 	Vec2		  m_AtlasTileSize;	 // 아틀라스에서의 각 타일 한 칸의 크기
 	Vec2		  m_AtlasResolution; // 아틀라스의 크기 해상도 정보
 
+	// TileMapEditor용
+	Ptr<CTexture> m_CapturedTex; // Editor에서 볼, 현재 타일맵 객체 자신을 그릴 목적지 텍스쳐
+	Vec2		  m_CapturedTexMaxResolution; // 그 텍스쳐의 해상도 최대값
+	bool		  m_bCapture; // this를 캡쳐할건지 말지
+
 	vector<tTileInfo>			m_vecTileInfo;
 	class CStructuredBuffer*	m_TileMapBuffer;
 
@@ -24,12 +29,20 @@ public:
 	void SetAtlasTex(Ptr<CTexture> _atlasTex); // (초기 세팅 필요함)
 	void SetAtlasTileSize(Vec2 _CellSize); // (초기 세팅 필요함)
 
+	void SetTileMapCapture(bool _b) { m_bCapture = _b; }
+
 	Vec2 GetGridCount() { return Vec2(m_Column, m_Row); } // 몇 칸의 그리드..?
 	Vec2 GetTileSize() { return m_TileSize; } // 그리드 한 칸의 크기
 
 	Ptr<CTexture> GetAtlasTex() { return m_AtlasTex; }
 	Vec2 GetAtlasGridCount() { return Vec2(m_AtlasMaxColumn, m_AtlasMaxRow); } // 아틀라스에서의 칸 그리드 개수
 	Vec2 GetAtlasTileSize() { return m_AtlasTileSize; } // 아틀라스에서 한 칸에 사이즈를 얼마나 잡아 쓸건지
+
+	Ptr<CTexture> GetCapturedTex() { return m_CapturedTex; }
+
+private:
+	void CaptureToTexture(); // 현재 this를 캡쳐해서 텍스쳐로 만듦
+	void CheckCaptureTexture(); // 위 행동을 수행하기 전에 준비해야 할 것들을 하는 함수
 
 public:
 	virtual void UpdateData() override;
