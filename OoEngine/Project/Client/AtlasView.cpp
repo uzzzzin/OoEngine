@@ -8,7 +8,7 @@
 #include "TileMapDetail.h"
 
 // 기능=======================================
-//	1.	L Ctrl을 누른 채로 마우스 휠
+//	1.	창 현재 포커싱 && L Ctrl을 누른 채로 마우스 휠
 //  -   Atals Texture 확대/축소
 //  
 //  2. 아틀라스 텍스쳐 더블클릭 시,
@@ -104,7 +104,7 @@ void AtlasView::render_tick()
 	}
 
 	//! 마우스 휠에 따라 Texture 확대/축소 하기
-	if (0.f < ImGui::GetIO().MouseWheel && ImGui::IsKeyDown(ImGuiKey_LeftCtrl)) // == KEY_PRESSED(KEY::LCTRL)
+	if (0.f < ImGui::GetIO().MouseWheel && ImGui::IsWindowFocused() && ImGui::IsKeyDown(ImGuiKey_LeftCtrl)) // == KEY_PRESSED(KEY::LCTRL)
 	{
 		m_ZoomScale += 0.05f;
 
@@ -112,7 +112,7 @@ void AtlasView::render_tick()
 		if (3.f < m_ZoomScale)
 			m_ZoomScale = 3.f;
 	}
-	else if( 0.f > ImGui::GetIO().MouseWheel && ImGui::IsKeyDown(ImGuiKey_LeftCtrl))
+	else if( 0.f > ImGui::GetIO().MouseWheel && ImGui::IsWindowFocused() && ImGui::IsKeyDown(ImGuiKey_LeftCtrl))
 	{
 		m_ZoomScale -= 0.05f;
 

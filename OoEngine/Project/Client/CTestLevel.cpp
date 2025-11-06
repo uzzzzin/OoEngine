@@ -34,8 +34,8 @@ void CTestLevel::CreateTestLevel()
 	pLevel->GetLayer(6)->SetName(L"Light");
 	pLevel->GetLayer(31)->SetName(L"UI");
 
-	//! TileMapEditor Test!!!! 烙矫
-	// Test TileMap GO 积己
+	////! TileMapEditor Test!!!! 烙矫
+	//// Test TileMap GO 积己
 	CGameObject* pTileMapObj = new CGameObject;
 	pTileMapObj->SetName(L"TileMap");
 
@@ -44,11 +44,25 @@ void CTestLevel::CreateTestLevel()
 
 	pTileMapObj->Transform()->SetRelativePos(Vec3(0.f, 0.f, 500.f));
 	pTileMapObj->TileMap()->SetAtlasTex(CAssetMgr::GetInst()->Load<CTexture>(L"texture\\tile.bmp", L"texture\\tile.bmp"));
-	/*pTileMapObj->TileMap()->SetAtlasTex(CAssetMgr::GetInst()->Load<CTexture>(L"texture\\tile.bmp", L"texture\\tile.bmp"));
 	pTileMapObj->TileMap()->SetAtlasTileSize(Vec2(64.f, 64.f));
 	pTileMapObj->TileMap()->SetTileSize(Vec2(64.f, 64.f));
-	pTileMapObj->TileMap()->SetGridCount(3, 3);*/
+	pTileMapObj->TileMap()->SetGridCount(3, 3);
 	pLevel->AddObject(pTileMapObj, 2);
+
+	// Main Camera Object 积己
+	CGameObject* pCamObj = new CGameObject;
+	pCamObj->SetName(L"MainCamera");
+	pCamObj->AddComponent(new CTransform);
+	pCamObj->AddComponent(new CCamera);
+	pCamObj->AddComponent(new CCameraMoveScript);
+
+	pCamObj->Transform()->SetRelativePos(Vec3(0.5f, 0.f, 0.f));
+	pCamObj->Transform()->SetRelativeRotation(Vec3(0.f, 0.f, 0.f));
+
+	pCamObj->Camera()->SetCameraPriority(0);
+	pCamObj->Camera()->LayerRenderAllActive();
+	pCamObj->Camera()->LayerRenderActive(31, false);
+	pLevel->AddObject(pCamObj, 0);
 
 	//! Prefab Test
 	//CreatePrefab();
@@ -83,20 +97,6 @@ void CTestLevel::CreateTestLevel()
 	//pLightClone->Transform()->SetRelativePos(Vec3(-500.f, 0.f, 0.f));
 	//m_CurLevel->AddObject(pLightClone, L"Light");
 
-	// Main Camera Object 积己
-	CGameObject* pCamObj = new CGameObject;
-	pCamObj->SetName(L"MainCamera");
-	pCamObj->AddComponent(new CTransform);
-	pCamObj->AddComponent(new CCamera);
-	pCamObj->AddComponent(new CCameraMoveScript);
-
-	pCamObj->Transform()->SetRelativePos(Vec3(0.5f, 0.f, 0.f));
-	pCamObj->Transform()->SetRelativeRotation(Vec3(0.f, 0.f, 0.f));
-
-	pCamObj->Camera()->SetCameraPriority(0);
-	pCamObj->Camera()->LayerRenderAllActive();
-	pCamObj->Camera()->LayerRenderActive(31, false);
-	pLevel->AddObject(pCamObj, 0);
 
 	//! Clone Test - Camera
 	//CGameObject* pCamClone = pCamObj->Clone();
