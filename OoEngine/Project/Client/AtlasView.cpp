@@ -139,13 +139,17 @@ void AtlasView::render_tick()
 
 void AtlasView::GetClickedTileIndex()
 {
+	CTileMap* pTileMap = GetTarget()->TileMap();
+
+	if (nullptr == pTileMap->GetAtlasTex())
+		return;
+
 	// GetMousePos() 함수는 화면 전체 기준 마우스 좌표를 반환하는 함수.
 	Vec2 pMousePos = Vec2(ImGui::GetMousePos().x, ImGui::GetMousePos().y);
 
 	// 아틀라스 좌상단 좌표와 현재 마우스 위치의 offset
 	Vec2 offsetMousePos = pMousePos - m_AtlasTopLeft;
 
-	CTileMap* pTileMap = GetTarget()->TileMap();
 	Ptr<CTexture> pAtlas = pTileMap->GetAtlasTex();
 
 	// Atlas View에서 렌더하는 아틀라스의 크기는 => 기본값 * 줌 스케일 (가로 기준)
@@ -160,8 +164,8 @@ void AtlasView::GetClickedTileIndex()
 	Vec2 pAtlasTileSize = pTileMap->GetAtlasTileSize();
 	pAtlasTileSize *= renderRatio;
 
-	int Col = (int)offsetMousePos.x / (int)pAtlasTileSize.x;
-	int Row = (int)offsetMousePos.y / (int)pAtlasTileSize.y;
+	int Col = (int)(offsetMousePos.x / pAtlasTileSize.x);
+	int Row = (int)(offsetMousePos.y / pAtlasTileSize.y);
 
 	// 아틀라스 텍스쳐 밖을 클릭하면 씹어버림.
 	if (offsetMousePos.x < 0.f || pTileMap->GetAtlasGridCount().x <= Col
