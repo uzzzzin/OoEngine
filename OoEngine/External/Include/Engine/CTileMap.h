@@ -39,6 +39,8 @@ public:
 	Vec2 GetAtlasTileSize() { return m_AtlasTileSize; } // 아틀라스에서 한 칸에 사이즈를 얼마나 잡아 쓸건지
 
 	Ptr<CTexture> GetCapturedTex() { return m_CapturedTex; }
+	
+	void PaintTileIdx(int _Row, int _Col, int _AtlasTexIdx); // 해당 타일에 아틀라스 인덱스를 박아 넣어 색칠하는 함수
 
 private:
 	void CaptureToTexture(); // 현재 this를 캡쳐해서 텍스쳐로 만듦

@@ -144,9 +144,23 @@ void TileView::GetClickedTileIndex()
 	if (offsetMousePos.x < 0.f || pTileMap->GetGridCount().x <= Col
 		|| offsetMousePos.y < 0.f || pTileMap->GetGridCount().y <= Row)
 	{
+		// 다른 창에 있을 때는 클릭이 씹혀야 함
+		if (false == ImGui::IsWindowFocused())
+			return;
+
 		m_ClickedTileIdx = -1;
 		return;
 	}
 
 	m_ClickedTileIdx = pTileMap->GetGridCount().x * Row + Col;
+
+	int curAtlasIdx = GetAtlasView()->GetCurClickedIdx();
+
+	if (-1 == curAtlasIdx)
+	{
+		//TODO erase
+		return;
+	}
+	
+	pTileMap->PaintTileIdx(Row, Col, curAtlasIdx);
 }

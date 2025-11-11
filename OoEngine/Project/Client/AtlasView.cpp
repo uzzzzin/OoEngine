@@ -171,6 +171,10 @@ void AtlasView::GetClickedTileIndex()
 	if (offsetMousePos.x < 0.f || pTileMap->GetAtlasGridCount().x <= Col
 		|| offsetMousePos.y < 0.f || pTileMap->GetAtlasGridCount().y <= Row)
 	{
+		// 다른 창에 있을 때는 클릭이 씹혀야 함
+		if (false == ImGui::IsWindowFocused())
+			return;
+
 		//TODO 타일 인덱스가 -1이면 타일을 지우려는 상태로 변경, TileView 구현 후 구현하기
 		m_ClickedTileIdx = -1;
 		return;

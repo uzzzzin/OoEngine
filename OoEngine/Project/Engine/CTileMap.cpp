@@ -196,6 +196,17 @@ void CTileMap::LoadFromFile(FILE* _File)
 	}
 }
 
+void CTileMap::PaintTileIdx(int _Row, int _Col, int _AtlasTexIdx)
+{
+	if (_Row < -1 || m_Row <= _Row || _Col < -1 || m_Column <= _Col)
+	{
+		return;
+	}
+
+	int idx = _Row * m_Column + _Col;
+	m_vecTileInfo[idx].renderTileIdx = _AtlasTexIdx; // 해당 칸의 타일에 아틀라스 인덱스 세팅
+}
+
 void CTileMap::CaptureToTexture()
 {
 	// 1. 현재 타일맵 객체 자신을 캡쳐할 텍스쳐를 준비 (현재 타일맵 객체를 그릴 목적지 텍스쳐, 렌더타겟 등등)

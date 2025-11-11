@@ -20,6 +20,8 @@ public:
 
     void DrawClickedTileRect(); // 클릭한 타일을 강조하고자 Rect 색칠하는 함수
 
+    int GetCurClickedIdx() { return m_ClickedTileIdx; }
+
 public:
     virtual void render_tick() override;
 
