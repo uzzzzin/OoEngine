@@ -131,14 +131,13 @@ void TileView::GetClickedTileIndex()
 	// 캡쳐 텍스쳐가 화면에 렌더되는 크기와 실제 크기의 비율
 	float renderRatio = m_CapturedTexRenderWidth / pCapturedTex->GetWidth();
 
-	// 실제 렌더되는 타일 한 칸 크기를 가져와
-	// 위에서 구한 비율값을 곱해
-	// TileView에 렌더되는 타일 한 칸의 크기를 구할 수 있다.
-	Vec2 pTileSize = pTileMap->GetTileSize();
-	pTileSize *= renderRatio;
+	// 캡쳐드 텍스쳐를 행, 열 개수로 나눠 실제 렌더되는 타일 한 칸 크기를 구함.
+	// 위에서 구한 렌더 비율값을 곱해 TileView에 렌더되는 타일 한 칸의 크기를 구할 수 있다.
+	Vec2 pCurTileSize = Vec2(pCapturedTex->GetWidth() / pTileMap->GetGridCount().x, pCapturedTex->GetHeight() / pTileMap->GetGridCount().y);
+	pCurTileSize *= renderRatio;
 
-	int Col = (int)(offsetMousePos.x / pTileSize.x);
-	int Row = (int)(offsetMousePos.y / pTileSize.y);
+	int Col = (int)(offsetMousePos.x / pCurTileSize.x);
+	int Row = (int)(offsetMousePos.y / pCurTileSize.y);
 
 	// 캡쳐 텍스쳐 범위를 벗어나버리면 클릭 씹기
 	if (offsetMousePos.x < 0.f || pTileMap->GetGridCount().x <= Col
