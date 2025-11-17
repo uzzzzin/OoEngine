@@ -46,6 +46,8 @@ ipch/
 
 # My
 *.pdb
+*.cso
+*.idb
 /OoEngine/.vs/
 .vs
 /OoEngine/OutputFile/bin/*.pdb
