@@ -52,8 +52,6 @@ int CDevice::init(HWND _hWnd, Vec2 _Resolution)
 		return E_FAIL;
 	}
 
-	SET_D3D_DEBUG_NAME(m_Device, "M_DEVICE");
-	SET_D3D_DEBUG_NAME(m_Context, "M_CONTEXT");
 
 	// 스왚체인 생성 
 	if (FAILED(CreateSwapChain()))
@@ -62,7 +60,6 @@ int CDevice::init(HWND _hWnd, Vec2 _Resolution)
 		return E_FAIL;
 	}
 
-	SET_D3D_DEBUG_NAME(m_SwapChain, "M_SWAPCHAIN");
 
 	// 렌더타겟, 렌더타겟 뷰, 뎁스스텐실 타겟, 뎁스스텐실 뷰 생성
 	if (FAILED(CreateTargetView()))
@@ -77,24 +74,11 @@ int CDevice::init(HWND _hWnd, Vec2 _Resolution)
 		return E_FAIL;
 	}
 
-	SET_D3D_DEBUG_NAME(m_arrRS[(UINT)RS_TYPE::CULL_BACK], "M_ARRRS[CULL_BACK]");
-	SET_D3D_DEBUG_NAME(m_arrRS[(UINT)RS_TYPE::CULL_FRONT], "M_ARRRS[CULL_FRONT]");
-	SET_D3D_DEBUG_NAME(m_arrRS[(UINT)RS_TYPE::CULL_NONE], "M_ARRRS[CULL_NONE]");
-	SET_D3D_DEBUG_NAME(m_arrRS[(UINT)RS_TYPE::WIRE_FRAME], "M_ARRRS[WIRE_FRAME]");
-
 	if (FAILED(CreateDepthStencilState()))
 	{
 		MessageBox(nullptr, L"DepthStencil State 생성 실패", L"Device 초기화 실패", MB_OK);
 		return E_FAIL;
 	}
-
-	SET_D3D_DEBUG_NAME(m_arrDS[(UINT)DS_TYPE::LESS], "M_ARRDS[LESS]");
-	SET_D3D_DEBUG_NAME(m_arrDS[(UINT)DS_TYPE::LESS_EQUAL], "M_ARRDS[LESS_EQUAL]");
-	SET_D3D_DEBUG_NAME(m_arrDS[(UINT)DS_TYPE::GRATER], "M_ARRDS[GRATER]");
-	SET_D3D_DEBUG_NAME(m_arrDS[(UINT)DS_TYPE::GRATER_EQUAL], "M_ARRDS[GRATER_EQUAL]");
-	SET_D3D_DEBUG_NAME(m_arrDS[(UINT)DS_TYPE::NO_TEST], "M_ARRDS[NO_TEST]");
-	SET_D3D_DEBUG_NAME(m_arrDS[(UINT)DS_TYPE::NO_WRITE], "M_ARRDS[NO_WRITE]");
-	SET_D3D_DEBUG_NAME(m_arrDS[(UINT)DS_TYPE::NO_TEST_NO_WRITE], "M_ARRDS[NO_TEST_NO_WRITE]");
 
 
 	if (FAILED(CreateBlendState()))
@@ -103,19 +87,12 @@ int CDevice::init(HWND _hWnd, Vec2 _Resolution)
 		return E_FAIL;
 	}
 
-	SET_D3D_DEBUG_NAME(m_arrBS[(UINT)BS_TYPE::DEFAULT], "M_ARRBS[DEFAULT]");
-	SET_D3D_DEBUG_NAME(m_arrBS[(UINT)BS_TYPE::ALPHA_BLEND], "M_ARRBS[ALPHA_BLEND]");
-	//SET_D3D_DEBUG_NAME(m_arrBS[(UINT)BS_TYPE::ONE_ZERO], "M_ARRBS[ONE_ZERO]");
-	SET_D3D_DEBUG_NAME(m_arrBS[(UINT)BS_TYPE::ONE_ONE], "M_ARRBS[ONE_ONE]");
-
 	if (FAILED(CreateSamplerState()))
 	{
 		MessageBox(nullptr, L"Sampler State 생성 실패", L"Device 초기화 실패", MB_OK);
 		return E_FAIL;
 	}
 
-	SET_D3D_DEBUG_NAME(m_arrSampler[0], "M_ARRSAMPLER[0]");
-	SET_D3D_DEBUG_NAME(m_arrSampler[1], "M_ARRSAMPLER[1]");
 
 	// ViewPort 설정
 	D3D11_VIEWPORT ViewportDesc = {};
@@ -138,12 +115,6 @@ int CDevice::init(HWND _hWnd, Vec2 _Resolution)
 		MessageBox(nullptr, L"상수버퍼 생성 실패", L"Device 초기화 실패", MB_OK);
 		return E_FAIL;
 	}
-
-	SET_D3D_DEBUG_NAME(m_arrCB[(UINT)CB_TYPE::TRANSFORM]->GetCB(), "CONSTBUFFER_TRANSFORM");
-	SET_D3D_DEBUG_NAME(m_arrCB[(UINT)CB_TYPE::MATERIAL_CONST]->GetCB(), "CONSTBUFFER_MATERIAL_CONST");
-	SET_D3D_DEBUG_NAME(m_arrCB[(UINT)CB_TYPE::ANIM2D_DATA]->GetCB(), "CONSTBUFFER_ANIM2D_DATA");
-	SET_D3D_DEBUG_NAME(m_arrCB[(UINT)CB_TYPE::GLOBAL_DATA]->GetCB(), "CONSTBUFFER_GLOBAL_DATA");
-	//SET_D3D_DEBUG_NAME(m_arrCB[(UINT)CB_TYPE::ANIMATION]->GetCB(), "CONSTBUFFER_ANIMATION");
 
 	return S_OK;
 }

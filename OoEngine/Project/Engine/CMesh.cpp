@@ -73,8 +73,6 @@ int CMesh::Create(Vtx* _VtxSysMem, UINT _VtxCount, UINT* _IdxSysMem, UINT _IdxCo
     m_IdxSysMem = new UINT[m_IdxCount];
     memcpy(m_IdxSysMem, _IdxSysMem, sizeof(UINT) * m_IdxCount);
 
-    SET_D3D_DEBUG_NAME(m_VB, GetName()+L"_VB");
-    SET_D3D_DEBUG_NAME(m_IB, GetName()+L"_IB");
     return 0;
 }
 

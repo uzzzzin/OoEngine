@@ -95,8 +95,6 @@ int CStructuredBuffer::Create(UINT _ElementSize, UINT _ElementCount, SB_TYPE _Ty
 		return E_FAIL;
 	}
 
-	SET_D3D_DEBUG_NAME(m_SB, GetName());
-
 	// Shader Resource View 생성
 	D3D11_SHADER_RESOURCE_VIEW_DESC SRVDesc = {};
 	SRVDesc.ViewDimension = D3D11_SRV_DIMENSION_BUFFER; // 버퍼에서 사용하는 SRV 예요.
@@ -106,7 +104,6 @@ int CStructuredBuffer::Create(UINT _ElementSize, UINT _ElementCount, SB_TYPE _Ty
 		assert(nullptr);
 		return E_FAIL;
 	}
-	SET_D3D_DEBUG_NAME(m_SRV, GetName() + L"_SRV");
 
 	// Unordered Access View 생성
 	if (tDesc.BindFlags & D3D11_BIND_UNORDERED_ACCESS)
@@ -120,7 +117,6 @@ int CStructuredBuffer::Create(UINT _ElementSize, UINT _ElementCount, SB_TYPE _Ty
 			return E_FAIL;
 		}
 
-		SET_D3D_DEBUG_NAME(m_UAV, GetName() + L"_UAV");
 	}
 
 	if (true == m_bAllowCPUAccess)
@@ -143,8 +139,7 @@ int CStructuredBuffer::Create(UINT _ElementSize, UINT _ElementCount, SB_TYPE _Ty
 			assert(nullptr);
 			return E_FAIL;
 		}
-		//SET_D3D_DEBUG_NAME(m_SB_Write, GetName() + L"_Write");
-
+		
 		// Read Buffer
 		// GPU의 데이터를 -> CPU가 읽는다. (그럴 수 있는 버퍼)
 		tDesc.CPUAccessFlags = D3D11_CPU_ACCESS_READ;
@@ -155,7 +150,7 @@ int CStructuredBuffer::Create(UINT _ElementSize, UINT _ElementCount, SB_TYPE _Ty
 			assert(nullptr);
 			return E_FAIL;
 		}
-		//SET_D3D_DEBUG_NAME(m_SB_Read, GetName() + L"_Read");
+
 	}
 
 	return S_OK;

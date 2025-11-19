@@ -10,9 +10,6 @@
 #define CONTEXT CDevice::GetInst()->GetContext()
 #define GET_CONSTBUFFER(cb_type)	CDevice::GetInst()->GetConstBuffer(cb_type)
 
-#define SET_D3D_DEBUG_NAME(obj, name) \
-	   SetD3DDebugName(obj, name)
-
 #define DT	CTimeMgr::GetInst()->GetDeltaTime()
 #define ENGINE_DT	CTimeMgr::GetInst()->GetDeltaTime_Engine()
 

@@ -56,9 +56,11 @@ ipch/
 /OoEngine/External/Library/States/*.pdb
 /OoEngine/External/Library/FMOD/*.lib
 /OoEngine/External/Include/FMOD/
+
 /OoEngine/Project/Client/x64/**
 /OoEngine/Project/CodeGen/x64/**
 /OoEngine/Project/CodeGen_State/x64/**
 /OoEngine/Project/Engine/x64/**
+/OoEngine/Project/Engine/x64/Release/Engine.tlog/**
 /OoEngine/Project/Scripts/x64/**
 /OoEngine/Project/States/x64/**
