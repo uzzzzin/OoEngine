@@ -12,6 +12,7 @@
 #include <map>
 #include <algorithm>
 #include <variant>
+#include <shobjidl.h>    // IFileOpenDialog
 
 using std::vector;
 using std::list;

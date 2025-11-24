@@ -15,6 +15,8 @@
 #include "ContentUI.h"
 #include "CLevelSaveLoad.h"
 #include "TileMapEditor.h"
+#include "AtlasMaker.h"
+
 MenuUI::MenuUI()
 	: EditorUI("Menu", "##Menu")
 {
@@ -421,11 +423,16 @@ void MenuUI::Item_Editor()
 {
     if (ImGui::BeginMenu("Editor"))
     {
-        //TODO TileMap Editor
-        if (ImGui::MenuItem("TileMapEditor"))
+        if (ImGui::MenuItem("TileMap Editor"))
         {
             TileMapEditor* pTileMapEditor = CImGuiMgr::GetInst()->FindEditorUI<TileMapEditor>("TileMapEditor"); 
             pTileMapEditor->SetActive(true);
+        }
+
+        if (ImGui::MenuItem("Atlas Maker"))
+        {
+            AtlasMaker* pAtlasMaker = CImGuiMgr::GetInst()->FindEditorUI<AtlasMaker>("AtlasMaker");
+            pAtlasMaker->SetActive(true);
         }
 
         ImGui::EndMenu();
