@@ -155,9 +155,6 @@ int CTexture::Load(const wstring& _strFilePath)
 	// ID3D11Texture2D 객체를 통해서 생성될때 사용된 옵션(DESC) 정보를 가져온다.
 	m_Tex2D->GetDesc(&m_Desc);
 
-	SET_D3D_DEBUG_NAME(m_Tex2D, GetKey());
-	SET_D3D_DEBUG_NAME(m_SRV, GetKey() + L"_SRV");
-
 	return S_OK;
 }
 

@@ -216,7 +216,6 @@ void CAssetMgr::CreateDefaultGraphicsShader()
 	//path += L"shaderData\\Std2DShader.shaderdata";
 	//pShader->Save(path);
 
-	//SET_D3D_DEBUG_NAME(pShader->GetVS(), pShader->GetName().c_str());
 
 	// ========================
 	// Std 2D AlphaBlend Shader

@@ -22,6 +22,8 @@
 #include "AtlasView.h"
 #include "TileMapDetail.h"
 
+#include "AtlasMaker.h"
+
 CImGuiMgr::CImGuiMgr()
     : m_hMainWnd(nullptr)
     , m_bDemo(false)
@@ -246,6 +248,10 @@ void CImGuiMgr::CreateEditorUI()
     pUI->SetActive(false);
     pUI->SetMenu(true);
     //pUI->SetMove(false);
+    m_MapEditorUI.insert(make_pair(pUI->GetTitle(), pUI));
+
+    pUI = new AtlasMaker;
+    pUI->SetActive(true);
     m_MapEditorUI.insert(make_pair(pUI->GetTitle(), pUI));
 }
 

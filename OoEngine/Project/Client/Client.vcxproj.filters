@@ -152,6 +152,9 @@
     <Filter Include="02. UI %28Editor%29\08. EditorTools\01. DynamicMaterial Settings Popup">
       <UniqueIdentifier>{80c223ef-97ea-4d35-92f0-dee1b30d08b6}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02. UI %28Editor%29\08. EditorTools\03. Atlas Maker">
+      <UniqueIdentifier>{0b636c1d-3218-40e7-a961-974e621481b0}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Resource.h">
@@ -319,6 +322,9 @@
     <ClInclude Include="TileMapEditorPanel.h">
       <Filter>02. UI %28Editor%29\08. EditorTools\02. TileMap Editor\00. TileMapEditorPanel</Filter>
     </ClInclude>
+    <ClInclude Include="AtlasMaker.h">
+      <Filter>02. UI %28Editor%29\08. EditorTools\03. Atlas Maker</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">
@@ -484,6 +490,9 @@
     </ClCompile>
     <ClCompile Include="TileMapEditorPanel.cpp">
       <Filter>02. UI %28Editor%29\08. EditorTools\02. TileMap Editor\00. TileMapEditorPanel</Filter>
+    </ClCompile>
+    <ClCompile Include="AtlasMaker.cpp">
+      <Filter>02. UI %28Editor%29\08. EditorTools\03. Atlas Maker</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

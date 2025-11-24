@@ -154,6 +154,7 @@
   <ItemGroup>
     <ClInclude Include="Animator2DUI.h" />
     <ClInclude Include="AssetUI.h" />
+    <ClInclude Include="AtlasMaker.h" />
     <ClInclude Include="AtlasView.h" />
     <ClInclude Include="CameraUI.h" />
     <ClInclude Include="CEditorCameraScript.h" />
@@ -211,6 +212,7 @@
   <ItemGroup>
     <ClCompile Include="Animator2DUI.cpp" />
     <ClCompile Include="AssetUI.cpp" />
+    <ClCompile Include="AtlasMaker.cpp" />
     <ClCompile Include="AtlasView.cpp" />
     <ClCompile Include="CameraUI.cpp" />
     <ClCompile Include="CEditorCameraScript.cpp" />

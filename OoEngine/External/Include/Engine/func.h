@@ -96,24 +96,3 @@ void Delete_Map(map<T1, T2>& _map)
 	}
 	_map.clear();
 }
-
-template<typename T>
-void SetD3DDebugName(T obj, const char* name)
-{
-	string decorated = "---------" + string(name) + "---------";
-	obj->SetPrivateData(WKPDID_D3DDebugObjectName, (UINT)decorated.size(), decorated.c_str());
-}
-
-template<typename T>
-void SetD3DDebugName(T obj, string name)
-{
-	string decorated = "---------" + name + "---------";
-	obj->SetPrivateData(WKPDID_D3DDebugObjectName, (UINT)decorated.size(), decorated.c_str());
-}
-
-template<typename T>
-void SetD3DDebugName(T obj, wstring name)
-{
-	string decorated = "---------" + GamePlayStatic::WStringToString(name) + "---------";
-	obj->SetPrivateData(WKPDID_D3DDebugObjectName, (UINT)decorated.size(), decorated.c_str());
-}
