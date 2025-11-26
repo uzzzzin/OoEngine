@@ -478,6 +478,29 @@ Ptr<CTexture> CAssetMgr::CreateTexture(const wstring& _strKey, ComPtr<ID3D11Text
 	return pTex;
 }
 
+Ptr<CTexture> CAssetMgr::CreateAtlasTexture(const wstring& _strKey, vector<Ptr<CTexture>> _vecTex, Vec2 _unitSize, UINT _Width, UINT _Height, DXGI_FORMAT _Format, UINT _BindFlag, D3D11_USAGE _Usage)
+{
+	Ptr<CTexture> pTex = FindAsset<CTexture>(_strKey);
+
+	if (nullptr != pTex)
+	{
+		return pTex;
+	}
+
+	pTex = new CTexture;
+
+	if (FAILED(pTex->CreateAtlas(_vecTex, _unitSize, _Width, _Height, _Format, _BindFlag, _Usage)))
+	{
+		MessageBox(nullptr, _strKey.c_str(), L" : Failed to Create Texture.", MB_OK);
+		//MessageBox(nullptr, L"텍스쳐 생성 실패", L"리소스 생성 실패", MB_OK);
+		return nullptr;
+	}
+
+	pTex->SetKey(_strKey);
+	m_mapAssets[(UINT)ASSET_TYPE::TEXTURE].insert(make_pair(_strKey, pTex.Get()));
+	return pTex;
+}
+
 void CAssetMgr::ReleaseAsset(ASSET_TYPE _type, const wstring& _strKey)
 {
 	map<wstring, Ptr<CAsset>>::iterator iter = m_mapAssets[(UINT)_type].find(_strKey);

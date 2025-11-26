@@ -47,6 +47,9 @@ public:
 
     Ptr<CTexture> CreateTexture(const wstring& _strKey, ComPtr<ID3D11Texture2D> _Texture2D);
 
+    Ptr<CTexture> CreateAtlasTexture(const wstring& _strKey, vector<Ptr<CTexture>> _vecTex, Vec2 _unitSize, UINT _Width, UINT _Height,
+        DXGI_FORMAT _Format, UINT _BindFlag, D3D11_USAGE _Usage = D3D11_USAGE_DEFAULT);
+
     friend class CTaskMgr;
 };
 

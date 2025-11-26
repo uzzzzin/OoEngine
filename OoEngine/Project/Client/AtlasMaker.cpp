@@ -110,6 +110,24 @@ void AtlasMaker::render_tick()
 		m_AtlasTopLeft = Vec2(ImGui::GetCursorScreenPos().x, ImGui::GetCursorScreenPos().y);
 		m_AtlasDownRight = m_AtlasTopLeft + Vec2(MaxSize.x * XCount, MaxSize.y * YCount); // TopLeft + (한 칸 * 칸 개수)
 
+		
+		//TODO
+		Ptr<CTexture> pAtlasTex = CAssetMgr::GetInst()->CreateAtlasTexture(L"texture\\tempAtlasTexture.png", m_vecTex, MaxSize, 
+			MaxSize.x * XCount, MaxSize.y * YCount, DXGI_FORMAT_R8G8B8A8_UNORM, D3D11_BIND_SHADER_RESOURCE | D3D11_BIND_RENDER_TARGET);
+
+		// 텍스쳐 이미지 출력
+		// 원본 텍스쳐 사이즈
+		//float tex_width = pAtlasTex->GetWidth();
+		//float tex_height = pAtlasTex->GetHeight();
+		//float ratio = tex_height / tex_width;
+
+		//// UI에 보여질 텍스쳐 사이즈
+		//float render_width = 200.f;
+		//float render_height = render_width * ratio;
+
+		//ImGui::Image(pAtlasTex->GetSRV().Get(), ImVec2(render_width, render_height), ImVec2(0.0f, 0.0f), ImVec2(1.0f, 1.0f));
+		ImGui::Image(pAtlasTex->GetSRV().Get(), ImVec2(pAtlasTex->GetWidth(), pAtlasTex->GetHeight()), ImVec2(0.0f, 0.0f), ImVec2(1.0f, 1.0f));
+	
 		// Grid 가로 줄 그리기
 		for (int i = 0; i <= YCount; ++i)
 		{
@@ -125,13 +143,6 @@ void AtlasMaker::render_tick()
 			ImVec2 end = ImVec2(m_AtlasTopLeft.x + i * MaxSize.x, m_AtlasDownRight.y);
 			ImGui::GetWindowDrawList()->AddLine(start, end, IM_COL32(255, 50, 50, 150), 2.5f);
 		}
-
-		//TODO 텍스쳐들을 이어붙이기
-
-
-		//TODO 드래그해서 사진 바뀔 수 있도록
-
-		//TODO 저장 버튼 누르기 -> 텍스쳐로 저장
 	}
 }
 
