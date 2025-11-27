@@ -43,7 +43,7 @@ private:
     virtual int Save(const wstring& _strFilePath) { return E_FAIL; }
 
 public:
-    int SaveToFile(const wstring& _strFilePath, wstring _fileExtension);
+    int SaveToFile(const wstring& _strFileName);  // 컨텐츠 경로 기준의 파일 이름 (texture\\dddd.png)
 
 public:
     void UpdateData(int _RegisterNum);

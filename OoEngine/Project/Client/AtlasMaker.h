@@ -18,6 +18,10 @@ private:
     Vec2 m_AtlasDownRight; // 아틀라스 텍스쳐가 렌더되는 좌표?의 DownRight
     vector<Ptr<CTexture>> m_vecTex; // 파일탐색기에서 선택된 텍스쳐들
 
+    wstring fileName; // 만들어질 결과물의 파일명
+
+    Ptr<CTexture> m_AtlasTex; // 결과물 아틀라스 텍스쳐
+
 public:
     void GetAtlasSourceFromFileDialog(); // 파일탐색기 열어서 텍스쳐 다중 선택
 

@@ -65,6 +65,9 @@ int CTexture::Create(UINT _Width, UINT _Height, DXGI_FORMAT _Format, UINT _BindF
 			DEVICE->CreateUnorderedAccessView(m_Tex2D.Get(), &Desc, m_UAV.GetAddressOf());
 		}
 	}
+
+	CaptureTexture(DEVICE, CONTEXT, m_Tex2D.Get(), m_Image);
+
 	return S_OK;
 }
 
@@ -101,6 +104,9 @@ int CTexture::Create(ComPtr<ID3D11Texture2D> _Texture2D)
 			DEVICE->CreateUnorderedAccessView(m_Tex2D.Get(), &Desc, m_UAV.GetAddressOf());
 		}
 	}
+
+	CaptureTexture(DEVICE, CONTEXT, m_Tex2D.Get(), m_Image);
+
 	return S_OK;
 }
 
@@ -196,17 +202,59 @@ int CTexture::CreateAtlas(vector<Ptr<CTexture>> _vecTex, Vec2 _unitSize, UINT _W
 		}
 	}
 
+	CaptureTexture(DEVICE, CONTEXT, m_Tex2D.Get(), m_Image);
+
 	return S_OK;
 }
 
-int CTexture::SaveToFile(const wstring& _strFilePath, wstring _fileExtension)
+int CTexture::SaveToFile(const wstring& _strFileName)
 {
-	//if (L".dds" || L".DDS" == _fileExtension)
-	//{
+	wstring fullPath = CPathMgr::GetContentPath();
+	fullPath += _strFileName;
 
-	//}
+	wstring ext = _strFileName;
+	size_t pos = ext.rfind(L'.');
 
-	return S_OK;
+	if (pos == wstring::npos)
+	{
+		MessageBox(nullptr, L"저장하려는 텍스쳐 이름이 올바르지 않습니다." , L"Texture Save Failed..!", MB_OK);
+		return E_FAIL;
+	}
+
+	ext = ext.substr(pos); // 확장자만 (ex : .png)
+
+	HRESULT hr = E_FAIL;
+
+	if (ext == L".dds" || ext == L".DDS")
+	{
+		hr = SaveToDDSFile(m_Image.GetImages(), m_Image.GetImageCount(), m_Image.GetMetadata(), DDS_FLAGS_NONE, fullPath.c_str());
+	}
+	else // png, bmp, jpg, jpeg
+	{
+		GUID container = GUID_ContainerFormatPng; // 확장자가 올바르지 않다면 기본값인 png로 저장
+
+		if (ext == L".jpg" || ext == L".JPG" || ext == L".jpeg" || ext == L".JPEG")
+		{
+			container = GUID_ContainerFormatJpeg;
+		}
+		else if (ext == L".bmp" || ext == L".BMP")
+		{
+			container = GUID_ContainerFormatBmp;
+		}
+
+		hr = SaveToWICFile(*GetImage(), WIC_FLAGS_NONE, container, fullPath.c_str());
+	}
+
+	if (S_OK == hr)
+	{
+		MessageBox(nullptr, L"텍스쳐 저장 성공!", L"Texture Save Success!!!!!!", MB_OK);
+		return S_OK;
+	}
+	else
+	{
+		MessageBox(nullptr, L"텍스쳐 저장 실패........", L"Texture Save Failed!!!!!!", MB_OK);
+		return E_FAIL;
+	}
 }
 
 int CTexture::Load(const wstring& _strFilePath)

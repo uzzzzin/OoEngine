@@ -12,7 +12,8 @@
 #include <map>
 #include <algorithm>
 #include <variant>
-#include <shobjidl.h>    // IFileOpenDialog
+#include <shobjidl.h>   // IFileOpenDialog
+#include <wincodec.h>	// for Image Encoding 
 
 using std::vector;
 using std::list;
