@@ -10,7 +10,11 @@ AtlasMaker::AtlasMaker()
 	: EditorUI("AtlasMaker", "##AtlasMaker")
 	, XCount(1)
 	, YCount(1)
+<<<<<<< HEAD
 	, startOffset(180)
+=======
+	, startOffset(195)
+>>>>>>> develop
 	, nextItemWidth(140)
 	, WindowFullSizeX(0)
 {
@@ -45,6 +49,32 @@ void AtlasMaker::render_tick()
 	ImGui::SetNextItemWidth(WindowFullSizeX - startOffset);
 	ImGui::InputInt("##XCount", &XCount);
 
+<<<<<<< HEAD
+=======
+	ImGui::Text(u8"저장될 파일명 (ex : temp.png)");
+	ImGui::SameLine(startOffset);
+	ImGui::SetNextItemWidth(WindowFullSizeX - startOffset);
+
+	static char buf[255];
+	strncpy_s(buf, ToString(fileName).c_str(), sizeof(buf));
+	if (ImGui::InputText("##AtlasTexfileName", buf, sizeof(buf)))
+	{
+		string buff = buf;   // 입력이 변경되면 std::string에 반영
+
+		if (nullptr != CAssetMgr::GetInst()->FindAsset<CTexture>(L"texture\\" + ToWString(buff)))
+		{
+			fileName = L"";
+		}
+		else
+		{
+			fileName = ToWString(buff);
+		}
+	}
+
+	ImGui::SameLine();
+	ImGui::Text(u8"동일한 파일이 있다면, 저장 불가!");
+
+>>>>>>> develop
 	ImGui::Separator();
 
 	//! 파일탐색기 열어서 아틀라스에 넣을 파일의 경로 가져오기
@@ -99,17 +129,50 @@ void AtlasMaker::render_tick()
 		}
 
 		ImGui::SameLine(WindowFullSizeX + 5);
+<<<<<<< HEAD
 		if (ImGui::Button(u8"Atlas source 재선택", ImVec2(200, 24)))
 		{
 			m_vecTex.clear();
 			GetAtlasSourceFromFileDialog();
 		}
 
+=======
+		if (ImGui::Button(u8"Setting Reset", ImVec2(200, 24))) // 아틀라스 텍스쳐 세팅 변경
+		{
+			buf[0] = '\0';
+			fileName = L"";
+			m_vecTex.clear();
+			m_AtlasTex = nullptr;
+		}
+
+		ImGui::SameLine(WindowFullSizeX + 210);
+		if (ImGui::Button(u8"Atlas source 재선택", ImVec2(200, 24)))
+		{
+			buf[0] = '\0';
+			fileName = L"";
+			m_vecTex.clear();
+			m_AtlasTex = nullptr;
+			GetAtlasSourceFromFileDialog();
+		}
+
+		ImGui::SameLine(WindowFullSizeX + 415);
+		if (ImGui::Button(u8"Atlas Texture 저장", ImVec2(200, 24))) // 아틀라스 텍스쳐를 파일로 저장
+		{
+			if (nullptr != m_AtlasTex)
+			{
+				wstring name = L"texture\\";
+				name += fileName;
+				m_AtlasTex->SaveToFile(name); // 파일탐색기에서 추후에 파일명을 변경하던지..
+			}
+		}
+
+>>>>>>> develop
 		ImGui::Separator();
 
 		m_AtlasTopLeft = Vec2(ImGui::GetCursorScreenPos().x, ImGui::GetCursorScreenPos().y);
 		m_AtlasDownRight = m_AtlasTopLeft + Vec2(MaxSize.x * XCount, MaxSize.y * YCount); // TopLeft + (한 칸 * 칸 개수)
 
+<<<<<<< HEAD
 		// Grid 가로 줄 그리기
 		for (int i = 0; i <= YCount; ++i)
 		{
@@ -132,6 +195,35 @@ void AtlasMaker::render_tick()
 		//TODO 드래그해서 사진 바뀔 수 있도록
 
 		//TODO 저장 버튼 누르기 -> 텍스쳐로 저장
+=======
+		if(0 != m_vecTex.size())
+		{
+			// 엔진 전용 텍스쳐 애셋으로 만들기
+			wstring name = L"texture\\";
+			name += fileName;
+			m_AtlasTex = CAssetMgr::GetInst()->CreateAtlasTexture(name, m_vecTex, MaxSize,
+				MaxSize.x * XCount, MaxSize.y * YCount, DXGI_FORMAT_R8G8B8A8_UNORM, D3D11_BIND_SHADER_RESOURCE | D3D11_BIND_RENDER_TARGET);
+
+			// 이미지 띄우기
+			ImGui::Image(m_AtlasTex->GetSRV().Get(), ImVec2(m_AtlasTex->GetWidth(), m_AtlasTex->GetHeight()), ImVec2(0.0f, 0.0f), ImVec2(1.0f, 1.0f));
+
+			// Grid 가로 줄 그리기
+			for (int i = 0; i <= YCount; ++i)
+			{
+				ImVec2 start = ImVec2(m_AtlasTopLeft.x, m_AtlasTopLeft.y + i * MaxSize.y);
+				ImVec2 end = ImVec2(m_AtlasDownRight.x, m_AtlasTopLeft.y + i * MaxSize.y);
+				ImGui::GetWindowDrawList()->AddLine(start, end, IM_COL32(255, 50, 50, 150), 2.5f);
+			}
+
+			// Grid 세로 줄 그리기
+			for (int i = 0; i <= XCount; ++i)
+			{
+				ImVec2 start = ImVec2(m_AtlasTopLeft.x + i * MaxSize.x, m_AtlasTopLeft.y);
+				ImVec2 end = ImVec2(m_AtlasTopLeft.x + i * MaxSize.x, m_AtlasDownRight.y);
+				ImGui::GetWindowDrawList()->AddLine(start, end, IM_COL32(255, 50, 50, 150), 2.5f);
+			}
+		}
+>>>>>>> develop
 	}
 }
 

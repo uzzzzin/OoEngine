@@ -17,11 +17,14 @@ public:
     UINT GetWidth() { return m_Desc.Width; }
     UINT GetHeight() { return m_Desc.Height; }
 
+    const Image* GetImage() const { return m_Image.GetImage(0, 0, 0); }
     ComPtr<ID3D11Texture2D> GetTex2D() { return m_Tex2D; }
     ComPtr<ID3D11RenderTargetView>    GetRTV() { return m_RTV; }
     ComPtr<ID3D11DepthStencilView>    GetDSV() { return m_DSV; }
     ComPtr<ID3D11ShaderResourceView>  GetSRV() { return m_SRV; }
     ComPtr<ID3D11UnorderedAccessView> GetUAV() { return m_UAV; }
+
+    tPixel* GetPixels(); // CPU에서 텍스쳐의 픽셀 데이터를 가져오는 함수
 
     // _BindFlag(D3D11_BIND_FLAG)
     int Create(UINT _Width, UINT _Height
@@ -29,9 +32,18 @@ public:
 
     int Create(ComPtr<ID3D11Texture2D> _Texture2D);
 
+    // vecTex안에 아틀라스를 만들 텍스쳐를 담아야 함.
+    // unitSize는 한 칸의 사이즈
+    // Width, Height는 아틀라스 텍스쳐의 크기
+    int CreateAtlas(vector<Ptr<CTexture>> _vecTex, Vec2 _unitSize, UINT _Width, UINT _Height, 
+                    DXGI_FORMAT _Format, UINT _BindFlag, D3D11_USAGE _Usage = D3D11_USAGE_DEFAULT);
+
 private:
     virtual int Load(const wstring& _strFilePath) override;
     virtual int Save(const wstring& _strFilePath) { return E_FAIL; }
+
+public:
+    int SaveToFile(const wstring& _strFileName);  // 컨텐츠 경로 기준의 파일 이름 (texture\\dddd.png)
 
 public:
     void UpdateData(int _RegisterNum);

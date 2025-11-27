@@ -33,3 +33,5 @@
 
 #define TO_RAD(x) DirectX::XMConvertToRadians(x)
 #define TO_DEG(x) DirectX::XMConvertToDegrees(x)
+
+using tPixel = uint32_t; // tPixel¿∫ uint32_t ≈∏¿‘

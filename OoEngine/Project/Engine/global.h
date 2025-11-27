@@ -12,7 +12,12 @@
 #include <map>
 #include <algorithm>
 #include <variant>
+<<<<<<< HEAD
 #include <shobjidl.h>    // IFileOpenDialog
+=======
+#include <shobjidl.h>   // IFileOpenDialog
+#include <wincodec.h>	// for Image Encoding 
+>>>>>>> develop
 
 using std::vector;
 using std::list;
