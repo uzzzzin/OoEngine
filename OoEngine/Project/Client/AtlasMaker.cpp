@@ -177,19 +177,14 @@ void AtlasMaker::render_tick()
 			ImGui::GetWindowDrawList()->AddLine(start, end, IM_COL32(255, 50, 50, 150), 2.5f);
 		}
 
-		//TODO 텍스쳐들을 이어붙이기
-
-
-		//TODO 드래그해서 사진 바뀔 수 있도록
-
-		//TODO 저장 버튼 누르기 -> 텍스쳐로 저장
+		// 아틀라스 텍스쳐 애셋 만들기
 		if(0 != m_vecTex.size())
 		{
 			// 엔진 전용 텍스쳐 애셋으로 만들기
 			wstring name = L"texture\\";
 			name += fileName;
 			m_AtlasTex = CAssetMgr::GetInst()->CreateAtlasTexture(name, m_vecTex, MaxSize,
-				MaxSize.x * XCount, MaxSize.y * YCount, DXGI_FORMAT_R8G8B8A8_UNORM, D3D11_BIND_SHADER_RESOURCE | D3D11_BIND_RENDER_TARGET);
+				MaxSize.x * XCount, MaxSize.y * YCount, DXGI_FORMAT_B8G8R8A8_UNORM, D3D11_BIND_SHADER_RESOURCE | D3D11_BIND_RENDER_TARGET);
 
 			// 이미지 띄우기
 			ImGui::Image(m_AtlasTex->GetSRV().Get(), ImVec2(m_AtlasTex->GetWidth(), m_AtlasTex->GetHeight()), ImVec2(0.0f, 0.0f), ImVec2(1.0f, 1.0f));

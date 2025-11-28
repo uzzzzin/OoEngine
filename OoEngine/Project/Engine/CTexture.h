@@ -19,6 +19,7 @@ public:
 
     const Image* GetImage() const { return m_Image.GetImage(0, 0, 0); }
     ComPtr<ID3D11Texture2D> GetTex2D() { return m_Tex2D; }
+    D3D11_TEXTURE2D_DESC GetDesc() { return m_Desc; }
     ComPtr<ID3D11RenderTargetView>    GetRTV() { return m_RTV; }
     ComPtr<ID3D11DepthStencilView>    GetDSV() { return m_DSV; }
     ComPtr<ID3D11ShaderResourceView>  GetSRV() { return m_SRV; }
