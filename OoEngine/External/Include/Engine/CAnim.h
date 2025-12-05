@@ -54,5 +54,7 @@ public:
     CAnim();
     CAnim(const CAnim& _Other);
     ~CAnim();
+
+    friend class CAnimator2D;
 };
 

@@ -6,7 +6,7 @@
 
 Animator2DUI::Animator2DUI()
 	: ComponentUI("Animator2D", "##Animator2DUI", COMPONENT_TYPE::ANIMATOR2D)
-	, startOffset(100)
+	, startOffset(140)
 	, windowFullSizeX(0)
 {
 }
@@ -29,30 +29,19 @@ void Animator2DUI::render_tick()
 	assert(pAnimator);
 
 	// 현재 Animation 정보
-	ImGui::SeparatorText(u8"현재 Play Anim");
+	ImGui::SeparatorText(u8"현재 Play Anim"); // --------------------------------------------
 	CAnim* pCurAnim = pAnimator->GetCurAnim();
-	wstring pCurAnimKey = pAnimator->FindAnimKey(pCurAnim);
 	
-	ImGui::Text(u8"Key");
-	ImGui::SameLine(startOffset);
-	ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
-	ImGui::InputText("##Animator2DUICurAnimKey", (char*)ToString(pCurAnimKey).c_str(), ToString(pCurAnimKey).capacity(), ImGuiInputTextFlags_ReadOnly);
-
-	ImGui::Text(u8"Anim Frame Count");
-	ImGui::SameLine(startOffset);
-	ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
-	int curAnimFrameCount = pCurAnim->GetVecFrm().size();
-	ImGui::InputInt("##Animator2DUICurAnimFrameCount", &curAnimFrameCount, 0, 0, ImGuiInputTextFlags_ReadOnly);
-
+	CurAnimUI(); // <-- 현재 애님 정보 UI는 여기에 있어요!!
 	ImGui::Text(u8"Anim Repeat");
 	ImGui::SameLine(startOffset);
 	ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
 	bool AnimRepeat = pAnimator->GetAnimRepeat();
 	ImGui::Checkbox("##Animator2DUIAnimRepeat", &AnimRepeat); // ReadOnly
 
-	ImGui::SeparatorText(u8"보유 Anim List");
+	ImGui::SeparatorText(u8"보유 Anim List"); // --------------------------------------------
 
-	ImGui::SetNextItemWidth(windowFullSizeX-30);
+	ImGui::SetNextItemWidth(windowFullSizeX - 30);
 	if (ImGui::BeginListBox("##Animator2DAnimList"))
 	{
 		// Anim List 채우기
@@ -80,4 +69,46 @@ void Animator2DUI::render_tick()
 		ImGui::EndListBox();
 	}
 
+}
+
+void Animator2DUI::CurAnimUI()
+{
+	CAnimator2D* pAnimator = GetTarget()->Animator2D();
+	assert(pAnimator);
+
+	CAnim* pCurAnim = pAnimator->GetCurAnim();
+
+	if(nullptr != pCurAnim)
+	{
+		ImGui::Text(u8"Key");
+		ImGui::SameLine(startOffset);
+		ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
+		wstring pCurAnimKey = pAnimator->FindAnimKey(pAnimator->GetCurAnim());
+		ImGui::InputText("##Animator2DUICurAnimKey", (char*)ToString(pCurAnimKey).c_str(), ToString(pCurAnimKey).capacity(), ImGuiInputTextFlags_ReadOnly);
+
+		ImGui::Text(u8"Anim Frame Count");
+		ImGui::SameLine(startOffset);
+		ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
+		int curAnimFrameCount = pAnimator->GetCurAnim()->GetVecFrm().size();
+		ImGui::InputInt("##Animator2DUICurAnimFrameCount", &curAnimFrameCount, 0, 0, ImGuiInputTextFlags_ReadOnly);
+	}
+	else
+	{
+		// UI Disabled, Dummy값 집어넣기
+		ImGui::BeginDisabled(true);
+		{
+			ImGui::Text(u8"Key");
+			ImGui::SameLine(startOffset);
+			ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
+			string dummyKey;
+			ImGui::InputText("##Animator2DUIDummyKey", (char*)dummyKey.c_str(), dummyKey.capacity(), ImGuiInputTextFlags_ReadOnly);
+
+			ImGui::Text(u8"Anim Frame Count");
+			ImGui::SameLine(startOffset);
+			ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
+			int dummyCount = 0;
+			ImGui::InputInt("##Animator2DUIDummyFrameCount", &dummyCount, 0, 0, ImGuiInputTextFlags_ReadOnly);
+		}
+		ImGui::EndDisabled();
+	}
 }

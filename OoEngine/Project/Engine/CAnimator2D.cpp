@@ -85,7 +85,17 @@ void CAnimator2D::Create(const wstring& _strKey, Ptr<CTexture> _AtlasTex, Vec2 _
 
 void CAnimator2D::Delete(const wstring& _strKey)
 {
+	CAnim* pDeleteAnim = FindAnim(_strKey);
+
+	// 삭제하려는 Anim이 현재 플레이중인 Anim이라면
+	if (m_CurAnim == pDeleteAnim)
+	{
+		m_CurAnim->m_bFinish = true;
+		m_CurAnim = nullptr;
+	}
+
 	m_mapAnim.erase(_strKey);
+	delete pDeleteAnim;
 }
 
 CAnim* CAnimator2D::FindAnim(const wstring& _strKey)
