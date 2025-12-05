@@ -7,6 +7,8 @@ private:
     int startOffset;
     int windowFullSizeX; // Full UI X 길이
 
+    wstring clickedAnimListKey; // Anim List에서 클릭한 Anim Key
+
 public:
     void render_tick() override;
 public:

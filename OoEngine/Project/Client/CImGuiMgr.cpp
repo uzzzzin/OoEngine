@@ -251,7 +251,7 @@ void CImGuiMgr::CreateEditorUI()
     m_MapEditorUI.insert(make_pair(pUI->GetTitle(), pUI));
 
     pUI = new AtlasMaker;
-    pUI->SetActive(true);
+    pUI->SetActive(false);
     m_MapEditorUI.insert(make_pair(pUI->GetTitle(), pUI));
 }
 

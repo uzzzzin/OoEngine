@@ -26,6 +26,9 @@ private:
     float               m_AccTime; // 애니메이션 Play 누적 시간
 
 public:
+    const vector<tAnimFrm>& GetVecFrm() { return m_vecFrm; }
+
+public:
     bool IsFinish() { return m_bFinish; }
     void Reset() // 애니메이션이 Finish 되고 다시 시작할 때 Default 값 세팅.
     {

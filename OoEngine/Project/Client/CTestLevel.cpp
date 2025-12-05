@@ -37,19 +37,19 @@ void CTestLevel::CreateTestLevel()
 	////! TileMapEditor Test!!!! 烙矫
 	//// Test TileMap GO 积己
 	CGameObject* pTileMapObj = new CGameObject;
-	pTileMapObj->SetName(L"TileMap");
+	//pTileMapObj->SetName(L"TileMap");
 
-	pTileMapObj->AddComponent(new CTransform);
-	pTileMapObj->AddComponent(new CTileMap);
+	//pTileMapObj->AddComponent(new CTransform);
+	//pTileMapObj->AddComponent(new CTileMap);
 
-	pTileMapObj->Transform()->SetRelativePos(Vec3(0.f, 0.f, 500.f));
-	pTileMapObj->TileMap()->SetAtlasTex(CAssetMgr::GetInst()->Load<CTexture>(L"texture\\tile.bmp", L"texture\\tile.bmp"));
-	pTileMapObj->TileMap()->SetAtlasTileSize(Vec2(64.f, 64.f));
-	pTileMapObj->TileMap()->SetTileSize(Vec2(64.f, 64.f));
-	pTileMapObj->TileMap()->SetGridCount(3, 3);
-	pLevel->AddObject(pTileMapObj, 2);
+	//pTileMapObj->Transform()->SetRelativePos(Vec3(0.f, 0.f, 500.f));
+	//pTileMapObj->TileMap()->SetAtlasTex(CAssetMgr::GetInst()->Load<CTexture>(L"texture\\tile.bmp", L"texture\\tile.bmp"));
+	//pTileMapObj->TileMap()->SetAtlasTileSize(Vec2(64.f, 64.f));
+	//pTileMapObj->TileMap()->SetTileSize(Vec2(64.f, 64.f));
+	//pTileMapObj->TileMap()->SetGridCount(3, 3);
+	//pLevel->AddObject(pTileMapObj, 2);
 
-	// Main Camera Object 积己
+	//// Main Camera Object 积己
 	CGameObject* pCamObj = new CGameObject;
 	pCamObj->SetName(L"MainCamera");
 	pCamObj->AddComponent(new CTransform);
@@ -68,8 +68,8 @@ void CTestLevel::CreateTestLevel()
 	//CreatePrefab();
 
 	//! Level SaveLoad Test
-	GamePlayStatic::ChangeLevel(pLevel, LEVEL_STATE::STOP);
-	return;
+	//GamePlayStatic::ChangeLevel(pLevel, LEVEL_STATE::STOP);
+	//return;
 
 	// Collision 汲沥
 	//CCollisionMgr::GetInst()->LayerCollisionActiveToggle(L"Player", L"Monster");

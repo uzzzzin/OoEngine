@@ -83,6 +83,11 @@ void CAnimator2D::Create(const wstring& _strKey, Ptr<CTexture> _AtlasTex, Vec2 _
 	m_mapAnim.insert(make_pair(_strKey, pAnim));
 }
 
+void CAnimator2D::Delete(const wstring& _strKey)
+{
+	m_mapAnim.erase(_strKey);
+}
+
 CAnim* CAnimator2D::FindAnim(const wstring& _strKey)
 {
 	map<wstring, CAnim*>::iterator iter = m_mapAnim.find(_strKey);
@@ -91,6 +96,19 @@ CAnim* CAnimator2D::FindAnim(const wstring& _strKey)
 		return nullptr;
 
 	return iter->second;
+}
+
+const wstring& CAnimator2D::FindAnimKey(CAnim* _anim)
+{
+	for (const auto& [pKey, pAnim] : m_mapAnim)
+	{
+		if (_anim == pAnim)
+		{
+			return pKey; // 찾으면 해당 키 반환
+		}
+	}
+
+	return wstring();
 }
 
 void CAnimator2D::SaveToFile(FILE* _File)

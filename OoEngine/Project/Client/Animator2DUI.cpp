@@ -1,6 +1,9 @@
 #include "pch.h"
 #include "Animator2DUI.h"
 
+#include <Engine/CAnimator2D.h>
+#include <Engine/CAnim.h>
+
 Animator2DUI::Animator2DUI()
 	: ComponentUI("Animator2D", "##Animator2DUI", COMPONENT_TYPE::ANIMATOR2D)
 	, startOffset(100)
@@ -15,5 +18,66 @@ Animator2DUI::~Animator2DUI()
 void Animator2DUI::render_tick()
 {
 	windowFullSizeX = ImGui::GetWindowSize().x - 4; // (4는 오프셋)
-	//TODO Animator2D UI 채워넣으세요
+	
+	//TODO 0. 현재 GO가 실행하고 있는 애니메이션
+	// 애니메이션 키, 프레임 개수?, 총 Duration?, 반복 여부
+	//TODO 1. GO가 들고 있는 Anim 리스트
+	//TODO 2. Anim 삭제 -> 리스트 요소 우클릭하면 삭제?
+	//TODO 3. Anim 추가 -> AnimMaker 띄우기
+
+	CAnimator2D* pAnimator = GetTarget()->Animator2D();
+	assert(pAnimator);
+
+	// 현재 Animation 정보
+	ImGui::SeparatorText(u8"현재 Play Anim");
+	CAnim* pCurAnim = pAnimator->GetCurAnim();
+	wstring pCurAnimKey = pAnimator->FindAnimKey(pCurAnim);
+	
+	ImGui::Text(u8"Key");
+	ImGui::SameLine(startOffset);
+	ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
+	ImGui::InputText("##Animator2DUICurAnimKey", (char*)ToString(pCurAnimKey).c_str(), ToString(pCurAnimKey).capacity(), ImGuiInputTextFlags_ReadOnly);
+
+	ImGui::Text(u8"Anim Frame Count");
+	ImGui::SameLine(startOffset);
+	ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
+	int curAnimFrameCount = pCurAnim->GetVecFrm().size();
+	ImGui::InputInt("##Animator2DUICurAnimFrameCount", &curAnimFrameCount, 0, 0, ImGuiInputTextFlags_ReadOnly);
+
+	ImGui::Text(u8"Anim Repeat");
+	ImGui::SameLine(startOffset);
+	ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
+	bool AnimRepeat = pAnimator->GetAnimRepeat();
+	ImGui::Checkbox("##Animator2DUIAnimRepeat", &AnimRepeat); // ReadOnly
+
+	ImGui::SeparatorText(u8"보유 Anim List");
+
+	ImGui::SetNextItemWidth(windowFullSizeX-30);
+	if (ImGui::BeginListBox("##Animator2DAnimList"))
+	{
+		// Anim List 채우기
+		for (const auto& pair : pAnimator->GetMapAnim())
+		{
+			if (ImGui::Selectable(ToString(pair.first).c_str(), false))
+			{
+				// 클릭하면 팝업 열기
+				ImGui::OpenPopup("AnimClickedPopup");
+				clickedAnimListKey = pair.first;
+			}
+		}
+
+		// 팝업
+		if (ImGui::BeginPopup("AnimClickedPopup"))
+		{
+			if (ImGui::MenuItem(u8"Anim 삭제"))
+			{
+				pAnimator->Delete(clickedAnimListKey);
+			}
+
+			ImGui::EndPopup();
+		}
+
+		ImGui::EndListBox();
+	}
+
 }

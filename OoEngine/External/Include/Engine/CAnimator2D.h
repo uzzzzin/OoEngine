@@ -13,14 +13,22 @@ private:
     bool                    m_bRepeat;
 
 public:
-    static void Clear();
+    CAnim* GetCurAnim() { return m_CurAnim; }
+    bool GetAnimRepeat() { return m_bRepeat; }
+    const map<wstring, CAnim*>& GetMapAnim() { return m_mapAnim; }
 
+public:
+    CAnim* FindAnim(const wstring& _strAnimName);
+    const wstring& FindAnimKey(CAnim* _anim); // 애님을 통해 key를 알기 위함
+    
     void Play(const wstring& _strAnimName, bool _repeat = true);
+
+    static void Clear();
 
     // _LeftTop, _SliceSize, _Offset : 픽셀 단위
     void Create(const wstring& _strKey, Ptr<CTexture> _AtlasTex, Vec2 _vSliceSize, Vec2 _LeftTop, Vec2 _OffsetSize, int _FrmCount, float _FPS);
 
-    CAnim* FindAnim(const wstring& _strAnimName);
+    void Delete(const wstring& _strKey); // Anim 삭제하기
 
 public:
     virtual void finaltick() override;
