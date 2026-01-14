@@ -14,14 +14,14 @@ private:
 
     // 현재 편집중인 Anim의 Animator2D Component
     // Animator2D Component UI에서 해당 Target 세팅
-    CAnimator2D* m_Target;
+    CAnim* m_Target;
 
 public:
     void SetOwnerEditor(Anim2DEditor* _Owner) { m_OwnerEditor = _Owner; }
-    void SetTarget(CAnimator2D* _Target) { m_Target = _Target; }
+    void SetTarget(CAnim* _Target) { m_Target = _Target; }
 
     Anim2DEditor* GetOwnerEditor() { return m_OwnerEditor; }
-    CAnimator2D* GetTarget() { return m_Target; }
+    CAnim* GetTarget() { return m_Target; }
 
 public:
     virtual void render_tick() = 0;

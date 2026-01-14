@@ -54,11 +54,11 @@ void Anim2DEditor::render_tick()
 		ImGui::EndMenuBar();
 	}
 
-	if (nullptr == m_Target)
-		return;
+	/*if (nullptr == m_Target)
+		return;*/
 
 	//! Test용 타겟 이름 확인
-	ImGui::Text(ToString(m_Target->GetOwner()->GetName()).c_str());
+	//ImGui::Text(ToString(m_Target->GetOwner()->GetName()).c_str());
 }
 
 void Anim2DEditor::Activate()
@@ -86,7 +86,7 @@ void Anim2DEditor::DeActivate()
 	SetTarget(nullptr);
 }
 
-void Anim2DEditor::SetTarget(CAnimator2D* _Target)
+void Anim2DEditor::SetTarget(CAnim* _Target)
 {
 	m_Target = _Target;
 	

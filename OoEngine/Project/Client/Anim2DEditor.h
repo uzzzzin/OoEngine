@@ -1,6 +1,6 @@
 #pragma once
 #include "EditorUI.h"
-#include <Engine/CAnimator2D.h>
+#include <Engine/CAnim.h>
 
 enum ANIM2D_EDITOR_PANEL
 {
@@ -15,11 +15,11 @@ private:
     class Anim2DEditorPanel* m_Panel[3]; // ENUM : ANIM2D_EDITOR_PANEL
     bool  m_PrevActive[3]; // Anim2D Editor 창을 끄기 전에, 켜져 있던 창인지 아닌지에 대한 bool값
 
-    CAnimator2D* m_Target;
+    CAnim* m_Target;
 
 public:
-    void SetTarget(CAnimator2D* _Target);
-    CAnimator2D* GetTarget() { return m_Target; }
+    void SetTarget(CAnim* _Target);
+    CAnim* GetTarget() { return m_Target; }
 
     Anim2DEditorPanel* GetPanel(ANIM2D_EDITOR_PANEL _panel) { return m_Panel[_panel]; }
 

@@ -46,8 +46,8 @@ void Animator2DUI::render_tick()
 	{
 		//TODO 어떻게 Anim Editor를 열 것인지..
 		Anim2DEditor* pAnim2DEditor = CImGuiMgr::GetInst()->FindEditorUI<Anim2DEditor>("Anim2DEditor");
-		pAnim2DEditor->SetTarget(pAnimator);
 		pAnim2DEditor->SetActive(true);
+		//pAnim2DEditor->SetTarget(new CAnim);
 	}
 
 	ImGui::Separator(); // --------------------------------------------------------------------
