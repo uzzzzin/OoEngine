@@ -7,6 +7,7 @@
 TileMapEditorPanel::TileMapEditorPanel(const string& _Name, const string& _ID)
 	: EditorUI(_Name, _ID)
 	, m_Owner(nullptr)
+	, m_Target(nullptr)
 {
 }
 

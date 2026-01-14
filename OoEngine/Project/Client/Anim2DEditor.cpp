@@ -54,11 +54,11 @@ void Anim2DEditor::render_tick()
 		ImGui::EndMenuBar();
 	}
 
-	//if (nullptr == m_Target || nullptr == m_Target->GetComponent(COMPONENT_TYPE::TILEMAP))
-	//	return;
+	if (nullptr == m_Target)
+		return;
 
 	//! Test용 타겟 이름 확인
-	//ImGui::Text(ToString(m_Target->GetName()).c_str());
+	ImGui::Text(ToString(m_Target->GetOwner()->GetName()).c_str());
 }
 
 void Anim2DEditor::Activate()
@@ -80,5 +80,18 @@ void Anim2DEditor::DeActivate()
 		m_PrevActive[i] = m_Panel[i]->IsActive();
 		// Editor 창이 꺼졌으니, 자식 창들도 모두 비활성화
 		m_Panel[i]->SetActive(false);
+	}
+
+	// 에디터가 꺼질 때, 에디터와 에디터 패널들의 타겟도 비워둠.
+	SetTarget(nullptr);
+}
+
+void Anim2DEditor::SetTarget(CAnimator2D* _Target)
+{
+	m_Target = _Target;
+	
+	for (int i = 0; i < 3; ++i)
+	{
+		m_Panel[i]->SetTarget(_Target);
 	}
 }

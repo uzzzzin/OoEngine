@@ -18,7 +18,7 @@ private:
     CAnimator2D* m_Target;
 
 public:
-    void SetTarget(CAnimator2D* _Target) { m_Target = _Target; }
+    void SetTarget(CAnimator2D* _Target);
     CAnimator2D* GetTarget() { return m_Target; }
 
     Anim2DEditorPanel* GetPanel(ANIM2D_EDITOR_PANEL _panel) { return m_Panel[_panel]; }

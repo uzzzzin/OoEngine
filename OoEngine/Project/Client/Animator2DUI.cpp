@@ -44,9 +44,9 @@ void Animator2DUI::render_tick()
 
 	if (ImGui::Button(u8"새 Anim 추가 ( Open AnimEditor )", ImVec2(windowFullSizeX -30, 30)))
 	{
-		int a = 0;
 		//TODO 어떻게 Anim Editor를 열 것인지..
 		Anim2DEditor* pAnim2DEditor = CImGuiMgr::GetInst()->FindEditorUI<Anim2DEditor>("Anim2DEditor");
+		pAnim2DEditor->SetTarget(pAnimator);
 		pAnim2DEditor->SetActive(true);
 	}
 
