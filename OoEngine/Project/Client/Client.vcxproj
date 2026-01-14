@@ -152,8 +152,13 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Anim2DEditor.h" />
+    <ClInclude Include="Anim2DEditorPanel.h" />
+    <ClInclude Include="Anim2DPreview.h" />
+    <ClInclude Include="Anim2DTimeline.h" />
     <ClInclude Include="Animator2DUI.h" />
     <ClInclude Include="AssetUI.h" />
+    <ClInclude Include="Anim2DAtlasBrowser.h" />
     <ClInclude Include="AtlasMaker.h" />
     <ClInclude Include="AtlasView.h" />
     <ClInclude Include="CameraUI.h" />
@@ -210,8 +215,13 @@
     <ClInclude Include="TreeUI.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Anim2DEditor.cpp" />
+    <ClCompile Include="Anim2DEditorPanel.cpp" />
+    <ClCompile Include="Anim2DPreview.cpp" />
+    <ClCompile Include="Anim2DTimeline.cpp" />
     <ClCompile Include="Animator2DUI.cpp" />
     <ClCompile Include="AssetUI.cpp" />
+    <ClCompile Include="Anim2DAtlasBrowser.cpp" />
     <ClCompile Include="AtlasMaker.cpp" />
     <ClCompile Include="AtlasView.cpp" />
     <ClCompile Include="CameraUI.cpp" />

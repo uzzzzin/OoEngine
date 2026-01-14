@@ -3,6 +3,7 @@
 
 #include <Engine/CAnimator2D.h>
 #include <Engine/CAnim.h>
+#include <Anim2DEditor.h>
 
 Animator2DUI::Animator2DUI()
 	: ComponentUI("Animator2D", "##Animator2DUI", COMPONENT_TYPE::ANIMATOR2D)
@@ -41,6 +42,15 @@ void Animator2DUI::render_tick()
 
 	ImGui::SeparatorText(u8"보유 Anim List"); // --------------------------------------------
 
+	if (ImGui::Button(u8"새 Anim 추가 ( Open AnimEditor )", ImVec2(windowFullSizeX -30, 30)))
+	{
+		int a = 0;
+		//TODO 어떻게 Anim Editor를 열 것인지..
+		Anim2DEditor* pAnim2DEditor = CImGuiMgr::GetInst()->FindEditorUI<Anim2DEditor>("Anim2DEditor");
+		pAnim2DEditor->SetActive(true);
+	}
+
+	ImGui::Separator(); // --------------------------------------------------------------------
 	ImGui::SetNextItemWidth(windowFullSizeX - 30);
 	if (ImGui::BeginListBox("##Animator2DAnimList"))
 	{

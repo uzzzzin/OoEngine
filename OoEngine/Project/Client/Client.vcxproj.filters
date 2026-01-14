@@ -155,6 +155,21 @@
     <Filter Include="02. UI %28Editor%29\08. EditorTools\03. Atlas Maker">
       <UniqueIdentifier>{0b636c1d-3218-40e7-a961-974e621481b0}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02. UI %28Editor%29\08. EditorTools\04. Anim2D Editor">
+      <UniqueIdentifier>{f32a0036-1010-4b5d-a535-72e485c7889d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. UI %28Editor%29\08. EditorTools\04. Anim2D Editor\00. Anim2DEditorPanel">
+      <UniqueIdentifier>{4f9e41ed-e68a-4129-aa3d-719f9b1ad15c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. UI %28Editor%29\08. EditorTools\04. Anim2D Editor\01. Atlas Browser">
+      <UniqueIdentifier>{f31d1d53-4dae-45c6-adf2-587ccbb5660e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. UI %28Editor%29\08. EditorTools\04. Anim2D Editor\02. Anim2D Timeline">
+      <UniqueIdentifier>{195c796b-30d2-42b5-9767-eab34b967257}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="02. UI %28Editor%29\08. EditorTools\04. Anim2D Editor\03. Anim2D Preview">
+      <UniqueIdentifier>{f27ac219-001f-4af3-b6bf-68c962272d8e}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Resource.h">
@@ -325,6 +340,21 @@
     <ClInclude Include="AtlasMaker.h">
       <Filter>02. UI %28Editor%29\08. EditorTools\03. Atlas Maker</Filter>
     </ClInclude>
+    <ClInclude Include="Anim2DEditor.h">
+      <Filter>02. UI %28Editor%29\08. EditorTools\04. Anim2D Editor</Filter>
+    </ClInclude>
+    <ClInclude Include="Anim2DEditorPanel.h">
+      <Filter>02. UI %28Editor%29\08. EditorTools\04. Anim2D Editor\00. Anim2DEditorPanel</Filter>
+    </ClInclude>
+    <ClInclude Include="Anim2DAtlasBrowser.h">
+      <Filter>02. UI %28Editor%29\08. EditorTools\04. Anim2D Editor\01. Atlas Browser</Filter>
+    </ClInclude>
+    <ClInclude Include="Anim2DTimeline.h">
+      <Filter>02. UI %28Editor%29\08. EditorTools\04. Anim2D Editor\02. Anim2D Timeline</Filter>
+    </ClInclude>
+    <ClInclude Include="Anim2DPreview.h">
+      <Filter>02. UI %28Editor%29\08. EditorTools\04. Anim2D Editor\03. Anim2D Preview</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">
@@ -493,6 +523,21 @@
     </ClCompile>
     <ClCompile Include="AtlasMaker.cpp">
       <Filter>02. UI %28Editor%29\08. EditorTools\03. Atlas Maker</Filter>
+    </ClCompile>
+    <ClCompile Include="Anim2DEditor.cpp">
+      <Filter>02. UI %28Editor%29\08. EditorTools\04. Anim2D Editor</Filter>
+    </ClCompile>
+    <ClCompile Include="Anim2DEditorPanel.cpp">
+      <Filter>02. UI %28Editor%29\08. EditorTools\04. Anim2D Editor\00. Anim2DEditorPanel</Filter>
+    </ClCompile>
+    <ClCompile Include="Anim2DAtlasBrowser.cpp">
+      <Filter>02. UI %28Editor%29\08. EditorTools\04. Anim2D Editor\01. Atlas Browser</Filter>
+    </ClCompile>
+    <ClCompile Include="Anim2DTimeline.cpp">
+      <Filter>02. UI %28Editor%29\08. EditorTools\04. Anim2D Editor\02. Anim2D Timeline</Filter>
+    </ClCompile>
+    <ClCompile Include="Anim2DPreview.cpp">
+      <Filter>02. UI %28Editor%29\08. EditorTools\04. Anim2D Editor\03. Anim2D Preview</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

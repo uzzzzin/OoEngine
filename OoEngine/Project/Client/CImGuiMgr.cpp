@@ -24,6 +24,11 @@
 
 #include "AtlasMaker.h"
 
+#include "Anim2DEditor.h"
+#include "Anim2DAtlasBrowser.h"
+#include "Anim2DTimeline.h"
+#include "Anim2DPreview.h"
+
 CImGuiMgr::CImGuiMgr()
     : m_hMainWnd(nullptr)
     , m_bDemo(false)
@@ -232,6 +237,7 @@ void CImGuiMgr::CreateEditorUI()
     pUI->SetActive(false);
     m_MapEditorUI.insert(make_pair(pUI->GetTitle(), pUI));
 
+    // TileMap Editor ======================================================
     pUI = new TileView;
     pUI->SetActive(false);
     m_MapEditorUI.insert(make_pair(pUI->GetTitle(), pUI));
@@ -249,9 +255,29 @@ void CImGuiMgr::CreateEditorUI()
     pUI->SetMenu(true);
     //pUI->SetMove(false);
     m_MapEditorUI.insert(make_pair(pUI->GetTitle(), pUI));
-
+    
+    // Atlas Maker ======================================================
     pUI = new AtlasMaker;
     pUI->SetActive(false);
+    m_MapEditorUI.insert(make_pair(pUI->GetTitle(), pUI));
+
+    // Anim2D Editor ======================================================
+    pUI = new Anim2DAtlasBrowser;
+    pUI->SetActive(false);
+    m_MapEditorUI.insert(make_pair(pUI->GetTitle(), pUI));
+
+    pUI = new Anim2DTimeline;
+    pUI->SetActive(false);
+    m_MapEditorUI.insert(make_pair(pUI->GetTitle(), pUI));
+
+    pUI = new Anim2DPreview;
+    pUI->SetActive(false);
+    m_MapEditorUI.insert(make_pair(pUI->GetTitle(), pUI));
+
+    pUI = new Anim2DEditor;
+    pUI->SetActive(false);
+    pUI->SetMenu(true);
+    //pUI->SetMove(false);
     m_MapEditorUI.insert(make_pair(pUI->GetTitle(), pUI));
 }
 
