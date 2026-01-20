@@ -27,6 +27,11 @@ private:
 
 public:
     const vector<int>& GetVecClickedCellIdx() { return m_vecClickedCellIdx; }
+    const Ptr<CTexture>& GetSelectedAtlasTex() { return m_SelectedAtlasTex; }
+
+    int GetGridX() { return GridX; }
+    int GetGridY() { return GridY; }
+
 public:
     void GetAtlasTexFromFileDialog(); // 파일탐색기 열어서 텍스쳐 단일 선택
 

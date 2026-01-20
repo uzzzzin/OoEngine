@@ -83,6 +83,18 @@ void CAnimator2D::Create(const wstring& _strKey, Ptr<CTexture> _AtlasTex, Vec2 _
 	m_mapAnim.insert(make_pair(_strKey, pAnim));
 }
 
+void CAnimator2D::Create(const wstring& _strKey, Ptr<CTexture> _AtlasTex, const vector<tAnimFrm>& _vecFrm)
+{
+	CAnim* pAnim = FindAnim(_strKey);
+	assert(!pAnim);
+
+	pAnim = new CAnim;
+	pAnim->SetName(_strKey);
+	pAnim->Create(this, _AtlasTex, _vecFrm);
+	m_mapAnim.insert(make_pair(_strKey, pAnim));
+}
+
+
 void CAnimator2D::Delete(const wstring& _strKey)
 {
 	CAnim* pDeleteAnim = FindAnim(_strKey);

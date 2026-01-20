@@ -49,6 +49,8 @@ public:
     void Create(CAnimator2D* _Animator, Ptr<CTexture> _Atlas,
         Vec2 _vSliceSize, Vec2 _vLeftTop, Vec2 _vOffset, int _FrmCount, float _FPS);
 
+   void Create(CAnimator2D* _Animator, Ptr<CTexture> _Atlas, const vector<tAnimFrm>& _vecFrm);
+
 public:
     CLONE(CAnim)
     CAnim();

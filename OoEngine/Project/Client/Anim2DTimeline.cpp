@@ -59,17 +59,18 @@ void Anim2DTimeline::render_tick()
 
 		ImGui::TableNextRow(); // 다시 첫번째 프레임으로
 
-		//! 2-2. 프레임 영역 채우기 (해당 프레임 텍스쳐)
+		//! 2-2. 프레임 영역 채우기 (해당 프레임 텍스쳐)		
+		Ptr<CTexture> pAtlasTex = m_AtlasBrowser->GetSelectedAtlasTex();
+
 		for (int i = 0; i < frameCount; ++i) 
 		{
 			ImGui::TableSetColumnIndex(i); // 해당 프레임으로 포커싱
 
-			ImGui::BeginChild(("##card" + std::to_string(i)).c_str(), ImVec2(frameWidth, frameHeight), true, ImGuiWindowFlags_NoScrollbar);
+			ImGui::BeginChild(("##frame" + std::to_string(i)).c_str(), ImVec2(frameWidth, frameHeight), true, ImGuiWindowFlags_NoScrollbar);	
 			ImGui::Text("Frame %d", i);
-			ImGui::Dummy(ImVec2(0, 6));
-			ImGui::Text("opt1");
-			ImGui::Text("opt2");
-			ImGui::Text("opt3");
+			
+			ImGui::Spacing();
+
 
 			ImGui::EndChild();
 		}
@@ -77,3 +78,5 @@ void Anim2DTimeline::render_tick()
 	}
 
 }
+
+//pObj->Animator2D()->Create(L"IDLE_FRONT", pAltasTex, Vec2(120.f, 130.f), Vec2(0.f, 0.f), Vec2(0.f, 0.f), 3, 10);

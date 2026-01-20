@@ -143,9 +143,22 @@ void CTestLevel::CreateTestLevel()
 	pObj->Collider2D()->SetOffsetPos(Vec2(0.f, 0.f));
 
 	Ptr<CTexture> pAltasTex = CAssetMgr::GetInst()->Load<CTexture>(L"texture\\link.png", L"texture\\link.png");
-	pObj->Animator2D()->Create(L"IDLE_FRONT", pAltasTex, Vec2(120.f, 130.f), Vec2(0.f, 0.f), Vec2(0.f, 0.f), 3, 10);
+	//pObj->Animator2D()->Create(L"IDLE_FRONT", pAltasTex, Vec2(120.f, 130.f), Vec2(0.f, 0.f), Vec2(0.f, 0.f), 3, 10);
 	pObj->Animator2D()->Create(L"IDlE_RIGHT", pAltasTex, Vec2(120.f, 130.f), Vec2(0.f, 390.f), Vec2(0.f, 0.f), 3, 1);
-	pObj->Animator2D()->Play(L"IDLE_FRONT", true);
+	
+	vector<tAnimFrm> testVec;
+	for (int i = 0; i < 10; ++i)
+	{
+		tAnimFrm frm;
+		frm.vSliceSize = Vec2(120.f, 130.f);
+		frm.vLeftTop = Vec2(120 * i, 650.f);
+		frm.vOffset = Vec2(0.f, 0.f);
+		frm.Duration = 0.07f;
+		testVec.push_back(frm);
+	}
+
+	pObj->Animator2D()->Create(L"TEST", pAltasTex, testVec);
+	pObj->Animator2D()->Play(L"TEST", true);
 
 	pObj->StateMachine()->SetFSM(CAssetMgr::GetInst()->Load<CFSM>(L"fsm\\test.fsm", L"fsm\\test.fsm"));
 

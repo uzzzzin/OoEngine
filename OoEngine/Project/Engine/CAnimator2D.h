@@ -3,6 +3,7 @@
 #include "CTexture.h"
 
 class CAnim;
+struct tAnimFrm; // 구조체 전방선언
 
 class CAnimator2D :
     public CComponent
@@ -27,6 +28,7 @@ public:
 
     // _LeftTop, _SliceSize, _Offset : 픽셀 단위
     void Create(const wstring& _strKey, Ptr<CTexture> _AtlasTex, Vec2 _vSliceSize, Vec2 _LeftTop, Vec2 _OffsetSize, int _FrmCount, float _FPS);
+    void Create(const wstring& _strKey, Ptr<CTexture> _AtlasTex, const vector<tAnimFrm>& _vecFrm);
 
     void Delete(const wstring& _strKey); // Anim 삭제하기
 
