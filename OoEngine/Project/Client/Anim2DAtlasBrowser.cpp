@@ -7,6 +7,7 @@ Anim2DAtlasBrowser::Anim2DAtlasBrowser()
 	, m_ZoomScale(1.f)
 	, GridX(0)
 	, GridY(0)
+	, m_ClickedCellIdx(-1)
 {
 	bWarnArr.push_back(false);
 	WarnMsgArr.push_back(u8"0은 유효한 값이 아님.");
@@ -31,7 +32,8 @@ void Anim2DAtlasBrowser::render_tick()
 	
 	//! 2. Anim Select
 	//- 각 셀들을 클릭할 수 있어야 함
-	//- 클릭된 셀은 색칠
+	//- 마우스 더블클릭하면, 클릭한 셀의 인덱스를 알아냄 -> 인덱스는 아틀라스 텍스쳐 기준
+	//- 클릭된 셀은 색칠 (vector)
 	// ======================================================================================
 
 	//! 1-1. 아틀라스 텍스쳐 고르기
@@ -66,24 +68,28 @@ void Anim2DAtlasBrowser::render_tick()
 	ImGui::Text("Atlas Top Left");
 	ImGui::SameLine(140);
 	ImGui::SetNextItemWidth(300);
-	ImGui::InputFloat2("##AtlasView_AtlasTopLeft", m_AtlasTopLeft, "%.f", ImGuiInputTextFlags_ReadOnly);
+	ImGui::InputFloat2("##AtlasBrowser_AtlasTopLeft", m_AtlasTopLeft, "%.f", ImGuiInputTextFlags_ReadOnly);
 
 	ImGui::Text("Atlas Down Right");
 	ImGui::SameLine(140);
 	ImGui::SetNextItemWidth(300);
-	ImGui::InputFloat2("##AtlasView_AtlasDownRight", m_AtlasDownRight, "%.f", ImGuiInputTextFlags_ReadOnly);
+	ImGui::InputFloat2("##AtlasBrowser_AtlasDownRight", m_AtlasDownRight, "%.f", ImGuiInputTextFlags_ReadOnly);
 
 	// GetMousePos() 함수는 화면 전체 기준 마우스 좌표를 반환하는 함수.
 	Vec2 pMousePos = Vec2(ImGui::GetMousePos().x, ImGui::GetMousePos().y);
 	ImGui::Text("Mouse Pos");
 	ImGui::SameLine(140);
 	ImGui::SetNextItemWidth(300);
-	ImGui::InputFloat2("##AtlasView_CurMousePos", pMousePos, "%.f", ImGuiInputTextFlags_ReadOnly);
+	ImGui::InputFloat2("##AtlasBrowser_CurMousePos", pMousePos, "%.f", ImGuiInputTextFlags_ReadOnly);
 
-	/*ImGui::Text("Clicked Tile Idx");
+	ImGui::Text("Clicked Cell Idx");
 	ImGui::SameLine(140);
 	ImGui::SetNextItemWidth(300);
-	ImGui::InputInt("##AtlasView_ClickedTileIdx", &m_ClickedTileIdx, 0, 0, ImGuiInputTextFlags_ReadOnly);*/
+	ImGui::InputInt("##AtlasBrowser_ClickedCellIdx", &m_ClickedCellIdx, 0, 0, ImGuiInputTextFlags_ReadOnly);
+	ImGui::SameLine();
+	ImGui::PushStyleColor(ImGuiCol_Text, IM_COL32(255, 80, 80, 255));
+	ImGui::Text(u8"-1은 클릭되지 않은 상태");
+	ImGui::PopStyleColor();
 
 	//! 1-3. 아틀라스 그리드 가로 세로 값 설정하기
 	ImGui::Text(u8"아틀라스 그리드 개수");
@@ -104,6 +110,14 @@ void Anim2DAtlasBrowser::render_tick()
 		{
 			bWarnArr[0] = true;
 		}
+	}
+
+	ImGui::SameLine(412);
+	if (ImGui::Button(u8"Grid, Anim 선택 초기화"))
+	{
+		GridX = 0;
+		GridY = 0;
+		m_vecClickedCellIdx.clear();
 	}
 
 	if (true == bWarnArr[0])
@@ -153,6 +167,79 @@ void Anim2DAtlasBrowser::render_tick()
 		if (0.2 > m_ZoomScale)
 			m_ZoomScale = 0.5f;
 	}
+
+	//! 2-1. 마우스 더블클릭하면, 클릭한 셀의 인덱스를 알아냄
+	// (인덱스는 아틀라스 텍스쳐 기준)
+	if (ImGui::IsMouseDoubleClicked(ImGuiMouseButton_Left))
+	{
+		m_ClickedCellIdx = GetClickedCellIndex();
+
+		// 올바른 클릭이라면 
+		if (-1 != m_ClickedCellIdx)
+		{
+			m_vecClickedCellIdx.push_back(m_ClickedCellIdx);
+			m_ClickedCellIdx = -1;
+		}
+	}
+
+	//! 2-2. 클릭된 셀들의 벡터에 담긴 인덱스 부분들을 사각형으로 색칠
+	if (0 != m_vecClickedCellIdx.size())
+	{
+		for (int i = 0; i < m_vecClickedCellIdx.size(); ++i)
+		{
+			FillClickedCellRect(m_vecClickedCellIdx[i]);
+		}
+	}
+}
+
+int Anim2DAtlasBrowser::GetClickedCellIndex()
+{
+	// 화면 전체 기준 마우스 좌표를 알아냄
+	Vec2 pScreenMousePos = Vec2(ImGui::GetMousePos().x, ImGui::GetMousePos().y);
+
+	// 아틀라스 좌상단 좌표(화면 전체 기준)와 현재 마우스 위치(화면 전체 기준)의 offset
+	Vec2 offsetMousePos = pScreenMousePos - m_AtlasTopLeft;
+
+	//// Atlas Browser에서 렌더링중인 아틀라스 텍스쳐의 크기는
+	//// 원본 아틀라스의 크기 * 줌 스케일 (가로 기준) 이다.
+	//// 이 값을 원본 아틀라스
+
+	// 렌더링 기준 아틀라스 텍스쳐의 셀 한 칸의 크기
+	 Vec2 cellSize = Vec2(m_AtlasRenderWidth / GridX, m_AtlasRenderHeight / GridY);
+
+	 // 클릭된 셀의 행과 열을 알아냄
+	 int Col = (int)(offsetMousePos.x / cellSize.x);
+	 int Row = (int)(offsetMousePos.y / cellSize.y);
+
+	 // 아틀라스 텍스쳐 밖을 클릭했다면 클릭을 씹어버림.
+	 if (offsetMousePos.x < 0.f || offsetMousePos.y < 0.f ||
+		 GridX <= Col || GridY <= Row)
+	 {
+		 if (false == ImGui::IsWindowFocused())  // 다른 창에 있을 때도 클릭을 씹어야 함.
+			 return -1; // 클릭 무효
+
+		 return -1;
+	 }
+
+	 m_ClickedCellIdx = GridX * Row + Col;
+	 return m_ClickedCellIdx;
+}
+
+void Anim2DAtlasBrowser::FillClickedCellRect(int _idx)
+{
+	// 인자로 들어온 인덱스가 아틀라스 텍스쳐에서 몇 행 몇 열 인지 구한다.
+	int Row = _idx / GridX;
+	int Col = _idx % GridX;
+
+	// Cell 한 칸의 크기
+	ImVec2 cellSize = ImVec2(m_AtlasRenderWidth / GridX, m_AtlasRenderHeight / GridY);
+
+	// 클릭된 인덱스에 해당하는 셀의 색칠되는 사각형의 위치 구하기
+	ImVec2 topLeft = ImVec2(Col * cellSize.x + m_AtlasTopLeft.x, Row * cellSize.y + m_AtlasTopLeft.y);
+	ImVec2 downRight = ImVec2((Col + 1) * cellSize.x + m_AtlasTopLeft.x, (Row + 1) * cellSize.y + m_AtlasTopLeft.y);
+
+	// 그려라
+	ImGui::GetWindowDrawList()->AddRectFilled(topLeft, downRight, IM_COL32(255, 255, 0, 200), 16.f);
 }
 
 void Anim2DAtlasBrowser::GetAtlasTexFromFileDialog()

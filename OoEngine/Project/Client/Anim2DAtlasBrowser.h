@@ -19,12 +19,17 @@ private:
     int GridX; // 아틀라스 텍스쳐에서 칸 수를 나눌 때의 세로 개수
     int GridY; // 아틀라스 텍스쳐에서 칸 수를 나눌 때의 가로 개수
 
+    int m_ClickedCellIdx; // 아틀라스 텍스쳐에서 현재! 클릭한 조각의 인덱스, -1이면 무효된 상태라는 뜻
+    vector<int> m_vecClickedCellIdx; // 클릭한 조각들의 인덱스 모음 --> 순서대로 애님이 될 거시예요
+
     vector<bool> bWarnArr;       // 경고 text 띄울 스위치 bool vector
     vector<string> WarnMsgArr;   // 위 벡터에 대응하는 메시지 string vector
 
 public:
     void GetAtlasTexFromFileDialog(); // 파일탐색기 열어서 텍스쳐 단일 선택
 
+    int GetClickedCellIndex(); // 아틀라스 텍스쳐에서 선택한 셀의 인덱스를 반환하는 함수
+    void FillClickedCellRect(int _idx); // 인자로 들어온 인덱스에 해당하는 셀을 사각형으로 채우는 함수
 public:
     virtual void render_tick() override;
 
