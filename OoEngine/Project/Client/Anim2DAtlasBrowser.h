@@ -15,6 +15,13 @@ private:
     float m_AtlasRenderWidth; // 아틀라스 텍스쳐가 Panel에서 렌더되는 크기 width
     float m_AtlasRenderHeight; // 아틀라스 텍스쳐가 Panel에서 렌더되는 크기 Height
 
+    int tempGridSize[2]; // ui에서 input을 받는 임시 배열
+    int GridX; // 아틀라스 텍스쳐에서 칸 수를 나눌 때의 세로 개수
+    int GridY; // 아틀라스 텍스쳐에서 칸 수를 나눌 때의 가로 개수
+
+    vector<bool> bWarnArr;       // 경고 text 띄울 스위치 bool vector
+    vector<string> WarnMsgArr;   // 위 벡터에 대응하는 메시지 string vector
+
 public:
     void GetAtlasTexFromFileDialog(); // 파일탐색기 열어서 텍스쳐 단일 선택
 
