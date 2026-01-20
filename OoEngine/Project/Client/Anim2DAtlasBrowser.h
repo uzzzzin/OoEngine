@@ -26,6 +26,8 @@ private:
     vector<string> WarnMsgArr;   // 위 벡터에 대응하는 메시지 string vector
 
 public:
+    const vector<int>& GetVecClickedCellIdx() { return m_vecClickedCellIdx; }
+public:
     void GetAtlasTexFromFileDialog(); // 파일탐색기 열어서 텍스쳐 단일 선택
 
     int GetClickedCellIndex(); // 아틀라스 텍스쳐에서 선택한 셀의 인덱스를 반환하는 함수
