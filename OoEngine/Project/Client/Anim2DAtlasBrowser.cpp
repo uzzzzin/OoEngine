@@ -1,6 +1,8 @@
 #include "pch.h"
 #include "Anim2DAtlasBrowser.h"
 
+#include "Anim2DTimeline.h"
+
 Anim2DAtlasBrowser::Anim2DAtlasBrowser()
 	: Anim2DEditorPanel("AtlasBrowser", "##Anim2DAtalsBrowser")
 	, m_DefaultScale(300.f)
@@ -105,6 +107,11 @@ void Anim2DAtlasBrowser::render_tick()
 			GridX = tempGridSize[0];
 			GridY = tempGridSize[1];
 			bWarnArr[0] = false;
+
+			// 애님 프레임들의 SliceSize를 여기서 결정
+			// Timeline에게 값 넘겨줌.
+			Vec2 pSliceSize = Vec2(m_SelectedAtlasTex->GetWidth() / GridX, m_SelectedAtlasTex->GetHeight() / GridY);
+			CImGuiMgr::GetInst()->FindEditorUI<Anim2DTimeline>("Timeline")->SetSliceSize(pSliceSize);
 		}
 		else
 		{
