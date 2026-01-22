@@ -1,12 +1,23 @@
 #include "pch.h"
 #include "Anim2DPreview.h"
-#include <Anim2DTimeline.h>
+
+#include <Engine/CTimeMgr.h>
+#include <Engine/CAnim.h>
+
+#include "Anim2DTimeline.h"
+#include "Anim2DAtlasBrowser.h"
 
 Anim2DPreview::Anim2DPreview()
 	: Anim2DEditorPanel("Preview", "##Anim2DPreview")
 	, m_curPlayFrameCount(0)
 	, m_bSizeMode(false)
+	, m_accTime(0.f)
+	, m_bFinish(false)
+	, m_bRepeat(true)
 {
+	m_State[PLAY] = false;
+	m_State[PAUSE] = false;
+	m_State[STOP] = true;
 }
 
 Anim2DPreview::~Anim2DPreview()
@@ -70,7 +81,7 @@ void Anim2DPreview::render_tick()
 	ImGui::SameLine();
 	ImGui::TextColored(ImVec4(1.f, 0.85f, 0.2f, 1.f), "%zu", m_curPlayFrameCount);
 	ImGui::SameLine();
-	ImGui::Text(u8"/  12"); //추후에 총 프레임 개수로 값 변경 예정
+	ImGui::Text(u8"/  %d", CImGuiMgr::GetInst()->FindEditorUI<Anim2DTimeline>("Timeline")->GetVecAnimFrms().size()-1); // 0부터 시작
 	ImGui::SameLine();
 	if (ImGui::Button(u8"◀##PreviewPrevFrame")) PrevFrame();
 	ImGui::SameLine();
@@ -95,38 +106,109 @@ void Anim2DPreview::render_tick()
 	
 	// ======================================================================================
 	//! 3. Anim Frame 영역
-	
-	// 텍스트 가이드라인 부분
-	ImGui::Dummy(ImVec2(250.f, 250.f));
-	//CImGuiMgr::GetInst()->FindEditorUI<Anim2DTimeline>("Timeline")->GetSliceSize();
+	Ptr<CTexture> pAtlasTex = CImGuiMgr::GetInst()->FindEditorUI<Anim2DAtlasBrowser>("AtlasBrowser")->GetSelectedAtlasTex();
+	const vector<tAnimFrm>& pFrms = CImGuiMgr::GetInst()->FindEditorUI<Anim2DTimeline>("Timeline")->GetVecAnimFrms();
+	const vector<tTimelineRender>& pFrmRenders = CImGuiMgr::GetInst()->FindEditorUI<Anim2DTimeline>("Timeline")->GetVecFrmRender();
 
+	if (nullptr == pAtlasTex)
+		return;
+	
+	if (0 == pFrms.size() || 0 == pFrmRenders.size())
+		return;
+
+	// PLAY 상태 ==========================================================================
+	if (true == m_State[PLAY])
+	{
+		if (true == m_State[PAUSE] || true == m_State[STOP])
+			assert(nullptr);
+
+		if (true == m_bFinish  && true == m_bRepeat) // 애님 재생이 끝난 상태
+		{
+			m_bFinish = false; // 반복이 켜져있으면 다시 재생시켜줘야죠
+		}
+
+		if (false == m_bFinish) // 애님이 재생 되어야 하는 상태
+		{
+			m_accTime += ENGINE_DT;
+
+			// Play 누적 시간이 현재 프레임의 Duration보다 커졌다면
+			if (m_accTime > pFrms[m_curPlayFrameCount].Duration)
+			{
+				m_accTime = m_accTime - pFrms[m_curPlayFrameCount].Duration; // 오버된 시간은 그만큼 누적에서 차감
+
+				++m_curPlayFrameCount; // 다음 프레임으로 넘김
+
+				// 현재 프레임이 마지막 프레임이 되었다면 맨 처음 프레임으로
+				if (m_curPlayFrameCount >= pFrms.size())
+				{
+					//m_curPlayFrameCount = (int)pFrms.size() - 1;
+					m_curPlayFrameCount = 0;
+					m_bFinish = true; // 현 Anim 플레이 끝났어요
+				}
+				m_accTime = 0.f; // 누적 시간도 초기화
+			}
+		}
+	}
+
+	// PAUSE 상태  ==========================================================================
+	//else if (true == m_State[PAUSE])
+	//{
+	//	if (true == m_State[PLAY] || true == m_State[STOP])
+	//		assert(nullptr);
+	//}
+
+	// STOP 상태  ==========================================================================
+	//else if (true == m_State[STOP])
+	//{
+	//	if (true == m_State[PLAY] || true == m_State[PAUSE])
+	//		assert(nullptr);
+	//}
+
+	ImGui::Image(pAtlasTex->GetSRV().Get(), pFrmRenders[m_curPlayFrameCount].FrameRenderSize, pFrmRenders[m_curPlayFrameCount].pUVLeftTop, pFrmRenders[m_curPlayFrameCount].pUVDownRight);	
+
+	// 방금 그려진 Image 영역
 	ImVec2 min = ImGui::GetItemRectMin();
 	ImVec2 max = ImGui::GetItemRectMax();
-	ImGui::GetWindowDrawList()->AddRect(min, max, IM_COL32(100, 100, 100, 180), 0.f, 0, 1.8f);
+	
+	// 테두리 그리기
+	ImGui::GetWindowDrawList()->AddRect(min, max, IM_COL32(255, 255, 255, 255), 0.0f, 0, 1.0f);
 }
 
 void Anim2DPreview::Play()
 {
+	m_State[STOP] = false;
+	m_State[PAUSE] = false;
+	m_State[PLAY] = true;
 }
 
 void Anim2DPreview::Pause()
 {
+	m_State[PLAY] = false;
+	m_State[STOP] = false;
+	m_State[PAUSE] = true;
 }
 
 void Anim2DPreview::Stop()
 {
+	m_State[PLAY] = false;
+	m_State[PAUSE] = false;
+	m_State[STOP] = true;
+
+	m_curPlayFrameCount = 0;
 }
 
 void Anim2DPreview::PrevFrame()
 {
+	if(0 != m_curPlayFrameCount)
+		m_curPlayFrameCount += -1;
 }
 
 void Anim2DPreview::NextFrame()
 {
-}
-
-void Anim2DPreview::RepeatCheck()
-{
+	if (m_curPlayFrameCount < CImGuiMgr::GetInst()->FindEditorUI<Anim2DTimeline>("Timeline")->GetVecAnimFrms().size() - 1)
+		m_curPlayFrameCount += 1;
+	else
+		m_curPlayFrameCount = 0;
 }
 
 void Anim2DPreview::RenderSizeOption()

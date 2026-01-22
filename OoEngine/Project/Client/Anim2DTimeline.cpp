@@ -41,7 +41,11 @@ void Anim2DTimeline::render_tick()
 	// 기존 프레임 개수보다 AtlasBrowser에서 가져온 프레임 개수가 크다면 프레임이 새로 추가됐다는 뜻
 	// 고로 벡터 리사이즈
 	if (m_vecAnimFrms.size() < frameCount)
+	{
 		m_vecAnimFrms.resize(frameCount);
+		m_vecFrmRender.resize(frameCount);
+		m_vecAnimFrms[frameCount - 1].Duration = 0.1f; // Duration 기본값 0.1로 설정
+	}
 
 	//! 1. 애님 프레임 개수 보여주기
 	ImGui::BulletText(u8"Frame 개수 : ");
@@ -164,6 +168,10 @@ void Anim2DTimeline::RenderAtlasFrame(int _FrmIdx)
 
 	// 프레임 이미지 렌더
 	ImGui::Image(pAtlasTex->GetSRV().Get(), pFrameRenderSize, pUVLeftTop, pUVDownRight);
+
+	m_vecFrmRender[_FrmIdx].FrameRenderSize = pFrameRenderSize;
+	m_vecFrmRender[_FrmIdx].pUVLeftTop = pUVLeftTop;
+	m_vecFrmRender[_FrmIdx].pUVDownRight = pUVDownRight;
 }
 
 void Anim2DTimeline::ResetTimeline()
