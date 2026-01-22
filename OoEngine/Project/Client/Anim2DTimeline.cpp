@@ -120,12 +120,9 @@ void Anim2DTimeline::render_tick()
 
 				ImGui::BulletText("Duration (sec))");
 				ImGui::DragFloat("##Duration", &m_vecAnimFrms[i].Duration, 0.01f);
-
-
 			}
 			ImGui::EndChild();
 		}
-
 		ImGui::EndTable();
 	}
 }
@@ -147,6 +144,11 @@ void Anim2DTimeline::RenderAtlasFrame(int _FrmIdx)
 	ImVec2 pLeftTop = ImVec2(m_curAnimAtlasSliceSize.x * pCol, m_curAnimAtlasSliceSize.y * pRow);
 	ImVec2 pDownRight = ImVec2(pLeftTop.x + m_curAnimAtlasSliceSize.x, pLeftTop.y + m_curAnimAtlasSliceSize.y);
 
+	// 오프셋 적용
+	ImVec2 pOffset = ImVec2(m_vecAnimFrms[_FrmIdx].vOffset.x, m_vecAnimFrms[_FrmIdx].vOffset.y);
+	pLeftTop.x += pOffset.x; pLeftTop.y += pOffset.y;
+	pDownRight.x += pOffset.x; pDownRight.y += pOffset.y;
+
 	ImVec2 pUVLeftTop = ImVec2(pLeftTop.x / pAtlasTex->GetWidth(), pLeftTop.y / pAtlasTex->GetHeight());
 	ImVec2 pUVDownRight = ImVec2(pDownRight.x / pAtlasTex->GetWidth(), pDownRight.y / pAtlasTex->GetHeight());
 
@@ -162,9 +164,6 @@ void Anim2DTimeline::RenderAtlasFrame(int _FrmIdx)
 
 	// 프레임 이미지 렌더
 	ImGui::Image(pAtlasTex->GetSRV().Get(), pFrameRenderSize, pUVLeftTop, pUVDownRight);
-
-	//? Offset 적용이 지금 안 되어있어요
-	//m_vecAnimFrms[_FrmIdx];
 }
 
 void Anim2DTimeline::ResetTimeline()
