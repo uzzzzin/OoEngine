@@ -17,10 +17,12 @@ private:
     bool m_bFinish; // 현재 Anim이 끝났는지. true 면 끝난거임
     float m_accTime; // 애니메이션 Play 누적 시간
 
-    bool m_bSizeMode; // true : 게임에서 실제 렌더링되는 크기, false : Preview에 최적화된 크기
+    bool m_bSizeMode; // true : 게임에서 실제 렌더링되는 크기, false : Preview에서 자유롭게 확대 축소 가능
     bool m_bRepeat; // 이건 에디터용 Repeat 변수, true : Anim Repeat
 
     bool m_State[3]; // PLAY, PAUSE, STOP 상태 관리
+
+    float m_ZoomScale; // Anim Frame 줌 스케일
 
 public:
     void Play();

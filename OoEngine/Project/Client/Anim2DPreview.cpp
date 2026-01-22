@@ -14,6 +14,7 @@ Anim2DPreview::Anim2DPreview()
 	, m_accTime(0.f)
 	, m_bFinish(false)
 	, m_bRepeat(true)
+	, m_ZoomScale(1.f)
 {
 	m_State[PLAY] = false;
 	m_State[PAUSE] = false;
@@ -92,7 +93,7 @@ void Anim2DPreview::render_tick()
 	ImGui::Text("Size");
 	ImGui::SameLine();
 
-	if (ImGui::Button(m_bSizeMode ? "Fit" : "In Game"))
+	if (ImGui::Button(m_bSizeMode ? "In Game" : "Free"))
 		m_bSizeMode = !m_bSizeMode;
 	ImGui::SameLine();
 
@@ -164,12 +165,44 @@ void Anim2DPreview::render_tick()
 	//		assert(nullptr);
 	//}
 
-	ImGui::Image(pAtlasTex->GetSRV().Get(), pFrmRenders[m_curPlayFrameCount].FrameRenderSize, pFrmRenders[m_curPlayFrameCount].pUVLeftTop, pFrmRenders[m_curPlayFrameCount].pUVDownRight);	
+
+	// 마우스 휠로 Anim Frame 확대/축소 하기
+	if (0.f < ImGui::GetIO().MouseWheel && ImGui::IsWindowFocused() && ImGui::IsKeyDown(ImGuiKey_LeftCtrl)) // == KEY_PRESSED(KEY::LCTRL)
+	{
+		m_ZoomScale += 0.05f;
+
+		// 최대 5배 줌 가능
+		if (5.f < m_ZoomScale)
+			m_ZoomScale = 5.f;
+	}
+	else if (0.f > ImGui::GetIO().MouseWheel && ImGui::IsWindowFocused() && ImGui::IsKeyDown(ImGuiKey_LeftCtrl))
+	{
+		m_ZoomScale -= 0.05f;
+
+		if (0.2 > m_ZoomScale)
+			m_ZoomScale = 0.5f;
+	}
+
+	// Anim Frame 사이즈 조절 옵션
+	if (true == m_bSizeMode)
+	{
+		// 인게임 실제 크기
+		ImGui::Image(pAtlasTex->GetSRV().Get(), ImVec2(pFrms[m_curPlayFrameCount].vSliceSize.x, pFrms[m_curPlayFrameCount].vSliceSize.y), pFrmRenders[m_curPlayFrameCount].pUVLeftTop, pFrmRenders[m_curPlayFrameCount].pUVDownRight);
+	}
+	else
+	{
+		ImVec2 renderSize = pFrmRenders[m_curPlayFrameCount].FrameRenderSize;
+		renderSize = ImVec2(renderSize.x * m_ZoomScale, renderSize.y * m_ZoomScale);
+
+		// 최적 크기
+		ImGui::Image(pAtlasTex->GetSRV().Get(), renderSize, pFrmRenders[m_curPlayFrameCount].pUVLeftTop, pFrmRenders[m_curPlayFrameCount].pUVDownRight);
+		//ImGui::Image(pAtlasTex->GetSRV().Get(), pFrmRenders[m_curPlayFrameCount].FrameRenderSize, pFrmRenders[m_curPlayFrameCount].pUVLeftTop, pFrmRenders[m_curPlayFrameCount].pUVDownRight);
+	}
 
 	// 방금 그려진 Image 영역
 	ImVec2 min = ImGui::GetItemRectMin();
 	ImVec2 max = ImGui::GetItemRectMax();
-	
+
 	// 테두리 그리기
 	ImGui::GetWindowDrawList()->AddRect(min, max, IM_COL32(255, 255, 255, 255), 0.0f, 0, 1.0f);
 }
