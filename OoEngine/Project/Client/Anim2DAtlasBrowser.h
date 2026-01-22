@@ -33,6 +33,7 @@ public:
     int GetGridY() { return GridY; }
 
 public:
+    void ResetAtlasBrowser(); // Grid 세팅 초기화 시 해야 할 것들이 담긴 함수
     void GetAtlasTexFromFileDialog(); // 파일탐색기 열어서 텍스쳐 단일 선택
 
     int GetClickedCellIndex(); // 아틀라스 텍스쳐에서 선택한 셀의 인덱스를 반환하는 함수

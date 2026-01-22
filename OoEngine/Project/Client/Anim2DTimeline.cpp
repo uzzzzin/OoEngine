@@ -166,3 +166,9 @@ void Anim2DTimeline::RenderAtlasFrame(int _FrmIdx)
 	//? Offset 적용이 지금 안 되어있어요
 	//m_vecAnimFrms[_FrmIdx];
 }
+
+void Anim2DTimeline::ResetTimeline()
+{
+	m_vecAnimFrms.clear();
+	m_vecFrmRender.clear();
+}

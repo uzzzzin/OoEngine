@@ -122,9 +122,7 @@ void Anim2DAtlasBrowser::render_tick()
 	ImGui::SameLine(412);
 	if (ImGui::Button(u8"Grid, Anim 선택 초기화"))
 	{
-		GridX = 0;
-		GridY = 0;
-		m_vecClickedCellIdx.clear();
+		ResetAtlasBrowser();
 	}
 
 	if (true == bWarnArr[0])
@@ -247,6 +245,17 @@ void Anim2DAtlasBrowser::FillClickedCellRect(int _idx)
 
 	// 그려라
 	ImGui::GetWindowDrawList()->AddRectFilled(topLeft, downRight, IM_COL32(255, 255, 0, 200), 16.f);
+}
+
+void Anim2DAtlasBrowser::ResetAtlasBrowser()
+{
+	GridX = 0;
+	GridY = 0;
+	tempGridSize[0] = 0;
+	tempGridSize[1] = 0;
+
+	m_vecClickedCellIdx.clear();
+	CImGuiMgr::GetInst()->FindEditorUI<Anim2DTimeline>("Timeline")->ResetTimeline();
 }
 
 void Anim2DAtlasBrowser::GetAtlasTexFromFileDialog()

@@ -39,6 +39,9 @@ public:
     //! !!!!!!!!!!!! Preview는 이 정보 토대로 재생만 해주면 됨
     const vector<tTimelineRender>& GetVecFrmRender() { return m_vecFrmRender; }
 
+    // AtlasBrowser에서 Grid 세팅 초기화 시 Timeline에서도 해야할 것들
+    void ResetTimeline();
+
 public:
     virtual void render_tick() override;
 
