@@ -86,7 +86,7 @@ void Anim2DEditor::DeActivate()
 	SetTarget(nullptr);
 }
 
-void Anim2DEditor::SetTarget(CAnim* _Target)
+void Anim2DEditor::SetTarget(CGameObject* _Target)
 {
 	m_Target = _Target;
 	

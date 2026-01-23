@@ -24,6 +24,8 @@ private:
 
     float m_ZoomScale; // Anim Frame 줌 스케일
 
+    char m_AnimKey[256]; // 새로 만들 Anim의 Key
+
 public:
     void Play();
     void Pause();
@@ -31,8 +33,6 @@ public:
 
     void PrevFrame();
     void NextFrame();
-
-    void RenderSizeOption();
 
     void AnimCreate();
 public:

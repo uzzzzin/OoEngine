@@ -12,16 +12,15 @@ class Anim2DEditorPanel :
 private:
     Anim2DEditor* m_OwnerEditor; // 본체 Anim2D Editor
 
-    // 현재 편집중인 Anim의 Animator2D Component
     // Animator2D Component UI에서 해당 Target 세팅
-    CAnim* m_Target;
+    CGameObject* m_Target;
 
 public:
     void SetOwnerEditor(Anim2DEditor* _Owner) { m_OwnerEditor = _Owner; }
-    void SetTarget(CAnim* _Target) { m_Target = _Target; }
+    void SetTarget(CGameObject* _Target) { m_Target = _Target; }
 
     Anim2DEditor* GetOwnerEditor() { return m_OwnerEditor; }
-    CAnim* GetTarget() { return m_Target; }
+    CGameObject* GetTarget() { return m_Target; }
 
 public:
     virtual void render_tick() = 0;

@@ -49,11 +49,15 @@ void CPlayerScript::tick()
 		if (L"test0" == StateMachine()->GetDynamicFSM()->GetCurStateKey())
 		{
 			StateMachine()->GetDynamicFSM()->ChangeState(L"test1");
+			Animator2D()->Play(L"tt", true);
+			CAnim* pAnim = Animator2D()->FindAnim(L"tt");
+			int a = 0;
 		}
 
 		if (L"test1" == StateMachine()->GetDynamicFSM()->GetCurStateKey())
 		{
 			StateMachine()->GetDynamicFSM()->ChangeState(L"test0");
+			Animator2D()->Play(L"TEST", true);
 		}
 	}
 

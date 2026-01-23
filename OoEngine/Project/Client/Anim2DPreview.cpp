@@ -4,6 +4,7 @@
 #include <Engine/CTimeMgr.h>
 #include <Engine/CAnim.h>
 
+#include "Anim2DEditor.h"
 #include "Anim2DTimeline.h"
 #include "Anim2DAtlasBrowser.h"
 
@@ -47,20 +48,19 @@ void Anim2DPreview::render_tick()
 	//! 3. Anim Frame 영역
 	//- Duration 만큼 애님 보여주기
 	// ======================================================================================
+
 	float contentWidth = ImGui::GetWindowContentRegionMax().x - ImGui::GetWindowContentRegionMin().x;
 	ImGui::PushStyleVar(ImGuiStyleVar_FrameRounding, 1.85f);
 	
 	//! 1. Anim 생성 영역
-	static char buff[256] = "";
 	ImGui::Text("Anim Key");
 	ImGui::SameLine();
 	ImGui::SetNextItemWidth(230);
-	ImGui::InputTextWithHint("##NewAnimKey", u8"Key 미입력 시, Anim이 생성되지 않음.", buff, IM_ARRAYSIZE(buff));
+	ImGui::InputTextWithHint("##NewAnimKey", u8"Key 미입력 시, Anim이 생성되지 않음.", m_AnimKey, IM_ARRAYSIZE(m_AnimKey));
 	ImGui::SameLine();
 
 	ImGui::SetCursorPosX(contentWidth * 0.9);
 	if (ImGui::Button(u8"Anim 추가##PreviewAddAnim")) AnimCreate();
-
 
 	ImGui::Spacing();
 	ImGui::Separator();
@@ -244,10 +244,32 @@ void Anim2DPreview::NextFrame()
 		m_curPlayFrameCount = 0;
 }
 
-void Anim2DPreview::RenderSizeOption()
-{
-}
-
 void Anim2DPreview::AnimCreate()
 {
+	Ptr<CTexture> pAtlasTex = CImGuiMgr::GetInst()->FindEditorUI<Anim2DAtlasBrowser>("AtlasBrowser")->GetSelectedAtlasTex();
+	const vector<tAnimFrm>& pVecAnimFrms = CImGuiMgr::GetInst()->FindEditorUI<Anim2DTimeline>("Timeline")->GetVecAnimFrms();
+
+	if (nullptr == pAtlasTex || 0 == pVecAnimFrms.size())
+	{
+		// 뭔가 안 만들어짐 표시를 보여주면 좋을 것 같은데용
+		return;
+	}
+
+	//! New Anim 생성인 상태
+	if (ANIM2D_NEW == GetOwnerEditor()->GetMode())
+	{
+		//m_AnimKey.c_str();
+		wstring animKey = path(m_AnimKey).wstring();
+		GetTarget()->Animator2D()->Create(animKey, pAtlasTex, pVecAnimFrms);
+		return;
+	}
+
+	// 그 이후에 Anim Save는 어케 하더라요? -> Level 저장할 때 됐던 것 같아요
+
+	//! 기존 Anim 편집 상태
+	if (ANIM2D_EDIT == GetOwnerEditor()->GetMode())
+	{
+
+		return;
+	}
 }
