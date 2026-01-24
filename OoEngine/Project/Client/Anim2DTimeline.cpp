@@ -110,8 +110,10 @@ void Anim2DTimeline::render_tick()
 
 				ImGui::BulletText("Left Top");
 				int tempLeftTop[2] = { m_vecAnimFrms[i].vLeftTop.x, m_vecAnimFrms[i].vLeftTop.y };
-				if (ImGui::DragInt2("##LeftTop", tempLeftTop))
-					m_vecAnimFrms[i].vLeftTop = Vec2(tempLeftTop[0], tempLeftTop[1]);
+				ImGui::BeginDisabled(true);
+				ImGui::DragInt2("##LeftTop", tempLeftTop);
+				ImGui::EndDisabled();
+				m_vecAnimFrms[i].vLeftTop = Vec2(tempLeftTop[0], tempLeftTop[1]);
 
 				ImGui::Spacing();
 
@@ -152,6 +154,8 @@ void Anim2DTimeline::RenderAtlasFrame(int _FrmIdx)
 	ImVec2 pOffset = ImVec2(m_vecAnimFrms[_FrmIdx].vOffset.x, m_vecAnimFrms[_FrmIdx].vOffset.y);
 	pLeftTop.x += pOffset.x; pLeftTop.y += pOffset.y;
 	pDownRight.x += pOffset.x; pDownRight.y += pOffset.y;
+
+	m_vecAnimFrms[_FrmIdx].vLeftTop = Vec2(pLeftTop.x, pLeftTop.y); // tAnimFrm¿¡ Àû¿ë
 
 	ImVec2 pUVLeftTop = ImVec2(pLeftTop.x / pAtlasTex->GetWidth(), pLeftTop.y / pAtlasTex->GetHeight());
 	ImVec2 pUVDownRight = ImVec2(pDownRight.x / pAtlasTex->GetWidth(), pDownRight.y / pAtlasTex->GetHeight());
