@@ -26,6 +26,8 @@ private:
 
     char m_AnimKey[256]; // 새로 만들 Anim의 Key
 
+    bool m_bNoAnimKeyMsg; // AnimKey 없이 Anim을 만드려 했다면, 메시지를 띄우기 위한 ONOFF 변수, true일 때만 메시지 보임
+
 public:
     void Play();
     void Pause();

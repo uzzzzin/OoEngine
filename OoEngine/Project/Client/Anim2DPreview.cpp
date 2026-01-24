@@ -16,6 +16,7 @@ Anim2DPreview::Anim2DPreview()
 	, m_bFinish(false)
 	, m_bRepeat(true)
 	, m_ZoomScale(1.f)
+	, m_bNoAnimKeyMsg(false)
 {
 	m_State[PLAY] = false;
 	m_State[PAUSE] = false;
@@ -56,11 +57,30 @@ void Anim2DPreview::render_tick()
 	ImGui::Text("Anim Key");
 	ImGui::SameLine();
 	ImGui::SetNextItemWidth(230);
-	ImGui::InputTextWithHint("##NewAnimKey", u8"Key 미입력 시, Anim이 생성되지 않음.", m_AnimKey, IM_ARRAYSIZE(m_AnimKey));
-	ImGui::SameLine();
+	if (ImGui::InputTextWithHint("##NewAnimKey", u8"Key 미입력 시, Anim이 생성되지 않음.", m_AnimKey, IM_ARRAYSIZE(m_AnimKey)))
+	{
+		m_bNoAnimKeyMsg = false; // 입력이 있으니 메시지를 안 띄워도 됩니다
+	}
 
+	if (true == m_bNoAnimKeyMsg)
+	{
+		ImGui::SameLine();
+		//ImGui::SetCursorPosX(contentWidth * 0.7);
+		ImGui::PushStyleColor(ImGuiCol_Text, IM_COL32(255, 80, 80, 255));
+		ImGui::Text(u8"Anim Key를 지정 안 하셨는데요?");
+		ImGui::PopStyleColor();
+	}
+
+	ImGui::SameLine();
 	ImGui::SetCursorPosX(contentWidth * 0.9);
-	if (ImGui::Button(u8"Anim 추가##PreviewAddAnim")) AnimCreate();
+	if (ImGui::Button(u8"Anim 추가##PreviewAddAnim")) 
+	{
+		if( '\0' == m_AnimKey[0]) // AnimKey가 비어있으면 Anim 만들면 안 됩니다
+			m_bNoAnimKeyMsg = true;
+		else
+			AnimCreate();
+	}
+
 
 	ImGui::Spacing();
 	ImGui::Separator();
@@ -260,6 +280,7 @@ void Anim2DPreview::AnimCreate()
 	{
 		//m_AnimKey.c_str();
 		wstring animKey = path(m_AnimKey).wstring();
+		Stop();
 		GetTarget()->Animator2D()->Create(animKey, pAtlasTex, pVecAnimFrms);
 		return;
 	}
