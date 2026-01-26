@@ -25,6 +25,9 @@ public:
     void ResetTimeline();
 
 public:
+    virtual void LoadAnimFrmData() override;
+
+public:
     virtual void render_tick() override;
 
 public:

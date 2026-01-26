@@ -23,6 +23,8 @@ public:
     CGameObject* GetTarget() { return m_Target; }
 
 public:
+    virtual void LoadAnimFrmData() = 0;
+public:
     virtual void render_tick() = 0;
 
 public:

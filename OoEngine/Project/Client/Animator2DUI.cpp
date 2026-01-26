@@ -74,6 +74,17 @@ void Animator2DUI::render_tick()
 				pAnimator->Delete(clickedAnimListKey);
 			}
 
+			if (ImGui::MenuItem(u8"Anim ÆíÁý"))
+			{
+				//pAnimator->Delete(clickedAnimListKey);
+				Anim2DEditor* pAnim2DEditor = CImGuiMgr::GetInst()->FindEditorUI<Anim2DEditor>("Anim2DEditor");
+				pAnim2DEditor->SetActive(true);
+				pAnim2DEditor->SetTarget(GetTarget());
+				pAnim2DEditor->SetMode(ANIM2D_EDIT);
+				pAnim2DEditor->SetAnimKey(ToString(clickedAnimListKey).c_str());
+				pAnim2DEditor->LoadAnimFrmData();
+			}
+
 			ImGui::EndPopup();
 		}
 

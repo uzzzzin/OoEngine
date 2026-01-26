@@ -32,6 +32,10 @@ public:
 
     int GetClickedCellIndex(); // 아틀라스 텍스쳐에서 선택한 셀의 인덱스를 반환하는 함수
     void FillClickedCellRect(int _idx); // 인자로 들어온 인덱스에 해당하는 셀을 사각형으로 채우는 함수
+
+public:
+    virtual void LoadAnimFrmData() override;
+
 public:
     virtual void render_tick() override;
     virtual void DeActivate() override;

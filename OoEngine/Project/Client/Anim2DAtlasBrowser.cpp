@@ -335,3 +335,38 @@ void Anim2DAtlasBrowser::GetAtlasTexFromFileDialog()
 	if (comInitialized)
 		CoUninitialize();
 }
+
+void Anim2DAtlasBrowser::LoadAnimFrmData()
+{
+	Ptr<CTexture> pAtlasTex = GetOwnerEditor()->GetSelectedAtlasTex();
+	vector<tAnimFrm>& pFrms = GetOwnerEditor()->GetVecAnimFrms(); // UV 기준으로 값이 들어있는 상태
+
+	// 그리드 알아내기
+	for (int i = 0; i < pFrms.size(); ++i)
+	{
+		// UV -> 픽셀
+		pFrms[i].vSliceSize *= Vec2(pAtlasTex->GetWidth(), pAtlasTex->GetHeight()); // UV로 들어있는 값을 픽셀값으로 변경
+	}
+	
+	GridX = pAtlasTex->GetWidth() / pFrms[0].vSliceSize.x;
+	GridY = pAtlasTex->GetHeight() / pFrms[0].vSliceSize.y;
+
+	tempGridSize[0] = GridX;
+	tempGridSize[1] = GridY;
+
+	// 그리드에서 어떤 프레임을 선택했는지 알아내기
+	// LeftTop 이용하기
+	for (int i = 0; i < pFrms.size(); ++i)
+	{
+		// UV -> 픽셀
+		pFrms[i].vLeftTop *= Vec2(pAtlasTex->GetWidth(), pAtlasTex->GetHeight());
+		pFrms[i].vOffset *= Vec2(pAtlasTex->GetWidth(), pAtlasTex->GetHeight());
+
+		int row = pFrms[i].vLeftTop.y / pFrms[i].vSliceSize.y;
+		int col = pFrms[i].vLeftTop.x / pFrms[i].vSliceSize.x;
+
+		int clickedIdx = GridX * row + col;
+
+		GetOwnerEditor()->AddVecClickedCellIdx(clickedIdx);
+	}
+}

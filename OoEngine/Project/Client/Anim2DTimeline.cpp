@@ -137,7 +137,7 @@ void Anim2DTimeline::RenderAtlasFrame(int _FrmIdx)
 	const int pGridX = m_AtlasBrowser->GetGridX();
 	const int pGridY = m_AtlasBrowser->GetGridY();
 
-	// 현재 프레임이 아틀라스에서 몇 번째 행,열인지 구함
+	// 현재 프레임이 아틀라스에서 몇 번째 행, 열인지 구함
 	int pAtlasIdx = pVecAtlasIdx[_FrmIdx];
 	int pRow = pAtlasIdx / pGridX;
 	int pCol = pAtlasIdx % pGridX;
@@ -151,8 +151,8 @@ void Anim2DTimeline::RenderAtlasFrame(int _FrmIdx)
 	
 	GetOwnerEditor()->GetVecAnimFrms()[_FrmIdx].vLeftTop = Vec2(pLeftTop.x, pLeftTop.y); // tAnimFrm에는 offset을 leftTop에 적용하면 안 됨. shader에서 따로 계산하기 때문.
 
-	pLeftTop.x += pOffset.x; pLeftTop.y += pOffset.y;
-	pDownRight.x += pOffset.x; pDownRight.y += pOffset.y;
+	pLeftTop.x -= pOffset.x; pLeftTop.y -= pOffset.y;
+	pDownRight.x -= pOffset.x; pDownRight.y -= pOffset.y;
 
 
 	ImVec2 pUVLeftTop = ImVec2(pLeftTop.x / pAtlasTex->GetWidth(), pLeftTop.y / pAtlasTex->GetHeight());
@@ -181,4 +181,60 @@ void Anim2DTimeline::ResetTimeline()
 	GetOwnerEditor()->ResetVecAnimFrms();
 	GetOwnerEditor()->ResetVecFrmRender();
 
+}
+
+void Anim2DTimeline::LoadAnimFrmData()
+{
+	if (nullptr == m_AtlasBrowser)
+		m_AtlasBrowser = CImGuiMgr::GetInst()->FindEditorUI<Anim2DAtlasBrowser>("AtlasBrowser");
+
+	Ptr<CTexture> pAtlasTex = GetOwnerEditor()->GetSelectedAtlasTex();
+	vector<tAnimFrm>& pFrms = GetOwnerEditor()->GetVecAnimFrms();
+	const vector<int>& pVecAtlasIdx = GetOwnerEditor()->GetVecClickedIdx();
+
+	// SliceSize
+	m_curAnimAtlasSliceSize = pFrms[0].vSliceSize;
+
+	// Grid 칸 수
+	const int pGridX = m_AtlasBrowser->GetGridX();
+	const int pGridY = m_AtlasBrowser->GetGridY();
+
+	for (int i = 0; i < pFrms.size(); ++i)
+	{
+		// 현재 프레임이 아틀라스에서 몇 번째 행,열인지 구함
+		int pAtlasIdx = pVecAtlasIdx[i];
+		int pRow = pAtlasIdx / pGridX;
+		int pCol = pAtlasIdx % pGridX;
+
+		ImVec2 pLeftTop = ImVec2(pFrms[i].vLeftTop.x, pFrms[i].vLeftTop.y); // (픽셀 좌표)
+		ImVec2 pDownRight = ImVec2(pFrms[i].vLeftTop.x + m_curAnimAtlasSliceSize.x, pFrms[i].vLeftTop.y + m_curAnimAtlasSliceSize.y);
+
+		// 오프셋 적용
+		pLeftTop.x += pFrms[i].vOffset.x;
+		pLeftTop.y += pFrms[i].vOffset.y;
+		pDownRight.x += pFrms[i].vOffset.x;
+		pDownRight.y += pFrms[i].vOffset.y;	
+		
+		// UV 기준 leftTop, DownRight 구함
+		ImVec2 pLeftTopUV = ImVec2(pLeftTop.x / pAtlasTex->GetWidth(), pLeftTop.y / pAtlasTex->GetHeight());
+		ImVec2 pDownRightUV = ImVec2(pDownRight.x / pAtlasTex->GetWidth(), pDownRight.y / pAtlasTex->GetHeight());
+
+		/// 렌더되는 크기는 Max (184, 180)으로 임의로 정함.
+		// 가로가 더 길다면 가로를 기준으로, 세로가 더 길다면 세로를 기준으로 렌더되는 크기를 정함
+		float pRatio = m_curAnimAtlasSliceSize.x / m_curAnimAtlasSliceSize.y;
+		ImVec2 pFrameRenderSize;
+		
+		if (m_curAnimAtlasSliceSize.x > m_curAnimAtlasSliceSize.y)
+			pFrameRenderSize = ImVec2(184.f, 184 * 1 / pRatio);
+		else
+			pFrameRenderSize = ImVec2(180.f * pRatio, 180.f);
+
+		// Timeline Render로 보내는 데이터
+		tTimelineRender pRdr;
+		pRdr.FrameRenderSize = pFrameRenderSize;
+		pRdr.pUVLeftTop = pLeftTopUV;
+		pRdr.pUVDownRight = pDownRightUV;
+
+		GetOwnerEditor()->AddVecFrmRender(pRdr);
+	}
 }

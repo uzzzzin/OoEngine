@@ -236,6 +236,7 @@ void Anim2DPreview::DeActivate()
 	m_accTime = 0.f;
 	m_ZoomScale = 1.f;
 	m_bFinish = false;
+	m_curPlayFrameCount = 0;
 }
 
 void Anim2DPreview::Play()
@@ -291,22 +292,27 @@ void Anim2DPreview::AnimCreate()
 		assert(nullptr);
 	}
 
+	wstring animKey = path(GetOwnerEditor()->GetAnimKey()).wstring();
+
 	//! New Anim 생성인 상태
 	if (ANIM2D_NEW == GetOwnerEditor()->GetMode())
 	{
-		//m_AnimKey.c_str();
-		wstring animKey = path(GetOwnerEditor()->GetAnimKey()).wstring();
 		Stop();
 		GetTarget()->Animator2D()->Create(animKey, pAtlasTex, pVecAnimFrms);
+		GetOwnerEditor()->SetActive(false);
 		return;
 	}
-
-	// 그 이후에 Anim Save는 어케 하더라요? -> Level 저장할 때 됐던 것 같아요
 
 	//! 기존 Anim 편집 상태
 	if (ANIM2D_EDIT == GetOwnerEditor()->GetMode())
 	{
-
+		CAnim* pCurAnim = GetTarget()->Animator2D()->FindAnim(animKey);
+		pCurAnim->SetAnimData(pVecAnimFrms, pAtlasTex);
+		GetOwnerEditor()->SetActive(false);
 		return;
 	}
+}
+
+void Anim2DPreview::LoadAnimFrmData()
+{
 }

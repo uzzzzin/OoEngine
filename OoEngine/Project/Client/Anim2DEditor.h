@@ -84,6 +84,8 @@ public:
     ANIM2D_EDITOR_MODE GetMode() { return m_EditorMode; }
 
 public:
+    void LoadAnimFrmData(); // Anim Key를 기준으로 Anim2D Editor에서 필요한 Anim 데이터를 로드합니다
+public:
     virtual void render_tick() override;
 
     virtual void Activate() override;

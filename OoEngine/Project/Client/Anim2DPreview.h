@@ -37,6 +37,10 @@ public:
     void NextFrame();
 
     void AnimCreate();
+
+public:
+    virtual void LoadAnimFrmData() override;
+
 public:
     virtual void render_tick() override;
     virtual void DeActivate() override;

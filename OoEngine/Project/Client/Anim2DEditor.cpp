@@ -102,3 +102,18 @@ void Anim2DEditor::SetTarget(CGameObject* _Target)
 		m_Panel[i]->SetTarget(_Target);
 	}
 }
+
+void Anim2DEditor::LoadAnimFrmData()
+{
+	CAnim* pAnim = m_Target->Animator2D()->FindAnim(ToWString(string(m_AnimKey)));
+
+	m_SelectedAtlasTex = pAnim->GetAtlasTex();
+	m_vecAnimFrms = pAnim->GetVecFrm();
+
+
+	// 해당 패널에서의 데이터를 가져옵니다
+	for (int i = 0; i < 3; ++i)
+	{
+		m_Panel[i]->LoadAnimFrmData();
+	}
+}

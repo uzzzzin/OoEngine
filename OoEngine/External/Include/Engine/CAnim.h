@@ -27,6 +27,7 @@ private:
 
 public:
     const vector<tAnimFrm>& GetVecFrm() { return m_vecFrm; }
+    Ptr<CTexture> GetAtlasTex() { return m_AtlasTex; }
 
 public:
     bool IsFinish() { return m_bFinish; }
@@ -37,6 +38,8 @@ public:
         m_bFinish = false;
     }
     void setAnimator(CAnimator2D* _Owner) { m_Animator = _Owner; }
+
+    void SetAnimData(vector<tAnimFrm> _vecFrm, Ptr<CTexture> _Atlas);
 
 public:
     void finaltick();

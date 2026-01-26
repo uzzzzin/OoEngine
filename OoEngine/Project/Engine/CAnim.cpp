@@ -128,6 +128,24 @@ void CAnim::Create(CAnimator2D* _Animator, Ptr<CTexture> _Atlas, const vector<tA
 	}
 }
 
+void CAnim::SetAnimData(vector<tAnimFrm> _vecFrm, Ptr<CTexture> _Atlas)
+{
+	assert(_Atlas.Get());
+	m_vecFrm.clear();
+	m_AtlasTex = _Atlas;
+
+	for (int i = 0; i < _vecFrm.size(); ++i)
+	{
+		tAnimFrm frm = {};
+		frm.vSliceSize = Vec2(_vecFrm[i].vSliceSize.x / (float)_Atlas->GetWidth(), _vecFrm[i].vSliceSize.y / (float)_Atlas->GetHeight());
+		frm.vLeftTop = Vec2(_vecFrm[i].vLeftTop.x / (float)_Atlas->GetWidth(), _vecFrm[i].vLeftTop.y / (float)_Atlas->GetHeight());
+		frm.vOffset = Vec2(_vecFrm[i].vOffset.x / (float)_Atlas->GetWidth(), _vecFrm[i].vOffset.y / (float)_Atlas->GetHeight());
+		frm.Duration = _vecFrm[i].Duration;
+
+		m_vecFrm.push_back(frm);
+	}
+}
+
 void CAnim::SaveToFile(FILE* _File)
 {
 	// 1. Anim Name ¿˙¿Â
