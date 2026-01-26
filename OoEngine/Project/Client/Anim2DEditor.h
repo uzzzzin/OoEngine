@@ -15,6 +15,15 @@ enum ANIM2D_EDITOR_MODE
     ANIM2D_NEW, // 새 애님 생성 상태
 };
 
+// ImGui::Image로 렌더하기 위해 필요한 값들이 담겨있음.
+// 이대로 Preview로 넘김
+struct tTimelineRender
+{
+    ImVec2 FrameRenderSize; // 렌더할 Width, Height
+    ImVec2 pUVLeftTop;      // LeftTop(UV)
+    ImVec2 pUVDownRight;    // DownRight(UV)
+};
+
 class Anim2DEditor :
     public EditorUI
 {
@@ -25,6 +34,45 @@ private:
     bool  m_PrevActive[3]; // Anim2D Editor 창을 끄기 전에, 켜져 있던 창인지 아닌지에 대한 bool값
 
     CGameObject* m_Target;
+
+    // Atlas Browser
+    Ptr<CTexture> m_SelectedAtlasTex; // 선택된 아틀라스 텍스쳐
+    vector<int> m_vecClickedCellIdx; // 클릭한 조각들의 인덱스 모음 --> 순서대로 애님이 될 거시예요
+
+    // Timeline
+    vector<tAnimFrm> m_vecAnimFrms; // 애님 프레임 데이터들이 담긴 벡터
+    vector<tTimelineRender> m_vecFrmRender;  // Preview로 보내기 위한 Frame 렌더 정보들
+
+    // Preview
+    char m_AnimKey[256]; // EDIT : 편집할 Anim의 key, NEW : 새로 만들 Anim의 Key
+
+public:
+    void SetSelectedAtlasTex(Ptr<CTexture> _tex) { m_SelectedAtlasTex = _tex; };
+    Ptr<CTexture> GetSelectedAtlasTex() { return m_SelectedAtlasTex; }
+
+    void AddVecClickedCellIdx(int _idx) { m_vecClickedCellIdx.push_back(_idx); }
+    void ResetVecClickedCellIdx() { m_vecClickedCellIdx.clear(); }
+    vector<int> GetVecClickedIdx() { return m_vecClickedCellIdx; }
+
+    
+    void AddVecAnimFrms(tAnimFrm _frms) { m_vecAnimFrms.push_back(_frms); }
+    vector<tAnimFrm>& GetVecAnimFrms() { return m_vecAnimFrms; }
+    void ResetVecAnimFrms() { return m_vecAnimFrms.clear(); }
+
+    void AddVecFrmRender(tTimelineRender _render) { m_vecFrmRender.push_back(_render); }
+    vector<tTimelineRender>& GetVecFrmRender() { return m_vecFrmRender; }
+    void ResetVecFrmRender() { m_vecFrmRender.clear(); }
+    
+    const char* GetAnimKey() const { return m_AnimKey;}
+    void SetAnimKey(const char* key)
+    {
+        if (!key)
+        {
+            m_AnimKey[0] = '\0';
+            return;
+        }
+        strncpy_s(m_AnimKey, key, sizeof(m_AnimKey) - 1);
+    }
 
 public:
     void SetTarget(CGameObject* _Target);

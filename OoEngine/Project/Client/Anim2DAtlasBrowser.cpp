@@ -1,6 +1,6 @@
 #include "pch.h"
 #include "Anim2DAtlasBrowser.h"
-
+#include "Anim2DEditor.h"
 #include "Anim2DTimeline.h"
 
 Anim2DAtlasBrowser::Anim2DAtlasBrowser()
@@ -40,7 +40,7 @@ void Anim2DAtlasBrowser::render_tick()
 
 	//! 1-1. 아틀라스 텍스쳐 고르기
 	// Atlas Texture가 선택되지 않았다면 파일탐색기 열어서 Atlas Texture 선택
-	if (nullptr == m_SelectedAtlasTex)
+	if (nullptr == GetOwnerEditor()->GetSelectedAtlasTex())
 	{
 		if (ImGui::Button(u8"Atlas Texture 선택", ImVec2(200, 24)))
 		{
@@ -51,8 +51,8 @@ void Anim2DAtlasBrowser::render_tick()
 
 	//! 1-2. 아틀라스 텍스쳐 보기
 	// 원본 아틀라스 텍스쳐 사이즈
-	float tex_width = m_SelectedAtlasTex->GetWidth();
-	float tex_height = m_SelectedAtlasTex->GetHeight();
+	float tex_width = GetOwnerEditor()->GetSelectedAtlasTex()->GetWidth();
+	float tex_height = GetOwnerEditor()->GetSelectedAtlasTex()->GetHeight();
 
 	float ratio = tex_height / tex_width;
 
@@ -60,7 +60,7 @@ void Anim2DAtlasBrowser::render_tick()
 	m_AtlasRenderWidth = m_DefaultScale * m_ZoomScale; // 휠 배율 적용
 	m_AtlasRenderHeight = m_AtlasRenderWidth * ratio;
 
-	ImGui::Image(m_SelectedAtlasTex->GetSRV().Get(), ImVec2(m_AtlasRenderWidth, m_AtlasRenderHeight), ImVec2(0.0f, 0.0f), ImVec2(1.0f, 1.0f));
+	ImGui::Image(GetOwnerEditor()->GetSelectedAtlasTex()->GetSRV().Get(), ImVec2(m_AtlasRenderWidth, m_AtlasRenderHeight), ImVec2(0.0f, 0.0f), ImVec2(1.0f, 1.0f));
 
 	// GetItemRectMin() 함수는 가장 최근에 추가된 ImGui 아이템의 좌상단 좌표를 반환하는 함수.
 	// GetItemRectMax() 함수는 가장 최근에 추가된 ImGui 아이템의 우하단 좌표를 반환하는 함수.
@@ -110,7 +110,7 @@ void Anim2DAtlasBrowser::render_tick()
 
 			// 애님 프레임들의 SliceSize를 여기서 결정
 			// Timeline에게 값 넘겨줌.
-			Vec2 pSliceSize = Vec2(m_SelectedAtlasTex->GetWidth() / GridX, m_SelectedAtlasTex->GetHeight() / GridY);
+			Vec2 pSliceSize = Vec2(GetOwnerEditor()->GetSelectedAtlasTex()->GetWidth() / GridX, GetOwnerEditor()->GetSelectedAtlasTex()->GetHeight() / GridY);
 			CImGuiMgr::GetInst()->FindEditorUI<Anim2DTimeline>("Timeline")->SetSliceSize(pSliceSize);
 		}
 		else
@@ -182,17 +182,17 @@ void Anim2DAtlasBrowser::render_tick()
 		// 올바른 클릭이라면 
 		if (-1 != m_ClickedCellIdx)
 		{
-			m_vecClickedCellIdx.push_back(m_ClickedCellIdx);
+			GetOwnerEditor()->AddVecClickedCellIdx(m_ClickedCellIdx);
 			m_ClickedCellIdx = -1;
 		}
 	}
 
 	//! 2-2. 클릭된 셀들의 벡터에 담긴 인덱스 부분들을 사각형으로 색칠
-	if (0 != m_vecClickedCellIdx.size())
+	if (0 != GetOwnerEditor()->GetVecClickedIdx().size())
 	{
-		for (int i = 0; i < m_vecClickedCellIdx.size(); ++i)
+		for (int i = 0; i < GetOwnerEditor()->GetVecClickedIdx().size(); ++i)
 		{
-			FillClickedCellRect(m_vecClickedCellIdx[i]);
+			FillClickedCellRect(GetOwnerEditor()->GetVecClickedIdx()[i]);
 		}
 	}
 }
@@ -254,7 +254,7 @@ void Anim2DAtlasBrowser::ResetAtlasBrowser()
 	tempGridSize[0] = 0;
 	tempGridSize[1] = 0;
 
-	m_vecClickedCellIdx.clear();
+	GetOwnerEditor()->ResetVecClickedCellIdx();
 	CImGuiMgr::GetInst()->FindEditorUI<Anim2DTimeline>("Timeline")->ResetTimeline();
 }
 
@@ -307,7 +307,7 @@ void Anim2DAtlasBrowser::GetAtlasTexFromFileDialog()
 						PWSTR filePath = nullptr;
 						if (SUCCEEDED(pItem->GetDisplayName(SIGDN_FILESYSPATH, &filePath)))
 						{
-							m_SelectedAtlasTex = CAssetMgr::GetInst()->FindAsset<CTexture>(CPathMgr::GetRelativePath(filePath));
+							GetOwnerEditor()->SetSelectedAtlasTex(CAssetMgr::GetInst()->FindAsset<CTexture>(CPathMgr::GetRelativePath(filePath)));
 							CoTaskMemFree(filePath);
 						}
 						pItem->Release();

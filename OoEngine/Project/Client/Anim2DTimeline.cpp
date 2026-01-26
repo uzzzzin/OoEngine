@@ -2,7 +2,7 @@
 #include "Anim2DTimeline.h"
 
 #include <Engine/CAnim.h>
-
+#include "Anim2DEditor.h"
 #include "Anim2DAtlasBrowser.h"
 
 Anim2DTimeline::Anim2DTimeline()
@@ -35,16 +35,19 @@ void Anim2DTimeline::render_tick()
 	//- offset이나 duration 등등 옵션값 조정하기
 	// ======================================================================================
 
-	const vector<int>& pFrames = m_AtlasBrowser->GetVecClickedCellIdx();
+	const vector<int>& pFrames = GetOwnerEditor()->GetVecClickedIdx();
 	int frameCount = pFrames.size();
 	
 	// 기존 프레임 개수보다 AtlasBrowser에서 가져온 프레임 개수가 크다면 프레임이 새로 추가됐다는 뜻
 	// 고로 벡터 리사이즈
-	if (m_vecAnimFrms.size() < frameCount)
+	if (GetOwnerEditor()->GetVecAnimFrms().size() < frameCount)
 	{
-		m_vecAnimFrms.resize(frameCount);
-		m_vecFrmRender.resize(frameCount);
-		m_vecAnimFrms[frameCount - 1].Duration = 0.1f; // Duration 기본값 0.1로 설정
+		tAnimFrm pFrm;
+		tTimelineRender pRdr;
+		GetOwnerEditor()->AddVecAnimFrms(pFrm);
+		GetOwnerEditor()->AddVecFrmRender(pRdr);
+		GetOwnerEditor()->GetVecFrmRender().resize(frameCount);
+		GetOwnerEditor()->GetVecAnimFrms()[frameCount - 1].Duration = 0.1f; // Duration 기본값 0.1로 설정
 	}
 
 	//! 1. 애님 프레임 개수 보여주기
@@ -60,10 +63,10 @@ void Anim2DTimeline::render_tick()
 
 	// 프레임들이 가로로 담기는 테이블
 	ImGuiTableFlags tableFlags = ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_NoSavedSettings | ImGuiTableFlags_ScrollX;
-	if (m_vecAnimFrms.size() > 0 && ImGui::BeginTable("##Frame", m_vecAnimFrms.size(), tableFlags))
+	if (GetOwnerEditor()->GetVecAnimFrms().size() > 0 && ImGui::BeginTable("##Frame", GetOwnerEditor()->GetVecAnimFrms().size(), tableFlags))
 	{
 		// 프레임들의 크기나 간격을 미리 설정
-		for (int i = 0; i < m_vecAnimFrms.size(); ++i)
+		for (int i = 0; i < GetOwnerEditor()->GetVecAnimFrms().size(); ++i)
 		{
 			ImGui::TableSetupColumn("##col", ImGuiTableColumnFlags_WidthFixed, frameWidth + frameGap); // 가로 + 가로 여백
 		}
@@ -71,9 +74,9 @@ void Anim2DTimeline::render_tick()
 		ImGui::TableNextRow(); // 다시 첫번째 프레임으로
 
 		//! 2-2. 프레임 영역 채우기
-		Ptr<CTexture> pAtlasTex = m_AtlasBrowser->GetSelectedAtlasTex();
+		Ptr<CTexture> pAtlasTex = GetOwnerEditor()->GetSelectedAtlasTex();
 
-		for (int i = 0; i < m_vecAnimFrms.size(); ++i)
+		for (int i = 0; i < GetOwnerEditor()->GetVecAnimFrms().size(); ++i)
 		{
 			ImGui::TableSetColumnIndex(i); // 해당 프레임으로 포커싱
 
@@ -83,13 +86,6 @@ void Anim2DTimeline::render_tick()
 
 				ImGui::Separator();
 				ImGui::Spacing();
-
-				//! 프레임에 해당하는 텍스쳐 보여주기
-			
-				//ImGui::Dummy(ImVec2(184.f, 180.f));
-				//ImVec2 min = ImGui::GetItemRectMin();
-				//ImVec2 max = ImGui::GetItemRectMax();
-				//ImGui::GetWindowDrawList()->AddRect(min, max, IM_COL32(100, 100, 100, 170), 0.f, 0, 1.f); // 사각형 테두리
 
 				// 이미지 렌더링
 				RenderAtlasFrame(i);
@@ -104,28 +100,28 @@ void Anim2DTimeline::render_tick()
 				ImGui::BeginDisabled(true);
 				ImGui::DragInt2("##SliceSize", tempSliceSize);
 				ImGui::EndDisabled();
-				m_vecAnimFrms[i].vSliceSize = Vec2(tempSliceSize[0], tempSliceSize[1]);
+				GetOwnerEditor()->GetVecAnimFrms()[i].vSliceSize = Vec2(tempSliceSize[0], tempSliceSize[1]);
 
 				ImGui::Spacing();
 
 				ImGui::BulletText("Left Top");
-				int tempLeftTop[2] = { m_vecAnimFrms[i].vLeftTop.x, m_vecAnimFrms[i].vLeftTop.y };
+				int tempLeftTop[2] = { GetOwnerEditor()->GetVecAnimFrms()[i].vLeftTop.x, GetOwnerEditor()->GetVecAnimFrms()[i].vLeftTop.y };
 				ImGui::BeginDisabled(true);
 				ImGui::DragInt2("##LeftTop", tempLeftTop);
 				ImGui::EndDisabled();
-				m_vecAnimFrms[i].vLeftTop = Vec2(tempLeftTop[0], tempLeftTop[1]);
+				GetOwnerEditor()->GetVecAnimFrms()[i].vLeftTop = Vec2(tempLeftTop[0], tempLeftTop[1]);
 
 				ImGui::Spacing();
 
 				ImGui::BulletText("Offset");
-				int tempOffset[2] = { m_vecAnimFrms[i].vOffset.x, m_vecAnimFrms[i].vOffset.y };
-				if (ImGui::DragInt2("##Offset", tempOffset))
-					m_vecAnimFrms[i].vOffset = Vec2(tempOffset[0], tempOffset[1]);
+				int tempOffset[2] = { GetOwnerEditor()->GetVecAnimFrms()[i].vOffset.x, GetOwnerEditor()->GetVecAnimFrms()[i].vOffset.y };
+				ImGui::DragInt2("##Offset", tempOffset);
+				GetOwnerEditor()->GetVecAnimFrms()[i].vOffset = Vec2(tempOffset[0], tempOffset[1]);
 
 				ImGui::Spacing();
 
 				ImGui::BulletText("Duration (sec))");
-				ImGui::DragFloat("##Duration", &m_vecAnimFrms[i].Duration, 0.01f);
+				ImGui::DragFloat("##Duration", &GetOwnerEditor()->GetVecAnimFrms()[i].Duration, 0.01f);
 			}
 			ImGui::EndChild();
 		}
@@ -135,8 +131,8 @@ void Anim2DTimeline::render_tick()
 
 void Anim2DTimeline::RenderAtlasFrame(int _FrmIdx)
 {
-	const vector<int>& pVecAtlasIdx = m_AtlasBrowser->GetVecClickedCellIdx();
-	Ptr<CTexture> pAtlasTex = m_AtlasBrowser->GetSelectedAtlasTex();
+	const vector<int>& pVecAtlasIdx = GetOwnerEditor()->GetVecClickedIdx();
+	Ptr<CTexture> pAtlasTex = GetOwnerEditor()->GetSelectedAtlasTex();
 
 	const int pGridX = m_AtlasBrowser->GetGridX();
 	const int pGridY = m_AtlasBrowser->GetGridY();
@@ -151,11 +147,13 @@ void Anim2DTimeline::RenderAtlasFrame(int _FrmIdx)
 	ImVec2 pDownRight = ImVec2(pLeftTop.x + m_curAnimAtlasSliceSize.x, pLeftTop.y + m_curAnimAtlasSliceSize.y);
 
 	// 오프셋 적용
-	ImVec2 pOffset = ImVec2(m_vecAnimFrms[_FrmIdx].vOffset.x, m_vecAnimFrms[_FrmIdx].vOffset.y);
+	ImVec2 pOffset = ImVec2(GetOwnerEditor()->GetVecAnimFrms()[_FrmIdx].vOffset.x, GetOwnerEditor()->GetVecAnimFrms()[_FrmIdx].vOffset.y);
+	
+	GetOwnerEditor()->GetVecAnimFrms()[_FrmIdx].vLeftTop = Vec2(pLeftTop.x, pLeftTop.y); // tAnimFrm에는 offset을 leftTop에 적용하면 안 됨. shader에서 따로 계산하기 때문.
+
 	pLeftTop.x += pOffset.x; pLeftTop.y += pOffset.y;
 	pDownRight.x += pOffset.x; pDownRight.y += pOffset.y;
 
-	m_vecAnimFrms[_FrmIdx].vLeftTop = Vec2(pLeftTop.x, pLeftTop.y); // tAnimFrm에 적용
 
 	ImVec2 pUVLeftTop = ImVec2(pLeftTop.x / pAtlasTex->GetWidth(), pLeftTop.y / pAtlasTex->GetHeight());
 	ImVec2 pUVDownRight = ImVec2(pDownRight.x / pAtlasTex->GetWidth(), pDownRight.y / pAtlasTex->GetHeight());
@@ -173,13 +171,14 @@ void Anim2DTimeline::RenderAtlasFrame(int _FrmIdx)
 	// 프레임 이미지 렌더
 	ImGui::Image(pAtlasTex->GetSRV().Get(), pFrameRenderSize, pUVLeftTop, pUVDownRight);
 
-	m_vecFrmRender[_FrmIdx].FrameRenderSize = pFrameRenderSize;
-	m_vecFrmRender[_FrmIdx].pUVLeftTop = pUVLeftTop;
-	m_vecFrmRender[_FrmIdx].pUVDownRight = pUVDownRight;
+	GetOwnerEditor()->GetVecFrmRender()[_FrmIdx].FrameRenderSize = pFrameRenderSize;
+	GetOwnerEditor()->GetVecFrmRender()[_FrmIdx].pUVLeftTop = pUVLeftTop;
+	GetOwnerEditor()->GetVecFrmRender()[_FrmIdx].pUVDownRight = pUVDownRight;
 }
 
 void Anim2DTimeline::ResetTimeline()
 {
-	m_vecAnimFrms.clear();
-	m_vecFrmRender.clear();
+	GetOwnerEditor()->ResetVecAnimFrms();
+	GetOwnerEditor()->ResetVecFrmRender();
+
 }

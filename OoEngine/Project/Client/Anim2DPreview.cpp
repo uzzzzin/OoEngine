@@ -55,11 +55,13 @@ void Anim2DPreview::render_tick()
 	
 	//! 1. Anim 생성 영역
 	ImGui::Text("Anim Key");
+	strncpy_s(m_NewAnimKey, GetOwnerEditor()->GetAnimKey(), sizeof(m_NewAnimKey) - 1);
 	ImGui::SameLine();
 	ImGui::SetNextItemWidth(230);
-	if (ImGui::InputTextWithHint("##NewAnimKey", u8"Key 미입력 시, Anim이 생성되지 않음.", m_AnimKey, IM_ARRAYSIZE(m_AnimKey)))
+	if (ImGui::InputTextWithHint("##NewAnimKey", u8"Key 미입력 시, Anim이 생성되지 않음.", m_NewAnimKey, IM_ARRAYSIZE(m_NewAnimKey)))
 	{
 		m_bNoAnimKeyMsg = false; // 입력이 있으니 메시지를 안 띄워도 됩니다
+		GetOwnerEditor()->SetAnimKey(m_NewAnimKey);
 	}
 
 	if (true == m_bNoAnimKeyMsg)
@@ -75,7 +77,7 @@ void Anim2DPreview::render_tick()
 	ImGui::SetCursorPosX(contentWidth * 0.9);
 	if (ImGui::Button(u8"Anim 추가##PreviewAddAnim")) 
 	{
-		if( '\0' == m_AnimKey[0]) // AnimKey가 비어있으면 Anim 만들면 안 됩니다
+		if( '\0' == m_NewAnimKey[0]) // AnimKey가 비어있으면 Anim 만들면 안 됩니다
 			m_bNoAnimKeyMsg = true;
 		else
 			AnimCreate();
@@ -102,7 +104,7 @@ void Anim2DPreview::render_tick()
 	ImGui::SameLine();
 	ImGui::TextColored(ImVec4(1.f, 0.85f, 0.2f, 1.f), "%zu", m_curPlayFrameCount);
 	ImGui::SameLine();
-	ImGui::Text(u8"/  %d", CImGuiMgr::GetInst()->FindEditorUI<Anim2DTimeline>("Timeline")->GetVecAnimFrms().size()-1); // 0부터 시작
+	ImGui::Text(u8"/  %d", GetOwnerEditor()->GetVecAnimFrms().size()-1); // 0부터 시작
 	ImGui::SameLine();
 	if (ImGui::Button(u8"◀##PreviewPrevFrame")) PrevFrame();
 	ImGui::SameLine();
@@ -127,9 +129,9 @@ void Anim2DPreview::render_tick()
 	
 	// ======================================================================================
 	//! 3. Anim Frame 영역
-	Ptr<CTexture> pAtlasTex = CImGuiMgr::GetInst()->FindEditorUI<Anim2DAtlasBrowser>("AtlasBrowser")->GetSelectedAtlasTex();
-	const vector<tAnimFrm>& pFrms = CImGuiMgr::GetInst()->FindEditorUI<Anim2DTimeline>("Timeline")->GetVecAnimFrms();
-	const vector<tTimelineRender>& pFrmRenders = CImGuiMgr::GetInst()->FindEditorUI<Anim2DTimeline>("Timeline")->GetVecFrmRender();
+	Ptr<CTexture> pAtlasTex = GetOwnerEditor()->GetSelectedAtlasTex();
+	const vector<tAnimFrm>& pFrms = GetOwnerEditor()->GetVecAnimFrms();
+	const vector<tTimelineRender>& pFrmRenders =GetOwnerEditor()->GetVecFrmRender();
 
 	if (nullptr == pAtlasTex)
 		return;
@@ -258,7 +260,7 @@ void Anim2DPreview::PrevFrame()
 
 void Anim2DPreview::NextFrame()
 {
-	if (m_curPlayFrameCount < CImGuiMgr::GetInst()->FindEditorUI<Anim2DTimeline>("Timeline")->GetVecAnimFrms().size() - 1)
+	if (m_curPlayFrameCount < GetOwnerEditor()->GetVecAnimFrms().size() - 1)
 		m_curPlayFrameCount += 1;
 	else
 		m_curPlayFrameCount = 0;
@@ -266,8 +268,8 @@ void Anim2DPreview::NextFrame()
 
 void Anim2DPreview::AnimCreate()
 {
-	Ptr<CTexture> pAtlasTex = CImGuiMgr::GetInst()->FindEditorUI<Anim2DAtlasBrowser>("AtlasBrowser")->GetSelectedAtlasTex();
-	const vector<tAnimFrm>& pVecAnimFrms = CImGuiMgr::GetInst()->FindEditorUI<Anim2DTimeline>("Timeline")->GetVecAnimFrms();
+	Ptr<CTexture> pAtlasTex = GetOwnerEditor()->GetSelectedAtlasTex();
+	vector<tAnimFrm> pVecAnimFrms = GetOwnerEditor()->GetVecAnimFrms();
 
 	if (nullptr == pAtlasTex || 0 == pVecAnimFrms.size())
 	{
@@ -275,11 +277,16 @@ void Anim2DPreview::AnimCreate()
 		return;
 	}
 
+	if (strcmp(GetOwnerEditor()->GetAnimKey(), m_NewAnimKey) != 0)
+	{
+		assert(nullptr);
+	}
+
 	//! New Anim 생성인 상태
 	if (ANIM2D_NEW == GetOwnerEditor()->GetMode())
 	{
 		//m_AnimKey.c_str();
-		wstring animKey = path(m_AnimKey).wstring();
+		wstring animKey = path(GetOwnerEditor()->GetAnimKey()).wstring();
 		Stop();
 		GetTarget()->Animator2D()->Create(animKey, pAtlasTex, pVecAnimFrms);
 		return;
