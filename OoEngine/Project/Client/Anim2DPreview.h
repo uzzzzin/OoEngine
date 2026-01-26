@@ -39,6 +39,7 @@ public:
     void AnimCreate();
 public:
     virtual void render_tick() override;
+    virtual void DeActivate() override;
 
 public:
     Anim2DPreview();

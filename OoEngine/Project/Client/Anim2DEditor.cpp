@@ -84,6 +84,13 @@ void Anim2DEditor::DeActivate()
 
 	// 에디터가 꺼질 때, 에디터와 에디터 패널들의 타겟도 비워둠.
 	SetTarget(nullptr);
+
+	// 세팅 초기화
+	m_AnimKey[0] = '\0';
+	m_SelectedAtlasTex = nullptr;
+	m_vecClickedCellIdx.clear();
+	m_vecAnimFrms.clear();
+	m_vecFrmRender.clear();
 }
 
 void Anim2DEditor::SetTarget(CGameObject* _Target)

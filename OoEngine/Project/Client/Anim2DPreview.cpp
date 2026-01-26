@@ -229,6 +229,15 @@ void Anim2DPreview::render_tick()
 	ImGui::GetWindowDrawList()->AddRect(min, max, IM_COL32(255, 255, 255, 255), 0.0f, 0, 1.0f);
 }
 
+void Anim2DPreview::DeActivate()
+{
+	Stop();
+	
+	m_accTime = 0.f;
+	m_ZoomScale = 1.f;
+	m_bFinish = false;
+}
+
 void Anim2DPreview::Play()
 {
 	m_State[STOP] = false;

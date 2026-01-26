@@ -197,6 +197,19 @@ void Anim2DAtlasBrowser::render_tick()
 	}
 }
 
+void Anim2DAtlasBrowser::DeActivate()
+{
+	m_ZoomScale = 1.f;
+
+	tempGridSize[0] = 0;
+	tempGridSize[1] = 0;
+
+	GridX = 0;
+	GridY = 0;
+
+	m_ClickedCellIdx = -1;
+}
+
 int Anim2DAtlasBrowser::GetClickedCellIndex()
 {
 	// 화면 전체 기준 마우스 좌표를 알아냄

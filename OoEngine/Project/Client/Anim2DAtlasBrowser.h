@@ -34,7 +34,7 @@ public:
     void FillClickedCellRect(int _idx); // 인자로 들어온 인덱스에 해당하는 셀을 사각형으로 채우는 함수
 public:
     virtual void render_tick() override;
-
+    virtual void DeActivate() override;
 public:
     Anim2DAtlasBrowser();
     ~Anim2DAtlasBrowser();
