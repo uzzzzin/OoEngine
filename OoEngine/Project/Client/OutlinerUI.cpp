@@ -8,6 +8,9 @@
 #include <Engine/CLevel.h>
 #include <Engine/CLayer.h>
 #include <Engine/CGameObject.h>
+#include <Engine/CTransform.h>
+
+#include "CEditorMgr.h"
 
 OutlinerUI::OutlinerUI()
 	: EditorUI("Outliner", "##Outliner")
@@ -94,6 +97,12 @@ UINT OutlinerUI::SelectGO(DWORD_PTR _Data)
 	// 현재 선택된 GO를 Inspector가 타겟으로 삼음.
 	Inspector* pInspector = CImGuiMgr::GetInst()->FindEditorUI<Inspector>("Inspector");
 	pInspector->SetTargetGO(pSelectedGO);
+
+	// 선택한 GO의 위치를 중심으로 EditorCam의 포커싱을 옮긴다.
+	Vec3 selectedGOPos = pSelectedGO->Transform()->GetRelativePos();
+	Vec3 editorCamPos = CEditorMgr::GetInst()->GetEditorGO(EDITOR_CAM)->Transform()->GetRelativePos();
+
+	CEditorMgr::GetInst()->GetEditorGO(EDITOR_CAM)->Transform()->SetRelativePos(Vec3(selectedGOPos.x, selectedGOPos.y, editorCamPos.z));
 
 	return 0;
 }
