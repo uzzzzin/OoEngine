@@ -65,15 +65,21 @@ private:
     bool        m_bUseDrag;     // 여기 안에 있는 것을 어디론가 끌고 갈 수 있음.
     bool        m_bUseDrop;     // 어디로부터 끌고 온 것을 여기에 드랍할 수 있음.
 
-    // Selected Node Delegate
+    // Left Clicked Selected Node Delegate
     EditorUI* m_SelectedInst;
     UI_DELEGATE_PARAM1  m_SelectedDelegate;
+
+    // Right Clicked Selected Node Delegate
+    EditorUI* m_RightSelectedInst;
+    UI_DELEGATE_PARAM1  m_RightSelectedDelegate;
 
     // DragDrop Node Delegate
     EditorUI* m_DragDropInst;
     UI_DELEGATE_PARAM2  m_DragDropDelegate;
 
 public:
+    TreeNode* GetClickedNode() { return m_ClickedNode; }
+
     void SetShowRoot(bool _Show) { m_bShowRoot = _Show; }
     void SetShowFileName(bool _Show) { m_ShowFileName = _Show; }
 
@@ -96,6 +102,12 @@ public:
         m_SelectedDelegate = _Func;
     }
 
+    void RegisterRightSelectDelegate(EditorUI* _Inst, UI_DELEGATE_PARAM1 _Func)
+    {
+        m_RightSelectedInst = _Inst;
+        m_RightSelectedDelegate = _Func;
+    }
+
     void RegisterDragDropDelegate(EditorUI* _Inst, UI_DELEGATE_PARAM2 _Func)
     {
         m_DragDropInst = _Inst;
@@ -104,6 +116,7 @@ public:
 
 private:
     void SetClickedNode(TreeNode* _Node);
+    void SetRightClickedNode(TreeNode* _Node);
     void SetDragNode(TreeNode* _Node) { m_DragNode = _Node; }
     void SetDropNode(TreeNode* _Node) { m_DropNode = _Node; }
 

@@ -14,6 +14,7 @@
 
 OutlinerUI::OutlinerUI()
 	: EditorUI("Outliner", "##Outliner")
+	, m_bRightClickedPopup(false)
 {
 	// 자식 TreeUI 생성
 	m_Tree = new TreeUI("OutlinerTree");
@@ -22,6 +23,9 @@ OutlinerUI::OutlinerUI()
 
 	// 항목 선택했을 때 동작할 Delegate 등록
 	m_Tree->RegisterSelectDelegate(this,(UI_DELEGATE_PARAM1)&OutlinerUI::SelectGO);
+
+	// 우클릭으로 항목 선택했을 때 동작할 Delegate 등록
+	m_Tree->RegisterRightSelectDelegate(this,(UI_DELEGATE_PARAM1)&OutlinerUI::OnRightClickedFunc);
 
 	// Drag & Drop 기능 On
 	m_Tree->SetUseDrag(true);
@@ -45,6 +49,60 @@ void OutlinerUI::render_tick()
 	{
 		UpdateGO();
 	}
+
+	if (ImGui::BeginPopup("RightClickedPopup"))
+	{
+		if (ImGui::BeginMenu(u8"삭제"))
+		{
+			if (ImGui::Button(u8"이 버튼 누르면 진짜 삭제"))
+			{
+				DeleteGO(); // GO 삭제
+
+				m_bRightClickedPopup = false;
+				ImGui::CloseCurrentPopup();
+			}
+			//if (ImGui::MenuItem(u8"진짜 삭제"))
+			//{
+			//	DeleteGO(); // GO 삭제
+
+			//	m_bRightClickedPopup = false;
+			//	ImGui::CloseCurrentPopup();
+			//}
+
+			ImGui::EndMenu();
+		}
+
+		if (ImGui::MenuItem(u8"프리팹 생성"))
+		{
+			CreatePrefab(); // Prefab 생성
+
+			m_bRightClickedPopup = false;
+			ImGui::CloseCurrentPopup();
+		}
+
+		ImGui::Separator();
+
+		if (ImGui::BeginMenu(u8"이름 재설정"))
+		{
+			RenameGO(); // 이름 변경
+
+			ImGui::EndMenu();
+		}
+
+		ImGui::Separator();
+
+		if (ImGui::MenuItem(u8"팝업 닫기"))
+		{
+			m_bRightClickedPopup = false;
+			ImGui::CloseCurrentPopup();
+		}
+
+		ImGui::EndPopup();
+	}
+
+	// 우클릭 팝업 ON/OFF
+	if (true == m_bRightClickedPopup)
+		ImGui::OpenPopup("RightClickedPopup");
 }
 
 void OutlinerUI::UpdateGO()
@@ -69,7 +127,8 @@ void OutlinerUI::UpdateGO()
 
 		for (int i = 0; i < vecParent.size(); ++i)
 		{
-			AddGOToTree(pRootNode, vecParent[i]);
+			if(false == vecParent[i]->IsDead()) // Dead 상태가 아닐 때만..
+				AddGOToTree(pRootNode, vecParent[i]);
 		}
 	}
 }
@@ -88,6 +147,69 @@ void OutlinerUI::AddGOToTree(TreeNode* _ParentNode, CGameObject* _GO)
 	}
 }
 
+void OutlinerUI::CreatePrefab()
+{
+	TreeNode* pNode = m_Tree->GetClickedNode();
+
+	if (pNode)
+	{
+		//CGameObject* pSelectedObj = (CGameObject*)pNode->GetData();
+		Inspector* inspector = CImGuiMgr::GetInst()->FindEditorUI<Inspector>("Inspector");
+		CGameObject* pSelectedObj = inspector->GetTargetGO();
+		
+		// 프리팹 생성
+		Ptr<CPrefab> pNewPrefab = new CPrefab(pSelectedObj->Clone());
+		
+		// 경로 설정
+		wstring path = CPathMgr::GetContentPath();
+		path += L"prefab\\" + pSelectedObj->GetName() + L".pref";
+		
+		// 프리팹 파일로 저장
+		pNewPrefab->Save(path);
+
+		// 애셋화
+		CAssetMgr::GetInst()->AddAsset<CPrefab>(CPathMgr::GetRelativePath(path), pNewPrefab); // 애셋으로 추가
+	}
+}
+
+void OutlinerUI::RenameGO()
+{
+	TreeNode* pNode = m_Tree->GetClickedNode();
+
+	if (pNode)
+	{
+		static char str[256]{};
+
+		ImGui::Text("Name "); ImGui::SameLine();
+		ImGui::InputText("##GORename", str, sizeof(str));
+		ImGui::SameLine();
+		if(ImGui::Button(u8"재설정"))
+		{
+			// 해당 타겟 이름 변경!!
+			Inspector* inspector = CImGuiMgr::GetInst()->FindEditorUI<Inspector>("Inspector");
+			inspector->GetTargetGO()->SetName(ToWString(string(str)));
+
+			m_bRightClickedPopup = false;
+			ImGui::CloseCurrentPopup();
+		}
+
+		UpdateGO();
+	}
+}
+
+void OutlinerUI::DeleteGO()
+{
+	TreeNode* pNode = m_Tree->GetClickedNode();
+
+	if (pNode)
+	{
+		Inspector* inspector = CImGuiMgr::GetInst()->FindEditorUI<Inspector>("Inspector");
+		GamePlayStatic::DestroyGameObject(inspector->GetTargetGO());
+
+		UpdateGO();
+	}
+}
+
 UINT OutlinerUI::SelectGO(DWORD_PTR _Data)
 {
 	// 인자로 들어온 노드의 데이터가 현재 선택된 GO
@@ -103,6 +225,22 @@ UINT OutlinerUI::SelectGO(DWORD_PTR _Data)
 	Vec3 editorCamPos = CEditorMgr::GetInst()->GetEditorGO(EDITOR_CAM)->Transform()->GetRelativePos();
 
 	CEditorMgr::GetInst()->GetEditorGO(EDITOR_CAM)->Transform()->SetRelativePos(Vec3(selectedGOPos.x, selectedGOPos.y, editorCamPos.z));
+
+	return 0;
+}
+
+UINT OutlinerUI::OnRightClickedFunc(DWORD_PTR _Data)
+{
+	// 인자로 들어온 노드의 데이터가 현재 선택된 GO
+	TreeNode* pSelectedNode = (TreeNode*)_Data;
+	CGameObject* pSelectedGO = (CGameObject*)pSelectedNode->GetData();
+
+	// 현재 선택된 GO를 Inspector가 타겟으로 삼음.
+	Inspector* pInspector = CImGuiMgr::GetInst()->FindEditorUI<Inspector>("Inspector");
+	pInspector->SetTargetGO(pSelectedGO);
+
+	// 우클릭 팝업을 열겠습니다
+	m_bRightClickedPopup = true;
 
 	return 0;
 }

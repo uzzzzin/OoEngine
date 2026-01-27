@@ -133,11 +133,19 @@ void TreeNode::render_tick()
 				m_Owner->SetClickedNode(this);
 		}
 
+		if (ImGui::IsItemHovered() && ImGui::IsMouseReleased(ImGuiMouseButton_Right))
+		{
+			// 프레임 노드는 클릭해도 무의미하게 (선택 개념 없앰)
+			if (false == m_bFrame)
+				m_Owner->SetRightClickedNode(this);
+		}
+
 		// 재귀로 자식 노드 열고 닫기
 		for (int i = 0; i < m_vecChildNode.size(); ++i)
 		{
 			m_vecChildNode[i]->render_tick();
 		}
+
 
 		ImGui::TreePop();
 	}
@@ -241,6 +249,26 @@ void TreeUI::SetClickedNode(TreeNode* _Node)
 		if (nullptr != m_SelectedDelegate || nullptr != m_SelectedInst)
 		{
 			(m_SelectedInst->*m_SelectedDelegate)((DWORD_PTR)m_ClickedNode);
+		}
+	}
+}
+
+void TreeUI::SetRightClickedNode(TreeNode* _Node)
+{
+	// 이전에 클릭된 노드는 다시 선택해제 상태로..
+	if (nullptr != m_ClickedNode)
+		m_ClickedNode->m_bClicked = false;
+
+	m_ClickedNode = _Node;
+
+	if (nullptr != _Node)
+	{
+		m_ClickedNode->m_bClicked = true;
+
+		// 등록되어 있는 Delegate 호출
+		if (nullptr != m_RightSelectedDelegate || nullptr != m_RightSelectedInst)
+		{
+			(m_RightSelectedInst->*m_RightSelectedDelegate)((DWORD_PTR)m_ClickedNode);
 		}
 	}
 }
