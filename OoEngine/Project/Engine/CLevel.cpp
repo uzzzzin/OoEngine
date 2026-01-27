@@ -14,6 +14,7 @@ CLevel::CLevel()
 	{
 		m_arrLayers[i] = new CLayer;
 		m_arrLayers[i]->m_iLayerNum = i;
+		m_arrLayers[i]->SetName(std::to_wstring(i)); // 기본으로 레이어 번호가 들어가 있도록 함.
 	}
 }
 

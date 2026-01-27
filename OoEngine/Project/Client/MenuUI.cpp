@@ -11,6 +11,7 @@
 
 #include <Scripts/CScriptMgr.h>
 
+#include "CEditorMgr.h"
 #include "Inspector.h"
 #include "ContentUI.h"
 #include "CLevelSaveLoad.h"
@@ -41,6 +42,8 @@ void MenuUI::tick()
         Item_Asset();
 
         Item_Editor();
+
+        Item_Layer();
 
         Item_LevelState();
 
@@ -433,6 +436,85 @@ void MenuUI::Item_Editor()
         {
             AtlasMaker* pAtlasMaker = CImGuiMgr::GetInst()->FindEditorUI<AtlasMaker>("AtlasMaker");
             pAtlasMaker->SetActive(true);
+        }
+
+        ImGui::EndMenu();
+    }
+}
+
+void MenuUI::Item_Layer()
+{
+    if (ImGui::BeginMenu("Layer"))
+    {
+        ImGui::Text(u8"좌클릭 : 해당 레이어만 렌더링");
+        ImGui::Text(u8"우클릭 : 레이어 이름 변경");
+        ImGui::Separator();
+        ImGui::Text(u8"레벨을 꼭 저장해야 반영됩니다.");
+        ImGui::Separator();
+
+        static char renameBuf[256] = {};
+        static bool bSaveOK = false;
+        int renameClickedLayer = -1; // -1이면 기본값
+        int renderClickedLayer = -3; // -3이 기본값, -2: AllActive, -1 : AllDeActive, 0-31 : Layer
+
+        // 레이어 렌더링 모두 활성화
+        if (ImGui::MenuItem("Layer All Active"))
+        {
+            renderClickedLayer = -2;
+            CEditorMgr::GetInst()->RenderLayer(renderClickedLayer);
+        }
+
+        // 레이어 렌더링 모두 비활성화
+        if (ImGui::MenuItem("Layer All DeActive"))
+        {
+            renderClickedLayer = -1;
+            CEditorMgr::GetInst()->RenderLayer(renderClickedLayer);
+        }
+
+        ImGui::Separator();
+        for (int i = 0; i < LAYER_MAX; ++i)
+        {
+            ImGui::PushID(i);
+            wstring originName = CUR_LEVEL->GetLayer(i)->GetName();
+
+            wstring uiName = std::to_wstring(i) + L" : ";
+            uiName += originName;
+
+            // 해당 레이어만 렌더링
+            if (ImGui::MenuItem(ToString(uiName).c_str()))
+            {
+                renderClickedLayer = i;
+                CEditorMgr::GetInst()->RenderLayer(renderClickedLayer);
+            }
+
+            // 우클릭 누르면 Layer 이름을 변경할 수 있도록 함.
+            if (ImGui::BeginPopupContextItem())
+            {
+                ImGui::Text("Name ");
+                ImGui::SameLine();
+                ImGui::InputText("##LayerName", renameBuf, sizeof(renameBuf));
+                ImGui::SameLine();
+                if(ImGui::Button(u8"OK")) 
+                {
+                    bSaveOK = true;
+                    renameClickedLayer = i;
+                }
+                ImGui::EndPopup();
+            }
+
+            ImGui::PopID();
+        }
+
+        if (true == bSaveOK && -1 != renameClickedLayer)
+        {
+            // 레이어 이름 변경
+            CUR_LEVEL->GetLayer(renameClickedLayer)->SetName(ToWString(renameBuf));
+
+            // 기본 세팅으로 되돌림
+            bSaveOK = false;
+            renameClickedLayer = -1;
+
+             ImGui::CloseCurrentPopup();
         }
 
         ImGui::EndMenu();

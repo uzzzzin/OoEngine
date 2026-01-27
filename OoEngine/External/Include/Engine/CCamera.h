@@ -72,6 +72,7 @@ public:
     // Layer Render Active
     void LayerRenderActive(UINT _LayerNum, bool _bCheck);
     void LayerRenderActive(const wstring& _strLayerName, bool _bCheck);
+    void LayerRenderActiveToggle(UINT _LayerNum);
     void LayerRenderAllActive() { m_bLayerRenderActive = 0xffffffff; }
     void LayerRenderAllDeactive() { m_bLayerRenderActive = 0x00000000; }
 

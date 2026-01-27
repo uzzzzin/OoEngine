@@ -26,14 +26,16 @@ void CTestLevel::CreateTestLevel()
 	// Test Level
 	CLevel* pLevel = new CLevel;
 
-	pLevel->GetLayer(0)->SetName(L"Default");
-	pLevel->GetLayer(1)->SetName(L"Background");
-	pLevel->GetLayer(2)->SetName(L"TileMap");
-	pLevel->GetLayer(3)->SetName(L"Player");
-	pLevel->GetLayer(4)->SetName(L"Monster");
-	pLevel->GetLayer(6)->SetName(L"Light");
-	pLevel->GetLayer(31)->SetName(L"UI");
-
+	//TODO Player, UI 레이어 셋 네임 주석을 해버리면 ... 릭 생겨요
+	//TODO AddObject를 레이어 이름으로 했을 때.. 릭이 생김.. 레이어 넘버로 넣으면 안 생겨요..
+	//pLevel->GetLayer(0)->SetName(L"Default");
+	//pLevel->GetLayer(1)->SetName(L"Background");
+	//pLevel->GetLayer(2)->SetName(L"TileMap");
+	//pLevel->GetLayer(3)->SetName(L"Player");
+	//pLevel->GetLayer(4)->SetName(L"Monster");
+	//pLevel->GetLayer(6)->SetName(L"Light");
+	//pLevel->GetLayer(31)->SetName(L"UI");
+	
 	////! TileMapEditor Test!!!! 임시
 	//// Test TileMap GO 생성
 	CGameObject* pTileMapObj = new CGameObject;
@@ -90,7 +92,7 @@ void CTestLevel::CreateTestLevel()
 	//pLight->Light2D()->SetLightType(LIGHT_TYPE::POINT);
 	pLight->Light2D()->SetRadius(500.f);
 	//pLight->Light2D()->SetLightColor(Vec3(1.f, 0.f, 0.f));
-	pLevel->AddObject(pLight, L"Light");
+	pLevel->AddObject(pLight, 6);
 
 	//! Clone Test - Light2D
 	//CGameObject* pLightClone = pLight->Clone();
@@ -143,7 +145,7 @@ void CTestLevel::CreateTestLevel()
 	pObj->Collider2D()->SetOffsetPos(Vec2(0.f, 0.f));
 
 	Ptr<CTexture> pAltasTex = CAssetMgr::GetInst()->Load<CTexture>(L"texture\\link.png", L"texture\\link.png");
-	//pObj->Animator2D()->Create(L"IDLE_FRONT", pAltasTex, Vec2(120.f, 130.f), Vec2(0.f, 0.f), Vec2(0.f, 0.f), 3, 10);
+	pObj->Animator2D()->Create(L"IDLE_FRONT", pAltasTex, Vec2(120.f, 130.f), Vec2(0.f, 0.f), Vec2(0.f, 0.f), 3, 10);
 	pObj->Animator2D()->Create(L"IDlE_RIGHT", pAltasTex, Vec2(120.f, 130.f), Vec2(0.f, 390.f), Vec2(0.f, 0.f), 3, 1);
 	
 	vector<tAnimFrm> testVec;
@@ -203,7 +205,7 @@ void CTestLevel::CreateTestLevel()
 
 	// Test -> Player <-> Monster 자식 관계 
 	pObj->AddChild(pMonsterObj, 4);
-	pLevel->AddObject(pObj, L"Player", false);
+	pLevel->AddObject(pObj, 1, false);
 	
 
 	//! AddObject는 자식 세팅이 끝난 후 진행하는 게 좋아보임.
@@ -228,7 +230,7 @@ void CTestLevel::CreateTestLevel()
 	pObj->MeshRender()->SetMaterial(CAssetMgr::GetInst()->FindAsset<CMaterial>(L"Std2DMtrl"));
 	pObj->MeshRender()->GetMaterial()->SetTexParam(TEX_0, pTex);
 	//pObj->MeshRender()->GetMaterial()->SetScalarParam<int>(SCALAR_PARAM::INT_0, 5);
-	pLevel->AddObject(pObj, L"UI", false);
+	pLevel->AddObject(pObj, 31, false);
 
 	//! Clone Test - UI
 	//CGameObject* CloneGO = pObj->Clone();

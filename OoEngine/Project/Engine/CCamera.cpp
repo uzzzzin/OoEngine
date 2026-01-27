@@ -257,6 +257,11 @@ void CCamera::LayerRenderActive(const wstring& _strLayerName, bool _bCheck)
 
 }
 
+void CCamera::LayerRenderActiveToggle(UINT _LayerNum)
+{
+	m_bLayerRenderActive ^= (1u << _LayerNum);
+}
+
 
 void CCamera::SaveToFile(FILE* _File)
 {
