@@ -71,13 +71,13 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <OutDir>$(SolutionDir)External\Library\$(ProjectName)\</OutDir>
+    <OutDir>$(SolutionDir)..\OoEngine\OoEngine\External\Library\$(ProjectName)\</OutDir>
     <TargetName>$(ProjectName)_debug</TargetName>
-    <ExternalIncludePath>$(SolutionDir)External\Include\;$(ExternalIncludePath)</ExternalIncludePath>
+    <ExternalIncludePath>$(SolutionDir)..\OoEngine\OoEngine\External\Include\;$(ExternalIncludePath)</ExternalIncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <OutDir>$(SolutionDir)External\Library\$(ProjectName)\</OutDir>
-    <ExternalIncludePath>$(SolutionDir)External\Include\;$(ExternalIncludePath)</ExternalIncludePath>
+    <OutDir>$(SolutionDir)..\OoEngine\OoEngine\External\Library\$(ProjectName)\</OutDir>
+    <ExternalIncludePath>$(SolutionDir)..\OoEngine\OoEngine\External\Include\;$(ExternalIncludePath)</ExternalIncludePath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
@@ -130,7 +130,7 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
     <PreBuildEvent>
-      <Command>cd $(SolutionDir)
+      <Command>cd $(SolutionDir)..\OoEngine\OoEngine
 call EngineCopy.bat</Command>
     </PreBuildEvent>
   </ItemDefinitionGroup>
@@ -155,7 +155,7 @@ call EngineCopy.bat</Command>
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
     <PreBuildEvent>
-      <Command>cd $(SolutionDir)
+      <Command>cd $(SolutionDir)..\OoEngine\OoEngine
 call EngineCopy.bat</Command>
     </PreBuildEvent>
   </ItemDefinitionGroup>

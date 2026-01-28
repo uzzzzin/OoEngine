@@ -71,15 +71,15 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>C:\Users\woo06\vcpkg\installed\x64-windows\include\directxtk;C:\Users\woo06\vcpkg\installed\x64-windows\include;$(SolutionDir)External\Include\;$(IncludePath)</IncludePath>
-    <LibraryPath>$(SolutionDir)External\Library\;$(LibraryPath)</LibraryPath>
-    <OutDir>$(SolutionDir)External\Library\$(ProjectName)\</OutDir>
+    <IncludePath>C:\Users\woo06\vcpkg\installed\x64-windows\include\directxtk;C:\Users\woo06\vcpkg\installed\x64-windows\include;$(SolutionDir)..\OoEngine\OoEngine\External\Include\;$(IncludePath)</IncludePath>
+    <LibraryPath>$(SolutionDir)..\OoEngine\OoEngine\External\Library\;$(LibraryPath)</LibraryPath>
+    <OutDir>$(SolutionDir)..\OoEngine\OoEngine\External\Library\$(ProjectName)\</OutDir>
     <TargetName>$(ProjectName)_debug</TargetName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <IncludePath>C:\Users\woo06\vcpkg\installed\x64-windows\include\directxtk;C:\Users\woo06\vcpkg\installed\x64-windows\include;$(SolutionDir)External\Include\;$(IncludePath)</IncludePath>
-    <LibraryPath>$(SolutionDir)External\Library\;$(LibraryPath)</LibraryPath>
-    <OutDir>$(SolutionDir)External\Library\$(ProjectName)\</OutDir>
+    <IncludePath>C:\Users\woo06\vcpkg\installed\x64-windows\include\directxtk;C:\Users\woo06\vcpkg\installed\x64-windows\include;$(SolutionDir)..\OoEngine\OoEngine\External\Include\;$(IncludePath)</IncludePath>
+    <LibraryPath>$(SolutionDir)..\OoEngine\OoEngine\External\Library\;$(LibraryPath)</LibraryPath>
+    <OutDir>$(SolutionDir)..\OoEngine\OoEngine\External\Library\$(ProjectName)\</OutDir>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
@@ -129,7 +129,7 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
     <PreBuildEvent>
-      <Command>cd $(SolutionDir)
+      <Command>cd $(SolutionDir)..\OoEngine\OoEngine
 call ScriptsCopy.bat
 cd $(SolutionDir)CodeGen\
 call CodeGen.exe</Command>
@@ -153,7 +153,7 @@ call CodeGen.exe</Command>
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
     <PreBuildEvent>
-      <Command>cd $(SolutionDir)
+      <Command>cd $(SolutionDir)..\OoEngine\OoEngine
 call ScriptsCopy.bat
 cd $(SolutionDir)CodeGen\
 call CodeGen.exe</Command>
