@@ -3,6 +3,7 @@
 
 #include <Engine/CEngine.h>
 #include <Engine/CLevelMgr.h>
+#include <Engine/CCollisionMgr.h>
 #include <Engine/CLevel.h>
 #include <Engine/CLayer.h>
 #include <Engine/CGameObject.h>
@@ -446,6 +447,15 @@ void MenuUI::Item_Layer()
 {
     if (ImGui::BeginMenu("Layer"))
     {
+        if(ImGui::BeginMenu(u8"Layer간 충돌 관리"))
+        {
+            ImGui::Text(u8"제가 보이세요?");
+
+            Layer_Collision();
+
+            ImGui::EndMenu();
+        }
+
         ImGui::Text(u8"좌클릭 : 해당 레이어만 렌더링");
         ImGui::Text(u8"우클릭 : 레이어 이름 변경");
         ImGui::Separator();
@@ -518,5 +528,53 @@ void MenuUI::Item_Layer()
         }
 
         ImGui::EndMenu();
+    }
+}
+
+void MenuUI::Layer_Collision()
+{
+    const UINT* pMatrix = CCollisionMgr::GetInst()->GetLayerMatrix();
+
+    for (int row = 0; row < LAYER_MAX; ++row) // row
+    {
+        UINT rowMask = pMatrix[row];   // 현재 row 비트마스크
+
+        for (int col = 0; col < LAYER_MAX; ++col) // col
+        {
+            char id[32]; // 고유 ID 생성
+            snprintf(id, sizeof(id), "##c_%02d_%02d", row, col);
+
+            bool checked = (rowMask & (1u << col)) != 0; // col번째 비트 마스크
+
+            // 좌하삼각형만 비활성 (r > c)
+            const bool bDisable = (row > col); // 비활성 껐켜
+            if (bDisable)
+                ImGui::BeginDisabled(true);
+
+            if (ImGui::Checkbox(id, &checked))
+            {
+                CCollisionMgr::GetInst()->LayerCollisionActiveToggle(row, col);
+            }
+
+            // 체크박스 호버 시, 툴팁으로 레이어 이름 보여줌
+            if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+            {
+                wstring nameR = CUR_LEVEL->GetLayer(row)->GetName();
+                wstring nameC = CUR_LEVEL->GetLayer(col)->GetName();
+
+                ImGui::BeginTooltip();
+                ImGui::Text(u8"%s  ↔  %s", ToString(nameR).c_str(), ToString(nameC).c_str());
+                ImGui::Separator();
+                ImGui::Text(u8"Collision: %s", checked ? "ON" : "OFF");
+                ImGui::EndTooltip();
+            }
+
+            if (bDisable) // 비활성 껐켜
+                ImGui::EndDisabled();
+
+            // Layer 32개 한 줄 배치
+            if (col != LAYER_MAX - 1)
+                ImGui::SameLine();
+        }
     }
 }
