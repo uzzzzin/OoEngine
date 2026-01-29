@@ -30,6 +30,8 @@ private:
 	bool CollisionBtwCollider(CCollider2D* _pLeft, CCollider2D* _pRight);
 
 public:
+	const UINT* GetLayerMatrix() { return m_LayerMatrix;}
+public:
 	void LayerCollisionActiveToggle(UINT _left, UINT _right); // Matrix에서 Layer끼리 Collison 할건지 껐켜하는 함수
 	void LayerCollisionActiveToggle(const wstring& _LeftLayer, const wstring& _RightLayer);
 
