@@ -26,7 +26,7 @@ private:
     float       m_fMaxSpeed_InAir;   // 공중 최대 속력
     float       m_fFrictionScale;    // 마찰 크기 (속도감소율)
     bool        m_bUseGravity;       // 중력 적용 여부
-    bool        m_bGround;           // 이번 프레임의 최종 땅 판정 / 땅 위 (지면 접촉 여부)
+    bool        m_bGround;           // 땅 위 (지면 접촉 여부)
     bool        m_bGroundCheck;     // [임시] 이번 프레임에 충돌체가 닿았는지 체크하는 용도
     MovementDir m_MoveDir;           // Move 방향
 
