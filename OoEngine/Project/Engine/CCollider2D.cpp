@@ -9,6 +9,7 @@ CCollider2D::CCollider2D()
 	: CComponent(COMPONENT_TYPE::COLLIDER2D)
 	, m_Type(COLLIDER2D_TYPE::RECT)
 	, m_bAbsolute(false)
+	, m_vOffsetScale(1.f, 1.f, 1.f)
 	, m_CollisionCount(0)
 	, m_bActive(true)
 	, m_bWillDeactive(false)
@@ -32,6 +33,28 @@ CCollider2D::CCollider2D(const CCollider2D& _Other)
 
 CCollider2D::~CCollider2D()
 {
+}
+
+Vec3 CCollider2D::GetFinalPos()
+{
+	Vec3 pFinalPos = GetOwner()->Transform()->GetRelativePos();
+	pFinalPos += m_vOffsetPos;
+
+	return pFinalPos;
+}
+
+Vec3 CCollider2D::GetFinalScale()
+{
+	Vec3 pRealScale = m_vOffsetScale;
+	if (true == m_bAbsolute) // 절대 크기
+	{
+		return pRealScale;
+	}
+	else // Owner의 배율 Scale
+	{
+		pRealScale *= GetOwner()->Transform()->GetRelativeScale();
+		return pRealScale;
+	}
 }
 
 void CCollider2D::ActivateCollision()

@@ -1,4 +1,5 @@
 CCameraMoveScript
 CMissileScript
 CNewScript
+CPlatformScript
 CPlayerScript

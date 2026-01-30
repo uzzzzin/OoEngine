@@ -28,6 +28,15 @@ void TransformUI::render_tick()
 	Vec3 vScale = GetTarget()->Transform()->GetRelativeScale();
 	Vec3 vRotation = GetTarget()->Transform()->GetRelativeRotation();
 
+	Vec3 vWorldPos = GetTarget()->Transform()->GetWorldPos();
+
+	ImGui::BeginDisabled(true);
+	ImGui::Text("World Pos");
+	ImGui::SameLine(startOffset);
+	ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
+	ImGui::InputFloat3("##TransformWorldPos", vWorldPos, 0, ImGuiInputTextFlags_ReadOnly);
+	ImGui::EndDisabled();
+
 	ImGui::Text("Position");
 	ImGui::SameLine(startOffset);
 	ImGui::SetNextItemWidth(windowFullSizeX - startOffset);

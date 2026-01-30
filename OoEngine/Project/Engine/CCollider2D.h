@@ -41,6 +41,9 @@ public:
     bool IsActive() { return m_bActive; }
     bool IsWillDeactive() { return m_bWillDeactive; }
 
+    Vec3 GetFinalPos(); // Offset Position을 반영한 진짜 Collider2D 위치
+    Vec3 GetFinalScale(); // Abolute 계산을 끝낸 진짜 Collider2D 크기
+
     void ActivateCollision();   // 충돌체를 활성화하겠어요.
     void DeactivateCollision(); // 충돌체를 비활성화하겠어요.
 
