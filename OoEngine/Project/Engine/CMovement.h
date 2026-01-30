@@ -27,6 +27,7 @@ private:
     float       m_fFrictionScale;    // 마찰 크기 (속도감소율)
     bool        m_bUseGravity;       // 중력 적용 여부
     bool        m_bGround;           // 땅 위 (지면 접촉 여부)
+    bool        m_bGroundCheck;     // [임시] 이번 프레임에 충돌체가 닿았는지 체크하는 용도
     MovementDir m_MoveDir;           // Move 방향
 
 public:
@@ -43,6 +44,7 @@ public:
     void SetGround(bool _Ground) { if (_Ground) { m_vVelocity.y = 0.f; } m_bGround = _Ground; }
     void SetUseGravity(bool _Use) { m_bUseGravity = _Use; }
     Vec3 MakeMoveToForce() { return m_vAccel * m_fMass; }
+    void SetGroundCheck(bool _b) { m_bGroundCheck = _b; }
 
     Vec3 GetForce() { return m_vForce; }
     Vec3 GetVelocity() { return m_vVelocity; }

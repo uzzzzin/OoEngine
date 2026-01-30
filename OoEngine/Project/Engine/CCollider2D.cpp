@@ -34,6 +34,28 @@ CCollider2D::~CCollider2D()
 {
 }
 
+Vec3 CCollider2D::GetColliderFinalPos()
+{
+	Vec3 pFinalPos = GetOwner()->Transform()->GetWorldPos();
+	pFinalPos += m_vOffsetPos;
+
+	return pFinalPos;
+}
+
+Vec3 CCollider2D::GetColliderFinalScale()
+{
+	Vec3 pRealScale = m_vOffsetScale;
+	if (true == m_bAbsolute) // 절대 크기
+	{
+		return pRealScale;
+	}
+	else // Owner의 배율 Scale
+	{
+		pRealScale *= GetOwner()->Transform()->GetWorldScale();
+		return pRealScale;
+	}
+}
+
 void CCollider2D::ActivateCollision()
 {
 	m_bActive = true; // ON

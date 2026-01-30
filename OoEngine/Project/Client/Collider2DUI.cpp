@@ -28,8 +28,8 @@ void Collider2DUI::render_tick()
 	bool bAbsolute = pCollider->IsAbsolute();
 	bool bActive = pCollider->IsActive();
 
-	Vec3 vPos = GetTarget()->Transform()->GetRelativePos();
-	Vec3 vFinalPos = vPos + vOffsetPos;
+	Vec3 vFinalPos = GetTarget()->Collider2D()->GetColliderFinalPos();
+	Vec3 vFinalScale = GetTarget()->Collider2D()->GetColliderFinalScale();
 
 	float ScaleDragSpeed = 1.f;
 	if (false == bAbsolute)
@@ -66,4 +66,8 @@ void Collider2DUI::render_tick()
 	ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
 	ImGui::InputFloat3("##Collider2DFinalPos", vFinalPos, 0, ImGuiInputTextFlags_ReadOnly);
 
+	ImGui::Text("FinalScale");
+	ImGui::SameLine(startOffset);
+	ImGui::SetNextItemWidth(windowFullSizeX - startOffset);
+	ImGui::InputFloat3("##Collider2DFinalScale", vFinalScale, 0, ImGuiInputTextFlags_ReadOnly);
 }
