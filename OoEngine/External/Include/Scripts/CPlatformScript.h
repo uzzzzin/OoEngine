@@ -21,7 +21,7 @@ private:
 
 public:
     // 충돌 이벤트
-    virtual void BeginOverlap(CCollider2D* _MyCol, CGameObject* _OtherGO, CCollider2D* _OtherCol) override; // 방향 판별
+    virtual void BeginOverlap(CCollider2D* _MyCol, CGameObject* _OtherGO, CCollider2D* _OtherCol) override; // 어떤 방향으로 충돌했는지 판단하고 처리를 시작해줘야 함.
     virtual void Overlap(CCollider2D* _MyCol, CGameObject* _OtherGO, CCollider2D* _OtherCol) override; // 위치 보정 유지
     virtual void EndOverlap(CCollider2D* _MyCol, CGameObject* _OtherGO, CCollider2D* _OtherCol) override;
 

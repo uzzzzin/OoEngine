@@ -28,6 +28,7 @@ void CPlatformScript::BeginOverlap(CCollider2D* _MyCol, CGameObject* _OtherGO, C
 	if (nullptr == _OtherGO->Movement())
 		return;
 	// ================================================
+	// 어떤 방향으로 충돌했는지 판단하고 처리를 시작해줘야 함.
 	//! 1. 필요한 값들 가져오기
 	//! 2. 어떤 방향으로 충돌해온건지 감지하기
 	// ================================================
@@ -111,12 +112,91 @@ void CPlatformScript::BeginOverlap(CCollider2D* _MyCol, CGameObject* _OtherGO, C
 
 void CPlatformScript::Overlap(CCollider2D* _MyCol, CGameObject* _OtherGO, CCollider2D* _OtherCol)
 {
+	if (nullptr == _OtherGO->Movement())
+		return;
 
+	// ================================================
+	// 어디에 끼어있는 지 판단하고 땅붙, 벽붙을 유지할 수 있도록..
+	//! 1. 필요한 값들 가져오기
+	//! 2. 어떤 방향으로 충돌중인건지 감지 & 유지
+	// ================================================
+
+	//! 1. 필요한 값들 가져오기
+	// 1-1. 내 정보 가져오기
+	// 상하좌우 좌표 미리 구해두기
+	Vec3 vPlatformPos = GetOwner()->Collider2D()->GetColliderFinalPos();
+	Vec3 vPlatformScale = GetOwner()->Collider2D()->GetColliderFinalScale();
+
+	float fPlatformTop = vPlatformPos.y + vPlatformScale.y / 2.f;
+	float fPlatformBottom = vPlatformPos.y - vPlatformScale.y / 2.f;
+	float fPlatformLeft = vPlatformPos.x - vPlatformScale.x / 2.f;
+	float fPlatformRight = vPlatformPos.x + vPlatformScale.x / 2.f;
+
+	// 1-2. 충돌한 GO의 정보 가져오기
+	Vec3 vGOCurPos = _OtherGO->Transform()->GetCurWorldPos(); //GetWorldPos();
+	Vec3 vGOScale = _OtherGO->Collider2D()->GetColliderFinalScale(); // 플레이어 크기
+	Vec3 vGOVel = _OtherGO->Movement()->GetVelocity();     // 플레이어 속도
+
+	//! 2. 충돌중인 방향 감지 & 유지
+	// 2-1. 땅을 밟고 있는 상태 유지
+	// 충돌 GO 발바닥 위치 구하기 (현재 위치)
+	float fGOCurFootY = vGOCurPos.y - (vGOScale.y / 2.f);
+
+	// [조건] 충돌 GO의 발바닥이 플랫폼(this) 윗면 근처(오차범위 안)에 있는가?
+	// 플랫폼을 파고든 것 ~ 플랫폼에서 살짝 뜬 거 사이
+	// (Platform Top - Permit Range) ~ (Platform Top + Permit Range)
+	bool bNearPlatformTop = (fGOCurFootY >= fPlatformTop - m_fPermitRange) && (fGOCurFootY <= fPlatformTop + m_fPermitRange);
+
+	// 중력 때문에 내려가는 힘이 있거나 정지 상태라면?
+	// 속도가 0보다 큰 상태라면 -> 충돌체 GO가 계속 올라가고 있는 상태에 다른 플랫폼(this)랑 부딪힌 상태? 점프하는 걸 방해할 순 없지요..
+	// 속도가 0보다 작은 상태라면 -> 플랫폼으로 착지하려는 상태 -> 착지
+	// 속도가 0인 상태 -> 유지
+	bool bFalling = vGOVel.y <= 0.f;
+
+	if (true == bNearPlatformTop && true == bFalling)
+	{
+		// 지금 땅 위 충돌중 ㅇㅇ 내려가지마세요
+		SnapToTop(_OtherGO, fPlatformTop, vGOScale.y);
+		return;
+	}
+
+	if (0 != m_bSideCollision)
+	{
+		// 2-2. 머리를 꿍 박은 상태 유지 
+		// [조건] 충돌 GO의 머리가 플랫폼(this) 아랫면 근처(오차범위 안)에 있는가?
+		// 플랫폼에서 살짝 떠서(공간이 생겼다는 뜻) 내려간 것 ~ 플랫폼을 파고들어 올라간 것
+		// (Platform Bottom - Permit Range) ~ (Platform Bottom + Permit Range)
+		float fGOCurHeadY = vGOCurPos.y + (vGOScale.y / 2.f);
+		bool bNearPlatformBottom = (fGOCurHeadY >= fPlatformBottom - m_fPermitRange) && (fGOCurHeadY <= fPlatformBottom + m_fPermitRange);
+
+		// 속도가 0보다 큰 상태 -> 충돌체 GO가 점프해서 의도적으로 머리 꿍한 것.
+		// 무시해야 할 것 : 속도가 0보다 작거나 같음 -> 그냥 지나가다가 혹은 떨어지다 스친 것.
+		bool bRising = vGOVel.y > 0.f;
+
+		if (true == bNearPlatformBottom && true == bRising)
+		{
+			SnapToBottom(_OtherGO, fPlatformBottom, vGOScale.y);
+			return;
+		}
+
+		// 2-3.옆 벽에 부딪힌 상태 유지
+		// ---> 위/아래 충돌중이 아니라면 옆 충돌.
+		// 충돌된 GO가 플랫폼보다 왼쪽에서 있다면 왼쪽 충돌 유지, 오른쪽에 있다면 오른쪽 충돌 유지
+		if (vGOCurPos.x < vPlatformPos.x)
+		{
+			SnapToLeft(_OtherGO, fPlatformLeft, vGOScale.x);
+		}
+		else
+		{
+			SnapToRight(_OtherGO, fPlatformRight, vGOScale.x);
+		}
+	}
 }
 
 void CPlatformScript::EndOverlap(CCollider2D* _MyCol, CGameObject* _OtherGO, CCollider2D* _OtherCol)
 {
-
+	if (nullptr == _OtherGO->Movement())
+		return;
 }
 
 void CPlatformScript::SaveToFile(FILE* _File)
