@@ -162,34 +162,75 @@ void CPlatformScript::Overlap(CCollider2D* _MyCol, CGameObject* _OtherGO, CColli
 
 	if (0 != m_bSideCollision)
 	{
-		// 2-2. 머리를 꿍 박은 상태 유지 
-		// [조건] 충돌 GO의 머리가 플랫폼(this) 아랫면 근처(오차범위 안)에 있는가?
-		// 플랫폼에서 살짝 떠서(공간이 생겼다는 뜻) 내려간 것 ~ 플랫폼을 파고들어 올라간 것
-		// (Platform Bottom - Permit Range) ~ (Platform Bottom + Permit Range)
-		float fGOCurHeadY = vGOCurPos.y + (vGOScale.y / 2.f);
-		bool bNearPlatformBottom = (fGOCurHeadY >= fPlatformBottom - m_fPermitRange) && (fGOCurHeadY <= fPlatformBottom + m_fPermitRange);
+		// 겹침 길이를 계산해서 가로 충돌인지, 세로 충돌인지 먼저 판별
+		// (충돌체 반 폭 + 플랫폼 반 폭) - 둘 사이의 거리
+		float fLenX = (vGOScale.x / 2.f + vPlatformScale.x / 2.f) - abs(vGOCurPos.x - vPlatformPos.x);
+		float fLenY = (vGOScale.y / 2.f + vPlatformScale.y / 2.f) - abs(vGOCurPos.y - vPlatformPos.y);
 
-		// 속도가 0보다 큰 상태 -> 충돌체 GO가 점프해서 의도적으로 머리 꿍한 것.
-		// 무시해야 할 것 : 속도가 0보다 작거나 같음 -> 그냥 지나가다가 혹은 떨어지다 스친 것.
-		bool bRising = vGOVel.y > 0.f;
-
-		if (true == bNearPlatformBottom && true == bRising)
+		// 세로 겹침이 더 얇다 -> 위/아래 충돌!
+		if (fLenY < fLenX)
 		{
-			SnapToBottom(_OtherGO, fPlatformBottom, vGOScale.y);
-			return;
-		}
-
-		// 2-3.옆 벽에 부딪힌 상태 유지
-		// ---> 위/아래 충돌중이 아니라면 옆 충돌.
-		// 충돌된 GO가 플랫폼보다 왼쪽에서 있다면 왼쪽 충돌 유지, 오른쪽에 있다면 오른쪽 충돌 유지
-		if (vGOCurPos.x < vPlatformPos.x)
-		{
-			SnapToLeft(_OtherGO, fPlatformLeft, vGOScale.x);
+			// 머리 쿵 박는 중 (GO 상승중..)
+			// 속도가 위로 향하고 있고,
+			// GO가 플랫폼보다 확실히 아래에 있어야 함.
+			if(vGOVel.y > 0.f && vGOCurPos.y < vPlatformPos.y)
+				SnapToBottom(_OtherGO, fPlatformBottom, vGOScale.y);
+			// 착지는 이미 위에서 처리함.
 		}
 		else
 		{
-			SnapToRight(_OtherGO, fPlatformRight, vGOScale.x);
+			if (vGOCurPos.x < vPlatformPos.x)
+			{
+				// 벽 왼쪽에 있는 상태
+				// GO가 오른쪽으로 파고들려고 할 때만 충돌 유지
+				if(vGOVel.x >= 0.f)
+					SnapToLeft(_OtherGO, fPlatformLeft, vGOScale.x);
+			}
+			else
+			{
+				// 벽 오른쪽에 있는 상태
+				// GO가 왼쪽으로 파고들려고 할 때만 충돌 유지
+				if(vGOVel.x <= 0)
+					SnapToRight(_OtherGO, fPlatformRight, vGOScale.x);
+			}
 		}
+
+		//// 2-2. 머리를 꿍 박은 상태 유지 
+		//// [조건] 충돌 GO의 머리가 플랫폼(this) 아랫면 근처(오차범위 안)에 있는가?
+		//// 플랫폼에서 살짝 떠서(공간이 생겼다는 뜻) 내려간 것 ~ 플랫폼을 파고들어 올라간 것
+		//// (Platform Bottom - Permit Range) ~ (Platform Bottom + Permit Range)
+		//float fGOCurHeadY = vGOCurPos.y + (vGOScale.y / 2.f);
+		//bool bNearPlatformBottom = (fGOCurHeadY >= fPlatformBottom - m_fPermitRange) && (fGOCurHeadY <= fPlatformBottom + m_fPermitRange);
+
+		//// 속도가 0보다 큰 상태 -> 충돌체 GO가 점프해서 의도적으로 머리 꿍한 것.
+		//// 무시해야 할 것 : 속도가 0보다 작거나 같음 -> 그냥 지나가다가 혹은 떨어지다 스친 것.
+		//bool bRising = vGOVel.y > 0.f;
+
+		//if (true == bNearPlatformBottom && true == bRising)
+		//{
+		//	SnapToBottom(_OtherGO, fPlatformBottom, vGOScale.y);
+		//	return;
+		//}
+
+		//// 2-3.옆 벽에 부딪힌 상태 유지
+		//// ---> 위/아래 충돌중이 아니라면 옆 충돌.
+		//// 충돌된 GO가 플랫폼보다 왼쪽에서 있다면 왼쪽 충돌 유지, 오른쪽에 있다면 오른쪽 충돌 유지
+		//// 그러나 벽이랑 다른 방향으로 가려고 할 땐 충돌 유지를 하면 안 됨.
+		//// == 충돌을 끝내고 벽에서 멀어진다는 것
+		//if (vGOCurPos.x < vPlatformPos.x)
+		//{
+		//	// 벽 왼쪽에 있는 상태
+		//	// GO가 오른쪽으로 파고들려고 할 때만 충돌 유지
+		//	if(vGOVel.x >= 0.f)
+		//		SnapToLeft(_OtherGO, fPlatformLeft, vGOScale.x);
+		//}
+		//else
+		//{
+		//	// 벽 오른쪽에 있는 상태
+		//	// GO가 왼쪽으로 파고들려고 할 때만 충돌 유지
+		//	if(vGOVel.x <= 0)
+		//		SnapToRight(_OtherGO, fPlatformRight, vGOScale.x);
+		//}
 	}
 }
 
@@ -227,7 +268,9 @@ void CPlatformScript::SnapToTop(CGameObject* _ColGO, float _PlatformTop, float _
 	_ColGO->Movement()->SetVelocity(vVel);
 
 	// 3. 땅 상태 ON
-	_ColGO->Movement()->SetGround(true);
+	//_ColGO->Movement()->SetGround(true);
+	// 이번 프레임에도 땅을 밟고 있어요 Check 값 넘겨줌
+	_ColGO->Movement()->SetGroundCheck(true);
 }
 
 void CPlatformScript::SnapToBottom(CGameObject* _ColGO, float _PlatformBottom, float _GOHeight)
