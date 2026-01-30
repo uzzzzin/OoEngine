@@ -4,7 +4,7 @@
 class CPlatformScript : public CScript
 {
 private:
-    int     m_bSideCollision; // 1: 사방이 막힌 벽돌 / 0: 위만 밟히는 발판(구름)
+    int     m_bSideCollision; // not 0 : 사방이 막힌 벽돌 / 0: 위만 밟히는 발판(구름)
     float   m_fPermitRange;   // 모서리 판정 관용 범위 (보정 범위) (살짝 걸쳐도 올라가게)
 
 public:

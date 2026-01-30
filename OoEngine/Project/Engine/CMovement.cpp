@@ -175,7 +175,7 @@ void CMovement::SaveToFile(FILE* _File)
 	fwrite(&m_bUseGravity, sizeof(bool), 1, _File);
 	fwrite(&m_bGround, sizeof(bool), 1, _File);
 
-	fwrite(&m_vGravityAccel, sizeof(Vec3), 1, _File);
+	fwrite(&m_vGravityAccel, sizeof(float), 1, _File);
 }
 
 void CMovement::LoadFromFile(FILE* _File)
@@ -190,5 +190,5 @@ void CMovement::LoadFromFile(FILE* _File)
 	fread(&m_bUseGravity, sizeof(bool), 1, _File);
 	fread(&m_bGround, sizeof(bool), 1, _File);
 
-	fread(&m_vGravityAccel, sizeof(Vec3), 1, _File);
+	fread(&m_vGravityAccel, sizeof(float), 1, _File);
 }

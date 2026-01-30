@@ -28,8 +28,8 @@ void Collider2DUI::render_tick()
 	bool bAbsolute = pCollider->IsAbsolute();
 	bool bActive = pCollider->IsActive();
 
-	Vec3 vFinalPos = GetTarget()->Collider2D()->GetFinalPos();
-	Vec3 vFinalScale = GetTarget()->Collider2D()->GetFinalScale();
+	Vec3 vFinalPos = GetTarget()->Collider2D()->GetColliderFinalPos();
+	Vec3 vFinalScale = GetTarget()->Collider2D()->GetColliderFinalScale();
 
 	float ScaleDragSpeed = 1.f;
 	if (false == bAbsolute)
