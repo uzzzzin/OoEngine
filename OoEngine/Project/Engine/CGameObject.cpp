@@ -181,6 +181,27 @@ void CGameObject::AddComponent(CComponent* _Component)
 	_Component->m_Owner = this;
 }
 
+void CGameObject::RemoveComponent(COMPONENT_TYPE _type)
+{
+	m_arrComs[(UINT)_type] = nullptr;
+}
+
+void CGameObject::RemoveScript(int _scriptType)
+{
+	for (auto iter = m_vecScripts.begin(); iter != m_vecScripts.end();)
+	{
+		if (_scriptType == (*iter)->GetScriptType())
+		{
+			iter = m_vecScripts.erase(iter);
+			return;
+		}
+		else
+		{
+			++iter;
+		}
+	}
+}
+
 void CGameObject::AddChild(CGameObject* _Child)
 {
 	if (-1 == _Child->m_iLayerNum)

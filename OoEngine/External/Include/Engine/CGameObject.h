@@ -26,6 +26,8 @@ private:
 
 public:
     void AddComponent(CComponent* _Component); // Add Script Æ÷ÇÔ
+    void RemoveComponent(COMPONENT_TYPE _type);
+    void RemoveScript(int _scriptType);
 
     CComponent* GetComponent(COMPONENT_TYPE _Type) { return m_arrComs[(UINT)_Type]; }
     CRenderComponent* GetRenderComponent() { return m_RenderCom; }

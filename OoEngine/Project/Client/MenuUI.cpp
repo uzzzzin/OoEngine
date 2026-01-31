@@ -220,7 +220,7 @@ void MenuUI::Item_GameObject()
             pInspector->SetTargetGO(pNewGO);
         }
 
-        if (ImGui::BeginMenu(u8"Component 추가"))
+        if (ImGui::BeginMenu(u8"Component"))
         {
             CGameObject* pTargetGO = pInspector->GetTargetGO();
 
@@ -228,53 +228,106 @@ void MenuUI::Item_GameObject()
             
             for (UINT i = 0; i < (UINT)COMPONENT_TYPE::END; ++i)
             {
-                if (ImGui::MenuItem(COMPONENT_TYPE_STRING[i]))
+                if (ImGui::BeginMenu(COMPONENT_TYPE_STRING[i]))
                 {
-                    switch (COMPONENT_TYPE(i))
+                    if (ImGui::MenuItem(u8"추가"))
                     {
-                    case COMPONENT_TYPE::TRANSFORM:
-                        pTargetGO->AddComponent(new CTransform);
-                        break;
-                    case COMPONENT_TYPE::CAMERA:
-                        pTargetGO->AddComponent(new CCamera);
-                        break;
-                    case COMPONENT_TYPE::COLLIDER2D:
-                        pTargetGO->AddComponent(new CCollider2D);
-                        break;
-                    case COMPONENT_TYPE::COLLIDER3D:
+                        switch (COMPONENT_TYPE(i))
+                        {
+                        case COMPONENT_TYPE::TRANSFORM:
+                            pTargetGO->AddComponent(new CTransform);
+                            break;
+                        case COMPONENT_TYPE::CAMERA:
+                            pTargetGO->AddComponent(new CCamera);
+                            break;
+                        case COMPONENT_TYPE::COLLIDER2D:
+                            pTargetGO->AddComponent(new CCollider2D);
+                            break;
+                        case COMPONENT_TYPE::COLLIDER3D:
 
-                        break;
-                    case COMPONENT_TYPE::ANIMATOR2D:
-                        pTargetGO->AddComponent(new CAnimator2D);
-                        break;
-                    case COMPONENT_TYPE::ANIMATOR3D:
+                            break;
+                        case COMPONENT_TYPE::ANIMATOR2D:
+                            pTargetGO->AddComponent(new CAnimator2D);
+                            break;
+                        case COMPONENT_TYPE::ANIMATOR3D:
 
-                        break;
-                    case COMPONENT_TYPE::LIGHT2D:
-                        pTargetGO->AddComponent(new CLight2D);
-                        break;
-                    case COMPONENT_TYPE::LIGHT3D:
-                        break;
-                    case COMPONENT_TYPE::MESHRENDER:
-                        pTargetGO->AddComponent(new CMeshRender);
-                        break;
-                    case COMPONENT_TYPE::DECAL:
-                        break;
-                    case COMPONENT_TYPE::PARTICLESYSTEM:
-                        pTargetGO->AddComponent(new CParticleSystem);
-                        break;
-                    case COMPONENT_TYPE::TILEMAP:
-                        pTargetGO->AddComponent(new CTileMap);
-                        break;
-                    case COMPONENT_TYPE::LANDSCAPE:
-                        break;
-                    case COMPONENT_TYPE::STATEMACHINE:
-                        pTargetGO->AddComponent(new CStateMachine);
-                        break;
-                    case COMPONENT_TYPE::MOVEMENT:
-                        pTargetGO->AddComponent(new CMovement);
-                        break;
+                            break;
+                        case COMPONENT_TYPE::LIGHT2D:
+                            pTargetGO->AddComponent(new CLight2D);
+                            break;
+                        case COMPONENT_TYPE::LIGHT3D:
+                            break;
+                        case COMPONENT_TYPE::MESHRENDER:
+                            pTargetGO->AddComponent(new CMeshRender);
+                            break;
+                        case COMPONENT_TYPE::DECAL:
+                            break;
+                        case COMPONENT_TYPE::PARTICLESYSTEM:
+                            pTargetGO->AddComponent(new CParticleSystem);
+                            break;
+                        case COMPONENT_TYPE::TILEMAP:
+                            pTargetGO->AddComponent(new CTileMap);
+                            break;
+                        case COMPONENT_TYPE::LANDSCAPE:
+                            break;
+                        case COMPONENT_TYPE::STATEMACHINE:
+                            pTargetGO->AddComponent(new CStateMachine);
+                            break;
+                        case COMPONENT_TYPE::MOVEMENT:
+                            pTargetGO->AddComponent(new CMovement);
+                            break;
+                        }
                     }
+                    
+                    if (ImGui::MenuItem(u8"삭제"))
+                    {
+                        switch (COMPONENT_TYPE(i))
+                        {
+                        case COMPONENT_TYPE::TRANSFORM:
+                            pTargetGO->RemoveComponent(COMPONENT_TYPE::TRANSFORM);
+                            break;
+                        case COMPONENT_TYPE::CAMERA:
+                            pTargetGO->RemoveComponent(COMPONENT_TYPE::CAMERA);
+                            break;
+                        case COMPONENT_TYPE::COLLIDER2D:
+                            pTargetGO->RemoveComponent(COMPONENT_TYPE::COLLIDER2D);
+                            break;
+                        case COMPONENT_TYPE::COLLIDER3D:
+
+                            break;
+                        case COMPONENT_TYPE::ANIMATOR2D:
+                            pTargetGO->RemoveComponent(COMPONENT_TYPE::ANIMATOR2D);
+                            break;
+                        case COMPONENT_TYPE::ANIMATOR3D:
+
+                            break;
+                        case COMPONENT_TYPE::LIGHT2D:
+                            pTargetGO->RemoveComponent(COMPONENT_TYPE::LIGHT2D);
+                            break;
+                        case COMPONENT_TYPE::LIGHT3D:
+                            break;
+                        case COMPONENT_TYPE::MESHRENDER:
+                            pTargetGO->RemoveComponent(COMPONENT_TYPE::MESHRENDER);
+                            break;
+                        case COMPONENT_TYPE::DECAL:
+                            break;
+                        case COMPONENT_TYPE::PARTICLESYSTEM:
+                            pTargetGO->RemoveComponent(COMPONENT_TYPE::PARTICLESYSTEM);
+                            break;
+                        case COMPONENT_TYPE::TILEMAP:
+                            pTargetGO->RemoveComponent(COMPONENT_TYPE::TILEMAP);
+                            break;
+                        case COMPONENT_TYPE::LANDSCAPE:
+                            break;
+                        case COMPONENT_TYPE::STATEMACHINE:
+                            pTargetGO->RemoveComponent(COMPONENT_TYPE::STATEMACHINE);
+                            break;
+                        case COMPONENT_TYPE::MOVEMENT:
+                            pTargetGO->RemoveComponent(COMPONENT_TYPE::MOVEMENT);
+                            break;
+                        }
+                    }
+                    ImGui::EndMenu();
                 }
             }
 
@@ -283,7 +336,7 @@ void MenuUI::Item_GameObject()
             ImGui::EndMenu();
         }
 
-        if (ImGui::BeginMenu(u8"Script 추가"))
+        if (ImGui::BeginMenu(u8"Script"))
         {
             CGameObject* pTargetGO = pInspector->GetTargetGO();
             
@@ -295,21 +348,27 @@ void MenuUI::Item_GameObject()
             for (UINT i = 0; i < vecScriptName.size(); ++i)
             {
                 string scriptName = ToString(vecScriptName[i]);
-                if (ImGui::MenuItem(scriptName.c_str()))
+                if (ImGui::BeginMenu(scriptName.c_str()))
                 {
-                    CScript* pNewScript = CScriptMgr::GetScript(vecScriptName[i]);
-                    pTargetGO->AddComponent(pNewScript);
+                    if (ImGui::MenuItem(u8"추가"))
+                    {
+                        CScript* pNewScript = CScriptMgr::GetScript(vecScriptName[i]);
+                        pTargetGO->AddComponent(pNewScript);
+                    }
+
+                    if (ImGui::MenuItem(u8"삭제"))
+                    {
+                        pTargetGO->RemoveScript(i);
+                    }
+
+                    ImGui::EndMenu();
                 }
+
             }
 
             ImGui::EndDisabled();
             pInspector->SetTargetGO(pTargetGO);
             ImGui::EndMenu();
-        }
-
-        if (ImGui::MenuItem(u8"Prefab 생성"))
-        {
-
         }
 
         ImGui::EndMenu();
