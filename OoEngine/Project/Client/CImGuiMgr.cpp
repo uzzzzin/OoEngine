@@ -182,7 +182,7 @@ void CImGuiMgr::tick()
     ParamUI::ResetParamUIID();
 
     // ImGui DemoÃ¢ ²°ÄÑ
-    if (KEY_TAP(KEY::L)) { m_bDemo ? m_bDemo = false : m_bDemo = true; }
+    if (KEY_TAP(KEY::L) && KEY_PRESSED(KEY::LSHIFT)) { m_bDemo ? m_bDemo = false : m_bDemo = true; }
     if (m_bDemo) { ImGui::ShowDemoWindow(); }
 
     for (const auto& pair : m_MapEditorUI)
