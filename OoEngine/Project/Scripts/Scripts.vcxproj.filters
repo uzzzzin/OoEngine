@@ -36,6 +36,9 @@
     <ClInclude Include="CPlatformScript.h">
       <Filter>Scripts</Filter>
     </ClInclude>
+    <ClInclude Include="CBackgroundScript.h">
+      <Filter>Scripts</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Scripts.cpp">
@@ -60,6 +63,9 @@
       <Filter>Scripts</Filter>
     </ClCompile>
     <ClCompile Include="CPlatformScript.cpp">
+      <Filter>Scripts</Filter>
+    </ClCompile>
+    <ClCompile Include="CBackgroundScript.cpp">
       <Filter>Scripts</Filter>
     </ClCompile>
   </ItemGroup>

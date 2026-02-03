@@ -12,12 +12,21 @@
 #include <Engine/CCollisionMgr.h>
 #include <Engine/CAssetMgr.h>
 
+#include <CLevelSaveLoad.h>
 #include <Scripts/CPlayerScript.h>
 #include <Scripts/CCameraMoveScript.h>
 #include <Scripts/CMissileScript.h>
 
 void CTestLevel::CreateTestLevel()
 {
+	//CLevel* pLevel = new CLevel;
+
+	wstring path = CPathMgr::GetContentPath();
+	path += L"level\\mapTest.lv";
+	CLevel* pLoadedLevel = CLevelSaveLoad::LoadLevel(path);
+	GamePlayStatic::ChangeLevel(pLoadedLevel, LEVEL_STATE::STOP);
+	return;
+
 	//! Sound Test
 	/*Ptr<CSound> pSound = CAssetMgr::GetInst()->FindAsset<CSound>(L"sound\\testBGM.wav");
 	pSound->play(1, 0.5f);*/

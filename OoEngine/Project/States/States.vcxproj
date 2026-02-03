@@ -131,7 +131,7 @@
     <PreBuildEvent>
       <Command>cd $(SolutionDir)..\OoEngine\OoEngine
 call StatesCopy.bat
-cd $(SolutionDir)CodeGen_State\
+cd $(SolutionDir)..\OoEngine\OoEngine\CodeGen_State
 call CodeGen_State.exe</Command>
     </PreBuildEvent>
   </ItemDefinitionGroup>
@@ -155,7 +155,7 @@ call CodeGen_State.exe</Command>
     <PreBuildEvent>
       <Command>cd $(SolutionDir)..\OoEngine\OoEngine
 call StatesCopy.bat
-cd $(SolutionDir)CodeGen_State\
+cd $(SolutionDir)..\OoEngine\OoEngine\CodeGen_State
 call CodeGen_State.exe</Command>
     </PreBuildEvent>
   </ItemDefinitionGroup>

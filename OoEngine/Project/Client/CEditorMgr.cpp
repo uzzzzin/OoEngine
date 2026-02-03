@@ -22,8 +22,9 @@ void CEditorMgr::init()
 	pEditorCam->AddComponent(new CTransform);
 	pEditorCam->AddComponent(new CCamera);
 	pEditorCam->AddComponent(new CEditorCameraScript);
+	pEditorCam->Transform()->SetRelativePos(Vec3(0.f, 0.f, -500.f));
 	pEditorCam->Camera()->LayerRenderAllActive();
-	//pEditorCam->Camera()->SetProjType(PROJ_TYPE::PERSPECTIVE);
+	pEditorCam->Camera()->SetProjType(PROJ_TYPE::ORTHOGRAPHIC);
 
 	// m_vecEditorGO 의 0번째 자리는 EditorCamera로 간주합니다.
 	CRenderMgr::GetInst()->RegisterEditorCamera(pEditorCam->Camera());

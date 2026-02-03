@@ -37,7 +37,7 @@ void CEditorCameraScript::tick()
 	}
 
 	//Ä«¸Þ¶ó ½Ã¾ß ¹èÀ² È¤Àº °¢ Á¶Á¤
-	if (KEY_PRESSED(KEY::NUM1)) // ÁÜ ÀÎ
+	if (KEY_PRESSED(KEY::Q)) // ÁÜ ÀÎ
 	{
 		float scale = Camera()->GetScale();
 		if (Camera()->GetProjType() == PROJ_TYPE::ORTHOGRAPHIC)
@@ -51,7 +51,7 @@ void CEditorCameraScript::tick()
 			Camera()->SetFOV(Camera()->GetFOV() - ENGINE_DT * 2.f);
 	}
 
-	if (KEY_PRESSED(KEY::NUM2)) // ÁÜ ¾Æ¿ô
+	if (KEY_PRESSED(KEY::E)) // ÁÜ ¾Æ¿ô
 	{
 		if (Camera()->GetProjType() == PROJ_TYPE::ORTHOGRAPHIC)
 			Camera()->SetScale(Camera()->GetScale() + ENGINE_DT * 0.2f);
