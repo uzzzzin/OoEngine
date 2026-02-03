@@ -277,6 +277,8 @@ void CRenderComponent::SetDynamicMtrlTexParam(TEX_PARAM _ParamType, Ptr<CTexture
 		//iter->second = _value;
 		m_mapDynamicMtrlSettingTexParam[_ParamType] = _tex;
 	}
+
+	SetDefaultDynamicMtrlSetting();
 }
 
 bool CRenderComponent::HaveDynamicMtrlScalarParam(SCALAR_PARAM _ParamType)
