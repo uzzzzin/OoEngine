@@ -5,7 +5,7 @@
 
 CCameraMoveScript::CCameraMoveScript()
 	: CScript(SCRIPT_TYPE::CAMERAMOVESCRIPT)
-	, m_CamSpeed(500.f)
+	, m_CamSpeed(200.f)
 {
 }
 
