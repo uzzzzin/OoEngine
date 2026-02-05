@@ -28,6 +28,7 @@ public:
     void SetTargetAsset(Ptr<CAsset> _Asset);
     Ptr<CAsset> GetTargetAsset() { return m_TargetAsset; }
 
+    void LayerUI();
 public:
     virtual void render_tick() override;
 

@@ -68,6 +68,8 @@ public:
     int DisconnectWithLayer(); // 내가 소속된 Layer를 탈퇴하겠어요
     bool IsAncestor(CGameObject* _GO); // 인자로 들어온 GO가 제 조상님인가요?
 
+    void ChangeLayer(int _LayerIdx);
+
     void Destroy();
     bool IsDead() { return m_bDead; }
 

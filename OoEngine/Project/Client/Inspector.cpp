@@ -3,6 +3,7 @@
 
 #include <Engine/CLevelMgr.h>
 #include <Engine/CLevel.h>
+#include <Engine/CLayer.h>
 #include <Engine/CGameObject.h>
 #include <Engine/components.h>
 
@@ -141,8 +142,60 @@ void Inspector::SetTargetAsset(Ptr<CAsset> _Asset)
 	m_arrAssetUI[(UINT)TargetAssetType]->SetTarget(m_TargetAsset);
 }
 
+void Inspector::LayerUI()
+{
+	if (nullptr != m_TargetGO)
+	{	
+		ImGui::BeginGroup();
+		{
+			ImGui::Text("Layer");
+			ImGui::SameLine(90);
+			ImGui::SetNextItemWidth(ImGui::GetWindowSize().x - 4 - 120);
+
+			// 벡터에 레이어 이름 채우기
+			vector<string> LayerNames;
+			for (int i = 0; i < LAYER_MAX; ++i)
+			{
+				string name = "[";
+				name += std::to_string(i);
+				name += "] : ";
+				name += ToString(CUR_LEVEL->GetLayer(i)->GetName());
+				LayerNames.push_back(name);
+			}
+
+			int item_current_idx = m_TargetGO->GetLayerIdx();
+			int item_prev_idx = item_current_idx;
+
+			// 콤보 박스 열기
+			if (ImGui::BeginCombo("##CheckLayerList", LayerNames[item_current_idx].c_str()))
+			{
+				for (int i = 0; i < LayerNames.size(); i++)
+				{
+					const bool is_selected = (item_current_idx == i);
+
+					if (ImGui::Selectable(LayerNames[i].c_str(), is_selected))
+						item_current_idx = i;
+
+					if (is_selected)
+						ImGui::SetItemDefaultFocus();
+				}
+				ImGui::EndCombo();
+			}
+
+			// 콤보박스 셀렉트 변경이 있었다면 해당 레이어로 변경 
+			if (item_prev_idx != item_current_idx)
+				m_TargetGO->ChangeLayer(item_current_idx);
+			item_prev_idx = item_current_idx;
+
+			LayerNames.clear();
+			ImGui::EndGroup();
+		}
+	}
+}
+
 void Inspector::render_tick()
 {
+	LayerUI();
 }
 
 void Inspector::CreateComponentUI()

@@ -304,3 +304,14 @@ bool CGameObject::IsAncestor(CGameObject* _GO)
 
 	return false;
 }
+
+void CGameObject::ChangeLayer(int _LayerIdx)
+{
+	// 일단 현재 레이어와 연결을 끊어줌
+	DisconnectWithLayer();
+
+	// 바꿀 레이어 인덱스에 this를 추가해줌
+	CUR_LEVEL->AddObject(this, _LayerIdx, false);
+
+	return;
+}
