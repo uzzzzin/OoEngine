@@ -138,6 +138,8 @@ void MenuUI::Item_Level()
             {
                 CLevel* pLoadedLevel = CLevelSaveLoad::LoadLevel(Buff);
                 GamePlayStatic::ChangeLevel(pLoadedLevel, LEVEL_STATE::STOP);
+                Inspector* pInspector = CImGuiMgr::GetInst()->FindEditorUI<Inspector>("Inspector");
+                pInspector->SetTargetGO(nullptr);
             }
         }
 
