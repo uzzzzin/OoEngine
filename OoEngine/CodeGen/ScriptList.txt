@@ -1,5 +1,6 @@
 CBackgroundScript
 CCameraMoveScript
+CHaikuScript
 CMissileScript
 CNewScript
 CPlatformScript

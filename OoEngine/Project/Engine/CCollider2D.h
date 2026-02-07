@@ -25,6 +25,10 @@ private:
     // true : 비활성화/ false : 비활성화 안 되지롱 
     // (충돌체 Deactive 지연 처리를 위함)
 
+    Vec3            m_vFinalPos;        // Collider의 최종 포지션
+    Vec3            m_vPrevFinalPos;    // 이전 틱의 Collider의 최종 포지션
+    LAST_COL_DIR    m_lastColDir;       // 마지막으로 충돌한 것은 어느 방향으로부터 충돌되었는지
+
 public:
     void SetColliderType(COLLIDER2D_TYPE _Type) { m_Type = _Type; }
     void SetAbsolute(bool _bAbsol) { m_bAbsolute = _bAbsol; }
@@ -45,6 +49,11 @@ public:
     Vec3 GetColliderFinalPos(); // Offset Position을 반영한 진짜 Collider2D 위치
     // GO 크기가 아니라 콜라이더(충돌박스)의 월드 크기 (center 기준)
     Vec3 GetColliderFinalScale(); // Abolute 계산을 끝낸 진짜 Collider2D 크기
+
+    Vec3 GetColliderPrevFinalPos() { return m_vPrevFinalPos; }
+    LAST_COL_DIR GetLastColDir() { return m_lastColDir; }
+    void SetLastColDir(LAST_COL_DIR _dir) { m_lastColDir = _dir; }
+
 
     void ActivateCollision();   // 충돌체를 활성화하겠어요.
     void DeactivateCollision(); // 충돌체를 비활성화하겠어요.

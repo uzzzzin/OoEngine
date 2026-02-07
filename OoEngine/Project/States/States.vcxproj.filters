@@ -10,6 +10,9 @@
     <Filter Include="StateMgr">
       <UniqueIdentifier>{3fa89272-586b-44e5-8b7d-3938438ee6c8}</UniqueIdentifier>
     </Filter>
+    <Filter Include="States\Test">
+      <UniqueIdentifier>{f82f21f2-8dfd-4074-992e-a5a46c0a579d}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -22,10 +25,10 @@
       <Filter>StateMgr</Filter>
     </ClInclude>
     <ClInclude Include="CTestState.h">
-      <Filter>States</Filter>
+      <Filter>States\Test</Filter>
     </ClInclude>
     <ClInclude Include="CTestNextState.h">
-      <Filter>States</Filter>
+      <Filter>States\Test</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -38,11 +41,11 @@
     <ClCompile Include="CStateMgr.cpp">
       <Filter>StateMgr</Filter>
     </ClCompile>
-    <ClCompile Include="CTestState.cpp">
-      <Filter>States</Filter>
-    </ClCompile>
     <ClCompile Include="CTestNextState.cpp">
-      <Filter>States</Filter>
+      <Filter>States\Test</Filter>
+    </ClCompile>
+    <ClCompile Include="CTestState.cpp">
+      <Filter>States\Test</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

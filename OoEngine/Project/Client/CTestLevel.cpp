@@ -22,7 +22,7 @@ void CTestLevel::CreateTestLevel()
 	//CLevel* pLevel = new CLevel;
 
 	wstring path = CPathMgr::GetContentPath();
-	path += L"level\\mapTest.lv";
+	path += L"level\\test.lv";
 	CLevel* pLoadedLevel = CLevelSaveLoad::LoadLevel(path);
 	GamePlayStatic::ChangeLevel(pLoadedLevel, LEVEL_STATE::STOP);
 	return;
@@ -268,21 +268,21 @@ void CTestLevel::CreateTestLevel()
 	//m_CurLevel->AddObject(CloneGO, L"Background", false);
 
 	// Test TileMap GO 持失
-	pTileMapObj = new CGameObject;
-	pTileMapObj->SetName(L"TileMap");
+	//pTileMapObj = new CGameObject;
+	//pTileMapObj->SetName(L"TileMap");
 
-	pTileMapObj->AddComponent(new CTransform);
-	pTileMapObj->AddComponent(new CTileMap);
+	//pTileMapObj->AddComponent(new CTransform);
+	//pTileMapObj->AddComponent(new CTileMap);
 
-	pTileMapObj->Transform()->SetRelativePos(Vec3(-500, 0.f, 500.f));
-	//pTileMapObj->Transform()->SetRelativeScale(Vec3(400.f, 300.f, 1.f));
+	//pTileMapObj->Transform()->SetRelativePos(Vec3(-500, 0.f, 500.f));
+	////pTileMapObj->Transform()->SetRelativeScale(Vec3(400.f, 300.f, 1.f));
 
-	pTileMapObj->TileMap()->SetAtlasTex(CAssetMgr::GetInst()->Load<CTexture>(L"texture\\tile.bmp", L"texture\\tile.bmp"));
-	pTileMapObj->TileMap()->SetAtlasTileSize(Vec2(64.f, 64.f));
-	pTileMapObj->TileMap()->SetTileSize(Vec2(64.f, 64.f));
-	pTileMapObj->TileMap()->SetGridCount(3, 3);
+	//pTileMapObj->TileMap()->SetAtlasTex(CAssetMgr::GetInst()->Load<CTexture>(L"texture\\tile.bmp", L"texture\\tile.bmp"));
+	//pTileMapObj->TileMap()->SetAtlasTileSize(Vec2(64.f, 64.f));
+	//pTileMapObj->TileMap()->SetTileSize(Vec2(64.f, 64.f));
+	//pTileMapObj->TileMap()->SetGridCount(3, 3);
 
-	pLevel->AddObject(pTileMapObj, 2);
+	//pLevel->AddObject(pTileMapObj, 2);
 
 	// Test PostProcess GO 持失
 	CGameObject* pPostProcessGO = new CGameObject;

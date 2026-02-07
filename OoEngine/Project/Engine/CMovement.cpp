@@ -16,7 +16,6 @@ CMovement::CMovement()
 	, m_bUseGravity(true)
 	, m_bGround(false)
 	, m_MoveDir(0)
-	, m_bGroundCheck(false)
 {
 }
 
@@ -31,7 +30,6 @@ CMovement::CMovement(const CMovement& _Origin)
 	, m_bUseGravity(_Origin.m_bUseGravity)
 	, m_bGround(false)
 	, m_MoveDir(0)
-	, m_bGroundCheck(false)
 {
 }
 
@@ -45,9 +43,9 @@ void CMovement::begin()
 
 void CMovement::finaltick()
 {
-	// 이번 프레임도 땅을 밟고 있는 판정인지 아닌지 값 넘겨줌
-	m_bGround = m_bGroundCheck;
-	m_bGroundCheck = false; // 체크값 리셋
+	//// 이번 프레임도 땅을 밟고 있는 판정인지 아닌지 값 넘겨줌
+	//m_bGround = m_bGroundCheck;
+	//m_bGroundCheck = false; // 체크값 리셋
 
 	// ------------------------------
 	//! 0. 가속도 계산

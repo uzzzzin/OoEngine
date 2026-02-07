@@ -10,6 +10,18 @@
     <Filter Include="Script Manager">
       <UniqueIdentifier>{06cd904c-2d48-477f-ae21-6dec180068b2}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Scripts\prev">
+      <UniqueIdentifier>{ca3b63bf-ef1f-4621-b7f9-0fd591659464}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Scripts\BG">
+      <UniqueIdentifier>{56b84d91-ada5-4165-b2b4-bda8d3d42933}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Scripts\camera">
+      <UniqueIdentifier>{62e65b33-bdf3-484a-b9ab-deee298fe207}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Scripts\Haiku">
+      <UniqueIdentifier>{5ecaa684-13ea-4a87-8a28-9fb58c963424}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -18,26 +30,29 @@
     <ClInclude Include="pch.h">
       <Filter>Default</Filter>
     </ClInclude>
-    <ClInclude Include="CCameraMoveScript.h">
-      <Filter>Scripts</Filter>
-    </ClInclude>
-    <ClInclude Include="CMissileScript.h">
-      <Filter>Scripts</Filter>
-    </ClInclude>
-    <ClInclude Include="CPlayerScript.h">
-      <Filter>Scripts</Filter>
-    </ClInclude>
     <ClInclude Include="CScriptMgr.h">
       <Filter>Script Manager</Filter>
     </ClInclude>
     <ClInclude Include="CNewScript.h">
-      <Filter>Scripts</Filter>
+      <Filter>Scripts\prev</Filter>
     </ClInclude>
-    <ClInclude Include="CPlatformScript.h">
-      <Filter>Scripts</Filter>
+    <ClInclude Include="CMissileScript.h">
+      <Filter>Scripts\prev</Filter>
     </ClInclude>
     <ClInclude Include="CBackgroundScript.h">
-      <Filter>Scripts</Filter>
+      <Filter>Scripts\BG</Filter>
+    </ClInclude>
+    <ClInclude Include="CCameraMoveScript.h">
+      <Filter>Scripts\camera</Filter>
+    </ClInclude>
+    <ClInclude Include="CPlatformScript.h">
+      <Filter>Scripts\BG</Filter>
+    </ClInclude>
+    <ClInclude Include="CPlayerScript.h">
+      <Filter>Scripts\prev</Filter>
+    </ClInclude>
+    <ClInclude Include="CHaikuScript.h">
+      <Filter>Scripts\Haiku</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -47,26 +62,29 @@
     <ClCompile Include="pch.cpp">
       <Filter>Default</Filter>
     </ClCompile>
-    <ClCompile Include="CCameraMoveScript.cpp">
-      <Filter>Scripts</Filter>
-    </ClCompile>
-    <ClCompile Include="CMissileScript.cpp">
-      <Filter>Scripts</Filter>
-    </ClCompile>
-    <ClCompile Include="CPlayerScript.cpp">
-      <Filter>Scripts</Filter>
-    </ClCompile>
     <ClCompile Include="CScriptMgr.cpp">
       <Filter>Script Manager</Filter>
     </ClCompile>
-    <ClCompile Include="CNewScript.cpp">
-      <Filter>Scripts</Filter>
+    <ClCompile Include="CMissileScript.cpp">
+      <Filter>Scripts\prev</Filter>
     </ClCompile>
-    <ClCompile Include="CPlatformScript.cpp">
-      <Filter>Scripts</Filter>
+    <ClCompile Include="CNewScript.cpp">
+      <Filter>Scripts\prev</Filter>
     </ClCompile>
     <ClCompile Include="CBackgroundScript.cpp">
-      <Filter>Scripts</Filter>
+      <Filter>Scripts\BG</Filter>
+    </ClCompile>
+    <ClCompile Include="CCameraMoveScript.cpp">
+      <Filter>Scripts\camera</Filter>
+    </ClCompile>
+    <ClCompile Include="CPlatformScript.cpp">
+      <Filter>Scripts\BG</Filter>
+    </ClCompile>
+    <ClCompile Include="CPlayerScript.cpp">
+      <Filter>Scripts\prev</Filter>
+    </ClCompile>
+    <ClCompile Include="CHaikuScript.cpp">
+      <Filter>Scripts\Haiku</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
