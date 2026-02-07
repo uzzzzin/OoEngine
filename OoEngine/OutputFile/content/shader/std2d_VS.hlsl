@@ -27,6 +27,15 @@ VS_OUT main(VS_IN _input)
     output.vColor = _input.vColor;
     output.vUV = _input.vUV;
     
+    if (1 == g_int_3)
+    {
+        output.vUV.x = _input.vUV.x;
+    }
+    else if (2 == g_int_3)
+    {
+        output.vUV.x = 1 - _input.vUV.x;
+    }
+    
     output.vWorldPos = mul(float4(_input.vPos, 1.f), g_matWorld);
     
     return output;

@@ -13,6 +13,9 @@
     <Filter Include="States\Test">
       <UniqueIdentifier>{f82f21f2-8dfd-4074-992e-a5a46c0a579d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="States\Haiku">
+      <UniqueIdentifier>{1b2f5c4f-ee6d-4fa2-8dfc-383beb95c5b9}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -30,6 +33,12 @@
     <ClInclude Include="CTestNextState.h">
       <Filter>States\Test</Filter>
     </ClInclude>
+    <ClInclude Include="CHaikuIdleState.h">
+      <Filter>States\Haiku</Filter>
+    </ClInclude>
+    <ClInclude Include="CHaikuWalkState.h">
+      <Filter>States\Haiku</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="States.cpp">
@@ -46,6 +55,12 @@
     </ClCompile>
     <ClCompile Include="CTestState.cpp">
       <Filter>States\Test</Filter>
+    </ClCompile>
+    <ClCompile Include="CHaikuIdleState.cpp">
+      <Filter>States\Haiku</Filter>
+    </ClCompile>
+    <ClCompile Include="CHaikuWalkState.cpp">
+      <Filter>States\Haiku</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

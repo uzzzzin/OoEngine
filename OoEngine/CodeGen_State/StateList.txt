@@ -1,2 +1,4 @@
+CHaikuIdleState
+CHaikuWalkState
 CTestNextState
 CTestState

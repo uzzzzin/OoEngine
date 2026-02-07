@@ -22,7 +22,7 @@ void CTestLevel::CreateTestLevel()
 	//CLevel* pLevel = new CLevel;
 
 	wstring path = CPathMgr::GetContentPath();
-	path += L"level\\test.lv";
+	path += L"level\\mapTest.lv";
 	CLevel* pLoadedLevel = CLevelSaveLoad::LoadLevel(path);
 	GamePlayStatic::ChangeLevel(pLoadedLevel, LEVEL_STATE::STOP);
 	return;

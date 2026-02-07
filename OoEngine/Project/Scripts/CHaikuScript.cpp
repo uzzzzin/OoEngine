@@ -4,8 +4,8 @@
 
 CHaikuScript::CHaikuScript()
 	: CScript(SCRIPT_TYPE::HAIKUSCRIPT)
-	, m_speed(30.f)
 	, m_OverlapGroundCount(0)
+	, m_curWalkDir(0)
 {
 }
 
@@ -15,35 +15,24 @@ CHaikuScript::~CHaikuScript()
 
 void CHaikuScript::begin()
 {
+	StateMachine()->GetDynamicFSM()->ChangeState(L"Idle");
 }
 
 void CHaikuScript::tick()
 {
-	Vec3 vVelocity = Movement()->GetVelocity();
-	if (KEY_PRESSED(KEY::UP))
+	if (KEY_TAP(KEY::LEFT))
 	{
-		vVelocity.y += m_speed;
-		//Movement()->SetVelocity(Vec3(0.f, 200.f, 0.f));
+		m_curWalkDir = 2; // 현재 왼쪽
+		StateMachine()->GetDynamicFSM()->ChangeState(L"Walk");
 	}
 
-	if (KEY_PRESSED(KEY::DOWN))
+	if (KEY_TAP(KEY::RIGHT))
 	{
-		vVelocity.y -= m_speed;
-		//Movement()->SetVelocity(Vec3(0.f, -200.f, 0.f));
+		m_curWalkDir = 1; // 현재 오른쪽
+		StateMachine()->GetDynamicFSM()->ChangeState(L"Walk");
 	}
 
-	if (KEY_PRESSED(KEY::LEFT))
-	{
-		vVelocity.x -= m_speed;
-		//Movement()->SetVelocity(Vec3(-200.f, 0.f, 0.f));
-	}
-
-	if (KEY_PRESSED(KEY::RIGHT))
-	{
-		vVelocity.x += m_speed;
-		//Movement()->SetVelocity(Vec3(200.f, 0.f, 0.f));
-	}
-	Movement()->SetVelocity(vVelocity);
+	GetRenderComponent()->GetDynamicMaterial()->SetScalarParam(SCALAR_PARAM::INT_3, m_curWalkDir);
 }
 
 void CHaikuScript::BeginOverlap(CCollider2D* _Collider, CGameObject* _OtherObj, CCollider2D* _OtherCollider)

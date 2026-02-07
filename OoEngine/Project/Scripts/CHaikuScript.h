@@ -4,10 +4,14 @@ class CHaikuScript :
     public CScript
 {
 private:
-    float m_speed; // 움직임 속도
+    int     m_curWalkDir; // 1 = 오른쪽, 2 = 왼쪽
+
     vector<CGameObject*>    m_vecGrounds; // 밟고 있는 플랫폼 관리 벡터
     int                     m_OverlapGroundCount; // 밟고 있는 플랫폼 개수
+
 public:
+    int GetCurWalkDir() { return m_curWalkDir; }
+
     void AddOverlapGround(CGameObject* _pObejct); // 충돌중인 플랫폼 개수 추가
     void SubOverlapGround(CGameObject* _pObejct); // 충돌중인 플랫폼 개수 감소
     int GetOverlapGroundCount() { return m_OverlapGroundCount; }
