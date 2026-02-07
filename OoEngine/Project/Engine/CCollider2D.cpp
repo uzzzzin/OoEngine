@@ -36,10 +36,12 @@ CCollider2D::~CCollider2D()
 
 Vec3 CCollider2D::GetColliderFinalPos()
 {
-	Vec3 pFinalPos = GetOwner()->Transform()->GetWorldPos();
-	pFinalPos += m_vOffsetPos;
+	//Vec3 pFinalPos = GetOwner()->Transform()->GetWorldPos();
+	//pFinalPos += m_vOffsetPos;
 
-	return pFinalPos;
+	//return pFinalPos;
+
+	return m_vFinalPos;
 }
 
 Vec3 CCollider2D::GetColliderFinalScale()
@@ -119,7 +121,10 @@ void CCollider2D::finaltick()
 	if (false == m_bActive) // 충돌체가 활성화 되지 않았다면
 		return;
 
-
+	// 최종 위치 값 계산
+	m_vPrevFinalPos = m_vFinalPos;
+	m_vFinalPos = GetOwner()->Transform()->GetWorldPos();
+	m_vFinalPos += m_vOffsetPos;
 
 	// 충돌체의 로컬 SRT 행렬 계산
 	// Owner에서 추가로 적용될 Offset 정보들을 담은 행렬

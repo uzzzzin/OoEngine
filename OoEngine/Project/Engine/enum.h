@@ -237,3 +237,12 @@ enum class RENDER_MODE
 	PLAY,
 	EDITOR,
 };
+
+enum class LAST_COL_DIR
+{
+	UP,
+	DOWN,
+	LEFT,
+	RIGHT,
+	NONE,
+};
