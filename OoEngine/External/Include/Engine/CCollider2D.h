@@ -54,7 +54,6 @@ public:
     LAST_COL_DIR GetLastColDir() { return m_lastColDir; }
     void SetLastColDir(LAST_COL_DIR _dir) { m_lastColDir = _dir; }
 
-
     void ActivateCollision();   // 충돌체를 활성화하겠어요.
     void DeactivateCollision(); // 충돌체를 비활성화하겠어요.
 
