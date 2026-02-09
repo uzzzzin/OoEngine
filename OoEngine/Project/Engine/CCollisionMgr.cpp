@@ -10,6 +10,7 @@
 
 CCollisionMgr::CCollisionMgr()
 	: m_LayerMatrix{}
+	, m_debugOption(true)
 {
 
 }

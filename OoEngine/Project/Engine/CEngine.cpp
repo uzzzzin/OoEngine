@@ -81,5 +81,6 @@ void CEngine::DebugFunctionCheck()
 	if (KEY_TAP(KEY::O))
 	{
 		CRenderMgr::GetInst()->IsDebugOption() ? CRenderMgr::GetInst()->SetDebugOption(false) : CRenderMgr::GetInst()->SetDebugOption(true);
+		CCollisionMgr::GetInst()->IsDebugOption() ? CCollisionMgr::GetInst()->SetDebugOption(false) : CCollisionMgr::GetInst()->SetDebugOption(true);
 	}
 }
