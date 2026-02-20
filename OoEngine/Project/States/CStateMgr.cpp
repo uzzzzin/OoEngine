@@ -2,6 +2,8 @@
 #include "CStateMgr.h"
 
 #include "CHaikuIdleState.h"
+#include "CHaikuJumpFallState.h"
+#include "CHaikuJumpRiseState.h"
 #include "CHaikuWalkState.h"
 #include "CTestNextState.h"
 #include "CTestState.h"
@@ -9,6 +11,8 @@
 void CStateMgr::GetStateInfo(vector<wstring>& _vec)
 {
 	_vec.push_back(L"CHaikuIdleState");
+	_vec.push_back(L"CHaikuJumpFallState");
+	_vec.push_back(L"CHaikuJumpRiseState");
 	_vec.push_back(L"CHaikuWalkState");
 	_vec.push_back(L"CTestNextState");
 	_vec.push_back(L"CTestState");
@@ -18,6 +22,10 @@ CState * CStateMgr::GetState(const wstring& _strStateClassName)
 {
 	if (L"CHaikuIdleState" == _strStateClassName)
 		return new CHaikuIdleState;
+	if (L"CHaikuJumpFallState" == _strStateClassName)
+		return new CHaikuJumpFallState;
+	if (L"CHaikuJumpRiseState" == _strStateClassName)
+		return new CHaikuJumpRiseState;
 	if (L"CHaikuWalkState" == _strStateClassName)
 		return new CHaikuWalkState;
 	if (L"CTestNextState" == _strStateClassName)
@@ -33,6 +41,12 @@ CState * CStateMgr::GetState(UINT _iStateType)
 	{
 	case (UINT)STATE_TYPE::HAIKUIDLESTATE:
 		return new CHaikuIdleState;
+		break;
+	case (UINT)STATE_TYPE::HAIKUJUMPFALLSTATE:
+		return new CHaikuJumpFallState;
+		break;
+	case (UINT)STATE_TYPE::HAIKUJUMPRISESTATE:
+		return new CHaikuJumpRiseState;
 		break;
 	case (UINT)STATE_TYPE::HAIKUWALKSTATE:
 		return new CHaikuWalkState;
@@ -53,6 +67,14 @@ const wchar_t * CStateMgr::GetStateClassName(CState * _pState)
 	{
 	case STATE_TYPE::HAIKUIDLESTATE:
 		return L"CHaikuIdleState";
+		break;
+
+	case STATE_TYPE::HAIKUJUMPFALLSTATE:
+		return L"CHaikuJumpFallState";
+		break;
+
+	case STATE_TYPE::HAIKUJUMPRISESTATE:
+		return L"CHaikuJumpRiseState";
 		break;
 
 	case STATE_TYPE::HAIKUWALKSTATE:

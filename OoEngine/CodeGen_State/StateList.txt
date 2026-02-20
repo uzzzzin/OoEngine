@@ -1,4 +1,6 @@
 CHaikuIdleState
+CHaikuJumpFallState
+CHaikuJumpRiseState
 CHaikuWalkState
 CTestNextState
 CTestState

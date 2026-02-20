@@ -23,13 +23,17 @@ void CHaikuScript::tick()
 	if (KEY_TAP(KEY::LEFT))
 	{
 		m_curWalkDir = 2; // 현재 왼쪽
-		StateMachine()->GetDynamicFSM()->ChangeState(L"Walk");
+
+		if(KEY_NONE(KEY::SPACE)) // 점프중일 때 Walk상태로 변하면 안 됨
+			StateMachine()->GetDynamicFSM()->ChangeState(L"Walk");
 	}
 
 	if (KEY_TAP(KEY::RIGHT))
 	{
 		m_curWalkDir = 1; // 현재 오른쪽
-		StateMachine()->GetDynamicFSM()->ChangeState(L"Walk");
+
+		if (KEY_NONE(KEY::SPACE)) // 점프중일 때 Walk상태로 변하면 안 됨
+			StateMachine()->GetDynamicFSM()->ChangeState(L"Walk");
 	}
 
 	GetRenderComponent()->GetDynamicMaterial()->SetScalarParam(SCALAR_PARAM::INT_3, m_curWalkDir);

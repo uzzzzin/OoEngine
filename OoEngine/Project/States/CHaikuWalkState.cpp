@@ -26,6 +26,7 @@ void CHaikuWalkState::Exit()
 
 void CHaikuWalkState::finaltick()
 {
+	// ÁÂ, ¿ì °È±â
 	if (KEY_PRESSED(KEY::LEFT) && KEY_NONE(KEY::RIGHT) && GetOwnerObj()->Movement()->IsGround())
 	{
 		GetOwnerObj()->Movement()->SetVelocity(Vec3(-400.f, 0.f, 0.f));
@@ -36,6 +37,7 @@ void CHaikuWalkState::finaltick()
 		GetOwnerObj()->Movement()->SetVelocity(Vec3(400.f, 0.f, 0.f));
 	}
 
+	// °È´Â °É ¸ØÃß¸é State º¯°æ
 	if (KEY_RELEASED(KEY::LEFT))
 	{
 		if (KEY_NONE(KEY::RIGHT))
@@ -44,6 +46,7 @@ void CHaikuWalkState::finaltick()
 			ChangeState(L"Idle");
 		}
 	}
+
 	if (KEY_RELEASED(KEY::RIGHT))
 	{
 		if (KEY_NONE(KEY::LEFT))
@@ -51,6 +54,12 @@ void CHaikuWalkState::finaltick()
 			GetOwnerObj()->Movement()->SetVelocity(Vec3());
 			ChangeState(L"Idle");
 		}
+	}
+
+	// Á¡ÇÁ
+	if (KEY_TAP(KEY::SPACE) || KEY_PRESSED(KEY::SPACE))
+	{
+		ChangeState(L"JumpRise");
 	}
 }
 

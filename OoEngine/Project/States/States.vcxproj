@@ -161,6 +161,8 @@ call CodeGen_State.exe</Command>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="CHaikuIdleState.h" />
+    <ClInclude Include="CHaikuJumpFallState.h" />
+    <ClInclude Include="CHaikuJumpRiseState.h" />
     <ClInclude Include="CHaikuWalkState.h" />
     <ClInclude Include="CStateMgr.h" />
     <ClInclude Include="CTestNextState.h" />
@@ -170,6 +172,8 @@ call CodeGen_State.exe</Command>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CHaikuIdleState.cpp" />
+    <ClCompile Include="CHaikuJumpFallState.cpp" />
+    <ClCompile Include="CHaikuJumpRiseState.cpp" />
     <ClCompile Include="CHaikuWalkState.cpp" />
     <ClCompile Include="CStateMgr.cpp" />
     <ClCompile Include="CTestNextState.cpp" />

@@ -16,6 +16,12 @@
     <Filter Include="States\Haiku">
       <UniqueIdentifier>{1b2f5c4f-ee6d-4fa2-8dfc-383beb95c5b9}</UniqueIdentifier>
     </Filter>
+    <Filter Include="States\Haiku\Platform">
+      <UniqueIdentifier>{18021ac0-cb85-421f-bcbb-c16217c6ce94}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="States\Haiku\Jump">
+      <UniqueIdentifier>{c810ac19-fcc0-40b5-be55-fbdd1b541c8e}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -34,10 +40,16 @@
       <Filter>States\Test</Filter>
     </ClInclude>
     <ClInclude Include="CHaikuIdleState.h">
-      <Filter>States\Haiku</Filter>
+      <Filter>States\Haiku\Platform</Filter>
     </ClInclude>
     <ClInclude Include="CHaikuWalkState.h">
-      <Filter>States\Haiku</Filter>
+      <Filter>States\Haiku\Platform</Filter>
+    </ClInclude>
+    <ClInclude Include="CHaikuJumpFallState.h">
+      <Filter>States\Haiku\Jump</Filter>
+    </ClInclude>
+    <ClInclude Include="CHaikuJumpRiseState.h">
+      <Filter>States\Haiku\Jump</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -57,10 +69,16 @@
       <Filter>States\Test</Filter>
     </ClCompile>
     <ClCompile Include="CHaikuIdleState.cpp">
-      <Filter>States\Haiku</Filter>
+      <Filter>States\Haiku\Platform</Filter>
     </ClCompile>
     <ClCompile Include="CHaikuWalkState.cpp">
-      <Filter>States\Haiku</Filter>
+      <Filter>States\Haiku\Platform</Filter>
+    </ClCompile>
+    <ClCompile Include="CHaikuJumpFallState.cpp">
+      <Filter>States\Haiku\Jump</Filter>
+    </ClCompile>
+    <ClCompile Include="CHaikuJumpRiseState.cpp">
+      <Filter>States\Haiku\Jump</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

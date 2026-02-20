@@ -1,7 +1,6 @@
 #include "pch.h"
 #include "CHaikuIdleState.h"
 
-#include <Engine/CGameObject.h>
 #include <Engine/CKeyMgr.h>
 #include <Engine/CAnimator2D.h>
 
@@ -26,9 +25,16 @@ void CHaikuIdleState::Exit()
 
 void CHaikuIdleState::finaltick()
 {
+	// аб, ©Л ╟х╠Б
 	if (KEY_NONE(KEY::SPACE) && (KEY_TAP(KEY::LEFT) || KEY_TAP(KEY::RIGHT) || KEY_PRESSED(KEY::LEFT) || KEY_PRESSED(KEY::RIGHT)))
 	{
 		ChangeState(L"Walk");
+	}
+
+	// а║га
+	if (KEY_TAP(KEY::SPACE) || KEY_PRESSED(KEY::SPACE))
+	{
+		ChangeState(L"JumpRise");
 	}
 }
 
