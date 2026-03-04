@@ -26,6 +26,12 @@ void CHaikuWalkState::Exit()
 
 void CHaikuWalkState::finaltick()
 {
+	// 플랫폼 높이 차이로 떨어지는 중일 때
+	if (false == GetOwnerObj()->Movement()->IsGround())
+	{
+		ChangeState(L"JumpFall");
+	}
+
 	// 대쉬
 	if (KEY_TAP(KEY::C))
 	{
