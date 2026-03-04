@@ -160,6 +160,7 @@ call CodeGen_State.exe</Command>
     </PreBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="CHaikuDashState.h" />
     <ClInclude Include="CHaikuIdleState.h" />
     <ClInclude Include="CHaikuJumpFallState.h" />
     <ClInclude Include="CHaikuJumpRiseState.h" />
@@ -171,6 +172,7 @@ call CodeGen_State.exe</Command>
     <ClInclude Include="pch.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="CHaikuDashState.cpp" />
     <ClCompile Include="CHaikuIdleState.cpp" />
     <ClCompile Include="CHaikuJumpFallState.cpp" />
     <ClCompile Include="CHaikuJumpRiseState.cpp" />

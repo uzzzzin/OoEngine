@@ -51,6 +51,9 @@
     <ClInclude Include="CHaikuJumpRiseState.h">
       <Filter>States\Haiku\Jump</Filter>
     </ClInclude>
+    <ClInclude Include="CHaikuDashState.h">
+      <Filter>States\Haiku\Platform</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="States.cpp">
@@ -79,6 +82,9 @@
     </ClCompile>
     <ClCompile Include="CHaikuJumpRiseState.cpp">
       <Filter>States\Haiku\Jump</Filter>
+    </ClCompile>
+    <ClCompile Include="CHaikuDashState.cpp">
+      <Filter>States\Haiku\Platform</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

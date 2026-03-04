@@ -1,3 +1,4 @@
+CHaikuDashState
 CHaikuIdleState
 CHaikuJumpFallState
 CHaikuJumpRiseState
