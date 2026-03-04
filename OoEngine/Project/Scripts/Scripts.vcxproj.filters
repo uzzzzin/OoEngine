@@ -54,6 +54,9 @@
     <ClInclude Include="CHaikuScript.h">
       <Filter>Scripts\Haiku</Filter>
     </ClInclude>
+    <ClInclude Include="CMainCameraScript.h">
+      <Filter>Scripts\camera</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Scripts.cpp">
@@ -85,6 +88,9 @@
     </ClCompile>
     <ClCompile Include="CHaikuScript.cpp">
       <Filter>Scripts\Haiku</Filter>
+    </ClCompile>
+    <ClCompile Include="CMainCameraScript.cpp">
+      <Filter>Scripts\camera</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
