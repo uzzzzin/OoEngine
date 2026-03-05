@@ -6,3 +6,4 @@ CMissileScript
 CNewScript
 CPlatformScript
 CPlayerScript
+CTiredTireScript

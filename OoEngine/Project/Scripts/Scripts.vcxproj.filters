@@ -22,6 +22,12 @@
     <Filter Include="Scripts\Haiku">
       <UniqueIdentifier>{5ecaa684-13ea-4a87-8a28-9fb58c963424}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Scripts\Monster">
+      <UniqueIdentifier>{428710fb-7b6e-4fba-af82-4da1512b8c03}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Scripts\Monster\TiredTire">
+      <UniqueIdentifier>{1d9c7171-c9ca-4054-8974-e629b82c2541}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -57,6 +63,9 @@
     <ClInclude Include="CMainCameraScript.h">
       <Filter>Scripts\camera</Filter>
     </ClInclude>
+    <ClInclude Include="CTiredTireScript.h">
+      <Filter>Scripts\Monster\TiredTire</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Scripts.cpp">
@@ -91,6 +100,9 @@
     </ClCompile>
     <ClCompile Include="CMainCameraScript.cpp">
       <Filter>Scripts\camera</Filter>
+    </ClCompile>
+    <ClCompile Include="CTiredTireScript.cpp">
+      <Filter>Scripts\Monster\TiredTire</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

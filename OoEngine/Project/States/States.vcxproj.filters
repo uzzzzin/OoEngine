@@ -22,6 +22,12 @@
     <Filter Include="States\Haiku\Jump">
       <UniqueIdentifier>{c810ac19-fcc0-40b5-be55-fbdd1b541c8e}</UniqueIdentifier>
     </Filter>
+    <Filter Include="States\Monster">
+      <UniqueIdentifier>{2641a0b0-e449-4015-bbfa-7bd1aa634ee1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="States\Monster\TiredTire">
+      <UniqueIdentifier>{f3e5d0a4-2556-4294-96ba-c5434b3b7c6e}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -54,6 +60,9 @@
     <ClInclude Include="CHaikuDashState.h">
       <Filter>States\Haiku\Platform</Filter>
     </ClInclude>
+    <ClInclude Include="CTiredTireIdleState.h">
+      <Filter>States\Monster\TiredTire</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="States.cpp">
@@ -85,6 +94,9 @@
     </ClCompile>
     <ClCompile Include="CHaikuDashState.cpp">
       <Filter>States\Haiku\Platform</Filter>
+    </ClCompile>
+    <ClCompile Include="CTiredTireIdleState.cpp">
+      <Filter>States\Monster\TiredTire</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
