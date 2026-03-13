@@ -28,6 +28,9 @@
     <Filter Include="States\Monster\TiredTire">
       <UniqueIdentifier>{f3e5d0a4-2556-4294-96ba-c5434b3b7c6e}</UniqueIdentifier>
     </Filter>
+    <Filter Include="States\Haiku\Attack">
+      <UniqueIdentifier>{cbc732bd-e529-4ab3-aed4-10d0a4272732}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -63,6 +66,9 @@
     <ClInclude Include="CTiredTireIdleState.h">
       <Filter>States\Monster\TiredTire</Filter>
     </ClInclude>
+    <ClInclude Include="CHaikuIdleAttackState.h">
+      <Filter>States\Haiku\Attack</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="States.cpp">
@@ -97,6 +103,9 @@
     </ClCompile>
     <ClCompile Include="CTiredTireIdleState.cpp">
       <Filter>States\Monster\TiredTire</Filter>
+    </ClCompile>
+    <ClCompile Include="CHaikuIdleAttackState.cpp">
+      <Filter>States\Haiku\Attack</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

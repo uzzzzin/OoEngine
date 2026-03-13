@@ -38,6 +38,12 @@ void CHaikuIdleState::finaltick()
 		ChangeState(L"Dash");
 	}
 
+	// ¸ØÃã °ø°Ý
+	if (KEY_TAP(KEY::X))
+	{
+		ChangeState(L"IdleAttack");
+	}
+
 	// ÁÂ, ¿ì °È±â
 	if (KEY_NONE(KEY::SPACE) && (KEY_TAP(KEY::LEFT) || KEY_TAP(KEY::RIGHT) || KEY_PRESSED(KEY::LEFT) || KEY_PRESSED(KEY::RIGHT)))
 	{

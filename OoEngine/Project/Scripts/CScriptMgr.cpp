@@ -4,6 +4,7 @@
 #include "CBackgroundScript.h"
 #include "CCameraMoveScript.h"
 #include "CHaikuScript.h"
+#include "CHaikuSwordScript.h"
 #include "CMainCameraScript.h"
 #include "CMissileScript.h"
 #include "CNewScript.h"
@@ -16,6 +17,7 @@ void CScriptMgr::GetScriptInfo(vector<wstring>& _vec)
 	_vec.push_back(L"CBackgroundScript");
 	_vec.push_back(L"CCameraMoveScript");
 	_vec.push_back(L"CHaikuScript");
+	_vec.push_back(L"CHaikuSwordScript");
 	_vec.push_back(L"CMainCameraScript");
 	_vec.push_back(L"CMissileScript");
 	_vec.push_back(L"CNewScript");
@@ -32,6 +34,8 @@ CScript * CScriptMgr::GetScript(const wstring& _strScriptName)
 		return new CCameraMoveScript;
 	if (L"CHaikuScript" == _strScriptName)
 		return new CHaikuScript;
+	if (L"CHaikuSwordScript" == _strScriptName)
+		return new CHaikuSwordScript;
 	if (L"CMainCameraScript" == _strScriptName)
 		return new CMainCameraScript;
 	if (L"CMissileScript" == _strScriptName)
@@ -59,6 +63,9 @@ CScript * CScriptMgr::GetScript(UINT _iScriptType)
 		break;
 	case (UINT)SCRIPT_TYPE::HAIKUSCRIPT:
 		return new CHaikuScript;
+		break;
+	case (UINT)SCRIPT_TYPE::HAIKUSWORDSCRIPT:
+		return new CHaikuSwordScript;
 		break;
 	case (UINT)SCRIPT_TYPE::MAINCAMERASCRIPT:
 		return new CMainCameraScript;
@@ -96,6 +103,10 @@ const wchar_t * CScriptMgr::GetScriptName(CScript * _pScript)
 
 	case SCRIPT_TYPE::HAIKUSCRIPT:
 		return L"CHaikuScript";
+		break;
+
+	case SCRIPT_TYPE::HAIKUSWORDSCRIPT:
+		return L"CHaikuSwordScript";
 		break;
 
 	case SCRIPT_TYPE::MAINCAMERASCRIPT:

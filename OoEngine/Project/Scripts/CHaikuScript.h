@@ -9,8 +9,13 @@ private:
     vector<CGameObject*>    m_vecGrounds; // 밟고 있는 플랫폼 관리 벡터
     int                     m_OverlapGroundCount; // 밟고 있는 플랫폼 개수
 
+    bool                    m_bAttacking; // 지금 현재 공격중인가요?
+
 public:
     int GetCurWalkDir() { return m_curWalkDir; }
+
+    bool GetAttacking() { return m_bAttacking; }
+    void SetAttacking(bool _bAttacking) { m_bAttacking = _bAttacking; }
 
     void AddOverlapGround(CGameObject* _pObejct); // 충돌중인 플랫폼 개수 추가
     void SubOverlapGround(CGameObject* _pObejct); // 충돌중인 플랫폼 개수 감소

@@ -6,6 +6,7 @@ CHaikuScript::CHaikuScript()
 	: CScript(SCRIPT_TYPE::HAIKUSCRIPT)
 	, m_OverlapGroundCount(0)
 	, m_curWalkDir(0)
+	, m_bAttacking(false)
 {
 }
 
@@ -20,23 +21,26 @@ void CHaikuScript::begin()
 
 void CHaikuScript::tick()
 {
-	if (KEY_TAP(KEY::LEFT))
+	if(false == m_bAttacking) // 공격 중이 아닐 때만..
 	{
-		m_curWalkDir = 2; // 현재 왼쪽
+		if (KEY_TAP(KEY::LEFT))
+		{
+			m_curWalkDir = 2; // 현재 왼쪽
 
-		if(KEY_NONE(KEY::SPACE)) // 점프중일 때 Walk상태로 변하면 안 됨
-			StateMachine()->GetDynamicFSM()->ChangeState(L"Walk");
+			if (KEY_NONE(KEY::SPACE)) // 점프중일 때 Walk상태로 변하면 안 됨
+				StateMachine()->GetDynamicFSM()->ChangeState(L"Walk");
+		}
+
+		if (KEY_TAP(KEY::RIGHT))
+		{
+			m_curWalkDir = 1; // 현재 오른쪽
+
+			if (KEY_NONE(KEY::SPACE)) // 점프중일 때 Walk상태로 변하면 안 됨
+				StateMachine()->GetDynamicFSM()->ChangeState(L"Walk");
+		}
+
+		GetRenderComponent()->GetDynamicMaterial()->SetScalarParam(SCALAR_PARAM::INT_3, m_curWalkDir);
 	}
-
-	if (KEY_TAP(KEY::RIGHT))
-	{
-		m_curWalkDir = 1; // 현재 오른쪽
-
-		if (KEY_NONE(KEY::SPACE)) // 점프중일 때 Walk상태로 변하면 안 됨
-			StateMachine()->GetDynamicFSM()->ChangeState(L"Walk");
-	}
-
-	GetRenderComponent()->GetDynamicMaterial()->SetScalarParam(SCALAR_PARAM::INT_3, m_curWalkDir);
 }
 
 void CHaikuScript::BeginOverlap(CCollider2D* _Collider, CGameObject* _OtherObj, CCollider2D* _OtherCollider)

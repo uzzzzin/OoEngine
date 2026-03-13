@@ -66,6 +66,9 @@
     <ClInclude Include="CTiredTireScript.h">
       <Filter>Scripts\Monster\TiredTire</Filter>
     </ClInclude>
+    <ClInclude Include="CHaikuSwordScript.h">
+      <Filter>Scripts\Haiku</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Scripts.cpp">
@@ -103,6 +106,9 @@
     </ClCompile>
     <ClCompile Include="CTiredTireScript.cpp">
       <Filter>Scripts\Monster\TiredTire</Filter>
+    </ClCompile>
+    <ClCompile Include="CHaikuSwordScript.cpp">
+      <Filter>Scripts\Haiku</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

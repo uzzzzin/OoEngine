@@ -1,6 +1,7 @@
 CBackgroundScript
 CCameraMoveScript
 CHaikuScript
+CHaikuSwordScript
 CMainCameraScript
 CMissileScript
 CNewScript
