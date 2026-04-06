@@ -68,6 +68,17 @@ void CHaikuIdleAttackState::finaltick()
 	{
 		ChangeState(L"AttackEnd");
 	}
+
+	// 奢問醞檣等 務堅 氈橫辨.. 謝, 辦 務晦
+	if (KEY_PRESSED(KEY::LEFT) && KEY_NONE(KEY::RIGHT) && GetOwnerObj()->Movement()->IsGround())
+	{
+		GetOwnerObj()->Movement()->SetVelocity(Vec3(-400.f, 0.f, 0.f));
+	}
+
+	if (KEY_PRESSED(KEY::RIGHT) && KEY_NONE(KEY::LEFT) && GetOwnerObj()->Movement()->IsGround())
+	{
+		GetOwnerObj()->Movement()->SetVelocity(Vec3(400.f, 0.f, 0.f));
+	}
 }
 
 void CHaikuIdleAttackState::Exit()

@@ -38,7 +38,7 @@ void CHaikuIdleState::finaltick()
 		ChangeState(L"Dash");
 	}
 
-	// 멈춤 공격
+	// 일반 공격
 	if (KEY_TAP(KEY::X))
 	{
 		ChangeState(L"IdleAttack");

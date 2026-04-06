@@ -38,6 +38,12 @@ void CHaikuWalkState::finaltick()
 		ChangeState(L"Dash");
 	}
 
+	// ÀÏ¹Ý °ø°Ý
+	if (KEY_TAP(KEY::X))
+	{
+		ChangeState(L"IdleAttack");
+	}
+
 	// ÁÂ, ¿ì °È±â
 	if (KEY_PRESSED(KEY::LEFT) && KEY_NONE(KEY::RIGHT) && GetOwnerObj()->Movement()->IsGround())
 	{
