@@ -66,20 +66,13 @@ void CHaikuIdleAttackState::finaltick()
 	}
 	else
 	{
-		if ((KEY_PRESSED(KEY::RIGHT)) || (KEY_PRESSED(KEY::LEFT)))
-		{
-			ChangeState(L"Walk");
-		}
-		else if ((KEY_NONE(KEY::RIGHT)) || (KEY_NONE(KEY::LEFT)))
-		{
-			ChangeState(L"Idle");
-		}
+		ChangeState(L"AttackEnd");
 	}
 }
 
 void CHaikuIdleAttackState::Exit()
 {
-	GetOwnerObj()->Transform()->SetRelativeScale(Vec3(88.f, 64.f, 1.f)); // Attack이 끝났으니 원래 크기로 되돌리기
+	GetOwnerObj()->Transform()->SetRelativeScale(Vec3(80.f, 64.f, 1.f)); // Attack이 끝났으니 원래 크기로 되돌리기
 
 	AddAttackAnimIdx(); // 다음 Attack Anim으로 미리 준비
 	duration = 0;

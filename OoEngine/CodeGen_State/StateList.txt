@@ -1,3 +1,4 @@
+CHaikuAttackEndState
 CHaikuDashState
 CHaikuIdleAttackState
 CHaikuIdleState
