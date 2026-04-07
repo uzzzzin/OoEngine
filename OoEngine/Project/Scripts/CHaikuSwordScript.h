@@ -6,6 +6,10 @@ class CHaikuSwordScript :
 {
 private:
 
+public:
+    void PlayAttackAnim(wstring _haikuAnim, bool _bRepeat = true); // 인자는 하이쿠(Sword 아님)의 현재 Anim Key를 받아요
+    void PlayIdleAnim(); // sword를 휘두르고 있지 않을 때 Idle Anim을 보여줌
+
 private:
     virtual void begin() override;
     virtual void tick() override;

@@ -6,6 +6,8 @@
 #include <Engine/CTransform.h>
 #include <Engine/CAnimator2D.h>
 
+#include <Scripts/CHaikuSwordScript.h>
+
 CHaikuAttackEndState::CHaikuAttackEndState()
 	: CState(STATE_TYPE::HAIKUATTACKENDSTATE)
 	, duration(0.2)
@@ -46,6 +48,15 @@ void CHaikuAttackEndState::finaltick()
 void CHaikuAttackEndState::Exit()
 {
 	GetOwnerObj()->Transform()->SetRelativeScale(Vec3(80.f, 64.f, 1.f)); // AttackEnd State가 끝났으니 원래 크기로 되돌리기
-	
 	accTime = 0;
+	
+	// Sword 애니메이션을 꺼줌
+	vector<CGameObject*> pChild = GetOwnerObj()->GetChildren();
+	for (int i = 0; i < pChild.size(); ++i)
+	{
+		pChild[i]->GetScript<CHaikuSwordScript>()->PlayIdleAnim();
+	}
+
+	// Sword의 Collider를 비활성화
+	pChild[0]->Collider2D()->DeactivateCollision();
 }

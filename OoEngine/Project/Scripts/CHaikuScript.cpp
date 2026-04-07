@@ -2,6 +2,8 @@
 #include "CHaikuScript.h"
 #include "CPlatformScript.h"
 
+#include "CHaikuSwordScript.h"
+
 CHaikuScript::CHaikuScript()
 	: CScript(SCRIPT_TYPE::HAIKUSCRIPT)
 	, m_OverlapGroundCount(0)
