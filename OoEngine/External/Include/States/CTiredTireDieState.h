@@ -3,6 +3,10 @@
 class CTiredTireDieState :
     public CState
 {
+private:
+    float m_accTime;
+    float m_dieDelayTime;
+
 public:
     virtual void Enter() override;
     virtual void finaltick() override;
