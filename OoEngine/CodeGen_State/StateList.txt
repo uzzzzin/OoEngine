@@ -7,4 +7,5 @@ CHaikuJumpRiseState
 CHaikuWalkState
 CTestNextState
 CTestState
+CTiredTireDieState
 CTiredTireIdleState

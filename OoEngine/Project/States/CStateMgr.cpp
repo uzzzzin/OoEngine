@@ -10,6 +10,7 @@
 #include "CHaikuWalkState.h"
 #include "CTestNextState.h"
 #include "CTestState.h"
+#include "CTiredTireDieState.h"
 #include "CTiredTireIdleState.h"
 
 void CStateMgr::GetStateInfo(vector<wstring>& _vec)
@@ -23,6 +24,7 @@ void CStateMgr::GetStateInfo(vector<wstring>& _vec)
 	_vec.push_back(L"CHaikuWalkState");
 	_vec.push_back(L"CTestNextState");
 	_vec.push_back(L"CTestState");
+	_vec.push_back(L"CTiredTireDieState");
 	_vec.push_back(L"CTiredTireIdleState");
 }
 
@@ -46,6 +48,8 @@ CState * CStateMgr::GetState(const wstring& _strStateClassName)
 		return new CTestNextState;
 	if (L"CTestState" == _strStateClassName)
 		return new CTestState;
+	if (L"CTiredTireDieState" == _strStateClassName)
+		return new CTiredTireDieState;
 	if (L"CTiredTireIdleState" == _strStateClassName)
 		return new CTiredTireIdleState;
 	return nullptr;
@@ -81,6 +85,9 @@ CState * CStateMgr::GetState(UINT _iStateType)
 		break;
 	case (UINT)STATE_TYPE::TESTSTATE:
 		return new CTestState;
+		break;
+	case (UINT)STATE_TYPE::TIREDTIREDIESTATE:
+		return new CTiredTireDieState;
 		break;
 	case (UINT)STATE_TYPE::TIREDTIREIDLESTATE:
 		return new CTiredTireIdleState;
@@ -127,6 +134,10 @@ const wchar_t * CStateMgr::GetStateClassName(CState * _pState)
 
 	case STATE_TYPE::TESTSTATE:
 		return L"CTestState";
+		break;
+
+	case STATE_TYPE::TIREDTIREDIESTATE:
+		return L"CTiredTireDieState";
 		break;
 
 	case STATE_TYPE::TIREDTIREIDLESTATE:

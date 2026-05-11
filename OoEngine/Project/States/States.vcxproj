@@ -170,6 +170,7 @@ call CodeGen_State.exe</Command>
     <ClInclude Include="CStateMgr.h" />
     <ClInclude Include="CTestNextState.h" />
     <ClInclude Include="CTestState.h" />
+    <ClInclude Include="CTiredTireDieState.h" />
     <ClInclude Include="CTiredTireIdleState.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="pch.h" />
@@ -185,6 +186,7 @@ call CodeGen_State.exe</Command>
     <ClCompile Include="CStateMgr.cpp" />
     <ClCompile Include="CTestNextState.cpp" />
     <ClCompile Include="CTestState.cpp" />
+    <ClCompile Include="CTiredTireDieState.cpp" />
     <ClCompile Include="CTiredTireIdleState.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
