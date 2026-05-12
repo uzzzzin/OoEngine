@@ -8,6 +8,7 @@
 #include "CMainCameraScript.h"
 #include "CMissileScript.h"
 #include "CNewScript.h"
+#include "CNuttyScript.h"
 #include "CPlatformScript.h"
 #include "CPlayerScript.h"
 #include "CTiredTireScript.h"
@@ -21,6 +22,7 @@ void CScriptMgr::GetScriptInfo(vector<wstring>& _vec)
 	_vec.push_back(L"CMainCameraScript");
 	_vec.push_back(L"CMissileScript");
 	_vec.push_back(L"CNewScript");
+	_vec.push_back(L"CNuttyScript");
 	_vec.push_back(L"CPlatformScript");
 	_vec.push_back(L"CPlayerScript");
 	_vec.push_back(L"CTiredTireScript");
@@ -42,6 +44,8 @@ CScript * CScriptMgr::GetScript(const wstring& _strScriptName)
 		return new CMissileScript;
 	if (L"CNewScript" == _strScriptName)
 		return new CNewScript;
+	if (L"CNuttyScript" == _strScriptName)
+		return new CNuttyScript;
 	if (L"CPlatformScript" == _strScriptName)
 		return new CPlatformScript;
 	if (L"CPlayerScript" == _strScriptName)
@@ -75,6 +79,9 @@ CScript * CScriptMgr::GetScript(UINT _iScriptType)
 		break;
 	case (UINT)SCRIPT_TYPE::NEWSCRIPT:
 		return new CNewScript;
+		break;
+	case (UINT)SCRIPT_TYPE::NUTTYSCRIPT:
+		return new CNuttyScript;
 		break;
 	case (UINT)SCRIPT_TYPE::PLATFORMSCRIPT:
 		return new CPlatformScript;
@@ -119,6 +126,10 @@ const wchar_t * CScriptMgr::GetScriptName(CScript * _pScript)
 
 	case SCRIPT_TYPE::NEWSCRIPT:
 		return L"CNewScript";
+		break;
+
+	case SCRIPT_TYPE::NUTTYSCRIPT:
+		return L"CNuttyScript";
 		break;
 
 	case SCRIPT_TYPE::PLATFORMSCRIPT:

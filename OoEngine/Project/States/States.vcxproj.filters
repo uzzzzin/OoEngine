@@ -31,6 +31,9 @@
     <Filter Include="States\Haiku\Attack">
       <UniqueIdentifier>{cbc732bd-e529-4ab3-aed4-10d0a4272732}</UniqueIdentifier>
     </Filter>
+    <Filter Include="States\Monster\Nutty">
+      <UniqueIdentifier>{e18ebbf9-910e-45b0-b527-6a71ad0e1e45}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -75,6 +78,9 @@
     <ClInclude Include="CTiredTireDieState.h">
       <Filter>States\Monster\TiredTire</Filter>
     </ClInclude>
+    <ClInclude Include="CNuttyPatrolState.h">
+      <Filter>States\Monster\Nutty</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="States.cpp">
@@ -118,6 +124,9 @@
     </ClCompile>
     <ClCompile Include="CTiredTireDieState.cpp">
       <Filter>States\Monster\TiredTire</Filter>
+    </ClCompile>
+    <ClCompile Include="CNuttyPatrolState.cpp">
+      <Filter>States\Monster\Nutty</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

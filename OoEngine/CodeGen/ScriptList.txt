@@ -5,6 +5,7 @@ CHaikuSwordScript
 CMainCameraScript
 CMissileScript
 CNewScript
+CNuttyScript
 CPlatformScript
 CPlayerScript
 CTiredTireScript

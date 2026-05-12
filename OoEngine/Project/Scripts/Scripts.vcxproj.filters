@@ -28,6 +28,9 @@
     <Filter Include="Scripts\Monster\TiredTire">
       <UniqueIdentifier>{1d9c7171-c9ca-4054-8974-e629b82c2541}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Scripts\Monster\Nutty">
+      <UniqueIdentifier>{668a8f12-e22c-4afe-9ad7-168eadd68914}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -69,6 +72,9 @@
     <ClInclude Include="CHaikuSwordScript.h">
       <Filter>Scripts\Haiku</Filter>
     </ClInclude>
+    <ClInclude Include="CNuttyScript.h">
+      <Filter>Scripts\Monster\Nutty</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Scripts.cpp">
@@ -109,6 +115,9 @@
     </ClCompile>
     <ClCompile Include="CHaikuSwordScript.cpp">
       <Filter>Scripts\Haiku</Filter>
+    </ClCompile>
+    <ClCompile Include="CNuttyScript.cpp">
+      <Filter>Scripts\Monster\Nutty</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
