@@ -6,11 +6,11 @@ CNuttyScript::CNuttyScript()
 	, m_spawnPos()
 	, m_moveBoundaryX(100)
 	, m_moveDir(2)
-	, m_patrolRange(100)
+	, m_patrolRange(Vec2(50, 100))
 {
 	// 에디터 노출
 	AddScriptProperty(PROPERTY_TYPE::FLOAT, "Move Boundary X", &m_moveBoundaryX);
-	AddScriptProperty(PROPERTY_TYPE::FLOAT, "Patrol Range", &m_patrolRange);
+	AddScriptProperty(PROPERTY_TYPE::VEC2, "Patrol Range", &m_patrolRange);
 }
 
 CNuttyScript::~CNuttyScript()

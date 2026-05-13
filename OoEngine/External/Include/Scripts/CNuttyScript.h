@@ -7,13 +7,13 @@ private:
     Vec3  m_spawnPos;  // 맨 처음 nutty가 스폰되는 위치 == 에디터 상에서 세팅된 초기 위치값
     float m_moveBoundaryX; // 절댓값!!!!! SpawnPos를 기준으로 Nutty가 움직일 수 있는 허용 범위
     int   m_moveDir; // 움직이는 방향 2:LEFT, 1:RIGHT
-    float m_patrolRange; // 해당 범위 안으로 하이쿠가 들어오면 감지하는..
+    Vec2 m_patrolRange; // 절댓값!!!! 해당 범위 안으로 하이쿠가 들어오면 감지하는..
 
 public:
     Vec3 GetSpawnPos() { return m_spawnPos; }
     float GetMoveBoundaryX() { return m_moveBoundaryX; }
     int GetMoveDir() { return m_moveDir; }
-    float GetPatrolRange() { return m_patrolRange; }
+    Vec2 GetPatrolRange() { return m_patrolRange; }
 
     void ChangeMoveDir(){ m_moveDir = (m_moveDir == 1) ? 2 : 1;} // 방향 변경 1 <-> 2
 

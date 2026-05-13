@@ -5,7 +5,9 @@ CHaikuIdleState
 CHaikuJumpFallState
 CHaikuJumpRiseState
 CHaikuWalkState
+CNuttyDetectState
 CNuttyPatrolState
+CNuttyTraceState
 CTestNextState
 CTestState
 CTiredTireDieState

@@ -81,6 +81,12 @@
     <ClInclude Include="CNuttyPatrolState.h">
       <Filter>States\Monster\Nutty</Filter>
     </ClInclude>
+    <ClInclude Include="CNuttyDetectState.h">
+      <Filter>States\Monster\Nutty</Filter>
+    </ClInclude>
+    <ClInclude Include="CNuttyTraceState.h">
+      <Filter>States\Monster\Nutty</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="States.cpp">
@@ -126,6 +132,12 @@
       <Filter>States\Monster\TiredTire</Filter>
     </ClCompile>
     <ClCompile Include="CNuttyPatrolState.cpp">
+      <Filter>States\Monster\Nutty</Filter>
+    </ClCompile>
+    <ClCompile Include="CNuttyDetectState.cpp">
+      <Filter>States\Monster\Nutty</Filter>
+    </ClCompile>
+    <ClCompile Include="CNuttyTraceState.cpp">
       <Filter>States\Monster\Nutty</Filter>
     </ClCompile>
   </ItemGroup>

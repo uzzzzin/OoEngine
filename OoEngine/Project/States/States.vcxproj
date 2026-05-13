@@ -167,7 +167,9 @@ call CodeGen_State.exe</Command>
     <ClInclude Include="CHaikuJumpFallState.h" />
     <ClInclude Include="CHaikuJumpRiseState.h" />
     <ClInclude Include="CHaikuWalkState.h" />
+    <ClInclude Include="CNuttyDetectState.h" />
     <ClInclude Include="CNuttyPatrolState.h" />
+    <ClInclude Include="CNuttyTraceState.h" />
     <ClInclude Include="CStateMgr.h" />
     <ClInclude Include="CTestNextState.h" />
     <ClInclude Include="CTestState.h" />
@@ -184,7 +186,9 @@ call CodeGen_State.exe</Command>
     <ClCompile Include="CHaikuJumpFallState.cpp" />
     <ClCompile Include="CHaikuJumpRiseState.cpp" />
     <ClCompile Include="CHaikuWalkState.cpp" />
+    <ClCompile Include="CNuttyDetectState.cpp" />
     <ClCompile Include="CNuttyPatrolState.cpp" />
+    <ClCompile Include="CNuttyTraceState.cpp" />
     <ClCompile Include="CStateMgr.cpp" />
     <ClCompile Include="CTestNextState.cpp" />
     <ClCompile Include="CTestState.cpp" />
