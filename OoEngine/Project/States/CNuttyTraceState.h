@@ -4,6 +4,9 @@
 class CNuttyTraceState :
     public CState
 {
+private:
+    CGameObject* m_targetGO;
+
 public:
     virtual void Enter() override;
     virtual void finaltick() override;

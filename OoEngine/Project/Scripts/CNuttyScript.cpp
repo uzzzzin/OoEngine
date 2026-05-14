@@ -7,6 +7,9 @@ CNuttyScript::CNuttyScript()
 	, m_moveBoundaryX(100)
 	, m_moveDir(2)
 	, m_patrolRange(Vec2(50, 100))
+	, m_bDetectCool(false)
+	, m_detectCooldown(1.f)
+	, m_detectCoolAccTime(0.f)
 {
 	// 에디터 노출
 	AddScriptProperty(PROPERTY_TYPE::FLOAT, "Move Boundary X", &m_moveBoundaryX);
@@ -26,6 +29,15 @@ void CNuttyScript::begin()
 void CNuttyScript::tick()
 {
 	GetRenderComponent()->GetDynamicMaterial()->SetScalarParam(SCALAR_PARAM::INT_3, m_moveDir);
+
+	if (true == m_bDetectCool)
+	{
+		m_detectCoolAccTime += DT;
+
+		if (m_detectCooldown < m_detectCoolAccTime)
+			m_bDetectCool = false;
+	}
+
 }
 
 void CNuttyScript::SaveToFile(FILE* _File)

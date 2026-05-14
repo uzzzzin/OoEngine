@@ -49,13 +49,17 @@ void CNuttyPatrolState::finaltick()
 			pScpt->ChangeMoveDir();
 	}
 
-	// Haiku가 Patrol 범위 안에 들어왔는지 감지하기
-	Vec2 detectRange = pScpt->GetPatrolRange();
-	Vec3 haikuCurPos = CUR_LEVEL->FindGOByName(L"Haiku")->Transform()->GetRelativePos();
-
-	if ((detectRange.x > abs(haikuCurPos.x - curPos.x)) && (detectRange.y > abs(haikuCurPos.y - curPos.y))) // 하이쿠와 nutty의 거리 차이가 범위보다 작을 경우
+	// Trace 감지 쿨타임이 아닐 때
+	if (false == pScpt->GetDetectCool())
 	{
-		ChangeState(L"Detect");
+		// Haiku가 Patrol 범위 안에 들어왔는지 감지하기
+		Vec2 detectRange = pScpt->GetPatrolRange();
+		Vec3 haikuCurPos = CUR_LEVEL->FindGOByName(L"Haiku")->Transform()->GetRelativePos();
+
+		if ((detectRange.x > abs(haikuCurPos.x - curPos.x)) && (detectRange.y > abs(haikuCurPos.y - curPos.y))) // 하이쿠와 nutty의 거리 차이가 범위보다 작을 경우
+		{
+			ChangeState(L"Detect");
+		}
 	}
 }
 

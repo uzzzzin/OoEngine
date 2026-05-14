@@ -9,6 +9,10 @@ private:
     int   m_moveDir; // 움직이는 방향 2:LEFT, 1:RIGHT
     Vec2 m_patrolRange; // 절댓값!!!! 해당 범위 안으로 하이쿠가 들어오면 감지하는..
 
+    bool m_bDetectCool; //
+    float m_detectCooldown; // Trace State 였다가 Patrol로 바뀔 때 다시 Detect 하게 되는.. 쿨타임 시간
+    float m_detectCoolAccTime; // 흐른 시간
+
 public:
     Vec3 GetSpawnPos() { return m_spawnPos; }
     float GetMoveBoundaryX() { return m_moveBoundaryX; }
@@ -16,7 +20,11 @@ public:
     Vec2 GetPatrolRange() { return m_patrolRange; }
 
     void ChangeMoveDir(){ m_moveDir = (m_moveDir == 1) ? 2 : 1;} // 방향 변경 1 <-> 2
+    void SetMoveDir(int _dir) { m_moveDir = _dir; }
 
+    void ResetDetectCooltime() { m_detectCoolAccTime = 0.f; }
+    void SetDetectCool(bool _b) { m_bDetectCool = _b; }
+    bool GetDetectCool() { return m_bDetectCool; }
 public:
     virtual void begin() override;
     virtual void tick() override;
