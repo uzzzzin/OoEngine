@@ -87,6 +87,9 @@
     <ClInclude Include="CNuttyTraceState.h">
       <Filter>States\Monster\Nutty</Filter>
     </ClInclude>
+    <ClInclude Include="CNuttyDieState.h">
+      <Filter>States\Monster\Nutty</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="States.cpp">
@@ -138,6 +141,9 @@
       <Filter>States\Monster\Nutty</Filter>
     </ClCompile>
     <ClCompile Include="CNuttyTraceState.cpp">
+      <Filter>States\Monster\Nutty</Filter>
+    </ClCompile>
+    <ClCompile Include="CNuttyDieState.cpp">
       <Filter>States\Monster\Nutty</Filter>
     </ClCompile>
   </ItemGroup>

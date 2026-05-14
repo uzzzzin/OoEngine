@@ -10,6 +10,8 @@ CNuttyScript::CNuttyScript()
 	, m_bDetectCool(false)
 	, m_detectCooldown(1.f)
 	, m_detectCoolAccTime(0.f)
+	, m_curHP(1)
+	, m_maxHP(1)
 {
 	// 에디터 노출
 	AddScriptProperty(PROPERTY_TYPE::FLOAT, "Move Boundary X", &m_moveBoundaryX);
@@ -55,11 +57,9 @@ void CNuttyScript::LoadFromFile(FILE* _File)
 
 void CNuttyScript::BeginOverlap(CCollider2D* _Collider, CGameObject* _OtherObj, CCollider2D* _OtherCollider)\
 {
-	// TODO
 	// 충돌한 게 플랫폼 레이어였을 때..
 	// 부딪힌 방향을 알아내서 마지막 충돌 방향으로 업데이트 진행
 	// 그게 좌우 충돌이었다? Nutty의 이동방향을 바꿔줌 (moveDir)
-
 	if (1 == _OtherObj->GetLayerIdx()) // 충돌한 게 (1) 플랫폼이었을 때
 	{
 		// Platform
@@ -109,14 +109,20 @@ void CNuttyScript::BeginOverlap(CCollider2D* _Collider, CGameObject* _OtherObj, 
 			ChangeMoveDir();
 		}
 	}
+
+	// 충돌한 게 (4) 하이쿠의 검이었을 때 데미지 받다가 주거용
+	if (4 == _OtherObj->GetLayerIdx())
+	{
+		TakeDamage();
+	}
 }
 
-void CNuttyScript::Overlap(CCollider2D* _Collider, CGameObject* _OtherObj, CCollider2D* _OtherCollider)
+void CNuttyScript::TakeDamage()
 {
+	m_curHP -= 1;
 
-}
-
-void CNuttyScript::EndOverlap(CCollider2D* _Collider, CGameObject* _OtherObj, CCollider2D* _OtherCollider)
-{
-
+	if (0 == m_curHP) // 죽음
+	{
+		StateMachine()->GetDynamicFSM()->ChangeState(L"Die");
+	}
 }

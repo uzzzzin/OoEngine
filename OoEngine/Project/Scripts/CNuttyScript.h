@@ -13,6 +13,9 @@ private:
     float m_detectCooldown; // Trace State 였다가 Patrol로 바뀔 때 다시 Detect 하게 되는.. 쿨타임 시간
     float m_detectCoolAccTime; // 흐른 시간
 
+    int m_curHP; // 체력. 
+    int m_maxHP; // 원래 설정 체력값.
+
 public:
     Vec3 GetSpawnPos() { return m_spawnPos; }
     float GetMoveBoundaryX() { return m_moveBoundaryX; }
@@ -25,13 +28,16 @@ public:
     void ResetDetectCooltime() { m_detectCoolAccTime = 0.f; }
     void SetDetectCool(bool _b) { m_bDetectCool = _b; }
     bool GetDetectCool() { return m_bDetectCool; }
+
+    void TakeDamage(); // 하이쿠한테 맞아서 HP 깎이다가 죽도록 하는 함수
+
 public:
     virtual void begin() override;
     virtual void tick() override;
 
     virtual void BeginOverlap(CCollider2D* _Collider, CGameObject* _OtherObj, CCollider2D* _OtherCollider);
-    virtual void Overlap(CCollider2D* _Collider, CGameObject* _OtherObj, CCollider2D* _OtherCollider);
-    virtual void EndOverlap(CCollider2D* _Collider, CGameObject* _OtherObj, CCollider2D* _OtherCollider);
+    virtual void Overlap(CCollider2D* _Collider, CGameObject* _OtherObj, CCollider2D* _OtherCollider) {}
+    virtual void EndOverlap(CCollider2D* _Collider, CGameObject* _OtherObj, CCollider2D* _OtherCollider) {}
 
     virtual void SaveToFile(FILE* _File);
     virtual void LoadFromFile(FILE* _File);

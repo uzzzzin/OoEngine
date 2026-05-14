@@ -9,6 +9,7 @@
 #include "CHaikuJumpRiseState.h"
 #include "CHaikuWalkState.h"
 #include "CNuttyDetectState.h"
+#include "CNuttyDieState.h"
 #include "CNuttyPatrolState.h"
 #include "CNuttyTraceState.h"
 #include "CTestNextState.h"
@@ -26,6 +27,7 @@ void CStateMgr::GetStateInfo(vector<wstring>& _vec)
 	_vec.push_back(L"CHaikuJumpRiseState");
 	_vec.push_back(L"CHaikuWalkState");
 	_vec.push_back(L"CNuttyDetectState");
+	_vec.push_back(L"CNuttyDieState");
 	_vec.push_back(L"CNuttyPatrolState");
 	_vec.push_back(L"CNuttyTraceState");
 	_vec.push_back(L"CTestNextState");
@@ -52,6 +54,8 @@ CState * CStateMgr::GetState(const wstring& _strStateClassName)
 		return new CHaikuWalkState;
 	if (L"CNuttyDetectState" == _strStateClassName)
 		return new CNuttyDetectState;
+	if (L"CNuttyDieState" == _strStateClassName)
+		return new CNuttyDieState;
 	if (L"CNuttyPatrolState" == _strStateClassName)
 		return new CNuttyPatrolState;
 	if (L"CNuttyTraceState" == _strStateClassName)
@@ -94,6 +98,9 @@ CState * CStateMgr::GetState(UINT _iStateType)
 		break;
 	case (UINT)STATE_TYPE::NUTTYDETECTSTATE:
 		return new CNuttyDetectState;
+		break;
+	case (UINT)STATE_TYPE::NUTTYDIESTATE:
+		return new CNuttyDieState;
 		break;
 	case (UINT)STATE_TYPE::NUTTYPATROLSTATE:
 		return new CNuttyPatrolState;
@@ -151,6 +158,10 @@ const wchar_t * CStateMgr::GetStateClassName(CState * _pState)
 
 	case STATE_TYPE::NUTTYDETECTSTATE:
 		return L"CNuttyDetectState";
+		break;
+
+	case STATE_TYPE::NUTTYDIESTATE:
+		return L"CNuttyDieState";
 		break;
 
 	case STATE_TYPE::NUTTYPATROLSTATE:
