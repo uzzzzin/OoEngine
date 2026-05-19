@@ -31,6 +31,11 @@ void CHaikuJumpFallState::finaltick()
 		GetOwnerObj()->Movement()->AddForce(Vec3(170.f, 0.f, 0.f));
 	}
 
+	if ((KEY_PRESSED(KEY::X)))
+	{
+		ChangeState(L"JumpFallIdleAttack");
+	}
+
 	// 점프가 끝날 때 (JumpFall 이 끝날 때) == 플랫폼 바닥을 밟게 되었을 때
 	if (true == GetOwnerObj()->Movement()->IsGround())
 	{

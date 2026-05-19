@@ -22,7 +22,17 @@ CHaikuAttackEndState::~CHaikuAttackEndState()
 void CHaikuAttackEndState::Enter()
 {
 	GetOwnerObj()->Transform()->SetRelativeScale(Vec3(112.f, 128.f, 1.f)); // 애님 위한 크기 임시 변경
-	GetOwnerObj()->Animator2D()->Play(L"AttackEnd");
+	
+	if(true == GetOwnerObj()->Movement()->IsGround()) // platform에 있는 상태일 때
+		GetOwnerObj()->Animator2D()->Play(L"AttackEnd");
+	else
+	{
+		// OnGround 상태가 아닐 뗴 == 점프 상태일 때
+		ChangeState(L"JumpFall"); // 점프 상태에서는 AttackEnd 상태로는 명시적으로 들어오지만, 바로 JumpFall 상태로 빠져나가긴 합니다
+		//TODO JumpRiseAttackState의 탈출 조건이 JumpFallAttackState와 다를 땐 
+		//TODO 1. 분기처리가 더욱히 필요합니다.
+		//TODO 2. 각 JumpAttack State에서 바로 ChangeState()를 하고, AttackEnd 될 때 수행되어야 하는 행동들도 추가해줘야 함.
+	}
 }
 
 void CHaikuAttackEndState::finaltick()

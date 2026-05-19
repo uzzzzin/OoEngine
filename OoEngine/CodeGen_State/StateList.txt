@@ -2,6 +2,7 @@ CHaikuAttackEndState
 CHaikuDashState
 CHaikuIdleAttackState
 CHaikuIdleState
+CHaikuJumpFallIdleAttackState
 CHaikuJumpFallState
 CHaikuJumpRiseState
 CHaikuWalkState

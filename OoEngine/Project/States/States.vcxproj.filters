@@ -34,6 +34,12 @@
     <Filter Include="States\Monster\Nutty">
       <UniqueIdentifier>{e18ebbf9-910e-45b0-b527-6a71ad0e1e45}</UniqueIdentifier>
     </Filter>
+    <Filter Include="States\Haiku\Attack\JumpAttack">
+      <UniqueIdentifier>{753879b5-dc88-464a-b7de-34e730913607}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="States\Haiku\Attack\PlatformAttack">
+      <UniqueIdentifier>{99c9f2e5-fcd3-4d24-b289-fde276c39c31}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -69,12 +75,6 @@
     <ClInclude Include="CTiredTireIdleState.h">
       <Filter>States\Monster\TiredTire</Filter>
     </ClInclude>
-    <ClInclude Include="CHaikuIdleAttackState.h">
-      <Filter>States\Haiku\Attack</Filter>
-    </ClInclude>
-    <ClInclude Include="CHaikuAttackEndState.h">
-      <Filter>States\Haiku\Attack</Filter>
-    </ClInclude>
     <ClInclude Include="CTiredTireDieState.h">
       <Filter>States\Monster\TiredTire</Filter>
     </ClInclude>
@@ -89,6 +89,15 @@
     </ClInclude>
     <ClInclude Include="CNuttyDieState.h">
       <Filter>States\Monster\Nutty</Filter>
+    </ClInclude>
+    <ClInclude Include="CHaikuIdleAttackState.h">
+      <Filter>States\Haiku\Attack\PlatformAttack</Filter>
+    </ClInclude>
+    <ClInclude Include="CHaikuAttackEndState.h">
+      <Filter>States\Haiku\Attack\PlatformAttack</Filter>
+    </ClInclude>
+    <ClInclude Include="CHaikuJumpFallIdleAttackState.h">
+      <Filter>States\Haiku\Attack\JumpAttack</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -125,12 +134,6 @@
     <ClCompile Include="CTiredTireIdleState.cpp">
       <Filter>States\Monster\TiredTire</Filter>
     </ClCompile>
-    <ClCompile Include="CHaikuIdleAttackState.cpp">
-      <Filter>States\Haiku\Attack</Filter>
-    </ClCompile>
-    <ClCompile Include="CHaikuAttackEndState.cpp">
-      <Filter>States\Haiku\Attack</Filter>
-    </ClCompile>
     <ClCompile Include="CTiredTireDieState.cpp">
       <Filter>States\Monster\TiredTire</Filter>
     </ClCompile>
@@ -145,6 +148,15 @@
     </ClCompile>
     <ClCompile Include="CNuttyDieState.cpp">
       <Filter>States\Monster\Nutty</Filter>
+    </ClCompile>
+    <ClCompile Include="CHaikuIdleAttackState.cpp">
+      <Filter>States\Haiku\Attack\PlatformAttack</Filter>
+    </ClCompile>
+    <ClCompile Include="CHaikuAttackEndState.cpp">
+      <Filter>States\Haiku\Attack\PlatformAttack</Filter>
+    </ClCompile>
+    <ClCompile Include="CHaikuJumpFallIdleAttackState.cpp">
+      <Filter>States\Haiku\Attack\JumpAttack</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
