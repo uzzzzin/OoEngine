@@ -93,11 +93,14 @@
     <ClInclude Include="CHaikuIdleAttackState.h">
       <Filter>States\Haiku\Attack\PlatformAttack</Filter>
     </ClInclude>
-    <ClInclude Include="CHaikuAttackEndState.h">
-      <Filter>States\Haiku\Attack\PlatformAttack</Filter>
-    </ClInclude>
     <ClInclude Include="CHaikuJumpFallIdleAttackState.h">
       <Filter>States\Haiku\Attack\JumpAttack</Filter>
+    </ClInclude>
+    <ClInclude Include="CHaikuJumpRiseIdleAttackState.h">
+      <Filter>States\Haiku\Attack\JumpAttack</Filter>
+    </ClInclude>
+    <ClInclude Include="CHaikuAttackEndState.h">
+      <Filter>States\Haiku\Attack</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -152,11 +155,14 @@
     <ClCompile Include="CHaikuIdleAttackState.cpp">
       <Filter>States\Haiku\Attack\PlatformAttack</Filter>
     </ClCompile>
-    <ClCompile Include="CHaikuAttackEndState.cpp">
-      <Filter>States\Haiku\Attack\PlatformAttack</Filter>
-    </ClCompile>
     <ClCompile Include="CHaikuJumpFallIdleAttackState.cpp">
       <Filter>States\Haiku\Attack\JumpAttack</Filter>
+    </ClCompile>
+    <ClCompile Include="CHaikuJumpRiseIdleAttackState.cpp">
+      <Filter>States\Haiku\Attack\JumpAttack</Filter>
+    </ClCompile>
+    <ClCompile Include="CHaikuAttackEndState.cpp">
+      <Filter>States\Haiku\Attack</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

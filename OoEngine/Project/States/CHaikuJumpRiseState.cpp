@@ -73,6 +73,11 @@ void CHaikuJumpRiseState::finaltick()
 		GetOwnerObj()->Movement()->SetVelocity(Vec3(0, 0, 0));
 		ChangeState(L"JumpFall");
 	}
+
+	if ((KEY_PRESSED(KEY::X)))
+	{
+		ChangeState(L"JumpRiseIdleAttack");
+	}
 }
 
 void CHaikuJumpRiseState::Exit()

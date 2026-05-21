@@ -4,6 +4,7 @@ CHaikuIdleAttackState
 CHaikuIdleState
 CHaikuJumpFallIdleAttackState
 CHaikuJumpFallState
+CHaikuJumpRiseIdleAttackState
 CHaikuJumpRiseState
 CHaikuWalkState
 CNuttyDetectState
