@@ -102,6 +102,9 @@
     <ClInclude Include="CHaikuAttackEndState.h">
       <Filter>States\Haiku\Attack</Filter>
     </ClInclude>
+    <ClInclude Include="CHaikuJumpRiseUpAttackState.h">
+      <Filter>States\Haiku\Attack\JumpAttack</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="States.cpp">
@@ -163,6 +166,9 @@
     </ClCompile>
     <ClCompile Include="CHaikuAttackEndState.cpp">
       <Filter>States\Haiku\Attack</Filter>
+    </ClCompile>
+    <ClCompile Include="CHaikuJumpRiseUpAttackState.cpp">
+      <Filter>States\Haiku\Attack\JumpAttack</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

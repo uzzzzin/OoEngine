@@ -6,6 +6,7 @@ CHaikuJumpFallIdleAttackState
 CHaikuJumpFallState
 CHaikuJumpRiseIdleAttackState
 CHaikuJumpRiseState
+CHaikuJumpRiseUpAttackState
 CHaikuWalkState
 CNuttyDetectState
 CNuttyDieState

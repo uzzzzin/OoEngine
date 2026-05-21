@@ -74,7 +74,12 @@ void CHaikuJumpRiseState::finaltick()
 		ChangeState(L"JumpFall");
 	}
 
-	if ((KEY_PRESSED(KEY::X)))
+	if ((KEY_TAP(KEY::UP) || KEY_PRESSED(KEY::UP)) && (KEY_PRESSED(KEY::X)))
+	{
+		ChangeState(L"JumpRiseUpAttack");
+	}
+
+	if ((KEY_NONE(KEY::UP)) && (KEY_NONE(KEY::DOWN)) && (KEY_PRESSED(KEY::X)))
 	{
 		ChangeState(L"JumpRiseIdleAttack");
 	}
