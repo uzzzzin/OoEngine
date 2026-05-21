@@ -75,7 +75,7 @@ void CHaikuWalkState::finaltick()
 	}
 
 	// มกวม
-	if (KEY_TAP(KEY::SPACE) || KEY_PRESSED(KEY::SPACE))
+	if (KEY_TAP(KEY::SPACE)) // || KEY_PRESSED(KEY::SPACE)
 	{
 		ChangeState(L"JumpRise");
 	}
