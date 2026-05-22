@@ -105,6 +105,9 @@
     <ClInclude Include="CHaikuJumpRiseUpAttackState.h">
       <Filter>States\Haiku\Attack\JumpAttack</Filter>
     </ClInclude>
+    <ClInclude Include="CHaikuJumpRiseDownAttackState.h">
+      <Filter>States\Haiku\Attack\JumpAttack</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="States.cpp">
@@ -168,6 +171,9 @@
       <Filter>States\Haiku\Attack</Filter>
     </ClCompile>
     <ClCompile Include="CHaikuJumpRiseUpAttackState.cpp">
+      <Filter>States\Haiku\Attack\JumpAttack</Filter>
+    </ClCompile>
+    <ClCompile Include="CHaikuJumpRiseDownAttackState.cpp">
       <Filter>States\Haiku\Attack\JumpAttack</Filter>
     </ClCompile>
   </ItemGroup>
