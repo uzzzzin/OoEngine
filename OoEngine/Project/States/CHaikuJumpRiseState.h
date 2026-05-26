@@ -6,6 +6,7 @@ class CHaikuJumpRiseState :
 private:
     float m_duration; // 점프 지속시간
     float m_accTime;
+    float m_jumpAccel; // 점프하면서 위로 미는 가속도
 public:
     virtual void Enter() override;
     virtual void finaltick() override;

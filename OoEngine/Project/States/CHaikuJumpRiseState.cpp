@@ -12,6 +12,7 @@ CHaikuJumpRiseState::CHaikuJumpRiseState()
 	:CState(STATE_TYPE::HAIKUJUMPRISESTATE)
 	, m_duration(1.f)
 	, m_accTime(0.f)
+	, m_jumpAccel(450.f)
 {
 }
 
@@ -42,7 +43,8 @@ void CHaikuJumpRiseState::finaltick()
 		if (KEY_PRESSED(KEY::SPACE)) // 점프중이에요
 		{
 			// 점프중 -> 위로 올려줌
-			GetOwnerObj()->Movement()->SetVelocity(Vec3(vVelo.x, vVelo.y + 0.5f, vVelo.z));
+			GetOwnerObj()->Movement()->SetVelocity(Vec3(vVelo.x, vVelo.y + m_jumpAccel * DT, vVelo.z));
+			//GetOwnerObj()->Movement()->SetVelocity(Vec3(vVelo.x, vVelo.y + 0.5f, vVelo.z));
 
 			// 점프중 -> 좌,우 이동
 			if (KEY_PRESSED(KEY::LEFT))

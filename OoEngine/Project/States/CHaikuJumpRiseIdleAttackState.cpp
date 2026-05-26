@@ -8,6 +8,7 @@ CHaikuJumpRiseIdleAttackState::CHaikuJumpRiseIdleAttackState()
 	: CState(STATE_TYPE::HAIKUJUMPRISEIDLEATTACKSTATE)
 	, m_accTime(0.f)
 	, m_duration(0.f)
+	, m_jumpAccel(200.f)
 {
 }
 
@@ -54,7 +55,7 @@ void CHaikuJumpRiseIdleAttackState::finaltick()
 		Vec3 vVelo = GetOwnerObj()->Movement()->GetVelocity();
 
 		// 점프중 -> 위로 올려줌
-		GetOwnerObj()->Movement()->SetVelocity(Vec3(vVelo.x, vVelo.y + 0.5f, vVelo.z));
+		GetOwnerObj()->Movement()->SetVelocity(Vec3(vVelo.x, vVelo.y + m_jumpAccel * DT, vVelo.z));
 
 		// 점프중 -> 좌,우 이동
 		if (KEY_PRESSED(KEY::LEFT))
