@@ -18,6 +18,7 @@
 #include "CLevelSaveLoad.h"
 #include "TileMapEditor.h"
 #include "AtlasMaker.h"
+#include "GraphicsShaderEditor.h"
 
 MenuUI::MenuUI()
 	: EditorUI("Menu", "##Menu")
@@ -480,6 +481,13 @@ void MenuUI::Item_Asset()
             }
             ImGui::EndMenu();
         }
+
+        if (ImGui::MenuItem(u8"Graphics Shader Editor ¿­±â"))
+        {
+            GraphicsShaderEditor* pGraphicsShaderEditor = CImGuiMgr::GetInst()->FindEditorUI<GraphicsShaderEditor>("GraphicsShaderEditor");
+            pGraphicsShaderEditor->SetActive(true);
+        }
+
         ImGui::EndMenu();
     }
 }

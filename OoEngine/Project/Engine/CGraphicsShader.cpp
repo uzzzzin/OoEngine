@@ -20,6 +20,11 @@ CGraphicsShader::~CGraphicsShader()
 
 int CGraphicsShader::CreateVertexShader(const wstring& _strFileName, const string& _strFuncName)
 {
+	// 임시 객체
+	ComPtr<ID3D11VertexShader> tempVS;
+	ComPtr<ID3DBlob> tempVSBlob;
+	ComPtr<ID3D11InputLayout> tempInputLayout;
+
 	wstring strContentPath = CPathMgr::GetContentPath();
 	wstring strFullFilePath = strContentPath + L"shader\\" + _strFileName;
 
@@ -27,7 +32,7 @@ int CGraphicsShader::CreateVertexShader(const wstring& _strFileName, const strin
 	if (FAILED(D3DCompileFromFile(strFullFilePath.c_str(), nullptr
 		, D3D_COMPILE_STANDARD_FILE_INCLUDE
 		, _strFuncName.c_str(), "vs_5_0", D3DCOMPILE_DEBUG, 0
-		, m_VSBlob.GetAddressOf(), m_ErrBlob.GetAddressOf())))
+		, tempVSBlob.GetAddressOf(), m_ErrBlob.GetAddressOf())))
 	{
 		if (nullptr != m_ErrBlob)
 		{
@@ -44,9 +49,9 @@ int CGraphicsShader::CreateVertexShader(const wstring& _strFileName, const strin
 	}
 
 	// Vertex Shader Create
-	DEVICE->CreateVertexShader(m_VSBlob->GetBufferPointer()
-		, m_VSBlob->GetBufferSize(), nullptr
-		, m_VS.GetAddressOf());
+	DEVICE->CreateVertexShader(tempVSBlob->GetBufferPointer()
+		, tempVSBlob->GetBufferSize(), nullptr
+		, tempVS.GetAddressOf());
 
 
 	// 정점 구조정보(Layout) 생성
@@ -78,15 +83,27 @@ int CGraphicsShader::CreateVertexShader(const wstring& _strFileName, const strin
 
 	// Layout 생성
 	DEVICE->CreateInputLayout(arrElement, 3
-		, m_VSBlob->GetBufferPointer()
-		, m_VSBlob->GetBufferSize()
-		, m_Layout.GetAddressOf());
+		, tempVSBlob->GetBufferPointer()
+		, tempVSBlob->GetBufferSize()
+		, tempInputLayout.GetAddressOf());
+
+	// HLSL VS 함수 컴파일, VS 생성, Layout 생성이 잘 마무리가 되었을 때
+	// 진짜 this Graphics Shader로 갈아끼움
+	// 제대로 마무리가 되지 않았다면 기존 것에서 갈아끼우지 않음.
+	m_VS = tempVS;
+	m_VSBlob = tempVSBlob;
+	m_VSFileName = ToString(_strFileName);
+	m_VSFunc = _strFuncName;
+	m_Layout = tempInputLayout;
 
 	return S_OK;
 }
 
 int CGraphicsShader::CreateHullShader(const wstring& _strFileName, const string& _strFuncName)
 {
+	ComPtr<ID3D11HullShader> tempHS;
+	ComPtr<ID3DBlob> tempHSBlob;
+
 	wstring strContentPath = CPathMgr::GetContentPath();
 	wstring strFullFilePath = strContentPath + L"shader\\" + _strFileName;
 
@@ -94,7 +111,7 @@ int CGraphicsShader::CreateHullShader(const wstring& _strFileName, const string&
 	if (FAILED(D3DCompileFromFile(strFullFilePath.c_str()
 		, nullptr, D3D_COMPILE_STANDARD_FILE_INCLUDE
 		, _strFuncName.c_str(), "hs_5_0", D3DCOMPILE_DEBUG, 0
-		, m_HSBlob.GetAddressOf(), m_ErrBlob.GetAddressOf())))
+		, tempHSBlob.GetAddressOf(), m_ErrBlob.GetAddressOf())))
 	{
 		if (nullptr != m_ErrBlob)
 		{
@@ -111,16 +128,26 @@ int CGraphicsShader::CreateHullShader(const wstring& _strFileName, const string&
 	}
 
 	// Hull Shader Create
-	DEVICE->CreateHullShader(m_HSBlob->GetBufferPointer()
-		, m_HSBlob->GetBufferSize(), nullptr
-		, m_HS.GetAddressOf());
+	DEVICE->CreateHullShader(tempHSBlob->GetBufferPointer()
+		, tempHSBlob->GetBufferSize(), nullptr
+		, tempHS.GetAddressOf());
 
+	// HLSL 헐 쉐이더 함수 컴파일, 헐 쉐이더 잘 생성되었다면
+	// 만들어진걸로 갈아끼움
+	// 제대로 생성되지 않았다면, 갈아끼우지 않고 기존 것 유지.
+	m_HS = tempHS;
+	m_HSBlob = tempHSBlob;
+	m_HSFileName = ToString(_strFileName);
+	m_HSFunc = _strFuncName;
 
 	return S_OK;
 }
 
 int CGraphicsShader::CreateDomainShader(const wstring& _strFileName, const string& _strFuncName)
 {
+	ComPtr<ID3D11DomainShader> tempDS;
+	ComPtr<ID3DBlob> tempDSBlob;
+
 	wstring strContentPath = CPathMgr::GetContentPath();
 	wstring strFullFilePath = strContentPath + L"shader\\" + _strFileName;
 
@@ -128,7 +155,7 @@ int CGraphicsShader::CreateDomainShader(const wstring& _strFileName, const strin
 	if (FAILED(D3DCompileFromFile(strFullFilePath.c_str()
 		, nullptr, D3D_COMPILE_STANDARD_FILE_INCLUDE
 		, _strFuncName.c_str(), "ds_5_0", D3DCOMPILE_DEBUG, 0
-		, m_DSBlob.GetAddressOf(), m_ErrBlob.GetAddressOf())))
+		, tempDSBlob.GetAddressOf(), m_ErrBlob.GetAddressOf())))
 	{
 		if (nullptr != m_ErrBlob)
 		{
@@ -144,16 +171,27 @@ int CGraphicsShader::CreateDomainShader(const wstring& _strFileName, const strin
 		return E_FAIL;
 	}
 
-	// Pixel Shader Create
-	DEVICE->CreateDomainShader(m_DSBlob->GetBufferPointer()
-		, m_DSBlob->GetBufferSize(), nullptr
-		, m_DS.GetAddressOf());
+	// Domain Shader Create
+	DEVICE->CreateDomainShader(tempDSBlob->GetBufferPointer()
+		, tempDSBlob->GetBufferSize(), nullptr
+		, tempDS.GetAddressOf());
+
+	// 도메인 쉐이더 함수 컴파일, 도메일 쉐이더 생성이 잘 되었으면
+	// 기존의 것이나 새로운 걸 잘 만듦
+	// 과정에 문제가 있었다면 기존의 것 유지
+	m_DS = tempDS;
+	m_DSBlob = tempDSBlob;
+	m_DSFileName = ToString(_strFileName);
+	m_DSFunc = _strFuncName;
 
 	return S_OK;
 }
 
 int CGraphicsShader::CreateGeometryShader(const wstring& _strFileName, const string& _strFuncName)
 {
+	ComPtr<ID3D11GeometryShader> tempGS;
+	ComPtr<ID3DBlob> tempGSBlob;
+
 	wstring strContentPath = CPathMgr::GetContentPath();
 	wstring strFullFilePath = strContentPath + L"shader\\" + _strFileName;
 
@@ -161,7 +199,7 @@ int CGraphicsShader::CreateGeometryShader(const wstring& _strFileName, const str
 	if (FAILED(D3DCompileFromFile(strFullFilePath.c_str()
 		, nullptr, D3D_COMPILE_STANDARD_FILE_INCLUDE
 		, _strFuncName.c_str(), "gs_5_0", D3DCOMPILE_DEBUG, 0
-		, m_GSBlob.GetAddressOf(), m_ErrBlob.GetAddressOf())))
+		, tempGSBlob.GetAddressOf(), m_ErrBlob.GetAddressOf())))
 	{
 		if (nullptr != m_ErrBlob)
 		{
@@ -177,16 +215,26 @@ int CGraphicsShader::CreateGeometryShader(const wstring& _strFileName, const str
 		return E_FAIL;
 	}
 
-	// Pixel Shader Create
-	DEVICE->CreateGeometryShader(m_GSBlob->GetBufferPointer()
-		, m_GSBlob->GetBufferSize(), nullptr
-		, m_GS.GetAddressOf());
+	// Geometry Shader Create
+	DEVICE->CreateGeometryShader(tempGSBlob->GetBufferPointer()
+		, tempGSBlob->GetBufferSize(), nullptr
+		, tempGS.GetAddressOf());
+
+	// 지오메트리 쉐이더 함수 컴파일, 지오메트리 쉐이더 생성이 잘 되었다면 갈아끼워줌
+	// 생성이 제대로 되지 않았다면 폐기
+	m_GS = tempGS;
+	m_GSBlob = tempGSBlob;
+	m_GSFileName = ToString(_strFileName);
+	m_GSFunc = _strFuncName;
 
 	return S_OK;
 }
 
 int CGraphicsShader::CreatePixelShader(const wstring& _strFileName, const string& _strFuncName)
 {
+	ComPtr<ID3D11PixelShader> tempPS;
+	ComPtr<ID3DBlob> tempPSBlob;
+
 	wstring strContentPath = CPathMgr::GetContentPath();
 	wstring strFullFilePath = strContentPath + L"shader\\" + _strFileName;
 
@@ -194,7 +242,7 @@ int CGraphicsShader::CreatePixelShader(const wstring& _strFileName, const string
 	if (FAILED(D3DCompileFromFile(strFullFilePath.c_str()
 		, nullptr, D3D_COMPILE_STANDARD_FILE_INCLUDE
 		, _strFuncName.c_str(), "ps_5_0", D3DCOMPILE_DEBUG, 0
-		, m_PSBlob.GetAddressOf(), m_ErrBlob.GetAddressOf())))
+		, tempPSBlob.GetAddressOf(), m_ErrBlob.GetAddressOf())))
 	{
 		if (nullptr != m_ErrBlob)
 		{
@@ -211,9 +259,16 @@ int CGraphicsShader::CreatePixelShader(const wstring& _strFileName, const string
 	}
 
 	// Pixel Shader Create
-	DEVICE->CreatePixelShader(m_PSBlob->GetBufferPointer()
-		, m_PSBlob->GetBufferSize(), nullptr
-		, m_PS.GetAddressOf());;
+	DEVICE->CreatePixelShader(tempPSBlob->GetBufferPointer()
+		, tempPSBlob->GetBufferSize(), nullptr
+		, tempPS.GetAddressOf());
+
+	// PS 함수 컴파일, PS 생성이 잘 되었다면 받아옴
+	// 잘 되지 않았다면 기존 것과의 변경 없음
+	m_PS = tempPS;
+	m_PSBlob = tempPSBlob;
+	m_PSFileName = ToString(_strFileName);
+	m_PSFunc = _strFuncName;
 
 	return S_OK;
 }
