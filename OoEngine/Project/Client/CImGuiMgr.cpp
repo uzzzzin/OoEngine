@@ -284,7 +284,7 @@ void CImGuiMgr::CreateEditorUI()
 
     pUI = new GraphicsShaderEditor;
     pUI->SetActive(true);
-    pUI->SetMenu(false);
+    pUI->SetMenu(true);
     m_MapEditorUI.insert(make_pair(pUI->GetTitle(), pUI));
 }
 
