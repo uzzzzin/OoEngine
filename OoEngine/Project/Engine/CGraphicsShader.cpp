@@ -28,6 +28,8 @@ int CGraphicsShader::CreateVertexShader(const wstring& _strFileName, const strin
 	wstring strContentPath = CPathMgr::GetContentPath();
 	wstring strFullFilePath = strContentPath + L"shader\\" + _strFileName;
 
+	m_ErrBlob.Reset();
+
 	// HLSL 버텍스 쉐이더 함수 컴파일 세팅
 	if (FAILED(D3DCompileFromFile(strFullFilePath.c_str(), nullptr
 		, D3D_COMPILE_STANDARD_FILE_INCLUDE
@@ -44,15 +46,17 @@ int CGraphicsShader::CreateVertexShader(const wstring& _strFileName, const strin
 			wstring msg = GetName() + L" : 파일을 찾을 수 없습니다.";
 			MessageBox(nullptr,  msg.c_str(), L" Vertex Shader file does not exist !!", MB_OK);
 		}
-
 		return E_FAIL;
 	}
 
 	// Vertex Shader Create
-	DEVICE->CreateVertexShader(tempVSBlob->GetBufferPointer()
+	HRESULT hr = DEVICE->CreateVertexShader(tempVSBlob->GetBufferPointer()
 		, tempVSBlob->GetBufferSize(), nullptr
 		, tempVS.GetAddressOf());
 
+
+	if (FAILED(hr))
+		return E_FAIL;
 
 	// 정점 구조정보(Layout) 생성
 	D3D11_INPUT_ELEMENT_DESC arrElement[3] = {};
@@ -82,10 +86,13 @@ int CGraphicsShader::CreateVertexShader(const wstring& _strFileName, const strin
 	arrElement[2].Format = DXGI_FORMAT_R32G32_FLOAT; // float2
 
 	// Layout 생성
-	DEVICE->CreateInputLayout(arrElement, 3
+	hr = DEVICE->CreateInputLayout(arrElement, 3
 		, tempVSBlob->GetBufferPointer()
 		, tempVSBlob->GetBufferSize()
 		, tempInputLayout.GetAddressOf());
+
+	if (FAILED(hr))
+		return E_FAIL;
 
 	// HLSL VS 함수 컴파일, VS 생성, Layout 생성이 잘 마무리가 되었을 때
 	// 진짜 this Graphics Shader로 갈아끼움
@@ -106,6 +113,8 @@ int CGraphicsShader::CreateHullShader(const wstring& _strFileName, const string&
 
 	wstring strContentPath = CPathMgr::GetContentPath();
 	wstring strFullFilePath = strContentPath + L"shader\\" + _strFileName;
+
+	m_ErrBlob.Reset();
 
 	// HLSL 헐 쉐이더 함수 컴파일 세팅
 	if (FAILED(D3DCompileFromFile(strFullFilePath.c_str()
@@ -128,9 +137,12 @@ int CGraphicsShader::CreateHullShader(const wstring& _strFileName, const string&
 	}
 
 	// Hull Shader Create
-	DEVICE->CreateHullShader(tempHSBlob->GetBufferPointer()
+	HRESULT hr = DEVICE->CreateHullShader(tempHSBlob->GetBufferPointer()
 		, tempHSBlob->GetBufferSize(), nullptr
 		, tempHS.GetAddressOf());
+
+	if (FAILED(hr))
+		return E_FAIL;
 
 	// HLSL 헐 쉐이더 함수 컴파일, 헐 쉐이더 잘 생성되었다면
 	// 만들어진걸로 갈아끼움
@@ -150,6 +162,8 @@ int CGraphicsShader::CreateDomainShader(const wstring& _strFileName, const strin
 
 	wstring strContentPath = CPathMgr::GetContentPath();
 	wstring strFullFilePath = strContentPath + L"shader\\" + _strFileName;
+
+	m_ErrBlob.Reset();
 
 	// HLSL 도메인 쉐이더 함수 컴파일 세팅
 	if (FAILED(D3DCompileFromFile(strFullFilePath.c_str()
@@ -172,9 +186,12 @@ int CGraphicsShader::CreateDomainShader(const wstring& _strFileName, const strin
 	}
 
 	// Domain Shader Create
-	DEVICE->CreateDomainShader(tempDSBlob->GetBufferPointer()
+	HRESULT hr = DEVICE->CreateDomainShader(tempDSBlob->GetBufferPointer()
 		, tempDSBlob->GetBufferSize(), nullptr
 		, tempDS.GetAddressOf());
+
+	if (FAILED(hr))
+		return E_FAIL;
 
 	// 도메인 쉐이더 함수 컴파일, 도메일 쉐이더 생성이 잘 되었으면
 	// 기존의 것이나 새로운 걸 잘 만듦
@@ -194,6 +211,8 @@ int CGraphicsShader::CreateGeometryShader(const wstring& _strFileName, const str
 
 	wstring strContentPath = CPathMgr::GetContentPath();
 	wstring strFullFilePath = strContentPath + L"shader\\" + _strFileName;
+
+	m_ErrBlob.Reset();
 
 	// HLSL 지오메트리 쉐이더 함수 컴파일 세팅
 	if (FAILED(D3DCompileFromFile(strFullFilePath.c_str()
@@ -216,9 +235,12 @@ int CGraphicsShader::CreateGeometryShader(const wstring& _strFileName, const str
 	}
 
 	// Geometry Shader Create
-	DEVICE->CreateGeometryShader(tempGSBlob->GetBufferPointer()
+	HRESULT hr = DEVICE->CreateGeometryShader(tempGSBlob->GetBufferPointer()
 		, tempGSBlob->GetBufferSize(), nullptr
 		, tempGS.GetAddressOf());
+
+	if (FAILED(hr))
+		return E_FAIL;
 
 	// 지오메트리 쉐이더 함수 컴파일, 지오메트리 쉐이더 생성이 잘 되었다면 갈아끼워줌
 	// 생성이 제대로 되지 않았다면 폐기
@@ -237,6 +259,8 @@ int CGraphicsShader::CreatePixelShader(const wstring& _strFileName, const string
 
 	wstring strContentPath = CPathMgr::GetContentPath();
 	wstring strFullFilePath = strContentPath + L"shader\\" + _strFileName;
+
+	m_ErrBlob.Reset();
 
 	// HLSL 픽셀 쉐이더 함수 컴파일 세팅
 	if (FAILED(D3DCompileFromFile(strFullFilePath.c_str()
@@ -259,9 +283,12 @@ int CGraphicsShader::CreatePixelShader(const wstring& _strFileName, const string
 	}
 
 	// Pixel Shader Create
-	DEVICE->CreatePixelShader(tempPSBlob->GetBufferPointer()
+	HRESULT hr = DEVICE->CreatePixelShader(tempPSBlob->GetBufferPointer()
 		, tempPSBlob->GetBufferSize(), nullptr
 		, tempPS.GetAddressOf());
+
+	if (FAILED(hr))
+		return E_FAIL;
 
 	// PS 함수 컴파일, PS 생성이 잘 되었다면 받아옴
 	// 잘 되지 않았다면 기존 것과의 변경 없음

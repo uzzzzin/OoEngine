@@ -122,6 +122,9 @@ void ContentUI::ReloadContent()
 				break;
 			case ASSET_TYPE::END:
 				continue;
+
+			case ASSET_TYPE::GRAPHICS_SHADER:
+				CAssetMgr::GetInst()->Load<CGraphicsShader>(m_vecContentName[i], m_vecContentName[i]);
 				break;
 		}
 	}
@@ -255,6 +258,11 @@ ASSET_TYPE ContentUI::GetAssetTypeFromExt(const path& _AssetName)
 	else if (ext == L".fsm" || ext == L".FSM")
 	{
 		return ASSET_TYPE::FSM;
+	}
+
+	else if (ext == L".shaderdata" || ext == L"SHADERDATA")
+	{
+		return ASSET_TYPE::GRAPHICS_SHADER;
 	}
 
 	return ASSET_TYPE::END;

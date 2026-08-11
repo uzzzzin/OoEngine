@@ -21,6 +21,11 @@ private:
 
     class CGraphicsShader* m_targetGS; // 타켓팅 GS
 
+    char m_Editor_KeyBuffer[256] = {};
+
+    string m_Editor_Key;
+    string m_Editor_ShaderDataPath;
+
     string m_Editor_VSFileName;
     string m_Editor_VSFunc;
 
@@ -49,8 +54,12 @@ public:
     void CreateGraphicsShaderUI(); // // 새로운 GS 를 세팅하는
     void EditGraphicsShaderUI(); // 기존의 GS를 수정 세팅하는
 
+    void RenderUI(); //TODO 새로운 GS를 세팅하거나, 기존의 GS를 수정하는 UI가 같기 때문에 여기로 빼세용
+
     void SetTarget(CGraphicsShader* _gs);
-    void ReCompile();
+
+    void ReCompile();       // EDIT 모드 전용
+    void CreateAndSave();   // CREATE 모드 전용
 
 public:
     virtual void render_tick();
