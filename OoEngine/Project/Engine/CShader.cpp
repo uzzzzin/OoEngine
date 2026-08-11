@@ -188,6 +188,68 @@ bool CShader::ChangeTexParamDesc(TEX_PARAM _Param, const wstring& _newDesc)
 	return false; // 해당 ScalarParam이 없어요. 실패.
 }
 
+int CShader::LoadShaderData(FILE* _pFile)
+{
+	if (nullptr == _pFile)
+		return E_FAIL;
+
+	// 1. Scalar Param 개수 로드
+	size_t scalarParamCount = 0;
+	fread(&scalarParamCount, sizeof(size_t), 1, _pFile);
+	m_vecScalarParam.resize(scalarParamCount);
+
+	// 2. Scalar Param 로드, Scalar Description 로드
+	//fread(m_vecScalarParam.data(), sizeof(tShaderScalarParam), m_vecScalarParam.size(), pFile);
+	for (int i = 0; i < scalarParamCount; ++i)
+	{
+		LoadWString(m_vecScalarParam[i].strDesc, _pFile);
+		fread(&m_vecScalarParam[i].Param, sizeof(UINT), 1, _pFile);
+	}
+
+	// 3. Tex Param 개수 로드
+	size_t texParamCount = 0;
+	fread(&texParamCount, sizeof(size_t), 1, _pFile);
+	m_vecTexParam.resize(texParamCount);
+
+	// 4. Tex Param Description, Tex Param 로드
+	//fread(m_vecTexParam.data(), sizeof(tShaderScalarParam), m_vecTexParam.size(), pFile);
+	for (int i = 0; i < texParamCount; ++i)
+	{
+		LoadWString(m_vecTexParam[i].strDesc, _pFile);
+		fread(&m_vecTexParam[i].Param, sizeof(UINT), 1, _pFile);
+	}
+}
+
+int CShader::SaveShaderData(FILE* _pFile)
+{
+	if (nullptr == _pFile)
+		return E_FAIL;
+
+	// 1. Scalar Param 개수 저장
+	size_t paramCount = m_vecScalarParam.size();
+	fwrite(&paramCount, sizeof(size_t), 1, _pFile);
+
+	// 2. Scalar Description 저장, Scalar Param 저장
+	//fwrite(m_vecScalarParam.data(), sizeof(tShaderScalarParam), m_vecScalarParam.size(), pFile);
+	for (int i = 0; i < m_vecScalarParam.size(); ++i)
+	{
+		SaveWString(m_vecScalarParam[i].strDesc, _pFile);
+		fwrite(&m_vecScalarParam[i].Param, sizeof(UINT), 1, _pFile);
+	}
+
+	// 3. Tex Param 개수 저장
+	size_t paramCountTex = m_vecTexParam.size();
+	fwrite(&paramCountTex, sizeof(size_t), 1, _pFile);
+
+	// 4. Tex Param Description, Tex Param 저장
+	//fwrite(m_vecTexParam.data(), sizeof(tShaderTexParam), m_vecTexParam.size(), pFile);
+	for (int i = 0; i < m_vecTexParam.size(); ++i)
+	{
+		SaveWString(m_vecTexParam[i].strDesc, _pFile);
+		fwrite(&m_vecTexParam[i].Param, sizeof(UINT), 1, _pFile);
+	}
+}
+
 int CShader::Load(const wstring& _strFilePath)
 {
 	FILE* pFile = nullptr;
@@ -201,34 +263,10 @@ int CShader::Load(const wstring& _strFilePath)
 		return E_FAIL;
 	}
 
-	// 1. Scalar Param 개수 로드
-	size_t scalarParamCount = 0;
-	fread(&scalarParamCount, sizeof(size_t), 1, pFile);
-	m_vecScalarParam.resize(scalarParamCount);
-
-	// 2. Scalar Param 로드, Scalar Description 로드
-	//fread(m_vecScalarParam.data(), sizeof(tShaderScalarParam), m_vecScalarParam.size(), pFile);
-	for (int i = 0; i < scalarParamCount; ++i)
-	{
-		LoadWString(m_vecScalarParam[i].strDesc, pFile);
-		fread(&m_vecScalarParam[i].Param, sizeof(UINT), 1, pFile);
-	}
-
-	// 3. Tex Param 개수 로드
-	size_t texParamCount = 0;
-	fread(&texParamCount, sizeof(size_t), 1, pFile);
-	m_vecTexParam.resize(texParamCount);
-
-	// 4. Tex Param Description, Tex Param 로드
-	//fread(m_vecTexParam.data(), sizeof(tShaderScalarParam), m_vecTexParam.size(), pFile);
-	for (int i = 0; i < texParamCount; ++i)
-	{
-		LoadWString(m_vecTexParam[i].strDesc, pFile);
-		fread(&m_vecTexParam[i].Param, sizeof(UINT), 1, pFile);
-	}
+	int result = LoadShaderData(pFile);
 
 	fclose(pFile);
-	return S_OK;
+	return result;
 }
 
 int CShader::Save(const wstring& _strFilePath)
@@ -244,30 +282,8 @@ int CShader::Save(const wstring& _strFilePath)
 		return E_FAIL;
 	}
 
-	// 1. Scalar Param 개수 저장
-	size_t paramCount = m_vecScalarParam.size();
-	fwrite(&paramCount, sizeof(size_t), 1, pFile);
-	
-	// 2. Scalar Description 저장, Scalar Param 저장
-	//fwrite(m_vecScalarParam.data(), sizeof(tShaderScalarParam), m_vecScalarParam.size(), pFile);
-	for (int i = 0; i < m_vecScalarParam.size(); ++i)
-	{
-		SaveWString(m_vecScalarParam[i].strDesc, pFile);
-		fwrite(&m_vecScalarParam[i].Param, sizeof(UINT), 1, pFile);
-	}
-
-	// 3. Tex Param 개수 저장
-	size_t paramCountTex = m_vecTexParam.size();
-	fwrite(&paramCountTex, sizeof(size_t), 1, pFile);
-
-	// 4. Tex Param Description, Tex Param 저장
-	//fwrite(m_vecTexParam.data(), sizeof(tShaderTexParam), m_vecTexParam.size(), pFile);
-	for (int i = 0; i < m_vecTexParam.size(); ++i)
-	{
-		SaveWString(m_vecTexParam[i].strDesc, pFile);
-		fwrite(&m_vecTexParam[i].Param, sizeof(UINT), 1, pFile);
-	}
+	int result = SaveShaderData(pFile);
 
 	fclose(pFile);
-	return S_OK;
+	return result;
 }

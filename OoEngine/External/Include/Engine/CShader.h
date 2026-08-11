@@ -53,6 +53,12 @@ public:
 public:
     virtual int UpdateData() = 0;
 
+protected:
+    // 파일 Open/Close는 여기서 진행하지 않고,
+    // Shader 공통 데이터를 쓰고 읽기만 함
+    int SaveShaderData(FILE* _pFile);
+    int LoadShaderData(FILE* _pFile);
+
 public:
     virtual int Load(const wstring& _strFilePath);
     virtual int Save(const wstring& _strFilePath);

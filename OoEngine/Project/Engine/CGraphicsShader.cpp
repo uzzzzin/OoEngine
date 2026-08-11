@@ -318,3 +318,155 @@ int CGraphicsShader::UpdateData()
 
 	return S_OK;
 }
+
+int CGraphicsShader::Load(const wstring& _strFilePath)
+{
+	FILE* pFile = nullptr;
+	_wfopen_s(&pFile, _strFilePath.c_str(), L"rb");
+
+	if (nullptr == pFile)
+		return E_FAIL;
+
+
+	// CShader 공통 데이터
+	if (FAILED(LoadShaderData(pFile)))
+	{
+		fclose(pFile);
+		return E_FAIL;
+	}
+
+	// Graphics Shader 데이터
+	wstring vsFile;
+	wstring vsFunc;
+
+	wstring hsFile;
+	wstring hsFunc;
+
+	wstring dsFile;
+	wstring dsFunc;
+
+	wstring gsFile;
+	wstring gsFunc;
+
+	wstring psFile;
+	wstring psFunc;
+
+	LoadWString(vsFile, pFile);
+	LoadWString(vsFunc, pFile);
+
+	LoadWString(hsFile, pFile);
+	LoadWString(hsFunc, pFile);
+
+	LoadWString(dsFile, pFile);
+	LoadWString(dsFunc, pFile);
+
+	LoadWString(gsFile, pFile);
+	LoadWString(gsFunc, pFile);
+
+	LoadWString(psFile, pFile);
+	LoadWString(psFunc, pFile);
+
+	D3D11_PRIMITIVE_TOPOLOGY topology;
+	RS_TYPE rsType;
+	DS_TYPE dsType;
+	BS_TYPE bsType;
+	SHADER_DOMAIN domain;
+
+	fread(&topology, sizeof(D3D11_PRIMITIVE_TOPOLOGY), 1, pFile);
+
+	fread(&rsType, sizeof(RS_TYPE), 1, pFile);
+	fread(&dsType, sizeof(DS_TYPE), 1, pFile);
+	fread(&bsType, sizeof(BS_TYPE), 1, pFile);
+	fread(&domain, sizeof(SHADER_DOMAIN), 1, pFile);
+
+	fclose(pFile);
+
+	// 실제 Shader 복원
+	if (!vsFile.empty())
+	{
+		if (FAILED(CreateVertexShader(vsFile, ToString(vsFunc))))
+			return E_FAIL;
+	}
+
+	if (!hsFile.empty())
+	{
+		if (FAILED(CreateHullShader(hsFile, ToString(hsFunc))))
+			return E_FAIL;
+	}
+
+	if (!dsFile.empty())
+	{
+		if (FAILED(CreateDomainShader(dsFile, ToString(dsFunc))))
+			return E_FAIL;
+	}
+
+	if (!gsFile.empty())
+	{
+		if (FAILED(CreateGeometryShader(gsFile,ToString(gsFunc))))
+			return E_FAIL;
+	}
+
+	if (!psFile.empty())
+	{
+		if (FAILED(CreatePixelShader(psFile, ToString(psFunc))))
+			return E_FAIL;
+	}
+
+	// Render State 복원
+	m_Topology = topology;
+
+	m_RSType = rsType;
+	m_DSType = dsType;
+	m_BSType = bsType;
+	m_Domain = domain;
+
+
+	return S_OK;
+}
+
+int CGraphicsShader::Save(const wstring& _strFilePath)
+{
+	//CShader::Save(_strFilePath);
+	SetRelativePath(CPathMgr::GetRelativePath(_strFilePath));
+
+	FILE* pFile = nullptr;
+	_wfopen_s(&pFile, _strFilePath.c_str(), L"wb");
+
+	if (nullptr == pFile)
+		return E_FAIL;
+
+	// CShader 공통 데이터 Save
+	if (FAILED(SaveShaderData(pFile)))
+	{
+		fclose(pFile);
+		return E_FAIL;
+	}
+
+	// Graphics Shader 데이터
+	SaveWString(ToWString(m_VSFileName), pFile);
+	SaveWString(ToWString(m_VSFunc), pFile);
+
+	SaveWString(ToWString(m_HSFileName), pFile);
+	SaveWString(ToWString(m_HSFunc), pFile);
+
+	SaveWString(ToWString(m_DSFileName), pFile);
+	SaveWString(ToWString(m_DSFunc), pFile);
+
+	SaveWString(ToWString(m_GSFileName), pFile);
+	SaveWString(ToWString(m_GSFunc), pFile);
+
+	SaveWString(ToWString(m_PSFileName), pFile);
+	SaveWString(ToWString(m_PSFunc), pFile);
+
+
+	fwrite(&m_Topology, sizeof(D3D11_PRIMITIVE_TOPOLOGY), 1, pFile);
+
+	fwrite(&m_RSType, sizeof(RS_TYPE), 1, pFile);
+	fwrite(&m_DSType, sizeof(DS_TYPE), 1, pFile);
+	fwrite(&m_BSType, sizeof(BS_TYPE), 1, pFile);
+	fwrite(&m_Domain, sizeof(SHADER_DOMAIN), 1, pFile);
+
+	fclose(pFile);
+
+	return S_OK;
+}

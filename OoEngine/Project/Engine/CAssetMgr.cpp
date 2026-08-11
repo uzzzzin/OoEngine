@@ -214,7 +214,7 @@ void CAssetMgr::CreateDefaultGraphicsShader()
 	AddAsset<CGraphicsShader>(pShader->GetName(), pShader);
 	wstring path = CPathMgr::GetContentPath() + pShader->GetRelativeShaderDataPath();
 	//path += L"shaderData\\Std2DShader.shaderdata";
-	//pShader->Save(path);
+	pShader->Save(path);
 
 
 	// ========================
@@ -233,7 +233,7 @@ void CAssetMgr::CreateDefaultGraphicsShader()
 	AddAsset<CGraphicsShader>(pShader->GetName(), pShader);
 	path = CPathMgr::GetContentPath() + pShader->GetRelativeShaderDataPath();
 	//path += L"shaderData\\Std2DAlphaBlendShader.shaderdata";
-	//pShader->Save(path);
+	pShader->Save(path);
 
 	// ==================
 	// Debug Shape Shader
@@ -253,7 +253,7 @@ void CAssetMgr::CreateDefaultGraphicsShader()
 	AddAsset<CGraphicsShader>(pShader->GetName(), pShader);
 	path = CPathMgr::GetContentPath() + pShader->GetRelativeShaderDataPath();
 	//path += L"shaderData\\DebugShader.shaderdata";
-	//pShader->Save(path);
+	pShader->Save(path);
 
 
 	// ===============
@@ -272,7 +272,7 @@ void CAssetMgr::CreateDefaultGraphicsShader()
 	AddAsset<CGraphicsShader>(pShader->GetName(), pShader);
 	path = CPathMgr::GetContentPath() + pShader->GetRelativeShaderDataPath();
 	//path += L"shaderData\\TileMapShader.shaderdata";
-	//pShader->Save(path);
+	pShader->Save(path);
 
 
 	// ======================
@@ -293,7 +293,7 @@ void CAssetMgr::CreateDefaultGraphicsShader()
 	AddAsset<CGraphicsShader>(pShader->GetName(), pShader);
 	path = CPathMgr::GetContentPath() + pShader->GetRelativeShaderDataPath();
 	//path += L"shaderData\\ParticleRenderShader.shaderdata";
-	//pShader->Save(path);
+	pShader->Save(path);
 
 
 	// =========================================
@@ -314,7 +314,7 @@ void CAssetMgr::CreateDefaultGraphicsShader()
 	AddAsset<CGraphicsShader>(pShader->GetName(), pShader);
 	path = CPathMgr::GetContentPath() + pShader->GetRelativeShaderDataPath();
 	//path += L"shaderData\\PP_DistortionShader.shaderdata";
-	//pShader->Save(path);
+	pShader->Save(path);
 
 
 	//TODO ½¦ÀÌ´õ¸¦ Ãß°¡ÇÒ ¶©, 
@@ -336,7 +336,7 @@ void CAssetMgr::CreateDefaultComputeShader()
 	AddAsset<CComputeShader>(pShader->GetName(), pShader);
 	wstring path = CPathMgr::GetContentPath() + pShader->GetRelativeShaderDataPath();
 	//path += L"shaderData\\SetColorShader.shaderdata";
-	//pShader->Save(path);
+	pShader->Save(path);
 
 	// ====================================
 	// Particle Update(Tick) Compute Shader
@@ -348,7 +348,7 @@ void CAssetMgr::CreateDefaultComputeShader()
 	AddAsset<CComputeShader>(pShader->GetName(), pShader);
 	path = CPathMgr::GetContentPath() + pShader->GetRelativeShaderDataPath();
 	//path += L"shaderData\\ParticleUpdateShader.shaderdata";
-	//pShader->Save(path);
+	pShader->Save(path);
 
 	//TODO ½¦ÀÌ´õ¸¦ Ãß°¡ÇÒ ¶©, 
 	//TODO ²À Shader->Save¸¦ ÇÑ ¹ø ÁøÇàÇØ ShaderData¸¦ ¸¸µé°í 

@@ -83,8 +83,8 @@ public:
     virtual int UpdateData();
 
 public:
-    virtual int Load(const wstring& _strFilePath) { CShader::Load(_strFilePath); return S_OK; }
-    virtual int Save(const wstring& _strFilePath) { CShader::Save(_strFilePath); return S_OK; }
+    virtual int Load(const wstring& _strFilePath);// { return CShader::Load(_strFilePath); }
+    virtual int Save(const wstring& _strFilePath); //{ return CShader::Save(_strFilePath); }
 
 public:
     CGraphicsShader();
