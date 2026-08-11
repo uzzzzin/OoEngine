@@ -147,8 +147,9 @@ void GraphicsShaderEditor::CreateGraphicsShaderUI()
 	ImGui::Spacing(); ImGui::Separator(); ImGui::Spacing();
 
 	// HLSL 파일명 저장하는 벡터 만들어서 파일명들 채워넣기
-	path filePath = std::filesystem::current_path().parent_path(); // HLSL 파일이 든 경로로 이동
-	filePath += "\\..\\Project\\Engine";
+	std::filesystem::path filePath = CPathMgr::GetContentPath(); // HLSL 파일이 든 경로로 이동
+	filePath = filePath / ".." / ".." / "Project" / "Engine";
+	filePath = filePath.lexically_normal();
 
 	vector<string> hlslFilePaths; // HLSL 파일만 찾아서 벡터에 저장
 	for (const auto& _filePath : std::filesystem::directory_iterator(filePath))
@@ -479,9 +480,13 @@ void GraphicsShaderEditor::EditGraphicsShaderUI()
 
 	ImGui::Spacing(); ImGui::Separator(); ImGui::Spacing();
 
+	//std::filesystem::path filePath = std::filesystem::current_path().parent_path(); 
+	//filePath += "\\..\\Project\\Engine";
+
 	// HLSL 파일명 저장하는 벡터 만들어서 파일명들 채워넣기
-	path filePath = std::filesystem::current_path().parent_path(); // HLSL 파일이 든 경로로 이동
-	filePath += "\\..\\Project\\Engine";
+	std::filesystem::path filePath = CPathMgr::GetContentPath(); // HLSL 파일이 든 경로로 이동
+	filePath = filePath / ".." / ".." / "Project" / "Engine";
+	filePath = filePath.lexically_normal();
 
 	vector<string> hlslFilePaths; // HLSL 파일만 찾아서 벡터에 저장
 	for (const auto& _filePath : std::filesystem::directory_iterator(filePath))
@@ -838,59 +843,72 @@ void GraphicsShaderEditor::SetTarget(CGraphicsShader* _gs)
 
 void GraphicsShaderEditor::ReCompile()
 {
+	if (nullptr == m_targetGS) return;
 	//TODO 타겟의 기존 멤버 쉐이더 관련 변수와, Editor의 멤버 변수의 차이를 비교하여
 	//TODO 변한 값이 있다면 해당 관련만 컴파일을 진행할 수 있도록 함. 
 	////TODO 다같이 한번에 컴파일하면 미생성 Shader까지 함께 생성되는 문제를 방지하기 위해 Shader 단계별 개별 컴파일 구조 검토 중
 
 	// 에디터가 들고있는 값과 기존에 쉐이더에 세팅된 값이 다를 때 -> 컴파일 새로 해야 함!
-	if ((m_Editor_VSFileName != m_targetGS->GetVertexShaderFileName()) || (m_Editor_VSFunc != m_targetGS->GetVertexShaderFuncName()))
+	if ((m_Editor_VSFileName != m_targetGS->GetVertexShaderFileName())
+		|| (m_Editor_VSFunc != m_targetGS->GetVertexShaderFuncName()))
 	{
-		m_targetGS->CreateVertexShader(ToWString(m_Editor_VSFileName), m_Editor_VSFunc);
+		//m_targetGS->CreateVertexShader(ToWString(m_Editor_VSFileName), m_Editor_VSFunc);
+		if (FAILED(m_targetGS->CreateVertexShader(ToWString(m_Editor_VSFileName),m_Editor_VSFunc)))
+			return;
 	}
 
-	if ((m_Editor_HSFileName != m_targetGS->GetHullShaderFileName()) || (m_Editor_HSFunc != m_targetGS->GetHullShaderFuncName()))
+	if ((m_Editor_HSFileName != m_targetGS->GetHullShaderFileName()) 
+		|| (m_Editor_HSFunc != m_targetGS->GetHullShaderFuncName()))
 	{
-		m_targetGS->CreateHullShader(ToWString(m_Editor_HSFileName), m_Editor_HSFunc);
+		if(FAILED(m_targetGS->CreateHullShader(ToWString(m_Editor_HSFileName), m_Editor_HSFunc)))
+			return;
 	}
 
-	if ((m_Editor_DSFileName != m_targetGS->GetDomainShaderFileName()) || (m_Editor_DSFunc != m_targetGS->GetDomainShaderFuncName()))
+	if ((m_Editor_DSFileName != m_targetGS->GetDomainShaderFileName()) 
+		|| (m_Editor_DSFunc != m_targetGS->GetDomainShaderFuncName()))
 	{
-		m_targetGS->CreateDomainShader(ToWString(m_Editor_DSFileName), m_Editor_DSFunc);
+		if (FAILED(m_targetGS->CreateDomainShader(ToWString(m_Editor_DSFileName), m_Editor_DSFunc)))
+			return;
 	}
 
-	if ((m_Editor_GSFileName != m_targetGS->GetGeometryShaderFileName()) || (m_Editor_GSFunc != m_targetGS->GetGeometryShaderFuncName()))
+	if ((m_Editor_GSFileName != m_targetGS->GetGeometryShaderFileName()) 
+		|| (m_Editor_GSFunc != m_targetGS->GetGeometryShaderFuncName()))
 	{
-		m_targetGS->CreateGeometryShader(ToWString(m_Editor_GSFileName), m_Editor_GSFunc);
+		if(FAILED(m_targetGS->CreateGeometryShader(ToWString(m_Editor_GSFileName), m_Editor_GSFunc)))
+			return;
 	}
 
-	if ((m_Editor_PSFileName != m_targetGS->GetPixelShaderFileName()) || (m_Editor_PSFunc != m_targetGS->GetPixelShaderFuncName()))
+	if ((m_Editor_PSFileName != m_targetGS->GetPixelShaderFileName()) 
+		|| (m_Editor_PSFunc != m_targetGS->GetPixelShaderFuncName()))
 	{
-		m_targetGS->CreatePixelShader(ToWString(m_Editor_PSFileName), m_Editor_PSFunc);
+		if (FAILED(m_targetGS->CreatePixelShader(ToWString(m_Editor_PSFileName), m_Editor_PSFunc)))
+			return;
 	}
 
+	// Render State
 	if (m_Editor_RSType != m_targetGS->GetRSType())
-	{
 		m_targetGS->SetRSType(m_Editor_RSType);
-	}
 
 	if (m_Editor_DSType != m_targetGS->GetDSType())
-	{
 		m_targetGS->SetDSType(m_Editor_DSType);
-	}
 
 	if (m_Editor_BSType != m_targetGS->GetBSType())
-	{
 		m_targetGS->SetBSType(m_Editor_BSType);
-	}
 
 	if (m_Editor_Domain != m_targetGS->GetDomain())
-	{
 		m_targetGS->SetDomain(m_Editor_Domain);
+
+	// Save
+	wstring paths = CPathMgr::GetContentPath() + m_targetGS->GetRelativeShaderDataPath();
+
+	if (FAILED(m_targetGS->Save(paths)))
+	{
+		MessageBox(nullptr, L"Graphics Shader 저장에 실패했습니다.", L"Recompile & Save Failed", MB_OK);
+		return;
 	}
 
-	wstring path = CPathMgr::GetContentPath() + m_targetGS->GetRelativeShaderDataPath();
-	//m_targetGS->Save(path);
-	int a = 0;
+
+	SetTarget(m_targetGS);
 }
 
 void GraphicsShaderEditor::CreateAndSave()
