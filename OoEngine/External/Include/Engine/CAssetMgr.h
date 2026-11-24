@@ -149,7 +149,7 @@ Ptr<T> CAssetMgr::Load(const wstring& _strKey, const wstring& _strRelativePath)
     wstring strFilePath = CPathMgr::GetContentPath();
     strFilePath += _strRelativePath;
 
-    if constexpr (std::is_same_v<CComputeShader, T> || std::is_same_v<CGraphicsShader, T>)
+    if constexpr (std::is_same_v<CComputeShader, T>) //|| std::is_same_v<CGraphicsShader, T>)
     {
         return nullptr;
     }

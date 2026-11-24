@@ -122,6 +122,15 @@ void ContentUI::ReloadContent()
 				break;
 			case ASSET_TYPE::END:
 				continue;
+
+			case ASSET_TYPE::GRAPHICS_SHADER:
+			{
+				path shaderDataPath = m_vecContentName[i];
+				wstring key = shaderDataPath.stem().wstring(); // Asset Key엔 확장자와 폴더를 제외한 이름만 사용
+				wstring relativePath = m_vecContentName[i]; // 실제 파일을 찾을 때는 기존 상대경로 그대로 사용
+
+				CAssetMgr::GetInst()->Load<CGraphicsShader>(key, relativePath);
+			}
 				break;
 		}
 	}
@@ -255,6 +264,11 @@ ASSET_TYPE ContentUI::GetAssetTypeFromExt(const path& _AssetName)
 	else if (ext == L".fsm" || ext == L".FSM")
 	{
 		return ASSET_TYPE::FSM;
+	}
+
+	else if (ext == L".shaderdata" || ext == L".SHADERDATA")
+	{
+		return ASSET_TYPE::GRAPHICS_SHADER;
 	}
 
 	return ASSET_TYPE::END;

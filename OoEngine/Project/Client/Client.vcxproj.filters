@@ -170,6 +170,9 @@
     <Filter Include="02. UI %28Editor%29\08. EditorTools\04. Anim2D Editor\03. Anim2D Preview">
       <UniqueIdentifier>{f27ac219-001f-4af3-b6bf-68c962272d8e}</UniqueIdentifier>
     </Filter>
+    <Filter Include="02. UI %28Editor%29\08. EditorTools\05. Graphics Shader Editor">
+      <UniqueIdentifier>{5fafd16a-162f-462a-8fb1-65b7b567f54e}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Resource.h">
@@ -355,6 +358,9 @@
     <ClInclude Include="Anim2DPreview.h">
       <Filter>02. UI %28Editor%29\08. EditorTools\04. Anim2D Editor\03. Anim2D Preview</Filter>
     </ClInclude>
+    <ClInclude Include="GraphicsShaderEditor.h">
+      <Filter>02. UI %28Editor%29\08. EditorTools\05. Graphics Shader Editor</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Client.rc">
@@ -538,6 +544,9 @@
     </ClCompile>
     <ClCompile Include="Anim2DPreview.cpp">
       <Filter>02. UI %28Editor%29\08. EditorTools\04. Anim2D Editor\03. Anim2D Preview</Filter>
+    </ClCompile>
+    <ClCompile Include="GraphicsShaderEditor.cpp">
+      <Filter>02. UI %28Editor%29\08. EditorTools\05. Graphics Shader Editor</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

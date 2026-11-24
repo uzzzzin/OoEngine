@@ -29,6 +29,8 @@
 #include "Anim2DTimeline.h"
 #include "Anim2DPreview.h"
 
+#include "GraphicsShaderEditor.h"
+
 CImGuiMgr::CImGuiMgr()
     : m_hMainWnd(nullptr)
     , m_bDemo(false)
@@ -278,6 +280,11 @@ void CImGuiMgr::CreateEditorUI()
     pUI->SetActive(false);
     pUI->SetMenu(true);
     //pUI->SetMove(false);
+    m_MapEditorUI.insert(make_pair(pUI->GetTitle(), pUI));
+
+    pUI = new GraphicsShaderEditor;
+    pUI->SetActive(true);
+    pUI->SetMenu(true);
     m_MapEditorUI.insert(make_pair(pUI->GetTitle(), pUI));
 }
 

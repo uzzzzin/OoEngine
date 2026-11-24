@@ -9,18 +9,28 @@ private:
     // 그 컴파일한 결과물인 쉐이더 코드를 보관하는 역할? 위치?
     ComPtr<ID3D11VertexShader>      m_VS;
     ComPtr<ID3DBlob>                m_VSBlob;
+    string                          m_VSFileName;
+    string                          m_VSFunc;
 
     ComPtr<ID3D11HullShader>        m_HS;
     ComPtr<ID3DBlob>                m_HSBlob;
+    string                          m_HSFileName;
+    string                          m_HSFunc;
     
     ComPtr<ID3D11DomainShader>      m_DS;
     ComPtr<ID3DBlob>                m_DSBlob;
+    string                          m_DSFileName;
+    string                          m_DSFunc;
     
     ComPtr<ID3D11GeometryShader>    m_GS;
     ComPtr<ID3DBlob>                m_GSBlob;
+    string                          m_GSFileName;
+    string                          m_GSFunc;
     
     ComPtr<ID3D11PixelShader>       m_PS;
     ComPtr<ID3DBlob>                m_PSBlob;
+    string                          m_PSFileName;
+    string                          m_PSFunc;
 
     ComPtr<ID3D11InputLayout>       m_Layout;
     D3D11_PRIMITIVE_TOPOLOGY        m_Topology;
@@ -52,14 +62,29 @@ public:
     void SetDomain(SHADER_DOMAIN _domain) { m_Domain = _domain; }
 
     D3D11_PRIMITIVE_TOPOLOGY GetTopology() { return m_Topology; }
+    RS_TYPE GetRSType() { return m_RSType; }
+    DS_TYPE GetDSType() { return m_DSType; }
+    BS_TYPE GetBSType() { return m_BSType; }
     SHADER_DOMAIN GetDomain() { return m_Domain; }
+
+    string GetVertexShaderFileName() { return m_VSFileName; }
+    string GetHullShaderFileName() { return m_HSFileName; }
+    string GetDomainShaderFileName() { return m_DSFileName; }
+    string GetGeometryShaderFileName() { return m_GSFileName; }
+    string GetPixelShaderFileName() { return m_PSFileName; }
+
+    string GetVertexShaderFuncName() { return m_VSFunc; }
+    string GetHullShaderFuncName() { return m_HSFunc; }
+    string GetDomainShaderFuncName() { return m_DSFunc; }
+    string GetGeometryShaderFuncName() { return m_GSFunc; }
+    string GetPixelShaderFuncName() { return m_PSFunc; }
 
 public:
     virtual int UpdateData();
 
 public:
-    virtual int Load(const wstring& _strFilePath) { CShader::Load(_strFilePath); return S_OK; }
-    virtual int Save(const wstring& _strFilePath) { CShader::Save(_strFilePath); return S_OK; }
+    virtual int Load(const wstring& _strFilePath);// { return CShader::Load(_strFilePath); }
+    virtual int Save(const wstring& _strFilePath); //{ return CShader::Save(_strFilePath); }
 
 public:
     CGraphicsShader();
